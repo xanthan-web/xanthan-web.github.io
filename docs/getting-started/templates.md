@@ -117,7 +117,7 @@ Choose this when curating a visitor's journey is central to the project. Object 
 
 ---
 
-## Single Story
+## ScrollStory
 
 {% capture scrollstory_text %}
 If you've used StoryMaps, the shape will feel familiar: text, images, maps, and media unfolding as the reader scrolls. This starter site puts that form at the center: the whole site is one narrative, ready to edit and extend.
@@ -137,7 +137,7 @@ Every Xanthan site can publish ScrollStories---it is a feature, not a format you
   image-path="/assets/images/gallery/forest-scroll.gif"
   image-position="right"
   image-width="45%"
-  alt-text="Single Story starter site example"
+  alt-text="ScrollStory starter site example"
   text=scrollstory_text
 %}
 

@@ -115,6 +115,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Dakota. `start-coords` replaces `start_coords`, which is still read.
 - Popups are built from `thumbnail` before `header-image`, and their text is
   escaped rather than written into markup as-is.
+- The starter that is one scrolling narrative is called **ScrollStory** on the
+  chooser pages and in the docs, where it was "Single Story". The repository,
+  its address and the starter's own Instructions page already used that name,
+  so the label was one more thing to match up. Where it sits beside the
+  format's name, the sentence says "the ScrollStory starter".
 - `map.css` is linked from `html/html-head.html` with every other component
   stylesheet, and holds the popup styles that `nav/map.html` had been
   duplicating in an inline `<style>` block. The map layout no longer links it,

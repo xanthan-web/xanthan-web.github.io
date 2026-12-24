@@ -154,7 +154,7 @@ Hadas Segal puts Batman comics, personal memory, and the history of psychiatric 
 
 ## One story within a larger site
 
-A visual essay can sit beside research and teaching in a **Portfolio**, join a class **Essay Collection**, or connect objects in an **Object Collection**. **Single Story** puts one narrative at the site's center. Every starter supports the same storytelling tools.
+A visual essay can sit beside research and teaching in a **Portfolio**, join a class **Essay Collection**, or connect objects in an **Object Collection**. The **ScrollStory** starter puts one narrative at the site's center. Every starter supports the same storytelling tools.
 
 The story shares your site's navigation and design. Connect it to sources, related essays, a collection, or an account of how the research was done. Readers can follow the argument and then explore the work around it.
 

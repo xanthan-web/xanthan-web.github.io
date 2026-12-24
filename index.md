@@ -37,6 +37,8 @@ reasons:
 ---
 
 {% include layout/editorial-demo.html
+  part="opening"
+  id="opening"
   heading=page.opening.title
   kicker=page.opening.kicker
   lead=page.opening.lead
@@ -44,6 +46,45 @@ reasons:
   intro-image-path=page.opening.intro-image-path
   intro-alt-text=page.opening.intro-alt-text
   intro-caption=page.opening.intro-caption
+  intro-link-url="#editorial-demo"
+  intro-link-label="See a page and the text behind it ↓"
+%}
+
+{% include layout/section.html style="cool" width="wide" %}
+
+## Why Xanthan?
+Digital humanities work should be as open in its process as in its product. Xanthan is built on a simple conviction: scholars shouldn't have to rent their web presence from proprietary platforms, and they shouldn't need a computer science degree to publish online.
+
+{% include layout/feature-grid.html features=page.reasons %}
+
+{: .link-callout}
+[See more in our FAQs →](faqs#why-not-use-a-commercial-platform){: .btn-secondary}
+
+{% include layout/section-end.html %}
+
+{% include images/jumbotron.html
+  image-path="/assets/images/site/scaffolding-hand.png"
+  fade-start="50%"
+  fade-end="100%"
+  text-shadow=false
+  bg-color="var(--bg-page)"
+  text="
+
+## Built for AI collaboration
+AI is more useful when you can direct the work and understand what changed. Xanthan gives you and your assistant a shared vocabulary: a figure with its caption, a pull quote, a gallery. Each is a named piece with a defined job and documented options.
+
+> Put the photograph beside the opening paragraph, keep its caption, and leave the rest of the page as it is.
+
+The assistant can translate that request into a focused change to the relevant component. The same names and documentation let you follow the work, learn the vocabulary, and make the next edit yourself.
+
+You remain the editor: judging the result, asking for revisions, and deciding what serves your argument. The framework supplies the structure; the vision is yours.
+
+[See our AI guide →](docs/using-ai/){: .btn-secondary}
+"
+%}
+
+{% include layout/editorial-demo.html
+  part="demo"
   demo-heading="A page, and the text behind it"
   demo-intro="Your writing and layout choices live together in one readable document. Compare the page with the text that makes it, then choose an image, a pull quote, or a note. Change a heading or a few words to see the page respond."
   story-heading=page.opening.story-heading
@@ -75,40 +116,6 @@ reasons:
 %}
 
 {% include layout/section-end.html %}
-
-{% include layout/section.html style="cool" %}
-
-## Why Xanthan?
-Digital humanities work should be as open in its process as in its product. Xanthan is built on a simple conviction: scholars shouldn't have to rent their web presence from proprietary platforms, and they shouldn't need a computer science degree to publish online.
-
-{% include layout/feature-grid.html features=page.reasons %}
-
-{: .link-callout}
-[See more in our FAQs →](faqs#why-not-use-a-commercial-platform){: .btn-secondary}
-
-{% include layout/section-end.html %}
-
-
-{% include images/jumbotron.html
-  image-path="/assets/images/site/scaffolding-hand.png"
-  fade-start="50%"
-  fade-end="100%"
-  text-shadow=false
-  bg-color="var(--bg-page)"
-  text="
-
-## Built for AI collaboration
-AI is more useful when you can direct the work and understand what changed. Xanthan gives you and your assistant a shared vocabulary: a figure with its caption, a pull quote, a gallery. Each is a named piece with a defined job and documented options.
-
-> Put the photograph beside the opening paragraph, keep its caption, and leave the rest of the page as it is.
-
-The assistant can translate that request into a focused change to the relevant component. The same names and documentation let you follow the work, learn the vocabulary, and make the next edit yourself.
-
-You remain the editor: judging the result, asking for revisions, and deciding what serves your argument. The framework supplies the structure; the vision is yours.
-
-[See our AI guide →](docs/using-ai/){: .btn-secondary}
-"
-%}
 
 ## Who is Xanthan for?
 

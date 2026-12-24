@@ -17,6 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   copyable source that wraps and grows with the page.
 - Story maps accept an optional heading and introduction. `interactive=false`
   also disables route tooltips and marker interactions for passive reading.
+- `layout/editorial-demo.html` takes `part="opening"` or `part="demo"`, so the
+  introduction and the demonstration band can sit apart with other sections
+  between them. Without `part` it renders both, as before. `intro-link-url`
+  and `intro-link-label` put one link under the introduction, so a reader can
+  still reach a demonstration that sits further down the page.
+- `layout/section.html` takes `width="wide"`. Headings and grids in the band
+  run out to the landing-page width and line up with a wide opening or
+  gallery beside it; paragraphs keep the text column's width.
 - `scrollstory/sequence.html` presents photographs and text as part of ordinary
   page scrolling. Images stay in view for their passages; reduced-motion and
   print views show each photograph above its text.
@@ -69,6 +77,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   top before a scrolling photograph moves away. Optional fade mode changes
   to the following image when the current card reaches the top of the reading area; reduced
   motion keeps an ordinary stacked layout.
+- The homepage gives its reasons before its demonstration. "Why Xanthan?"
+  now follows the opening, "Built for AI collaboration" follows that, and the
+  page-and-text comparison comes after both: the overview first, then the
+  detail. A link under the opening leads straight to the comparison. "Why
+  Xanthan?" is a wide band, so its left edge agrees with the sections around
+  it. The opening's two paragraphs run closer to the headline's width, so
+  the gap between the text and the illustration narrows from 240px to 161px
+  on a 1200px screen.
 - The homepage opens with "Academic websites, shaped by you," a serif headline,
   a distinct lead paragraph, and shorter supporting text. A CC0 photograph of
   xanthan gum sits alongside it, using the existing figure component.

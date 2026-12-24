@@ -6,6 +6,12 @@
   Without JavaScript, all three examples and their source remain readable.
   The introduction sits above a contrasting full-width demonstration band.
 
+  Placement:
+    - part:                opening | demo, default both — render only the
+                           introduction or only the demonstration band, so a
+                           page can put other sections between the two. Call
+                           the include twice, and give each call its own id.
+
   Heading / introduction:
     - heading:             string, required — opening statement
     - heading-level:       integer 1–6, default 1 — opening heading level
@@ -23,6 +29,9 @@
     - intro-image-path:    string, default empty — optional image beside the opening
     - intro-alt-text:      string, default intro-caption — image description
     - intro-caption:       string, default empty — illustration caption; Markdown supported
+    - intro-link-url:      string, default empty — a link under the introduction, for
+                           example to the demonstration when it sits further down the page
+    - intro-link-label:    string, default "See how a page is written"
 
   Story / image:
     - story-heading:       string, default "Reading a landscape" — sample passage title
@@ -119,9 +128,19 @@
 {{ section_heading_marks }} {{ section_heading }}
 
 {{ section_text }}{% endcapture %}
+{% assign show_opening = true %}
+{% assign show_band = true %}
+{% if include.part == 'opening' %}{% assign show_band = false %}{% endif %}
+{% if include.part == 'demo' %}{% assign show_opening = false %}{% endif %}
+{% assign demo_ready = true %}
+{% if show_opening %}{% unless include.heading %}{% assign demo_ready = false %}{% endunless %}{% endif %}
+{% if show_band %}{% unless include.image-path %}{% assign demo_ready = false %}{% endunless %}{% endif %}
+{% assign label_id = demo_id | append: '-heading' %}
+{% unless show_opening %}{% assign label_id = demo_id | append: '-demo-heading' %}{% endunless %}
 {::nomarkdown}
-{% if include.heading and include.image-path %}
-<section class="editorial-demo" id="{{ demo_id | escape }}" data-editorial-demo data-baseurl="{{ site.baseurl | escape }}" aria-labelledby="{{ demo_id | escape }}-heading">
+{% if demo_ready %}
+<section class="editorial-demo" id="{{ demo_id | escape }}"{% if show_band %} data-editorial-demo data-baseurl="{{ site.baseurl | escape }}"{% endif %} aria-labelledby="{{ label_id | escape }}">
+  {% if show_opening %}
   <div class="editorial-demo-opening">
     <div class="editorial-demo-inner editorial-demo-opening-grid{% if include.intro-image-path %} editorial-demo-opening-grid--illustrated{% endif %}">
       <div class="editorial-demo-opening-copy">
@@ -129,6 +148,7 @@
         <h{{ heading_level }} class="editorial-demo-heading" id="{{ demo_id | escape }}-heading">{{ include.heading | escape }}</h{{ heading_level }}>
         {% if include.lead %}<div class="editorial-demo-lead">{{ include.lead | markdownify }}</div>{% endif %}
         {% if include.intro %}<div class="editorial-demo-intro">{{ include.intro | markdownify }}</div>{% endif %}
+        {% if include.intro-link-url %}{% capture intro_link_url %}{% include helpers/link-path.html link=include.intro-link-url %}{% endcapture %}<p class="editorial-demo-opening-actions"><a class="btn-secondary" href="{{ intro_link_url | strip }}">{{ include.intro-link-label | default: 'See how a page is written' | escape }}</a></p>{% endif %}
       </div>
       {% if include.intro-image-path %}
       <div class="editorial-demo-opening-figure">
@@ -137,10 +157,12 @@
       {% endif %}
     </div>
   </div>
+  {% endif %}
+  {% if show_band %}
   <div class="editorial-demo-band">
     <div class="editorial-demo-inner">
       <header class="editorial-demo-band-intro">
-        <h{{ demo_heading_level }} class="editorial-demo-band-heading">{{ include.demo-heading | default: 'A page, and the text behind it' | escape }}</h{{ demo_heading_level }}>
+        <h{{ demo_heading_level }} class="editorial-demo-band-heading" id="{{ demo_id | escape }}-demo-heading">{{ include.demo-heading | default: 'A page, and the text behind it' | escape }}</h{{ demo_heading_level }}>
         {{ demo_intro | markdownify }}
       </header>
       <div class="editorial-demo-choices" role="tablist" aria-label="Explore an editorial choice" data-demo-tabs hidden>
@@ -240,9 +262,10 @@
       </div>
     </div>
   </div>
+  {% endif %}
 </section>
-<script type="module" src="{{ '/assets/js/editorial-demo.js' | relative_url }}"></script>
+{% if show_band %}<script type="module" src="{{ '/assets/js/editorial-demo.js' | relative_url }}"></script>{% endif %}
 {% else %}
-<div class="xanthan-warning">editorial-demo include needs heading and image-path parameters.</div>
+<div class="xanthan-warning">editorial-demo include needs a heading for the opening and an image-path for the demonstration.</div>
 {% endif %}
 {:/nomarkdown}

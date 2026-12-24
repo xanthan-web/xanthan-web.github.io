@@ -10,6 +10,7 @@
 
   Front matter keys read from the card page:
     - thumbnail:          path to image (required for image to appear)
+    - alt-text:           description of the image for screen readers (default: the card title; same field nav/gallery-grid.html reads)
     - thumbnail-position: CSS object-position, e.g. "top", "center 30%" (default: center)
     - thumbnail-zoom:     scale multiplier, e.g. "1.5" — zooms in while card window stays fixed (default: none)
 
@@ -24,7 +25,7 @@
 <div class="{{ include.class }}">
   <img
     src="{{ card_image_url | strip }}"
-    alt="{{ include.card.title | escape }}"
+    alt="{{ include.card.alt-text | default: include.card.title | escape }}"
     style="object-position: {{ thumb_pos }};{% if thumb_zoom %} transform: scale({{ thumb_zoom }}); transform-origin: {{ thumb_pos }};{% endif %}"
   >
 </div>

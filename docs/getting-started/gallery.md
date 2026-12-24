@@ -29,4 +29,4 @@ Use this page for browsing. If you are ready to make your own site, start with t
 
 ---
 
-Built something with Xanthan? Open an issue or pull request on the [Xanthan GitHub repository](https://github.com/xanthan-web/xanthan) and we'll add it here.
+Built something with Xanthan? Open an issue or pull request on the [Xanthan GitHub repository](https://github.com/xanthan-web/xanthan-web.github.io) and we'll add it here.

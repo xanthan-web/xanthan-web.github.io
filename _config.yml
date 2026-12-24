@@ -7,7 +7,7 @@ search: true
 
 # Repository link shown as a GitHub icon in the top nav.
 # Remove this line to hide the icon.
-repository: https://github.com/xanthan-web/xanthan
+repository: https://github.com/xanthan-web/xanthan-web.github.io
 theme_css: canyon-wall
 
 exclude:

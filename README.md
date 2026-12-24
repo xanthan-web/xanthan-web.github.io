@@ -46,11 +46,10 @@ Named CSS variables, modular components with clear parameters, readable file str
 
 Full documentation lives on the Xanthan site and is also bundled in each template repository (matched to your version of the code):
 
-- **[Getting Started](https://xanthan-web.github.io/xanthan/docs/getting-started/)** — From zero to a live site in 15 minutes
-- **[Reference](https://xanthan-web.github.io/xanthan/docs/reference/)** — Colors, fonts, images, navigation, typography
-- **[Reference](https://xanthan-web.github.io/xanthan/docs/reference/)** — Component library, front matter, troubleshooting
-- **[Using AI](https://xanthan-web.github.io/xanthan/docs/using-ai/)** — Working with AI assistants to build your site
-- **[ScrollStories](https://xanthan-web.github.io/xanthan/docs/scrollstories/)** — Building scroll-driven narratives
+- **[Getting Started](https://xanthan-web.github.io/docs/getting-started/)** — From zero to a live site in 15 minutes
+- **[Reference](https://xanthan-web.github.io/docs/#reference)** — Colors, fonts, images, navigation, typography, the component library, front matter, troubleshooting
+- **[Using AI](https://xanthan-web.github.io/docs/using-ai/)** — Working with AI assistants to build your site
+- **[ScrollStories](https://xanthan-web.github.io/docs/scrollstories/)** — Building scroll-driven narratives
 
 ## Who Is This For?
 
@@ -133,7 +132,7 @@ Xanthan was created by [Fred Gibbs](https://fredgibbs.net) at the University of 
 - Fix documentation typos or outdated instructions
 - Add new components or layout options
 - Improve guides or examples
-- Report bugs via [GitHub Issues](https://github.com/xanthan-web/xanthan/issues)
+- Report bugs via [GitHub Issues](https://github.com/xanthan-web/xanthan-web.github.io/issues)
 
 ## License
 

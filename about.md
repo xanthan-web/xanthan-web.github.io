@@ -44,8 +44,8 @@ Xanthan welcomes contributions from humanists, developers, educators, and anyone
 - Add new components or features
 - Share how you're using Xanthan in your work
 - Suggest improvements or report issues
-- Help other users in discussions
+- Answer a question someone has asked in the issue tracker
 
 ...you're helping build better infrastructure for humanities work.
 
-See our [contributing guide](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/CONTRIBUTING.md) to get started, or join the conversation in [GitHub Discussions](https://github.com/xanthan-web/xanthan-web.github.io/discussions).
+See our [contributing guide](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/CONTRIBUTING.md) to get started, or ask a question in the [issue tracker](https://github.com/xanthan-web/xanthan-web.github.io/issues).

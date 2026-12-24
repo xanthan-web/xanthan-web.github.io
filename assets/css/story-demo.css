@@ -175,7 +175,7 @@ Not here: full-page scrolling backgrounds (backgrounds.css), or the homepage's
   outline-offset: var(--spacing-xs);
 }
 
-@media (max-width: 850px) {
+@media (max-width: 991px) {
   .story-demo--editing .story-demo-pair { grid-template-columns: minmax(0, 1fr); }
   .story-demo-pair > :first-child { position: static; }
 }

@@ -78,6 +78,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the same passages and photographs, kept together in Forest's front matter. Both pages
   link to Amaranth's naming story and Hadas Segal's Arkham Asylum essay.
 - The homepage example band uses the same green as the later warm section.
+- The "On this page" list becomes a sidebar at 992px, the width at which the
+  top menu stops being a button, instead of 1100px. Between the two widths a
+  page used to show the full menu above a boxed list that belonged to the
+  small-screen arrangement. The text column narrows to make room where the
+  window is too small for both at full width, and a card grid beside the
+  sidebar stays at two columns until three would each be at least 14rem.
+- Screen widths at which things change are down to three: 992px (the page's
+  arrangement: menu, sidebar, side-by-side editors, landing bands), 768px
+  (a component folds) and 600px (phones). Strays at 640, 850, 960 and 1024px
+  moved to the nearest of these. The opening's illustration now folds at
+  768px with other figures beside text. The Museum theme keeps its own scale.
 - Callouts have explicit type labels, stronger tints, and distinct blue, amber,
   red, and green accents. Their heading-level parameter supports levels 1–6.
   Shared scrolling text panels use the theme's readable card surface.

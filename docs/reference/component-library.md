@@ -525,7 +525,7 @@ By default it tracks `h2` headings. If your sections are `h3`—as on an FAQ pag
 {% raw %}{% include nav/scrollspy-toc.html headings="h3" %}{% endraw %}
 ```
 
-Place near the top of your page content (after front matter). On screens under 1100px it collapses to a horizontal list above the content; at wider sizes it moves into a sidebar column and the page's text column narrows to make room. If the page has no matching headings, the component removes itself so no empty sidebar is reserved.
+Place near the top of your page content (after front matter). On screens under 992px, where the top menu is also folded away behind its button, it is a horizontal list above the content. At wider sizes it moves into a sidebar column and the page's text column narrows to make room. If the page has no matching headings, the component removes itself so no empty sidebar is reserved.
 
 ---
 

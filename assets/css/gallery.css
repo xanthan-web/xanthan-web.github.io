@@ -231,7 +231,7 @@ touch fallback above all apply here too.
    turns into a single stack of very large pictures. Capping the column at just
    under half the viewport keeps at least two abreast without asking the page
    to pass a second measurement. */
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .gallery-grid--masonry {
     column-width: min(var(--gallery-grid-min-width), 45vw);
   }

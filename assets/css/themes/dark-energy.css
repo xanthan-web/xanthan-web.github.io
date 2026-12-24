@@ -319,7 +319,7 @@ aside p {
   color: var(--interactive-hover);
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 991px) {
   .pullquote,
   aside {
     margin-left: 0;

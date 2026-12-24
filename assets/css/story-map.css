@@ -175,7 +175,7 @@ across the map: 30rem does not fit beside anything on a phone, and the
 alignment variants have nothing left to align against.
 *****************************************************/
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .story-map-panel,
   .story-map-panel--left,
   .story-map-panel--right {

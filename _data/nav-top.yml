@@ -21,6 +21,7 @@
 
     - divider: true
 
+    - heading: "Demos"
     - title: "Seedling: A Simple Essay"
       url: "/scrollstories/seedling"
     - title: "Forest: Explore the Possibilities"

@@ -16,14 +16,14 @@ Your site is live. Now let's change something so you can see the full cycle: edi
 
 ## Open the code editor
 
-GitHub has a built-in code editor--right in your browser, so you can do all the editing your need to do without other software.
+GitHub has a built-in code editor--right in your browser, so you can do all the editing you need to do without other software.
 
 1. Go to your repository on GitHub (e.g., `github.com/YOUR-USERNAME/YOUR-REPO`)
 2. Press the **`.`** key on your keyboard
 
-That's it. GitHub opens a code editor in your browser, with your file tree on the left and an editor on the right. Easy to see your files and make quick changes!
+   Sometimes the key does nothing; it depends on your browser and keyboard layout. If so, replace `.com` with `.dev` in the address bar, so `github.com/YOUR-USERNAME/YOUR-REPO` becomes `github.dev/YOUR-USERNAME/YOUR-REPO`, and press Enter. It opens the same editor.
 
-If the key does nothing (it depends on your browser and keyboard layout), change `github.com` to `github.dev` in the address bar, so `github.com/YOUR-USERNAME/YOUR-REPO` becomes `github.dev/YOUR-USERNAME/YOUR-REPO`, and press Enter. It opens the same editor.
+That's it. GitHub opens a code editor in your browser, with your file tree on the left and an editor on the right. Easy to see your files and make quick changes!
 
 ---
 
@@ -55,8 +55,9 @@ I study medieval cartography at UNM and I'm interested in how maps shape politic
 1. In the left sidebar, click the **Source Control** icon (it looks like a branch, and should show a badge with the number of changed files)
 2. You'll see your changed file listed
 3. Type a short message describing what you changed (e.g., "Update homepage title")
-4. Click the **checkmark** icon or press **Ctrl+Enter** (Cmd+Enter on Mac) to commit
-5. When prompted, click **"Sync Changes"** to push your changes to GitHub
+4. Click **Commit & Push**
+
+That one click saves your change and sends it to GitHub. There is no separate step to publish it.
 
 ---
 

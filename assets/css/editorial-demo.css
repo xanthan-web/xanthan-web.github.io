@@ -79,8 +79,11 @@ Not here: ordinary figures and pull quotes (images.css, typography.css), or
   text-align: left;
 }
 
+/* The lead and the introduction share a right edge close to the headline's,
+   so the opening reads as one block of text beside the illustration. Narrower
+   caps left a wide empty band between the paragraphs and the image. */
 .editorial-demo-lead {
-  max-width: 44ch;
+  max-width: 52ch;
   margin-bottom: var(--spacing-md);
   color: var(--text-lede);
   font-size: clamp(1.2rem, 1.8vw, 1.45rem);
@@ -89,8 +92,14 @@ Not here: ordinary figures and pull quotes (images.css, typography.css), or
 
 .editorial-demo-lead p { margin: 0; text-align: left; }
 
+/* The one link under the introduction. With the demonstration placed further
+   down a page, this is the reader's way to it from the first screen. */
+.editorial-demo-opening-actions {
+  margin: var(--spacing-md) 0 0;
+}
+
 .editorial-demo-intro {
-  max-width: 55ch;
+  max-width: 64ch;
   margin-bottom: 0;
   font-size: 1rem;
   line-height: 1.6;

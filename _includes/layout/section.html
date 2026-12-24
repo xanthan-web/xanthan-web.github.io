@@ -13,6 +13,12 @@
         alt  — subtle tint, the default band
         cool — a second tint, for when two bands would otherwise repeat
         warm — dark band, for a deliberate change of voice
+    - width: content | wide (default: content)
+        content — the band's contents line up with the page's text column
+        wide    — headings and grids run out to the landing-page measure, so
+                  the band lines up with a wide opening, gallery or
+                  demonstration beside it. Paragraphs keep the text
+                  column's width, so lines stay readable.
 
   Usage:
     {% raw %}{% include layout/section.html style="cool" %}
@@ -24,8 +30,9 @@
     {% include layout/section-end.html %}{% endraw %}
 {% endcomment %}
 {% assign section_style = include.style | default: 'alt' %}
+{% assign section_width = include.width | default: 'content' %}
 {::nomarkdown}
 </div>
-<div class="section-{{ section_style }}">
+<div class="section-{{ section_style }}{% if section_width == 'wide' %} section--wide{% endif %}">
   <div class="container">
 {:/nomarkdown}

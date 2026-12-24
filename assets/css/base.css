@@ -369,6 +369,33 @@ SECTION BACKGROUNDS - Subtle visual rhythm
   padding-right: 0;
 }
 
+/* A wide band. Its headings and grids run out to --home-measure (home.css),
+   so the band's left edge agrees with a wide opening, gallery or
+   demonstration above and below it. Paragraphs keep the text column's width:
+   a line of prose 64rem long is too long to read.
+   👉 Pass width="wide" to layout/section.html. */
+.section--wide > .container {
+  /* The landing bands pad themselves with --spacing-md, and --spacing-sm on
+     phones. The gutter follows them so the left edges agree at every width. */
+  --section-wide-gutter: var(--spacing-md);
+
+  grid-template-columns:
+    [full-start] minmax(var(--section-wide-gutter), 1fr)
+    [content-start] min(var(--home-measure, 64rem), 100% - 2 * var(--section-wide-gutter))
+    [content-end] minmax(var(--section-wide-gutter), 1fr)
+    [full-end];
+}
+
+@media (max-width: 600px) {
+  .section--wide > .container {
+    --section-wide-gutter: var(--spacing-sm);
+  }
+}
+
+.section--wide > .container > p:not(.link-callout) {
+  max-width: 48rem;
+}
+
 .section-warm {
   color: var(--text-section-warm);
 }

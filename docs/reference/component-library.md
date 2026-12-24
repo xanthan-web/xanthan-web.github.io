@@ -45,7 +45,7 @@ The introduction stays on the page background, with a serif headline, an optiona
 
 | Parameter | Required | Default | Notes |
 |-----------|----------|---------|-------|
-| `heading` | yes | — | Opening statement, rendered by the component |
+| `heading` | yes | — | Opening statement, rendered by the component. Not needed with `part="demo"` |
 | `heading-level` | no | `1` | Opening heading level, 1–6 |
 | `kicker` | no | empty | Small label above the opening heading |
 | `lead` | no | empty | Prominent opening paragraph; Markdown supported |
@@ -53,7 +53,10 @@ The introduction stays on the page background, with a serif headline, an optiona
 | `intro-image-path` | no | empty | Illustration beside the introduction; separate from the editable figure |
 | `intro-alt-text` | no | `intro-caption` | Description of the opening illustration |
 | `intro-caption` | no | empty | Opening illustration caption; Markdown supported |
+| `intro-link-url` | no | empty | A link under the introduction, such as `#editorial-demo` when the demonstration sits further down the page |
+| `intro-link-label` | no | See how a page is written | Label for that link |
 | `id` | no | `editorial-demo` | Set a unique ID if using more than one on a page |
+| `part` | no | both | `opening` renders only the introduction; `demo` renders only the demonstration band |
 | `demo-heading` | no | A page, and the text behind it | Heading above the examples |
 | `demo-heading-level` | no | Next level after opening, up to 6 | Demonstration heading level, 1–6 |
 | `demo-intro` | no | Sample explanation | Introduction before the tabs; Markdown supported |
@@ -63,7 +66,7 @@ The introduction stays on the page background, with a serif headline, an optiona
 | `section-heading` | no | Look closer | Heading following the component |
 | `section-heading-level` | no | Next level after story heading | Section heading level, 1–6 |
 | `section-text` | no | Sample closing paragraph | Prose following the component |
-| `image-path` | yes | — | Site-root or relative image path |
+| `image-path` | yes | — | Site-root or relative image path. Not needed with `part="opening"` |
 | `alt-text` | no | caption | Description of the image for screen readers |
 | `caption` | no | empty | Initial caption; plain text recommended |
 | `quote-text` | no | Every landscape has a history. | Pull quote from the passage |
@@ -76,7 +79,28 @@ The introduction stays on the page background, with a serif headline, an optiona
 
 The live editor recognises Markdown headings and paragraphs, up to one of the shown includes, quoted plain-text values, a heading-level integer from 1 to 6 (quoted or unquoted), images from the same site, and percentage widths. All six heading levels have distinct sizes in the preview. Readers can reorder the include within the prose, or remove it to see the passage on its own. It does not execute visitor-supplied Liquid or HTML, and edits are never saved to the site. For full Markdown and other width units, edit the real page using the underlying components.
 
-The Xanthan homepage supplies its introduction and sample passage from an `opening` object in front matter, then passes those values to this include. Its opening illustration is a CC0 photograph of xanthan gum; the caption links to the source. For an illustrated opening, pass `intro-image-path`, `intro-alt-text`, and `intro-caption`; omit the image path to keep a text-only introduction. The component's styles live in `editorial-demo.css`; its local editor and keyboard tab behavior live in `editorial-demo.js`.
+The introduction and the demonstration can sit apart, with other sections between them. Call the include twice: once with `part="opening"` and the opening parameters, and once with `part="demo"` and the rest. Give the first call its own `id` so the two don't share one.
+
+```liquid
+{% raw %}{% include layout/editorial-demo.html
+  part="opening"
+  id="opening"
+  heading="Make a place for your fieldwork"
+  lead="Give your materials a website you can shape and keep."
+%}
+
+## Why this matters
+
+A section of your own, between the two.
+
+{% include layout/editorial-demo.html
+  part="demo"
+  image-path="/assets/images/site/default.jpg"
+  caption="A photograph with a caption you can revise."
+%}{% endraw %}
+```
+
+The Xanthan homepage works this way: the opening comes first, the reasons for the approach follow, and the demonstration comes after them. It supplies its introduction and sample passage from an `opening` object in front matter, then passes those values to this include. Its opening illustration is a CC0 photograph of xanthan gum; the caption links to the source. For an illustrated opening, pass `intro-image-path`, `intro-alt-text`, and `intro-caption`; omit the image path to keep a text-only introduction. The component's styles live in `editorial-demo.css`; its local editor and keyboard tab behavior live in `editorial-demo.js`.
 
 ---
 
@@ -931,6 +955,7 @@ Ordinary Markdown goes here---headings, paragraphs, images, other includes.
 | Parameter | Required | Default | Notes |
 |-----------|----------|---------|-------|
 | `style` | no | `alt` | `alt`, `cool`, or `warm` |
+| `width` | no | `content` | `wide` runs headings and grids out to the landing-page width, so the band lines up with a wide opening or gallery beside it. Paragraphs keep the text column's width |
 
 - **`alt`** --- a subtle tint. The everyday band.
 - **`cool`** --- a second tint, for when two bands would otherwise sit close

@@ -12,7 +12,7 @@ Found something broken? [Open an issue](https://github.com/xanthan-web/xanthan-w
 - Your browser and operating system
 
 ### 💡 Suggest Features
-Have an idea for a new component or improvement? [Start a discussion](https://github.com/xanthan-web/xanthan-web.github.io/discussions) first to get feedback before building it. This helps ensure your contribution aligns with the project's goals and avoids duplicate work.
+Have an idea for a new component or improvement? [Open an issue](https://github.com/xanthan-web/xanthan-web.github.io/issues) first to get feedback before building it. This helps ensure your contribution aligns with the project's goals and avoids duplicate work.
 
 ### 📝 Improve Documentation
 Documentation improvements are some of the most valuable contributions! You can:
@@ -98,7 +98,7 @@ Before submitting a PR:
 ## Questions?
 
 Not sure about something? Have questions before starting?
-- [Ask in Discussions](https://github.com/xanthan-web/xanthan-web.github.io/discussions) - We're happy to help!
+- [Open an issue](https://github.com/xanthan-web/xanthan-web.github.io/issues) and ask. Questions are welcome there.
 - Check existing [Issues](https://github.com/xanthan-web/xanthan-web.github.io/issues) and [Pull Requests](https://github.com/xanthan-web/xanthan-web.github.io/pulls)
 - Review the [documentation](https://xanthan-web.github.io/) for context
 

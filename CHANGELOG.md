@@ -226,6 +226,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- The About page and the contributing guide send questions and feature ideas
+  to the issue tracker. Both linked to GitHub Discussions, which is not
+  switched on for this repository, so the links ended at "page not found".
 - Site search works on published sites. `assets/search-index.json` wrote a
   comma after every entry except the loop's last, so when the last page in the
   loop was one the index leaves out, the entry before it kept its comma, the

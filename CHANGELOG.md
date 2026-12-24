@@ -99,6 +99,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- The homepage explains its name in the caption under the photograph of
+  xanthan gum, where the question comes up, and no longer gives it a section
+  of its own near the bottom of the page.
 - The pages a newcomer reads first are rewritten in a warmer, plainer voice:
   the homepage, About, the FAQ, the Documentation index, Create Your Site,
   Choose a Starter Site, Make Your First Edit, Add an Image, Start Your Own

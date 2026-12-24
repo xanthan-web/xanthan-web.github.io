@@ -14,7 +14,7 @@ opening:
   intro-image-path: "/assets/images/site/xanthan-gum.png"
   intro-alt-text: "A wooden bowl of xanthan gum powder with a black measuring scoop."
   intro-caption: |
-    The other xanthan. It's in a ton of shelf-stable food to improve texture and stability. A little goes a long way.
+    The other xanthan. A pinch of it keeps salad dressing from separating and gives gluten-free bread a reason to hold together. Ours does the same job for text, images, and argument, with a similarly long shelf life.
 
     [Photo: Mhgunning · CC0](https://commons.wikimedia.org/wiki/File:Xanthan_gum.png)
   story-heading: "Reading a campus"
@@ -126,16 +126,6 @@ You are still the editor. You judge the result, ask for revisions, and decide wh
 **Instructors with a class project.** Students write for the public instead of for a submission folder. The class builds one site around a shared subject, a local history archive or a themed collection, and learns how the web works in the course of making it. The site is still there when the semester is over.
 
 **Students starting out.** One address for your research, teaching, and projects, which stays yours after you graduate and the campus login stops working.
-
-{% include layout/section.html style="warm" %}
-
-## Yes, it's like the gum!
-
-Xanthan gum is a binder. A pinch of it keeps a salad dressing from separating and gives gluten-free bread a reason to hold together. This Xanthan does the same job for a website: it holds text, images, code, and argument together, and the result has a long shelf life.
-
-Like the gum, it works best when you don't notice it. [More about the project](about).
-
-{% include layout/section-end.html %}
 
 ## Easier done than said.
 

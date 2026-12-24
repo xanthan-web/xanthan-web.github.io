@@ -12,7 +12,7 @@ Xanthan offers five starter sites. Pick the one closest to what you're building,
 | **Essay Collection** | Writing by many people around a shared theme; the usual choice for course sites | [View](https://xanthan-web.github.io/class-project-template) · [Use](https://github.com/xanthan-web/class-project-template) · [Example](https://amaranth.unm.edu/campus-history/) |
 | **Object Collection** | Collections built around things rather than prose, with a grid, gallery, and map | [View](https://xanthan-web.github.io/object-collection-template) · [Use](https://github.com/xanthan-web/object-collection-template) · [Example](https://amaranth.unm.edu/silk-road/) |
 | **Museum Exhibit** | Objects curated into themed rooms, with essays, a timeline, and guided routes | [View](https://xanthan-web.github.io/museum-exhibit-template) · [Use](https://github.com/xanthan-web/museum-exhibit-template) · [Example](https://allisonrlove.github.io/museum-of-energy/) |
-| **Single Story** | One immersive scrolling narrative | [View](https://xanthan-web.github.io/scrollstory-template) · [Use](https://github.com/xanthan-web/scrollstory-template) · [Example](https://amaranth.unm.edu/studio/name-origins/) |
+| **ScrollStory** | One immersive scrolling narrative | [View](https://xanthan-web.github.io/scrollstory-template) · [Use](https://github.com/xanthan-web/scrollstory-template) · [Example](https://amaranth.unm.edu/studio/name-origins/) |
 
 Not sure which to pick? [The starter site guide explains the differences](https://xanthan-web.github.io/docs/getting-started/templates). All five include the full component library — the difference is just the starting structure.
 

@@ -12,6 +12,8 @@ summary: Create your Xanthan site in 10 minutes with this step-by-step guide.
 {: .lede}
 **A live website in 10 minutes.** Everything happens in your browser: nothing to install, and no coding or web experience needed. The one thing you'll need is a free GitHub account, and Step 2 walks you through making one. By the end you'll have a site on the open web and enough of a feel for how it works to start making it your own.
 
+Worth having nearby: five or six images from your own work---photographs, scans, a headshot. You won't need them to create the site, but they are what turn the sample into yours once you start editing.
+
 ---
 
 ## Step 1: Choose your starter site
@@ -400,7 +402,7 @@ text="
 
 ## Your site is live
 
-You now have a website on the open web, built from plain text files under your control. Every change you make is versioned---you can always undo mistakes---and the whole thing runs on infrastructure that's free, open, and not going anywhere.
+You now have a website on the open web, built from plain text files under your control. Every change you make is versioned---you can always undo mistakes---and hosting it costs nothing. If that ever changes, the files are yours to publish somewhere else.
 
 This is the same workflow professional developers use daily. The tools are just text files and version control---nothing proprietary, nothing you can't take with you.
 

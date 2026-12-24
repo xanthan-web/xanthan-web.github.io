@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- The homepage says why text files last. A sentence in the opening promises a
+  site that still looks the way you left it after ten years alone, and the
+  "Built to last" card explains pages assembled once instead of for each
+  visitor. The FAQ gains "How does this compare to WordPress?", covering
+  upkeep, who the site depends on, moving it, and what a static site gives up.
+  Promises nobody can keep ("no cost, ever", "still work in 2050") give way to
+  what is true now: hosting is free, and the same files publish from another
+  host. Getting Started suggests having a few of your own images to hand, and
+  the README lists all five starter sites under the names the site uses.
 - Screenshots illustrate Amaranth's naming story and the Forest and Trail examples on the
   ScrollStories introduction, using the existing figure component.
 - Three short reading patterns on the ScrollStories introduction: a photograph

@@ -1,18 +1,20 @@
 # Xanthan
 
-A Jekyll + GitHub Pages framework for building academic websites — portfolios, class projects, and scroll-driven narratives. Free hosting, no coding required to start, built to last.
+A Jekyll + GitHub Pages framework for building academic websites — portfolios, collections of essays or objects, exhibits, and scroll-driven narratives. Free hosting, no coding required to start, built to last.
 
 ## Quick Start
 
-Xanthan offers four starter sites. Pick the one closest to what you're building, then click the green "Use this template" button on GitHub to make it your own.
+Xanthan offers five starter sites. Pick the one closest to what you're building, then click the green "Use this template" button on GitHub to make it your own.
 
-| Template | Best for | Links |
+| Starter site | Best for | Links |
 |---|---|---|
-| **Portfolio** | Personal sites, CVs, research pages | [View](https://xanthan-web.github.io/portfolio-template) · [Use](https://github.com/xanthan-web/portfolio-template) |
-| **Class Project** | Collaborative student archives | [View](https://xanthan-web.github.io/class-project-template) · [Use](https://github.com/xanthan-web/class-project-template) · [Example](https://amaranth.unm.edu/campus-history/) |
-| **ScrollStory** | Single immersive scrolling narratives | [View](https://xanthan-web.github.io/scrollstory-template) · [Use](https://github.com/xanthan-web/scrollstory-template) |
+| **Portfolio** | Personal sites, CVs, research pages | [View](https://xanthan-web.github.io/portfolio-template) · [Use](https://github.com/xanthan-web/portfolio-template) · [Example](https://xanthan-web.github.io/alexandra-ruiz/) |
+| **Essay Collection** | Writing by many people around a shared theme; the usual choice for course sites | [View](https://xanthan-web.github.io/class-project-template) · [Use](https://github.com/xanthan-web/class-project-template) · [Example](https://amaranth.unm.edu/campus-history/) |
+| **Object Collection** | Collections built around things rather than prose, with a grid, gallery, and map | [View](https://xanthan-web.github.io/object-collection-template) · [Use](https://github.com/xanthan-web/object-collection-template) · [Example](https://amaranth.unm.edu/silk-road/) |
+| **Museum Exhibit** | Objects curated into themed rooms, with essays, a timeline, and guided routes | [View](https://xanthan-web.github.io/museum-exhibit-template) · [Use](https://github.com/xanthan-web/museum-exhibit-template) · [Example](https://allisonrlove.github.io/museum-of-energy/) |
+| **ScrollStory** | One immersive scrolling narrative | [View](https://xanthan-web.github.io/scrollstory-template) · [Use](https://github.com/xanthan-web/scrollstory-template) · [Example](https://amaranth.unm.edu/studio/name-origins/) |
 
-Not sure which to pick? [The template guide explains the differences](https://xanthan-web.github.io/xanthan/docs/getting-started/templates). All templates include the full component library — the difference is just the starting structure.
+Not sure which to pick? [The starter site guide explains the differences](https://xanthan-web.github.io/docs/getting-started/templates). All five include the full component library — the difference is just the starting structure.
 
 ## Key Features
 
@@ -35,8 +37,8 @@ Named CSS variables, modular components with clear parameters, readable file str
 - Flexible navigation configured in a single YAML file
 
 ### Free and durable
-- Hosted on GitHub Pages — no cost, ever
-- Built on HTML, CSS, and Markdown — standard technologies that will work for decades
+- Hosted free on GitHub Pages — and the same files publish from any other host
+- Built on HTML, CSS, and Markdown — standard technologies that have worked for decades
 - No databases, no security patches, no subscriptions
 - Version controlled with Git; you own everything
 
@@ -63,7 +65,7 @@ Xanthan is built on a simple conviction: scholars shouldn't have to rent their w
 
 - **Own your content** — Everything lives in a Git repository you control. Move it to any host. Take it between institutions.
 - **Learn by doing** — Markdown, GitHub, HTML, CSS aren't "website skills." They're foundational to digitally-engaged humanities work.
-- **Built to last** — Static sites have no databases to secure, no software to update. What you build today will still work in 2050.
+- **Built to last** — A static site is published as finished pages, with no database or software running behind them. Nothing needs updating for it to keep working.
 - **Open by default** — No vendor lock-in, no subscriptions, no terms-of-service surprises.
 
 ## Technology

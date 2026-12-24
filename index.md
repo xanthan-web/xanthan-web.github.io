@@ -9,6 +9,8 @@ opening:
   lead: "Xanthan gives your research, teaching, and collections a website of their own. Begin with a starter site, then shape the words, images, and reading experience around your work."
   text: |
     Your pages are text files you can read, edit, and keep. Write directly in them, or ask an AI assistant to help with the layout. You make the editorial decisions.
+
+    Text files also last: a Xanthan site has no updates to run, so a class project or an exhibit left alone for ten years should still look the way you left it.
   intro-image-path: "/assets/images/site/xanthan-gum.png"
   intro-alt-text: "A wooden bowl of xanthan gum powder with a black measuring scoop."
   intro-caption: |
@@ -27,9 +29,9 @@ opening:
   section-text: "Tracing the paths between buildings brings everyday journeys into view. The spaces between landmarks become part of the story."
 reasons:
   - title: "You own your content"
-    text: "Your site is text files in a repository you control. Move it to any host, take it between institutions, keep it after the grant ends. Hosting on GitHub Pages is free---no ads, no subscription, no terms-of-service surprises."
+    text: "Your site is text files in a repository you control. Take it between institutions; keep it after the grant ends. Hosting on GitHub Pages is free, with no ads and no subscription---and if that ever changes, the same files move to another host."
   - title: "Built to last"
-    text: "HTML, CSS, and Markdown have worked for decades and will keep working. There's no database to secure, no software to update, no security patches to apply. What you build today will still run in 2050 without maintenance."
+    text: "Many websites are assembled afresh for each visitor, by software someone has to keep updated. A Xanthan site is assembled once, whenever you change it, and published as finished pages. Nothing runs behind them, so there is nothing to patch, and plain HTML and CSS keep working without tending."
   - title: "You learn by working"
     text: "Start with plain-language prompts and Markdown, then pick up HTML, CSS, and Git as you go. These aren't \"website skills\"---they're foundational to digitally-engaged humanities work, and you learn them by building something real."
   - title: "Built for collaboration"
@@ -122,7 +124,7 @@ You remain the editor: judging the result, asking for revisions, and deciding wh
 
 ## Yes, it's like the gum!
 
-Xanthan gum is a polysaccharide used as a binder and emulsifier---it transforms disparate ingredients into something cohesive and stable. This platform does the same: it binds simple, durable web technologies into a framework for digital scholarship. Text, media, code, and argument become a coherent whole with a long shelf life.
+Xanthan gum is a polysaccharide used as a binder and emulsifier---it transforms disparate ingredients into something cohesive and stable. This Xanthan does the same: it binds simple, durable web technologies into a framework for digital scholarship. Text, media, code, and argument become a coherent whole with a long shelf life.
 
 Good infrastructure, like good binding agents, should be reliable, unobtrusive, and built to last. [Read more about our philosophy](about).
 

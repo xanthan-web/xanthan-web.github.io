@@ -32,7 +32,7 @@ Xanthan takes the idea somewhere that book does not go. Kleon writes for the ind
 
 Xanthan was created by [Fred Gibbs](https://fredgibbs.net) at the University of New Mexico as part of ongoing research into sustainable, accessible digital infrastructure for humanities scholarship. The project emerged from years of teaching digital methods and watching students struggle with platform lock-in, unsustainable subscription models, and tools that taught them nothing about how the web actually works.
 
-The goal was to create something different: a toolkit that respects both beginners and the complexity of scholarly work, that teaches transferable skills while producing professional results, and that will still work decades from now without constant maintenance or subscription fees.
+The goal was to create something different: a framework that respects both beginners and the complexity of scholarly work, that teaches transferable skills while producing professional results, and that will still work decades from now without constant maintenance or subscription fees.
 
 Xanthan is developed under UNM's [Amaranth Digital Humanities Studio](https://amaranth.unm.edu) and released as open source (GPL-3.0) to encourage adaptation, contribution, and community growth.
 

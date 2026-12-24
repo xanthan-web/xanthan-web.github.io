@@ -48,7 +48,7 @@ Most people don't really choose these platforms so much as arrive at them by def
 
 **Learning real skills.** Wix teaches you how to use Wix. StoryMaps teaches you how to use StoryMaps. Xanthan teaches you web fundamentals—skills that transfer to any digital project you'll ever work on. You build digital literacy while building your site.
 
-**Stability and longevity.** Commercial platforms can change pricing, shut down features, or disappear entirely (remember GeoCities? Google Sites Classic?). Xanthan is built on HTML, CSS, and Markdown—technologies that have worked for decades and will keep working for decades more.
+**Stability and longevity.** Commercial platforms can change pricing, shut down features, or disappear entirely (remember GeoCities? Google Sites Classic?). Xanthan is built on HTML, CSS, and Markdown—technologies that have worked for decades and will keep working for decades more. GitHub is a company too, and could change its terms. If it does, the same files publish from another host; nothing has to be rebuilt.
 
 **The tradeoff:** Xanthan has a learning curve. You'll spend 10-15 minutes deploying your first site, then an hour or two learning how to customize it. That investment pays off with complete control, zero ongoing costs, and skills you'll use for years.
 
@@ -64,6 +64,26 @@ Most people don't really choose these platforms so much as arrive at them by def
 - You're building something you want to work on for a while
 - You value learning how things work
 - You want free hosting with no ads or subscriptions
+
+---
+
+### How does this compare to WordPress?
+
+WordPress is what many campuses offer, and it is good at a great deal: a visual editor, a plugin for nearly everything, comments, forms, user accounts. If you need those, or if someone else looks after the installation for you, it may be the right choice.
+
+The difference lies in what happens when a reader arrives. A WordPress site is a program. On each visit it looks up your words in a database and assembles the page on the spot. A Xanthan site is assembled once, each time you save a change, and what gets published is the finished pages. Nothing runs when a reader arrives.
+
+Think of a performance and a printed book. A performance needs the company to turn up every night. A book, once printed, goes on being a book.
+
+**Why that matters:**
+
+- **Upkeep.** WordPress, its theme, and its plugins all need regular updates. Skip them for long enough and the site stops looking right, stops working, or becomes an easy target. A Xanthan site has no updates to run, so a class project or an exhibit can be left alone for years and still look the way you left it.
+- **Who it depends on.** A WordPress site needs a caretaker for as long as it is online: you, your campus IT office, or a hosting company you pay. When that arrangement ends, the site usually goes with it. A Xanthan site needs only a place to put its files.
+- **Moving.** Moving a WordPress site means moving its database, theme, and plugins together and hoping they still agree with each other. A Xanthan site is a folder. Copy it.
+
+The same goes for Omeka, Drupal, and anything else that keeps your pages in a database.
+
+**The tradeoff:** Xanthan has no dashboard and no visual editor; you write in text files. And anything that needs a program running behind the page (reader comments, logins, forms that store what people submit) is beyond what a site like this does on its own. If those are central to your project, WordPress is the better tool.
 
 ---
 
@@ -109,7 +129,7 @@ People often argue that learning web tools is futile because technology changes 
    Modern web development often piles on layers of abstraction (frameworks, dependencies, servers) to function at all. Static sites intentionally strip that away. You don't need an interface to edit your site; you edit simple plaintext files that you can open anywhere. This simplicity is a form of *technological resilience*.
 
 3. **They model sustainable design principles.**
-   By focusing on lightweight, portable content that can last indefinitely, static sites embody the ideals of digital preservation. They don’t depend on a proprietary platform or a server that might vanish. 
+   By focusing on lightweight, portable content that can outlast the tools that made it, static sites embody the ideals of digital preservation. They don’t depend on a proprietary platform or a server that might vanish. 
 
 4. **They teach timeless design thinking.**
    Learning to run a static site is also learning how to structure information clearly, design for readability, and separate content from presentation—all principles that extend far beyond any one technology stack.

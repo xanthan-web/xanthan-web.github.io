@@ -1,6 +1,6 @@
 # Xanthan
 
-A Jekyll + GitHub Pages framework for building academic websites — portfolios, collections of essays or objects, exhibits, and scroll-driven narratives. Free hosting, no coding required to start, built to last.
+A Jekyll and GitHub Pages framework for academic websites: portfolios, collections of essays or objects, exhibits, and scroll-driven narratives. Hosting is free, you can start without writing code, and a finished site needs no upkeep.
 
 ## Quick Start
 
@@ -14,24 +14,24 @@ Xanthan offers five starter sites. Pick the one closest to what you're building,
 | **Museum Exhibit** | Objects curated into themed rooms, with essays, a timeline, and guided routes | [View](https://xanthan-web.github.io/museum-exhibit-template) · [Use](https://github.com/xanthan-web/museum-exhibit-template) · [Example](https://allisonrlove.github.io/museum-of-energy/) |
 | **ScrollStory** | One immersive scrolling narrative | [View](https://xanthan-web.github.io/scrollstory-template) · [Use](https://github.com/xanthan-web/scrollstory-template) · [Example](https://amaranth.unm.edu/studio/name-origins/) |
 
-Not sure which to pick? [The starter site guide explains the differences](https://xanthan-web.github.io/docs/getting-started/templates). All five include the full component library — the difference is just the starting structure.
+Not sure which to pick? [The starter site guide explains the differences](https://xanthan-web.github.io/docs/getting-started/templates). All five include the full component library, so a wrong guess costs very little.
 
 ## Key Features
 
-### A learning environment, not just a tool
-Every component includes copy-paste examples with documented parameters. You learn HTML, CSS, Markdown, and Git by building real projects — not by sitting through tutorials. The framework is deliberately transparent: look under the hood and you'll understand what you're looking at.
+### You can see how it works
+Every component comes with an example to copy and a list of its options. Nothing is hidden or compiled away, so when you look inside a page you can follow what you find. People pick up Markdown, HTML, CSS, and Git this way, a piece at a time, while building something they wanted anyway.
 
 ### Built for AI collaboration
-Named CSS variables, modular components with clear parameters, readable file structure — Xanthan is legible to AI assistants. Describe what you want in plain language; the AI handles the implementation. You stay in the editorial role.
+Colors and fonts have plain names, components have documented options, and the files are laid out so a person can find things. An AI assistant can find them too. Say what you want in ordinary language, let the assistant write the code, and judge the result yourself.
 
-### Rich components
+### Components
 - Scroll-driven narratives with fixed background images
 - Card layouts for project directories and portfolios
 - Image carousels, juxtapose comparisons, interactive maps
 - Academic footnotes, pullquotes, blockquotes
 - Multiple navigation styles (top, left, profile)
 
-### Easy customization
+### Customization
 - CSS custom properties for site-wide color changes in one place
 - Theme files for complete visual overhauls
 - Flexible navigation configured in a single YAML file
@@ -46,7 +46,7 @@ Named CSS variables, modular components with clear parameters, readable file str
 
 Full documentation lives on the Xanthan site and is also bundled in each template repository (matched to your version of the code):
 
-- **[Getting Started](https://xanthan-web.github.io/docs/getting-started/)** — From zero to a live site in 15 minutes
+- **[Getting Started](https://xanthan-web.github.io/docs/getting-started/)** — A live site in about fifteen minutes
 - **[Reference](https://xanthan-web.github.io/docs/#reference)** — Colors, fonts, images, navigation, typography, the component library, front matter, troubleshooting
 - **[Using AI](https://xanthan-web.github.io/docs/using-ai/)** — Working with AI assistants to build your site
 - **[ScrollStories](https://xanthan-web.github.io/docs/scrollstories/)** — Building scroll-driven narratives
@@ -56,14 +56,14 @@ Full documentation lives on the Xanthan site and is also bundled in each templat
 - **Instructors** teaching digital humanities, web literacy, or public history
 - **Academics** building portfolios, project sites, or research publications
 - **Students** creating work that outlasts the semester and lives on the open web
-- **Anyone** who wants a sustainable, open-source website without platform lock-in
+- **Anyone** who wants a website they own and can leave alone for years
 
 ## Philosophy
 
-Xanthan is built on a simple conviction: scholars shouldn't have to rent their web presence from proprietary platforms, and they shouldn't need a computer science degree to publish online.
+Scholars shouldn't have to rent their place on the web from a platform, and it shouldn't take a computer science degree to avoid one. Digital humanists will recognize the approach as minimal computing.
 
 - **Own your content** — Everything lives in a Git repository you control. Move it to any host. Take it between institutions.
-- **Learn by doing** — Markdown, GitHub, HTML, CSS aren't "website skills." They're foundational to digitally-engaged humanities work.
+- **Learn by doing** — You meet Markdown, GitHub, HTML, and CSS one at a time, each attached to something you wanted to do.
 - **Built to last** — A static site is published as finished pages, with no database or software running behind them. Nothing needs updating for it to keep working.
 - **Open by default** — No vendor lock-in, no subscriptions, no terms-of-service surprises.
 

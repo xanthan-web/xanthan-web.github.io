@@ -15,7 +15,7 @@ This documentation is bundled with your site and matches the version of Xanthan 
 
 ## Getting Started
 
-From zero to a live site in 15 minutes. Choose a template, create your repository, make your first edit.
+A live site in about fifteen minutes: choose a starter, create your repository, make your first edit.
 
 {% assign gs = site.pages | where_exp: "pg", "pg.path contains 'docs/getting-started/'" | sort: "title" %}
 {% for pg in gs %}{% unless pg.path contains 'index' %}
@@ -71,7 +71,7 @@ Examples, code, and settings for particular effects. The [Component Library]({{ 
 
 ## Using AI
 
-Use AI inside a structure that keeps your site understandable, editable, and teachable.
+Work with an AI assistant, and still be able to read your own site afterwards.
 
 {% assign ai = site.pages | where_exp: "pg", "pg.path contains 'docs/using-ai/'" | sort: "title" %}
 {% for pg in ai %}{% unless pg.path contains 'index' %}

@@ -12,7 +12,7 @@ summary: Make a page, paste in a short story, publish it, then borrow one move a
 {: .lede}
 Start with a moment you want the reader to understand: a place that changed, a detail in a photograph, a journey with a difficult crossing. A few images and a short passage are enough to find out how the form serves your idea.
 
-The demos are long because they show everything at once. Your first version should be short: a title over a photograph, a few paragraphs, and one picture with its caption. Publish that, then add to it.
+The demos are long because they show everything at once, which is useful in a demo and discouraging in a first draft. Your first version should be short: a title over a photograph, a few paragraphs, and one picture with its caption. Publish that, then add to it.
 
 Every Xanthan site can hold a ScrollStory. If you don't have a site yet, [choose a starter]({{ site.baseurl }}/docs/getting-started/templates) and follow [Create Your Site]({{ site.baseurl }}/docs/getting-started/). Pick the **ScrollStory** starter when the story is the whole site.
 

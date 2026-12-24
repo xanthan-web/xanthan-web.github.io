@@ -13,57 +13,41 @@ summary: Common questions about Xanthan and how it's different from other platfo
 
 ### What is Xanthan?
 
-Xanthan gives you a working website and the documentation to change it, designed specifically for historians, educators, and researchers who want a place to showcase their work, manage a collaborative class website, or experiment with digital storytelling.
+Xanthan gives you a working website and the documentation to change it. It is meant for historians, educators, and researchers who want a place to show their work, run a class site that many people write for, or try telling a story with maps and images.
 
-**What makes Xanthan different:**
-- **No closed platforms.** Everything runs through GitHub, a free platform that both stores your files and publishes your website.
-- **Plain text editing.** You write in simple Markdown (like writing an email with a few formatting shortcuts), not complex code. You don't need to wade through a complex admin interface to edit a few lines of prose.
-- **Built for sustainability.** Your site is made of simple files that will work decades from now, not locked into a platform that you need to keep paying for. 
+Three things set it apart. Everything runs through GitHub, a free service that both stores your files and publishes your site, so there is no platform to subscribe to. You write in Markdown, which is ordinary text with a few marks for formatting (an asterisk on each side of a word makes it italic), so changing a sentence never means hunting through an admin screen. And the site is made of plain files that should still open decades from now.
 
-**You don't need to know how to code to use Xanthan**. If you can edit a text document and follow step-by-step instructions, you can build and maintain a website.
+You don't need to know how to code. If you can edit a document and follow written steps, you can build a site and look after it.
 
 ---
 
 ### How long will it take to actually create my own site?
-It takes 10-15 minutes to read through and follow the directions for creating a new site from one of the Xanthan templates. At that point, you'll have your own functioning website that you can start to customize to fit your needs.
+Ten to fifteen minutes to read the directions and follow them. At the end you have a working website of your own.
 
-As with doing anything for the first time, there is a startup cost with learning a new workflow. After you get your site working, it takes about an hour to really make your site look different from the sample template because you will be learning where files are, where to make changes in the files, and deciding how to organize information on your pages and site. But it's fast and easy after you get familiar with how things work. This is the investment that building your own site requires, but it pays great dividends later on.
+Making it look like yours takes longer, about an hour the first time, because you are finding out where the files are and deciding how to arrange your pages. Like most routines it is slow once and quick after that.
 
 ---
 
 
 ### Why not use a commercial platform?
 
-Commercial platforms are easier to start with. Wix and Squarespace give you drag-and-drop interfaces, instant previews, and polished templates you can customize in minutes. ESRI StoryMaps gives you a visual editor with mapping built in. If you need something published quickly and don't care how it works, they do the job well.
+Commercial platforms are easier to start with. Wix and Squarespace give you drag-and-drop editing, instant previews, and polished designs you can adjust in minutes. ESRI StoryMaps gives you a visual editor with mapping built in. If you need something published this week and have no interest in how it works, they do the job well.
 
-Most people don't really choose these platforms so much as arrive at them by default. They are well-known and the features are easy to see. 
+Most people don't choose these platforms so much as arrive at them. They are well known, and what they offer is easy to see. What they cost shows up later.
 
-**So why choose Xanthan instead?** Because Xanthan prioritizes different values:
+**You own the files.** On a commercial platform your content sits on someone else's servers, in their format. If you leave, you rebuild from nothing. A Xanthan site is text files in a repository you control, and moving it to another host means moving the files.
 
-**Ownership.** On a commercial platform, your content lives on someone else's servers in their proprietary format. If you want to leave, you can't take the site with you—you rebuild from scratch. With Xanthan, you own the files. Your entire site is text files in a repository you control. Want to move to a different host? Just move your files to another platform.
+**It costs nothing.** GitHub Pages hosts Xanthan sites free. Wix and Squarespace charge every month ($16-$40) to remove ads, use your own domain, or let a second person edit. StoryMaps needs an ArcGIS subscription, usually your institution's, which ties your work to a campus account you will lose when you change jobs or graduate.
 
-**No subscription fees.** Xanthan sites are free to host on GitHub Pages. Wix and Squarespace require ongoing payments ($16-$40/month) to remove ads, use a custom domain, or access collaboration features. StoryMaps requires an ArcGIS subscription, usually institutional—which quietly ties your work to a campus account you'll lose when you change jobs or graduate. That's a big dependency you don't control.
+**Other people can work on it.** Commercial platforms charge extra for team plans, and most assume a single author. GitHub's collaboration tools are free, and they are the ones working programmers use. Students, colleagues, and contributors can all work on the site, and its history shows who wrote what.
 
-**Collaboration without paywalls.** Multi-user collaboration on commercial platforms requires expensive team plans, and most publishing tools assume a single author addressing an audience. GitHub's collaboration tools are free and industry-standard. Students, colleagues, and contributors can work on your site together, and the version history shows who wrote what.
+**What you learn carries over.** Wix teaches you Wix. StoryMaps teaches you StoryMaps. With Xanthan you pick up Markdown, some HTML and CSS, and how a site gets published, all of which apply to the next thing you build.
 
-**Learning real skills.** Wix teaches you how to use Wix. StoryMaps teaches you how to use StoryMaps. Xanthan teaches you web fundamentals—skills that transfer to any digital project you'll ever work on. You build digital literacy while building your site.
+**It will still be there.** Platforms change their prices, retire features, and now and then vanish (GeoCities, Google Sites Classic). HTML, CSS, and Markdown have worked for decades. GitHub is a company too, and could change its terms. If it does, the same files publish from another host; nothing has to be rebuilt. [What if GitHub goes away?](#what-if-github-goes-away) says how to keep a copy and where a site can go.
 
-**Stability and longevity.** Commercial platforms can change pricing, shut down features, or disappear entirely (remember GeoCities? Google Sites Classic?). Xanthan is built on HTML, CSS, and Markdown—technologies that have worked for decades and will keep working for decades more. GitHub is a company too, and could change its terms. If it does, the same files publish from another host; nothing has to be rebuilt. [What if GitHub goes away?](#what-if-github-goes-away) says how to keep a copy and where a site can go.
+**What it costs you.** Time, at the start: ten or fifteen minutes to get a site online, then an hour or two finding your way around. There is also no drag-and-drop editor. You type, and then you look.
 
-**The tradeoff:** Xanthan has a learning curve. You'll spend 10-15 minutes deploying your first site, then an hour or two learning how to customize it. That investment pays off with complete control, zero ongoing costs, and skills you'll use for years.
-
-**Who should use a commercial platform instead:**
-- You need a site this week and don't care about learning
-- You don't plan to maintain the site long-term
-- You're comfortable with monthly fees, or someone else is paying them
-- You won't need to migrate your content elsewhere
-
-**Who should use Xanthan:**
-- You want to own your content
-- You're willing to invest a few hours to gain full creative control
-- You're building something you want to work on for a while
-- You value learning how things work
-- You want free hosting with no ads or subscriptions
+A commercial platform is the better choice if you need a site this week, won't be maintaining it for long, never expect to move it, and don't mind the monthly fee (or someone else is paying it). Xanthan is the better choice if you want to own what you make, expect to keep working on it, and can spare a few hours at the start.
 
 ---
 
@@ -91,11 +75,9 @@ The same goes for Omeka, Drupal, and anything else that keeps your pages in a da
 
 StoryMaps is a mature commercial product with a drag-and-drop editor, ArcGIS maps and data layers built right in, and years of polish. Xanthan's ScrollStories are simpler, and making one means editing text files rather than clicking through an interface.
 
-**The tradeoff:** StoryMaps trades control for convenience. Xanthan trades convenience for control. Which one you want depends on whether your story is a one-off project that you will soon move on from, or something you intend to own, revise, and hand to other people.
+StoryMaps is easier, and Xanthan gives you more say. Which matters more depends on the story: a one-off you will soon move on from, or something you mean to keep, revise, and hand to other people.
 
-**Bottom line:** Choose StoryMaps for a shorter learning curve and visual interface; choose Xanthan for openness, collaboration, flexibility, and sustainability.
-
-**Hidden costs of quickness:** StoryMaps is usually chosen by default rather than compared to anything, so it's worth saying plainly: your story lives on ESRI's servers, in ESRI's format, for as long as ESRI supports it and your institution pays for it. You can't export it and host it elsewhere, colleagues can't contribute to it, and future collaborators won't have access to your account. A ScrollStory is a folder of text files you keep forever. That argument applies to any commercial platform—it's laid out in full [above](#why-not-use-a-commercial-platform). The rest of this answer is about what each tool can actually do.
+**What the convenience costs.** StoryMaps is usually picked by default, without being compared to anything, so here is the comparison. Your story sits on ESRI's servers, in ESRI's format, for as long as ESRI supports it and your institution pays. You can't export it and host it elsewhere, and whoever takes over the project won't have your account. A ScrollStory is a folder of text files, and it is yours. The same is true of any commercial platform, as [the answer above](#why-not-use-a-commercial-platform) sets out. The rest of this answer is about what each tool can do.
 
 **What StoryMaps does better:**
 
@@ -106,33 +88,26 @@ StoryMaps is a mature commercial product with a drag-and-drop editor, ArcGIS map
 
 **What Xanthan does better:**
 
-- **Nothing is off-limits.** A closed interface gives you the layouts ESRI decided to build. With Xanthan, anything you can imagine is possible—especially with AI to help you make it: your own typography, your own pacing, a custom map, a chart library, a component nobody has thought of yet. You're never constrained to what comes in the box.
-- **It's part of your site, not a detour.** A ScrollStory can be embedded in any kind of Xanthan site with many other pages and components, sharing the same navigation and design. A StoryMap is a separate destination you link out to.
+- **You can change anything.** A closed editor gives you the layouts ESRI decided to build. A ScrollStory is a web page, so whatever a web page can do is available: your own typography and pacing, a custom map, a chart library, a component nobody has thought of yet. An AI assistant puts a good deal of that within reach before you have learned to code.
+- **It lives in your site.** A ScrollStory is a page like any other in a Xanthan site, with the same menu and design as the pages around it. A StoryMap is somewhere else that you link to.
 - **Many hands on the same story.** Students and colleagues can draft in parallel, propose changes, and see exactly who wrote what. StoryMaps assumes one owner/author.
-- **It's portable and long-lasting.** Plain HTML and CSS will still render decades from now wherever you host them. Your work always travels with you; it's not stuck on a proprietary platform.
+- **It moves and it keeps.** Plain HTML and CSS will display decades from now on any host, and the files go wherever you go.
 
+**About the learning curve.** Xanthan asks more of you at the start, and there's no pretending otherwise. What you learn isn't particular to Xanthan, though. Time spent on StoryMaps teaches you StoryMaps. Time spent here teaches you how web pages are put together, which is useful well beyond this one site.
 
-**About the learning curve:** Xanthan does ask more of you technically, and that's real. But the work isn't Xanthan-specific. When you learn StoryMaps, you learn how to use their interface. When you learn Xanthan, you learn how the web itself works—knowledge that applies to everything else you'll ever build.
-
-See the [ScrollStory examples](../scrollstories/) for what Xanthan can do today: immersive scrolling narratives, text that appears and fades as you scroll, image transitions and side-scrolling sequences, Juxtapose comparisons, and complete control over type, color, and pacing.
+The [ScrollStory examples](../scrollstories/) show what is possible today: text that appears and fades as you scroll, images that hold still while the words move past, side-scrolling sequences, and before-and-after comparisons.
 
 ---
 
 
 ### Technology is always changing. Why spend time on this?
-People often argue that learning web tools is futile because technology changes so fast. But **static site tools like Xanthan actually represent the opposite trend**—they embrace **stability, simplicity, and longevity** in web development.
+It's a fair worry: web tools seem to be replaced every few years. A site like this is made of the parts that don't get replaced.
 
-1. **They rely on enduring web fundamentals.**
-   Static sites are built with plain HTML, CSS, and sometimes minimal JavaScript—technologies that have been **stable for decades**. Unlike many web frameworks that rise and fall in popularity, these core technologies don’t go away. Learning them gives you skills that will still matter far in the future.
+A Xanthan site is HTML and CSS with a little JavaScript, and those have been stable for decades. Frameworks built on top of them come and go, but a page written in plain HTML in the 1990s still opens in today's browsers. What you learn here will keep about as well.
 
-2. **They resist unnecessary complexity.**
-   Modern web development often piles on layers of abstraction (frameworks, dependencies, servers) to function at all. Static sites intentionally strip that away. You don't need an interface to edit your site; you edit simple plaintext files that you can open anywhere. This simplicity is a form of *technological resilience*.
+There is also very little to go wrong. Most modern websites need several layers of software running in agreement before anything appears. A static site needs a folder of files and somewhere to put it. You edit text files that open in any program on any computer, and the pages can outlast the tool that made them.
 
-3. **They model sustainable design principles.**
-   By focusing on lightweight, portable content that can outlast the tools that made it, static sites embody the ideals of digital preservation. They don’t depend on a proprietary platform or a server that might vanish. 
-
-4. **They teach timeless design thinking.**
-   Learning to run a static site is also learning how to structure information clearly, design for readability, and separate content from presentation—all principles that extend far beyond any one technology stack.
+And some of what you pick up isn't about technology at all. Arranging information clearly, writing for someone reading on a phone, keeping what a page says separate from how it looks: those habits will be useful whatever comes next.
 
 ---
 
@@ -157,18 +132,16 @@ That file holds every page and image as it stands today. Download a fresh one wh
 ---
 
 
-### Why Build a Personal Website?
-Many people wonder if they need a personal website in an age of social media, academic platforms, and portfolio services. Here's why having your own site matters:
+### Why build a personal website?
+You may reasonably wonder whether you need one, with Academia.edu, LinkedIn, and a department profile page already asking to be kept up to date.
 
-**Own your content and your presence.** Platforms like Academia.edu, Medium, or LinkedIn can change their rules, shut down, or lock you out. Your own website gives you complete control over your work and how it's presented.
+The case for a site of your own is that it is the one you control. Academia.edu, Medium, and LinkedIn can change their rules, close, or lock you out, and a department page goes when you do. Your own site stays. It can be the place all the others point to: your projects, your writing, your CV, and how to reach you, at one address.
 
-**Create a professional hub.** Instead of scattering your work across multiple platforms, a personal site becomes the central, authoritative source for your projects, writing, CV, and contact information.
+You also decide how the work looks. A project can be shown as what it is, an essay with its images or a map with its sources, and not as whatever fits a profile template.
 
-**Showcase work your way.** Present your projects exactly how you envision them, not constrained by platform templates or character limits. Tell your story the way you want it told.
+And you will learn something about how the web works by keeping it, which is no bad thing to know.
 
-**Learn valuable skills.** Building and maintaining your own site teaches you how the web actually works—skills that are increasingly valuable in any field.
-
-Ready to build? Check out the [Getting Started guide](docs/getting-started/).
+[Getting Started](docs/getting-started/) takes about ten minutes.
 
 ---
 
@@ -178,60 +151,47 @@ Ready to build? Check out the [Getting Started guide](docs/getting-started/).
 
 Xanthan grew out of classroom experiments, not any particular intention.
 
-It started with a pragamtic question from an early [Fred Gibbs](https://fredgibbs.net) historiography course: how could students share pre-class reflections easily with each other outside a LMS that was about to be retired? A GitHub repository was the experiment.
+It started with a pragmatic question from an early [Fred Gibbs](https://fredgibbs.net) historiography course: how could students share pre-class reflections easily with each other outside a LMS that was about to be retired? A GitHub repository was the experiment.
 
-The student response was the surprise. Students loved the openness, the way we could engage with their reflections in class. They wanted to use it for their final projects. And then they wanted a website to collect and showcaase their essays, just like for daily assignments. 
+The student response was the surprise. Students loved the openness, the way we could engage with their reflections in class. They wanted to use it for their final projects. And then they wanted a website to collect and showcase their essays, just like for daily assignments. 
 
-Each semester, and new courses, led to new challenges, solutions, failures, improvements. After a little while, there was a bonafide---albeit rough---framework. It just needed a name that helped bring everything together. Like the gum.
+Each semester, and new courses, led to new challenges, solutions, failures, improvements. After a little while, there was a bona fide---albeit rough---framework. It just needed a name that helped bring everything together. Like the gum.
 
 ---
 
 
 
 ### Why is Xanthan open source?
+Because the people who use it know things its author doesn't. When someone solves a layout problem, adds a component, or rewrites an instruction that confused them, everyone who uses Xanthan gets the improvement. Kept inside one institution or one company, the same fix would help one person.
 
-Xanthan is intentionally open source to leverage the collective knowledge and skills of digital public history practitioners. Rather than keeping expertise siloed within institutions or commercial platforms, open source development allows historians, educators, and developers to collaborate, share solutions, and collectively expand our capabilities.
-
-This collaborative approach means that improvements made by one person benefit everyone. When someone solves a layout problem, adds a new feature, or clarifies documentation, that knowledge becomes available to the entire community. It's a model that aligns with the values of public history itself: making knowledge accessible, building shared resources, and working together to tell better stories.
-
-By contributing to Xanthan, you're not just improving a tool—you're participating in a community effort to make web publishing more accessible and sustainable for scholars and public historians.
+It also suits the work. Public history is in the business of making knowledge available and building things other people can use, and it would be odd to do that with tools nobody is allowed to look inside.
 
 ---
 
 ### Can I request a feature or report a bug?
+Yes, please. Xanthan keeps a public list of problems and requests, which GitHub calls an issue tracker. Questions are welcome there too.
 
-Absolutely! GitHub provides an issue tracker that makes it easy to report bugs, request features, or ask questions about Xanthan.
+1. Go to the [Xanthan repository on GitHub](https://github.com/xanthan-web/xanthan-web.github.io)
+2. Click the **Issues** tab
+3. Click the green **New issue** button
+4. Say what happened, or what you would like
 
-**To submit an issue:**
-1. Visit the [Xanthan GitHub repository](https://github.com/xanthan-web/xanthan-web.github.io)
-2. Click the "Issues" tab
-3. Click the green "New Issue" button
-4. Describe your bug or feature request with as much detail as possible
-
-**What makes a good issue:**
-- Clear, descriptive title (e.g., "Navigation menu doesn't work on mobile" instead of "Bug")
-- Steps to reproduce the problem (for bugs)
-- What you expected to happen vs. what actually happened
-- Screenshots or examples when relevant
-- Links to your repository if applicable
-
-Don't worry about being too detailed—the more information you provide, the easier it is for us to help. And check existing issues first; someone might have already reported the same thing!
+A useful report has a title that names the problem ("Menu doesn't open on a phone" beats "Bug"), the steps that led to it, what you expected, and what you got instead. A screenshot or a link to your repository helps. It is hard to write too much. Have a look through the existing issues first, in case someone got there before you.
 
 ---
 
 ### How can I contribute to Xanthan?
 
-We'd love your help making Xanthan better! There are several ways to contribute:
+In whatever way suits you. None of these needs permission first.
 
-**Report bugs or suggest features.** If you encounter issues or have ideas for improvements, open an issue on the [Xanthan GitHub repository](https://github.com/xanthan-web/xanthan-web.github.io/issues). Clear descriptions and examples help us understand and address your feedback.
+**Report a problem or suggest something.** Open an issue in the [issue tracker](https://github.com/xanthan-web/xanthan-web.github.io/issues). A clear description and an example make it much easier to act on.
 
-**Improve documentation.** Notice something unclear in the guides? Found a typo? Documentation improvements are incredibly valuable. You can suggest edits or submit pull requests to help others learn more easily.
+**Fix the documentation.** If a guide confused you, it will confuse the next person. Typos count. Describe the problem in an issue, or propose the change yourself with a pull request.
 
-**Share your examples.** Built something cool with Xanthan? Share your site! Real-world examples help others see what's possible and inspire new use cases.
+**Show what you built.** A real site tells other people what is possible better than any demo of ours. Tell us about it in the issue tracker.
 
-**Contribute code.** If you're comfortable with Jekyll, CSS, or JavaScript, we welcome pull requests that fix bugs, add features, or improve performance. Check the issues page for good first contributions.
+**Write code.** If you know Jekyll, CSS, or JavaScript, pull requests that fix bugs or add features are welcome. The issues page is the place to find something to start on.
 
-**Spread the word.** Tell colleagues, students, or friends who might benefit from building their own site. The more people using Xanthan, the better it becomes.
+**Tell someone.** A colleague or a student who could use a site of their own. Every new user finds something we missed.
 
-Start by visiting the [Xanthan repository](https://github.com/xanthan-web/xanthan-web.github.io) to see current issues and contribution guidelines.
-
+The [contributing guide](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/CONTRIBUTING.md) has the details.

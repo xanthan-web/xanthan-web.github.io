@@ -10,13 +10,11 @@ summary: Why a site built for the second day — the day after AI makes it — n
 # AI-Ready Website Building
 
 {: .lede}
-We have all heard that AI can make a website for you. Sometimes it can. The harder question is what happens the next day: can you understand what it made, change a sentence, swap an image, fix a broken link, teach someone else how the site works, and keep improving it without spending tokens on every tiny edit?
+We have all heard that AI can make a website for you. Sometimes it can. The harder question is what happens the next day: can you understand what it made, change a sentence, swap an image, fix a broken link, show someone else how the site works, and keep improving it without going back to the AI for every comma?
 
 Xanthan is built for that second day.
 
-The point is not that AI replaces the work of making a site. The point is that AI works better when it has a clear structure to work inside. Xanthan gives it that structure: Markdown pages, YAML navigation files, named CSS variables, documented components, and a small set of predictable layouts. Those constraints help the AI make better changes. They also help you read, revise, and undo those changes yourself.
-
-That is the bargain: AI assistance without giving up human control.
+An assistant does better work inside a clear structure, and so do you. Xanthan supplies one: pages written in Markdown, the menu kept as a short list, colors and fonts under plain names, and a set of documented parts such as figures and galleries. The assistant can tell where a change belongs. You can read what it changed, revise it, or undo it.
 
 ---
 
@@ -24,7 +22,7 @@ That is the bargain: AI assistance without giving up human control.
 
 A blank prompt can produce an impressive website mockup. It can also produce a pile of code that only the AI understands. That may be fine for a throwaway demo. It is a problem for a course site, a public humanities project, a portfolio, or anything you expect to maintain.
 
-Xanthan gives the AI a curated context instead of an empty canvas. It does not need to invent a new design system every time you ask for a change. It can see where colors live, how navigation is configured, how images are added, and which components already exist.
+Xanthan gives the assistant something to work from. It doesn't have to invent a design every time you ask for a change, because it can see where the colors are kept, how the menu is set up, how images are added, and which parts already exist.
 
 In practice, this means prompts like these are more likely to produce useful results:
 
@@ -34,7 +32,7 @@ In practice, this means prompts like these are more likely to produce useful res
 
 > *"Add a gallery-style navigation page for these projects using the existing card grid include. Do not invent a new layout unless the current components cannot do it."*
 
-The guardrails are not there to limit imagination. They are there so that creative requests turn into maintainable files.
+None of this limits what you can ask for. It means that what comes back is a set of files you can still read next month.
 
 ---
 
@@ -48,31 +46,31 @@ Xanthan is organized so both humans and AI assistants can find the right place t
 - **Components have documented parameters.** Figures, cards, galleries, alerts, media players, and ScrollStory sections are reusable pieces with names and options.
 - **Themes are separate files.** A palette can be swapped, copied, or customized without rewriting the whole design.
 
-This matters for AI because the assistant can make targeted changes instead of guessing. It matters for you because the result is still something you can inspect with ordinary reading skills.
+The assistant can make a targeted change instead of guessing, and you can check the result with ordinary reading skills.
 
 ---
 
 ## Open files make better collaboration
 
-A generated website can hide the work that produced it. Xanthan keeps the work visible. That is especially important in class projects, collaborative archives, and public scholarship where the site is not only an output, but part of the learning process.
+A generated website can hide the work that produced it. Xanthan keeps that work in view, which matters most in a class project or a shared archive, where making the site is part of what people are there to learn.
 
 When the files are open and readable, students can see how their pages relate to the larger project. Instructors can comment on structure as well as prose. Contributors can learn from each other's examples. A future editor can return months later and understand enough to make a small change without regenerating the whole site.
 
-This is one reason Xanthan pairs well with AI: the assistant can help people across different levels of technical confidence, while the framework keeps the result accountable to shared, inspectable materials.
+An assistant helps here too. It meets each person at their own level of confidence, and what it produces still lands in files that everyone can read.
 
 ---
 
 ## You stay in the editorial role
 
-Using AI with Xanthan should feel less like ordering a finished product and more like working with a technically skilled collaborator. You describe the intellectual and visual goal. The AI translates that into code. You look at the result and decide whether it serves the project.
+Working this way is closer to briefing a capable typesetter than to ordering a finished product. You say what the page should do. The assistant writes the code. You look at the result and decide whether it serves the project.
 
-That distinction matters. The AI can write CSS, assemble includes, and create page files. It cannot decide whether your archive should feel spare or dense, whether a ScrollStory moment clarifies the evidence or distracts from it, or whether the tone of your homepage sounds like you. Those are editorial decisions.
+The assistant can write CSS, assemble a page, and create files. It can't tell you whether your archive should feel spare or dense, whether a moving image clarifies the evidence or distracts from it, or whether the homepage sounds like you. Those are your calls, and they are the interesting ones.
 
 A useful habit is to ask the AI to explain what it changed after it makes an edit:
 
 > *"Explain the files you changed, why you changed them, and what I should edit by hand if I want to adjust this later."*
 
-That kind of explanation builds vocabulary. Vocabulary gives you more control the next time you ask.
+Each explanation teaches you a word or two, and the right word makes the next request more exact.
 
 ---
 
@@ -120,7 +118,7 @@ Then state the task in ordinary language:
 
 > *"I want my homepage to feel more like a serious academic project with a bold visual edge. Suggest a plan first, then make the smallest set of changes that would get me there."*
 
-This kind of prompt tells the AI not just what you want, but what kind of result you need: one that fits the site and remains editable.
+A prompt like this says what you want and also what kind of result you can live with: one that fits the site and stays editable.
 
 ---
 
@@ -151,5 +149,4 @@ For most academic portfolios, course project sites, and public humanities pages,
 
 ## Next steps
 
-- **New to AI-assisted editing?** Start with [Your First AI Edit](first-edit)
-- **Ready for more?** Browse [Building with AI](prompts) for examples organized by what you are trying to accomplish
+[Your First AI Edit](first-edit) is the place to begin if you haven't done this before. [Building with AI](prompts) has larger examples, arranged by what you are trying to do.

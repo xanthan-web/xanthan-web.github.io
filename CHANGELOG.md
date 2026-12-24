@@ -99,6 +99,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- The pages a newcomer reads first are rewritten in a warmer, plainer voice:
+  the homepage, About, the FAQ, the Documentation index, Create Your Site,
+  Choose a Starter Site, Make Your First Edit, Add an Image, Start Your Own
+  Story, the Using AI overview, and the README. Gone are the reversals ("not
+  just a tool, it's a learning environment"), the mirrored slogans, the
+  strings of abstract nouns, and the exclamation marks. Create Your Site and
+  Make Your First Edit now say that GitHub's screens were built for
+  programmers and that most of what is on them can be ignored. The homepage's
+  "You learn by working" card says you pick up HTML, CSS, and Git as you meet
+  them. About and the README name the approach as minimal computing. The
+  FAQ's StoryMaps answer no longer says colleagues cannot contribute to a
+  StoryMap. `AGENTS.md` describes the voice and lists the patterns to check a
+  draft for.
 - Start Your Own Story is a numbered path around a story short enough to
   paste: make a page, paste in twenty-five lines, publish, then put in your
   own picture. It used to tell readers to copy Forest, 370 lines that use

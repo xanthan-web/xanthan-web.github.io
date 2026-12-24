@@ -83,26 +83,29 @@ The rest of this page covers instant local preview. It is the more involved half
 
 Every push to GitHub means a minute or two of waiting while the site rebuilds. A local preview builds the site on your own computer instead: save a file, refresh the browser, and the change is there. Nothing is published until you push.
 
-Two small files in your site folder make this work:
+It takes one app, Docker Desktop, and one command. Docker runs software in a sealed box of its own, so nothing has to be installed on your computer piece by piece. Here the box holds Jekyll, the program GitHub Pages uses to build your site, at the version GitHub uses. That is why a preview on your computer matches what GitHub will publish.
 
-- **`Gemfile`** names the software that builds the site, at the same versions GitHub Pages uses. That is why a preview on your computer matches what GitHub will publish.
-- **`docker-compose.yaml`** runs that software for you, so you do not have to install it yourself.
+Two small files in your site folder tell Docker what to do. You never need to open either.
 
-There are two ways to start a preview. Both read the same `Gemfile` and build the same site, so choose by what is already on your computer.
+- **`docker-compose.yaml`** starts the preview.
+- **`Gemfile`** lists the software that builds the site, at the same versions GitHub Pages uses.
 
-| | With Docker | With Ruby |
-|---|---|---|
-| **You install** | Docker Desktop | Nothing new, if Ruby 3.3 or newer is already there |
-| **You type** | `docker compose up` | `bundle exec jekyll serve` |
-| **Choose it when** | You have neither. It is one app with nothing to configure. | You already use Ruby and want the quickest start. |
+---
 
-If you are not sure whether you have Ruby, use Docker. The Ruby that comes with a Mac is too old for this.
+## Install Docker Desktop
+
+You do this once.
+
+1. Download [Docker Desktop](https://www.docker.com/products/docker-desktop) and install it, accepting the default settings. It is [free for personal and educational use](https://docs.docker.com/subscription/desktop-license/).
+2. Open it. When it is running, a whale icon appears in the menu bar (Mac) or the system tray (Windows).
+
+Docker Desktop has to be open whenever you want a preview. Leave room for it, too: the app takes nearly 2 GB, and the first preview downloads about 1.6 GB more. On a nearly full disk, Docker fails in confusing ways.
 
 ---
 
 ## Open a terminal in your site folder
 
-Both routes start from a terminal that is "in" your site folder.
+The preview starts from a terminal that is "in" your site folder.
 
 1. Open a terminal. On a Mac, press `Command + Space`, type "Terminal", and press Enter. On Windows, press the Windows key, type "PowerShell", and press Enter.
 2. Type `cd ` (the letters "cd" and a space) but do not press Enter yet.
@@ -113,16 +116,14 @@ Both routes start from a terminal that is "in" your site folder.
 cd /Users/yourname/Documents/my-site
 ```
 
-To check that you are in the right place, type `ls` (Mac) or `dir` (Windows). You should see `_config.yml`, `Gemfile`, and folders such as `assets` and `docs`.
+To check that you are in the right place, type `ls` (Mac) or `dir` (Windows). You should see `_config.yml`, `docker-compose.yaml`, and folders such as `assets` and `docs`.
 
 ---
 
-## Preview with Docker
+## Start the preview
 
-Docker is an app that runs software in a sealed box of its own, so nothing has to be installed on your computer piece by piece. Here the box holds Ruby and Jekyll, the program GitHub Pages uses to build your site.
-
-1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop) and open it, accepting the default settings. When it is running, a whale icon appears in the menu bar (Mac) or the system tray (Windows).
-2. In the terminal, in your site folder, type:
+1. Make sure Docker Desktop is open.
+2. In the terminal, type:
 
    ```bash
    docker compose up
@@ -139,33 +140,13 @@ Docker is an app that runs software in a sealed box of its own, so nothing has t
 
 Edit a file, save it, and refresh the browser to see the change. Press `Ctrl + C` in the terminal when you are done.
 
-The first run takes a few minutes, because Docker downloads Ruby (about 1.6 GB of disk space) and the handful of libraries the `Gemfile` lists. It keeps both, so later runs start in a few seconds and work without an internet connection.
-
----
-
-## Preview with Ruby
-
-If Ruby 3.3 or newer is already on your computer, you can skip Docker. Run this once, to install what the `Gemfile` lists:
-
-```bash
-bundle install
-```
-
-Then, each time you want a preview:
-
-```bash
-bundle exec jekyll serve
-```
-
-Open `http://localhost:4000`, adding your `baseurl` if you have one. Press `Ctrl + C` to stop.
-
-You only need `bundle install` again if the `Gemfile` changes, which is rare.
+The first run takes a few minutes, because Docker downloads Ruby, the language Jekyll is written in, and the handful of libraries the `Gemfile` lists. It keeps both, so later runs start in a few seconds and need no internet connection.
 
 ---
 
 ## A typical session
 
-1. Open a terminal in your site folder and start the preview.
+1. Open Docker Desktop, then a terminal in your site folder, and run `docker compose up`.
 2. Edit in VS Code. Save, refresh the browser, look.
 3. Stop the preview with `Ctrl + C`.
 4. Commit and push from GitHub Desktop (see [Editing on your own computer](#editing-on-your-own-computer)).
@@ -180,12 +161,13 @@ A preview earns its keep when you are changing layout, colors, or many pages at 
 
 Docker Desktop is not running. Open it, wait for the whale icon, and try again.
 
-### "Port is already allocated" or "Address already in use"
+### "Could not reach host index.rubygems.org"
 
-Another preview is already running on port 4000, perhaps in a terminal window you forgot about. Stop that one, or use a different port:
+The first run needs an internet connection, and so does the first run after the `Gemfile` changes. Connect, then run `docker compose up` again.
 
-- **Docker:** in `docker-compose.yaml`, change `"4000:4000"` to `"4001:4000"`, then visit `http://localhost:4001`.
-- **Ruby:** run `bundle exec jekyll serve --port 4001`.
+### "Port is already allocated"
+
+Another preview is already running on port 4000, perhaps in a terminal window you forgot about. Stop that one, or use a different port: in `docker-compose.yaml`, change `"4000:4000"` to `"4001:4000"`, then visit `http://localhost:4001`.
 
 ### The browser says "Not Found"
 
@@ -198,13 +180,15 @@ Your site has a `baseurl`, and the preview lives under it. Look in the terminal 
 3. Refresh the browser. If the page still looks stale, do a hard refresh: `Cmd + Shift + R` (Mac) or `Ctrl + Shift + R` (Windows).
 4. Changes to `_config.yml` are only read when the preview starts. Stop it and start it again.
 
-### "Could not find gem" or "Run `bundle install`"
-
-The Ruby route is missing something the `Gemfile` lists. Run `bundle install` and try again.
-
 ### There is no `docker-compose.yaml` in my folder
 
 Your site was made before Xanthan included one. Copy [`docker-compose.yaml`](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/docker-compose.yaml) and [`Gemfile`](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/Gemfile) from the Xanthan repository into your site folder, replacing the old `Gemfile`. If the folder has a `Gemfile.lock` or a `Dockerfile`, delete them. They belong to the old setup, and GitHub does not use either to publish your site.
+
+---
+
+## If you already have Ruby
+
+You can skip Docker. With Ruby 3.3 or newer, run `bundle install` once, then `bundle exec jekyll serve` whenever you want a preview. It reads the same `Gemfile`, so it builds the same site at the same address. If you are not sure whether you have Ruby, use Docker.
 
 ---
 

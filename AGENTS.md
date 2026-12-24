@@ -51,6 +51,7 @@ Rules that keep it that way:
 - **Do not use a Jekyll feature the Gemfile does not provide,** even though GitHub would accept it: `site.github` (jekyll-github-metadata), `{% raw %}{% seo %}{% endraw %}`, `{% raw %}{% feed_meta %}{% endraw %}`, jekyll-sitemap, `redirect_from`, emoji shortcodes. It would work when published and fail in every local preview.
 - **Add a gem only when a page cannot render without it,** and prefer one with no native extension. Each line is something that can fail to install on a beginner's computer.
 - **When GitHub Pages changes its versions** (see pages.github.com/versions), change the pins to match, then repeat the comparison build.
+- **The docs teach one route, Docker.** Working Locally and the README walk readers through `docker compose up` and nothing else, with a short note that `bundle exec jekyll serve` does the same for anyone who already has Ruby. Keep it to a note. Installing Ruby is where newcomers get stuck, and two sets of instructions are two things to keep correct. The Ruby route still has to work: the maintainer previews with it every day, and core's deploy builds with it.
 - **After any change to the Gemfile, check all three routes in the same session:** `bundle install && bundle exec jekyll build` on the host, `docker compose up`, and a clean container:
   ```bash
   docker run --rm -v "$PWD":/site:ro -w /site -e BUNDLE_GEMFILE=/tmp/Gemfile ruby:3.3 \

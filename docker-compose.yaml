@@ -22,7 +22,11 @@ services:
     # would confuse a copy of Ruby installed on the computer itself.
     environment:
       BUNDLE_GEMFILE: /tmp/Gemfile
-    command: sh -c "cp Gemfile /tmp/Gemfile && bundle install --quiet && bundle exec jekyll serve --host 0.0.0.0 --force_polling"
+    # "bundle check" asks whether everything the Gemfile lists is already in
+    # the gems volume. Only when something is missing (the first run, or after
+    # the Gemfile changes) does it go to the internet to install. Every other
+    # start works with no connection at all.
+    command: sh -c "cp Gemfile /tmp/Gemfile && (bundle check > /dev/null 2>&1 || bundle install --quiet) && bundle exec jekyll serve --host 0.0.0.0 --force_polling"
 
 volumes:
   gems:

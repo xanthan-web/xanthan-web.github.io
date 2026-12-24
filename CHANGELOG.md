@@ -65,8 +65,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   installed about a hundred to produce the same pages and stopped previews
   whenever one of them failed to compile.
   `docker compose up` runs the same Gemfile in a stock Ruby image, for anyone
-  without Ruby. Working Locally is rewritten around those two routes; it had
-  been recommending a Jekyll 4 image, which is not what GitHub builds with.
+  without Ruby, and after the first run it needs no internet connection.
+  Working Locally now teaches that one route, with a short note for people
+  who already have Ruby; it had been recommending a Jekyll 4 image, which is
+  not what GitHub builds with.
 - The ScrollStories introduction keeps the demonstrations and source reveals
   together, with shorter supporting prose. The separate Try page leaves the
   navigation; its old address forwards to the introduction.

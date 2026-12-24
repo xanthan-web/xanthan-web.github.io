@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- The FAQ answers "What if GitHub goes away?". The site promised that the same
+  files publish from another host but never said how to keep a copy, and
+  someone who edits only in the browser has their only copy on GitHub. The
+  entry gives the three clicks that download every file, points to the
+  Wayback Machine for a snapshot of the published pages, names other hosts
+  that build Jekyll sites, and says what does not move: the `github.io`
+  address.
 - The homepage says why text files last. A sentence in the opening promises a
   site that still looks the way you left it after ten years alone, and the
   "Built to last" card explains pages assembled once instead of for each

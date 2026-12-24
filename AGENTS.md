@@ -34,6 +34,8 @@ scripts/sync-core-files.sh . ../class-project-template class-project
 
 Template-specific files (`_config.yml`, `_data/nav-top.yml`, `_data/nav-sections.yml`, and everything at the repo root) are NOT synced.
 
+**Not every starter gets every docs page.** `portfolio` and `scrollstory` are sites with one author, so the sync leaves `docs/teaching/` out of them: those pages are addressed to an instructor and to students, and the owner of a portfolio is neither. Every other starter receives the whole of `docs/`. The rule is one `case` near the top of the script.
+
 **Implication for development:** When you make a change to xanthan, ask whether it should affect all templates or just the xanthan demo site. Changes to synced directories affect everyone.
 
 ---
@@ -145,6 +147,7 @@ Getting Started    → "I just want to get going" (4 pages)
 Editing            → "I want to customize my site" (11 pages)
 Reference          → "I need to look something up" (5 pages)
 Using AI           → "I want to use AI to help" (3 pages)
+Class Projects     → "A whole class is adding work to one site" (2 pages; not in the portfolio or scrollstory starters)
 ScrollStories      → "I want to build a scroll narrative" (5 pages + 3 examples)
 FAQs               → Common questions
 ```
@@ -165,6 +168,12 @@ FAQs               → Common questions
 - Overview (architectural argument + editorial model + setup)
 - Your First AI Edit (on-ramp: change a color, swap a font, ask for explanations)
 - Building with AI (ambitious examples organized by intent, with scrollspy-toc)
+
+### Class Projects (one site, many contributors)
+- Run a Class Project (the instructor: decisions, setup, the fork and pull request route, review)
+- Add Your Work to a Class Site (students: get your own copy, make your page, hand it in)
+- These hold the GitHub steps every class shares, once. A class's own `instructions.md` says only what differs: the assignment, the folder to copy, the fields, the due date. Do not restate the steps there.
+- They live in `docs/teaching/`, which two starters do not receive. **No page outside that folder may link into it**, apart from `docs/index.md`, which lists the pages only where they exist. The sync refuses to run for those starters if another page does.
 
 ### The sample essays (2 tiers, not 3)
 
@@ -257,6 +266,7 @@ Workshop mode is a live-presentation feature that highlights bullet points one a
 - `docs/getting-started/gallery.md` and `_data/gallery.yml` are deleted from the destination rather than copied. The gallery is core's argument for choosing Xanthan, aimed at someone still deciding, and it cost 11MB of screenshots in every template. The handful of gallery images that *other* shipped docs use are copied by reading the references back out of the synced `docs/`, so the list cannot rot
 - Does NOT sync: `_config.yml`, `nav-top.yml`, `nav-sections.yml`, or any root content page (template-specific)
 - `_data/nav-profile.yml` syncs everywhere except portfolio, where the file is the user's own profile rather than core's sample
+- `docs/teaching/` is deleted from portfolio and scrollstory after the docs sync, because those starters have one author and the pages are for a class. Before it writes anything, the script greps the docs and the sample stories for links into that folder and exits with the page's name if it finds one, so a failed check leaves the starter untouched
 - `scrollstories/milton-snow/` is excluded *and* deleted from the destination. Excluding alone is not enough: rsync protects excluded paths from `--delete`, so an old copy would sit there forever
 - All four jobs are live. The object-collection job was held back while that repository was empty; it has been syncing since the repository was filled, and the sync bot's commits are in its history
 

@@ -24,6 +24,19 @@ From zero to a live site in 15 minutes. Choose a template, create your repositor
 
 ---
 
+{% assign class_pages = site.pages | where_exp: "pg", "pg.path contains 'docs/teaching/'" | sort: "path" %}
+{% if class_pages.size > 0 %}
+## Class Projects
+
+One site, many contributors. What an instructor decides and sets up, and the steps students follow to add their work.
+
+{% for pg in class_pages %}
+- [{{ pg.title }}]({{ pg.url | prepend: site.baseurl }})
+{% endfor %}
+
+---
+{% endif %}
+
 ## ScrollStories
 
 Give images, maps, and words room to make an argument together. Explore the form, then try a passage of your own.

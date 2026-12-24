@@ -25,6 +25,36 @@ RSYNC=(rsync -a --delete)
 
 echo "── syncing core → ${NAME}"
 
+# --- Who the starter is for ---------------------------------------------------
+# Most of the documentation is for the person who owns the site. docs/teaching/
+# is not: it is for an instructor setting up a shared site, and for students
+# adding work to a site that belongs to someone else. A portfolio or a single
+# story has one author, who is neither, so those two starters get the owner's
+# documentation and nothing addressed to a class. Every other starter gets all
+# of it, and so does a starter this list has never heard of.
+case "$NAME" in
+  portfolio|scrollstory) AUDIENCE=author ;;
+  *)                     AUDIENCE=class ;;
+esac
+
+# Leaving pages out is only safe if nothing that does ship links to them.
+# docs/index.md is the one page allowed to name the folder, because it lists
+# the folder's pages only where it finds them. Any other page that points into
+# docs/teaching/ would be a dead link in the author starters. Check before a
+# single file is written, so a failure leaves the starter exactly as it was.
+if [ "$AUDIENCE" = "author" ]; then
+    stray=$(grep -rlE 'docs/teaching|\.\./teaching' "$SRC/docs" "$SRC/scrollstories" \
+              --exclude-dir=teaching --exclude-dir=milton-snow 2>/dev/null \
+            | grep -vxF "$SRC/docs/index.md" || true)
+    if [ -n "$stray" ]; then
+        echo "✗ ${NAME} does not receive docs/teaching/, but these pages link into it:" >&2
+        echo "$stray" | sed 's/^/    /' >&2
+        echo "  Remove the link, or list the page from docs/index.md, which shows" >&2
+        echo "  the class pages only in the starters that have them." >&2
+        exit 1
+    fi
+fi
+
 # --- Code libraries. Wholly owned by core; a template never edits these. ------
 "${RSYNC[@]}" "$SRC/_includes/"   "$DEST/_includes/"
 "${RSYNC[@]}" "$SRC/_layouts/"    "$DEST/_layouts/"
@@ -50,6 +80,13 @@ rm -rf "$DEST/scrollstories/milton-snow"
 
 # --- Documentation, including its own root index.md --------------------------
 "${RSYNC[@]}" "$SRC/docs/" "$DEST/docs/"
+
+# The author starters go without the class pages (see "Who the starter is for"
+# above). Delete rather than exclude: rsync protects an excluded path from
+# --delete, so a copy that arrived before this rule would stay for good.
+if [ "$AUDIENCE" = "author" ]; then
+    rm -rf "$DEST/docs/teaching"
+fi
 
 mkdir -p "$DEST/_data" "$DEST/assets/images" "$DEST/scripts"
 

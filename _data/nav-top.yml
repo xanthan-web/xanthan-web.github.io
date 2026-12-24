@@ -12,6 +12,14 @@
     - title: "Customizing Your Site"
       url: "/docs/getting-started/customizing"
 
+    - divider: true
+
+    - heading: "For a class"
+    - title: "Run a Class Project"
+      url: "/docs/teaching/"
+    - title: "Add Your Work to a Class Site"
+      url: "/docs/teaching/students"
+
 - title: "ScrollStories"
   items:
     - title: "What ScrollStories Are"

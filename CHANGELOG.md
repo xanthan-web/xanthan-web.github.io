@@ -129,6 +129,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- Site search works on published sites. `assets/search-index.json` wrote a
+  comma after every entry except the loop's last, so when the last page in the
+  loop was one the index leaves out, the entry before it kept its comma, the
+  file was not valid JSON, and search stopped working. GitHub Pages sets that
+  up unprompted, by turning Markdown files without front matter into pages.
+  The index was invalid on core and on all five starter sites. The comma now
+  goes before each entry after the first.
 - Story maps follow the last passage reached during fast scrolling and page
   jumps. Going back restores earlier overlay images and opacity as well as
   the map's position and scale.

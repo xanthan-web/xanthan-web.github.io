@@ -8,8 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- The homepage says why text files last. A second opening paragraph describes
-  project sites that fade once nobody is left to run their updates, and the
+- The homepage says why text files last. A sentence in the opening promises a
+  site that still looks the way you left it after ten years alone, and the
   "Built to last" card explains pages assembled once instead of for each
   visitor. The FAQ gains "How does this compare to WordPress?", covering
   upkeep, who the site depends on, moving it, and what a static site gives up.

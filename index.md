@@ -10,7 +10,7 @@ opening:
   text: |
     Your pages are text files you can read, edit, and keep. Write directly in them, or ask an AI assistant to help with the layout. You make the editorial decisions.
 
-    Text files also last. Many project sites fade once the grant ends or the course is over and nobody is left to run the updates. A Xanthan site has no updates to run. Leave a class project or an exhibit alone for ten years and it should still look the way you left it.
+    Text files also last: a Xanthan site has no updates to run, so a class project or an exhibit left alone for ten years should still look the way you left it.
   intro-image-path: "/assets/images/site/xanthan-gum.png"
   intro-alt-text: "A wooden bowl of xanthan gum powder with a black measuring scoop."
   intro-caption: |

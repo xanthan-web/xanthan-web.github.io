@@ -56,6 +56,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   switch without moving any content. Takes an optional `role:` line, a `circle`
   shape for anyone who wants the sidebar's crop, and `level=2` for a page that
   already has an `h1`. Styles live with the other landing bands in `home.css`.
+- Two pages for class projects, in `docs/teaching/`. **Run a Class Project**
+  is for the instructor: what to decide before the first class, how to set the
+  site up, how students work (each forks the site and sends a pull request),
+  what to write on the class's own page, and what to check before merging.
+  **Add Your Work to a Class Site** is for students: get your own copy, make
+  your page, hand it in. These are the steps class sites had each been writing
+  for themselves, so a class now writes only a short page about its own
+  assignment. The documentation index lists both under "Class Projects", and
+  core's Getting Started menu links to them.
 - `nav/gallery-grid.html` takes `variant="masonry"`, which lays tiles out in
   columns and lets each image keep its own proportions instead of cropping
   everything to a square — the difference between a wall of screenshots and a
@@ -169,6 +178,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   was paying for a permanent column it never used, and on a phone it stacked
   above the content and pushed the homepage text below the fold. The sidebar,
   its layout, and its demo page all remain for sites that want them.
+- The sync sends class documentation only where there is a class. `portfolio`
+  and `scrollstory` are sites with one author and no longer receive
+  `docs/teaching/`; every other starter does. The documentation index shows
+  its "Class Projects" section only where those pages exist. Before it writes
+  anything, the sync checks that no other shipped page links into the folder
+  and stops with that page's name if one does, so neither starter can be
+  handed a dead link.
 - The Object Collection starter site is selectable on both chooser pages. It
   was listed but disabled while its repository was empty; the repository is
   filled, published, and syncing, so the "coming soon" label, the disabled

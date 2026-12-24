@@ -10,20 +10,20 @@ summary: Edit a file, save it, and watch the change appear on your live site —
 # Make Your First Edit
 
 {: .lede}
-Your site is live. Now let's change something so you can see the full cycle: edit a file, save it, and watch the change appear on your live site.
+Your site is live, and for the moment it says what the sample says. Change one thing now, to see the whole cycle once: edit a file, save it, and watch the change turn up on the site.
 
 ---
 
 ## Open the code editor
 
-GitHub has a built-in code editor--right in your browser, so you can do all the editing you need to do without other software.
+GitHub has an editor built in. It runs in your browser, so there is nothing to install.
 
 1. Go to your repository on GitHub (e.g., `github.com/YOUR-USERNAME/YOUR-REPO`)
 2. Press the **`.`** key on your keyboard
 
    Sometimes the key does nothing; it depends on your browser and keyboard layout. If so, replace `.com` with `.dev` in the address bar, so `github.com/YOUR-USERNAME/YOUR-REPO` becomes `github.dev/YOUR-USERNAME/YOUR-REPO`, and press Enter. It opens the same editor.
 
-That's it. GitHub opens a code editor in your browser, with your file tree on the left and an editor on the right. Easy to see your files and make quick changes!
+The screen that opens looks like something a programmer would use, because it is. You need two parts of it: the list of your files down the left, and the large area on the right where a file opens when you click it.
 
 ---
 
@@ -75,7 +75,7 @@ Your change is live on the open web.
 
 ## What just happened
 
-You edited a file, committed the change (saving a versioned snapshot), and pushed it to GitHub, which rebuilt your site automatically. The tools are just text files and the GitHub platform that makes and publishes your site from those files. You can take the files for your site and host them anywhere, and if you do nothing to your site for a decade, your site will still be working.
+You edited a file, committed the change (which saves a snapshot you can go back to), and pushed it to GitHub, which rebuilt the site. Every edit you ever make will be that same cycle. There is nothing else behind it: text files, and a service that publishes them. The files can be hosted anywhere, and if you ignore the site for ten years it should still be working when you come back.
 
 ---
 

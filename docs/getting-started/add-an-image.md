@@ -10,9 +10,9 @@ summary: "Upload an image and put it on a page, using the one Xanthan workflow y
 # Add an Image
 
 {: .lede}
-You've edited text. Now let's add an image to your site---the full process from uploading the file to seeing it on a page.
+You've edited text. An image takes two steps more: put the file in your repository, then tell a page where to show it.
 
-Before we start, keep in mind that we're really just doing one core Xanthan workflow: **find something that already works, copy it, then adapt it**.
+The method is the one you will use for nearly everything in Xanthan: **find something that already works, copy it, and change the details**. Nobody writes these blocks from memory.
 
 ---
 
@@ -25,7 +25,7 @@ Find a `figure.html` example in the guide, copy it, and paste it into your page.
 - `alt-text="..."`
 - optional `image-width="..."`
 
-This copy/adapt pattern is how most Xanthan edits should work, especially when you're new.
+Most Xanthan edits go this way, and not only when you're new.
 
 ---
 
@@ -58,7 +58,7 @@ Your image is now in your repository at `assets/images/your-image.jpg`.
 
 4. Replace `your-image.jpg` with your actual filename (capitalization matters)
 5. Update caption/alt text so they describe your image
-6. Commit and sync your changes
+6. Commit and push, as in [Make Your First Edit](first-edit#save-and-publish)
 
 ---
 

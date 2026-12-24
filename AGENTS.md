@@ -132,6 +132,8 @@ A pull request compares one branch to `main`. Once the PR is merged, GitHub cons
 
 **Write like a knowledgeable colleague walking someone through unfamiliar territory.** Respectful of the reader's intelligence, occasionally wry, grounded in *why this matters* rather than cheerleading. The audience has an instinct against corporate polish and startup-onboarding energy.
 
+**The register is warm and inviting, with dry humor.** The reader is an academic who is smart but insecure about technology. A page should welcome a newcomer and still read as intelligent to a digital humanities person who is deciding whether to try Xanthan. Humor is sparing, one or two lines a page, and never perky. The FAQ's "Where did Xanthan come from?" is the model.
+
 ### Do
 
 - Lead with *why*, not *what* or *how*. Open pages with the intellectual or human case, then let practical details follow.
@@ -149,6 +151,14 @@ A pull request compares one branch to `main`. Once the PR is merged, GitHub cons
 - Don't use service language ("We have everything you need"). Frame as collaboration and capability.
 - Don't front-load technical vocabulary. Use plain language first, then introduce terms naturally as the reader encounters the materials. Technical terms are learned through use, not through definitions.
 - Don't assume CSS/HTML/Git knowledge unless the page is explicitly a reference page. Even then, explain *why* before *how*.
+- Don't sound machine-written. Before showing a draft, check it for these patterns and rewrite any you find:
+  - reversals that knock down a claim nobody made ("not just a tool, it's a learning environment"; "The point is not X. The point is Y.")
+  - mirrored slogans ("StoryMaps trades control for convenience. Xanthan trades convenience for control.")
+  - strings of abstract nouns ("openness, collaboration, flexibility, and sustainability") where one concrete fact would do
+  - bold-label bullet lists standing in for an argument that a paragraph would make better
+  - a short quotable line closing every paragraph
+  - exclamation marks and stock reassurance ("Don't worry", "Don't stress", "That's it!")
+- Don't reassure by cheering. Reassure by saying what is true: what a step can and cannot break, how long it takes, and what to ignore on a screen that was built for programmers.
 
 ### The trust gradient
 

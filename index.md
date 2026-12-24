@@ -2,13 +2,13 @@
 title: Xanthan — Websites for Digital Humanities
 layout: default
 date: 2026-01-01
-summary: Open, transparent, AI-ready websites for scholars, instructors, and students. Built for public work people can understand, teach, and maintain.
+summary: Websites for scholars, instructors, and students, made of text files you can read and keep. Free to host, and built to be left alone.
 opening:
   kicker: "Xanthan for digital scholarship"
   title: "Academic websites that you control with simple text files."
-  lead: "Xanthan gives your research, teaching, and collections a website of their own. Begin with a starter site, then shape the words, images, and reading experience around your work."
+  lead: "Xanthan gives your research, a class, or a collection a website of its own. You start from a working site and change it until it is yours."
   text: |
-    Your pages are text files you can read, edit, and keep. Write directly in them, or ask an AI assistant to help with the layout. You make the editorial decisions.
+    Your pages are text files you can read, edit, and keep. Write in them yourself, or ask an AI assistant to handle the layout while you decide what the page should say.
 
     Text files also last: a Xanthan site has no updates to run, so a class project or an exhibit left alone for ten years should still look the way you left it.
   intro-image-path: "/assets/images/site/xanthan-gum.png"
@@ -33,9 +33,9 @@ reasons:
   - title: "Built to last"
     text: "A WordPress or Omeka site is a program: on each visit it pulls your words from a database and builds the page on the spot. That program needs updating for as long as the site is online. A Xanthan site is built once, each time you change it, and published as finished pages. Nothing runs behind them, so there is far less to look after, and only when you make a change."
   - title: "You learn by working"
-    text: "Start with plain-language prompts and Markdown, then pick up HTML, CSS, and Git as you go. These aren't \"website skills\"---they're foundational to digitally-engaged humanities work, and you learn them by building something real."
+    text: "Start with Markdown and plain-language requests, then pick up HTML, CSS, and Git as you meet them. You will learn more about how the web works than you planned to, because each piece arrives attached to something you wanted to do."
   - title: "Built for collaboration"
-    text: "Your site is a folder of plain documents, not text sealed inside a system you can't open. A colleague can fix a typo, a student can add an essay, and you can hand the whole thing to whoever comes next---without everyone arriving with the same technical confidence."
+    text: "Your site is a folder of plain documents. A colleague can fix a typo, a student can add an essay, and you can hand the whole thing to whoever comes next. Nobody has to arrive with the same technical confidence."
 ---
 
 {% include layout/editorial-demo.html
@@ -55,7 +55,7 @@ reasons:
 {% include layout/section.html style="cool" width="wide" %}
 
 ## Why Xanthan?
-Digital humanities work should be as open in its process as in its product. Xanthan is built on a simple conviction: scholars shouldn't have to rent their web presence from proprietary platforms, and they shouldn't need a computer science degree to publish online.
+Digital humanities work should be as open in its process as in its product. It is hard to be open about a process that happens inside someone else's platform, and it shouldn't take a computer science degree to avoid one.
 
 {% include layout/feature-grid.html features=page.reasons %}
 
@@ -79,7 +79,7 @@ An author doesn't set their own type. They say what they want and read the proof
 
 That request works because a Xanthan page is made of named parts: a figure with its caption, a pull quote, a gallery. Each has a defined job and documented options. The assistant changes one part, and you can read what it changed.
 
-You remain the editor: judging the result, asking for revisions, and deciding what serves your argument. The code is there to learn from whenever you want it. It no longer has to come first.
+You are still the editor. You judge the result, ask for revisions, and decide what serves the argument. The code is there to read whenever you're curious, and it can wait until you are.
 
 [See our AI guide →](docs/using-ai/){: .btn-secondary}
 "
@@ -88,7 +88,7 @@ You remain the editor: judging the result, asking for revisions, and deciding wh
 {% include layout/editorial-demo.html
   part="demo"
   demo-heading="A page, and the text behind it"
-  demo-intro="Your writing and layout choices live together in one readable document. Compare the page with the text that makes it, then choose an image, a pull quote, or a note. Change a heading or a few words to see the page respond."
+  demo-intro="Everything on this page comes from the text behind it. Choose one of the three examples, then change a heading or a few words and watch the page follow."
   story-heading=page.opening.story-heading
   story-text=page.opening.story-text
   image-path=page.opening.image-path
@@ -109,7 +109,7 @@ You remain the editor: judging the result, asking for revisions, and deciding wh
 {% include nav/gallery-grid.html
   items=featured_sites
   heading="What Can You Build?"
-  intro="Course archives, oral history collections, digital exhibits, scrolling narratives, mapped directories, annual reports---every one of these is a real Xanthan site, and every one of them is plain text underneath."
+  intro="A course archive, an oral history collection, a digital exhibit, a scrolling narrative, a mapped directory, an annual report. Each of these is a real Xanthan site, and each is plain text underneath."
   variant="uniform"
   class="gallery-grid--wide"
   min-width="190px"
@@ -121,19 +121,19 @@ You remain the editor: judging the result, asking for revisions, and deciding wh
 
 ## Who is Xanthan for?
 
-**Scholars seeking public engagement.** Move your work beyond paywalls and PDFs. Build research portfolios, multimedia essays, and interactive arguments that reach broader audiences---on a site you control, not a platform that controls you.
+**Scholars who want readers.** An article behind a paywall reaches the people who already have a login. A research portfolio, an illustrated essay, or an argument made with maps can reach everyone else, on a site that belongs to you.
 
-**Instructors teaching digital literacy.** Turn class projects into real public scholarship. Students build collectively around shared themes---local history archives, community documentation, thematic collections---learning web fundamentals while creating work that outlasts the semester.
+**Instructors with a class project.** Students write for the public instead of for a submission folder. The class builds one site around a shared subject, a local history archive or a themed collection, and learns how the web works in the course of making it. The site is still there when the semester is over.
 
-**Students building professional presence.** Create a portfolio that showcases your research, teaching, and digital skills. Own your academic identity rather than scattering it across platforms.
+**Students starting out.** One address for your research, teaching, and projects, which stays yours after you graduate and the campus login stops working.
 
 {% include layout/section.html style="warm" %}
 
 ## Yes, it's like the gum!
 
-Xanthan gum is a polysaccharide used as a binder and emulsifier---it transforms disparate ingredients into something cohesive and stable. This Xanthan does the same: it binds simple, durable web technologies into a framework for digital scholarship. Text, media, code, and argument become a coherent whole with a long shelf life.
+Xanthan gum is a binder. A pinch of it keeps a salad dressing from separating and gives gluten-free bread a reason to hold together. This Xanthan does the same job for a website: it holds text, images, code, and argument together, and the result has a long shelf life.
 
-Good infrastructure, like good binding agents, should be reliable, unobtrusive, and built to last. [Read more about our philosophy](about).
+Like the gum, it works best when you don't notice it. [More about the project](about).
 
 {% include layout/section-end.html %}
 

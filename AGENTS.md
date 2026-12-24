@@ -38,6 +38,29 @@ Template-specific files (`_config.yml`, `_data/nav-top.yml`, `_data/nav-sections
 
 ---
 
+## Dependencies and local preview
+
+**The `Gemfile` is the only definition of what a Xanthan site needs to build.** It is read by a local `bundle exec jekyll serve`, by `docker-compose.yaml` (for people without Ruby), and by core's deploy workflow, and it is synced to every template. GitHub's own branch builder, which publishes the templates and every site made from them, ignores it and uses its own fixed gem set. The Gemfile therefore pins the same versions GitHub uses (Jekyll, kramdown, the GFM parser) and lists the five small plugins GitHub switches on for every site, so all four ways of building give the same pages.
+
+That was measured, not assumed: on 2026-12-23, core and four templates were each built with the old `github-pages` gem and with this Gemfile, and the output differed only by the unused Primer stylesheet GitHub adds and by blank lines in two generated files. A from-scratch install and build was also run in clean `ruby:3.3`, `ruby:3.4` and `ruby:4.0` containers.
+
+Rules that keep it that way:
+
+- **Do not bring back the `github-pages` gem.** It installs about a hundred gems to deliver the dozen that matter, including several that compile against system libraries. One of those (`openssl`) is what stopped local previews in November 2026.
+- **Do not commit a `Gemfile.lock`.** It is gitignored, and the sync deletes it from templates. A committed lock goes stale against the gems on each computer, which stops `bundle exec` from starting, and it draws Dependabot alerts on core and on any site made from a template that has them switched on. Everything that affects the output is already pinned in the Gemfile.
+- **Do not use a Jekyll feature the Gemfile does not provide,** even though GitHub would accept it: `site.github` (jekyll-github-metadata), `{% raw %}{% seo %}{% endraw %}`, `{% raw %}{% feed_meta %}{% endraw %}`, jekyll-sitemap, `redirect_from`, emoji shortcodes. It would work when published and fail in every local preview.
+- **Add a gem only when a page cannot render without it,** and prefer one with no native extension. Each line is something that can fail to install on a beginner's computer.
+- **When GitHub Pages changes its versions** (see pages.github.com/versions), change the pins to match, then repeat the comparison build.
+- **After any change to the Gemfile, check all three routes in the same session:** `bundle install && bundle exec jekyll build` on the host, `docker compose up`, and a clean container:
+  ```bash
+  docker run --rm -v "$PWD":/site:ro -w /site -e BUNDLE_GEMFILE=/tmp/Gemfile ruby:3.3 \
+    sh -c 'cp Gemfile /tmp/Gemfile && bundle install --quiet && bundle exec jekyll build -d /tmp/out'
+  ```
+
+One difference from GitHub remains on purpose: GitHub turns any Markdown file without front matter into a page (`README.md`, a notes file under `assets/`). The Gemfile reproduces that locally, so templates that loop over `site.pages` must expect pages they did not write. `assets/search-index.json` was invalid JSON on every published site for that reason until its comma handling was fixed.
+
+---
+
 ## Git and pull request workflow
 
 Keep `main` as the clean, current source of truth. Each focused change should happen on a fresh branch created from updated `main`, then be merged through its own pull request.
@@ -252,7 +275,7 @@ Workshop mode is a live-presentation feature that highlights bullet points one a
 
 ### Templates and syncing
 - Four template repos (portfolio, scrollstory, class-project, object-collection) are synced from xanthan via `.github/workflows/sync-templates.yml`, which calls `scripts/sync-core-files.sh`
-- The script is the spec. It copies `_includes/`, `_layouts/`, `assets/css/`, `assets/js/`, `assets/search-index.json`, `scrollstories/`, `docs/` (including its root index.md), Gemfile, .gitignore and CHANGELOG
+- The script is the spec. It copies `_includes/`, `_layouts/`, `assets/css/`, `assets/js/`, `assets/search-index.json`, `scrollstories/`, `docs/` (including its root index.md), Gemfile, docker-compose.yaml, .gitignore and CHANGELOG. It deletes `Gemfile.lock` and the old `Dockerfile` from each template
 - It also copies the assets the shipped docs depend on: `assets/images/backgrounds/`, `assets/images/site/`, and the sample headshot. **A doc page that gains a data or image dependency needs a line here, or every template breaks on the next sync** — that has happened once already
 - `docs/getting-started/gallery.md` and `_data/gallery.yml` are deleted from the destination rather than copied. The gallery is core's argument for choosing Xanthan, aimed at someone still deciding, and it cost 11MB of screenshots in every template. The handful of gallery images that *other* shipped docs use are copied by reading the references back out of the synced `docs/`, so the list cannot rot
 - Does NOT sync: `_config.yml`, `nav-top.yml`, `nav-sections.yml`, or any root content page (template-specific)
@@ -291,7 +314,7 @@ They are different jobs in different repositories. The sync workflow reports suc
 gh run list --repo xanthan-web/<template> --limit 3
 ```
 
-The templates also build differently from core. Core deploys through its own Actions workflow; the templates use GitHub's legacy Pages builder, which runs Jekyll in safe mode with a fixed gem set. **A clean local build of core is not evidence that a template will deploy** — verify against the live site, not the repository contents.
+The templates are also published by a different builder from core. Core deploys through its own Actions workflow, which reads the Gemfile; the templates use GitHub's branch builder, which runs Jekyll in safe mode with its own fixed gem set. The Gemfile pins the same versions (see Dependencies and local preview), so the two produce the same pages from the same files. What still differs is the files: each template has its own root pages, config and navigation. **A clean local build of core is not evidence that a template will deploy** — verify against the live site, not the repository contents.
 
 Two more traps worth ruling out before blaming the code:
 

@@ -58,6 +58,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- Previewing a site on your own computer takes two files, `Gemfile` and
+  `docker-compose.yaml`, and both now sync to every starter site. The Gemfile
+  names eleven gems, with Jekyll, kramdown and the plugins pinned to the
+  versions GitHub Pages builds with. It replaces the `github-pages` gem, which
+  installed about a hundred to produce the same pages and stopped previews
+  whenever one of them failed to compile.
+  `docker compose up` runs the same Gemfile in a stock Ruby image, for anyone
+  without Ruby. Working Locally is rewritten around those two routes; it had
+  been recommending a Jekyll 4 image, which is not what GitHub builds with.
 - The ScrollStories introduction keeps the demonstrations and source reveals
   together, with shorter supporting prose. The separate Try page leaves the
   navigation; its old address forwards to the introduction.
@@ -121,6 +130,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and a map now looks the same on any layout.
 
 ### Removed
+- The committed `Gemfile.lock`, and the `Dockerfile` the old Docker setup was
+  built from. The lock is now gitignored and written by Bundler on each
+  computer. A shared copy went stale against the gems people had installed,
+  which stopped `bundle exec` from starting. The sync deletes both files from
+  the starter sites.
 - The **Sapling** sample ScrollStory. The examples now come in two tiers —
   Seedling for a plain typographic essay, Forest for the whole scrollybox
   toolkit — with the story map (Trail) alongside them rather than as a step in

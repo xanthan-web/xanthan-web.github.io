@@ -73,6 +73,25 @@ Xanthan is built on a simple conviction: scholars shouldn't have to rent their w
 - **Markdown** — Content writing format
 - **HTML / CSS** — Standard web technologies with no framework dependencies
 
+## Previewing on your own computer
+
+You never have to: a Xanthan site can be made and edited entirely in the browser. When you want to see changes before publishing them, there are two ways, and they build the same site.
+
+With Docker Desktop and nothing else installed:
+
+```bash
+docker compose up
+```
+
+Or with Ruby 3.3 or newer:
+
+```bash
+bundle install              # once
+bundle exec jekyll serve
+```
+
+Then open `http://localhost:4000`. Both read the same short `Gemfile`, which pins the versions GitHub Pages builds with, so a preview matches the published site. No `Gemfile.lock` is committed. [Working Locally](https://xanthan-web.github.io/docs/reference/working-locally) has the step-by-step version.
+
 ## Google Analytics (clone-safe)
 
 Xanthan now supports Google Analytics without committing a tracking ID into the repo.

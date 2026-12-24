@@ -185,6 +185,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   anything, the sync checks that no other shipped page links into the folder
   and stops with that page's name if one does, so neither starter can be
   handed a dead link.
+- The homepage's "Built to last" card says what the alternative is and what it
+  costs. A WordPress or Omeka site is a program that builds each page from a
+  database on every visit, and it needs updating for as long as the site is
+  online; a Xanthan site is built once, each time you change it. The card used
+  to say that many websites are "assembled afresh for each visitor", which
+  named nothing a reader could picture, and it promised "nothing to patch"
+  where the honest claim is far less to look after.
 - The Object Collection starter site is selectable on both chooser pages. It
   was listed but disabled while its repository was empty; the repository is
   filled, published, and syncing, so the "coming soon" label, the disabled

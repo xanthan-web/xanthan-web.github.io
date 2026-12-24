@@ -31,7 +31,7 @@ reasons:
   - title: "You own your content"
     text: "Your site is text files in a repository you control. Take it between institutions; keep it after the grant ends. Hosting on GitHub Pages is free, with no ads and no subscription---and if that ever changes, the same files move to another host."
   - title: "Built to last"
-    text: "Many websites are assembled afresh for each visitor, by software someone has to keep updated. A Xanthan site is assembled once, whenever you change it, and published as finished pages. Nothing runs behind them, so there is nothing to patch, and plain HTML and CSS keep working without tending."
+    text: "A WordPress or Omeka site is a program: on each visit it pulls your words from a database and builds the page on the spot. That program needs updating for as long as the site is online. A Xanthan site is built once, each time you change it, and published as finished pages. Nothing runs behind them, so there is far less to look after, and only when you make a change."
   - title: "You learn by working"
     text: "Start with plain-language prompts and Markdown, then pick up HTML, CSS, and Git as you go. These aren't \"website skills\"---they're foundational to digitally-engaged humanities work, and you learn them by building something real."
   - title: "Built for collaboration"

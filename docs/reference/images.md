@@ -283,16 +283,16 @@ Compare two images with a draggable slider---ideal for historic vs. contemporary
 
 ```
 {% raw %}{% include images/juxtapose.html
-  image1="/scrollstories/forest/images/mvh-tv-room.jpg"
-  image2="/scrollstories/forest/images/mvh-hist-common-room.jpg"
-  caption="The TV room becomes the History Department Common Room."
+  image1="/scrollstories/forest/images/misty-forest.jpg"
+  image2="/scrollstories/forest/images/forest-floor-light.jpg"
+  caption="A clearing at dusk on one side, a valley in mist on the other."
 %}{% endraw %}
 ```
 
 {% include images/juxtapose.html
-image1="/scrollstories/forest/images/mvh-tv-room.jpg"
-image2="/scrollstories/forest/images/mvh-hist-common-room.jpg"
-caption="From the TV room to the Chair room (actually, the History Department Common Room). With a less good view of the mountains."
+image1="/scrollstories/forest/images/misty-forest.jpg"
+image2="/scrollstories/forest/images/forest-floor-light.jpg"
+caption="A clearing at dusk on one side, a valley in mist on the other. Drag the handle to compare them."
 %}
 
 | Parameter | What it does |
@@ -312,9 +312,9 @@ Display a series of images as a slideshow. Define three lists (images, headers, 
 
 ```
 {% raw %}{% assign images =
-"/scrollstories/forest/images/mvh-construction.jpg,
-/scrollstories/forest/images/mvh-room-cost.jpg,
-/scrollstories/forest/images/mvh-tv-room.jpg" | split: ','
+"/scrollstories/forest/images/autumn-forest.jpg,
+/scrollstories/forest/images/mountain-stream.jpg,
+/scrollstories/forest/images/tree-canopy-up.jpg" | split: ','
 %}
 
 {% assign headers =
@@ -339,9 +339,9 @@ This image has a caption, but no title|
 
 {%
 assign images =
-"/scrollstories/forest/images/mvh-construction.jpg,
-/scrollstories/forest/images/mvh-room-cost.jpg,
-/scrollstories/forest/images/mvh-tv-room.jpg" | split: ','
+"/scrollstories/forest/images/autumn-forest.jpg,
+/scrollstories/forest/images/mountain-stream.jpg,
+/scrollstories/forest/images/tree-canopy-up.jpg" | split: ','
 %}
 
 {%

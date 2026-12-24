@@ -132,6 +132,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Story maps follow the last passage reached during fast scrolling and page
   jumps. Going back restores earlier overlay images and opacity as well as
   the map's position and scale.
+- The before/after slider and the carousel on the Images reference page
+  pointed at four photographs that are no longer in the repository, so both
+  demonstrations showed broken images. They use Forest's photographs now.
 - Background image changes follow the last marker passed, including during
   fast scrolling, keyboard navigation, and jumps to an anchor. A one-pixel
   marker could previously skip the observer's narrow trigger band.

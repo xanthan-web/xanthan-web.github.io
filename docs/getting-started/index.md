@@ -271,7 +271,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 Rather than start from scratch, you'll copy a complete working site with example content. GitHub calls this using a template, so that's the wording on the button.
 
-1. Go to the <a href="https://github.com/xanthan-web/xanthan" class="template-repo-link" target="_blank" rel="noopener">template repository</a>
+1. Go to the <a href="https://github.com/xanthan-web/xanthan-web.github.io" class="template-repo-link" target="_blank" rel="noopener">template repository</a>
 2. Click the green **"Use this template"** button (upper right)
 3. Select **"Create a new repository"** from the dropdown
 
@@ -306,11 +306,11 @@ sarah-martinez.github.io
 <div class="template-guidance class-project object-collection museum-exhibit scrollstory" style="display: none;">
 {:/nomarkdown}
 
-Your repository name becomes part of your website address, so choose something simple and descriptive. This site is a Xanthan site itself: its repository is named `xanthan` under the `xanthan-web` account, which is why it lives at
+Your repository name becomes part of your website address, so choose something simple and descriptive. The Xanthan starter sites work the same way. The portfolio starter's repository is named `portfolio-template` under the `xanthan-web` account, which is why it lives at
 
 ```
 https://ACCOUNT.github.io/REPOSITORY/
-https://xanthan-web.github.io/xanthan/
+https://xanthan-web.github.io/portfolio-template/
 ```
 
 **Naming rules:**

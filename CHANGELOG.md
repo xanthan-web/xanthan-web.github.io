@@ -159,6 +159,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and both now work.
 - `helpers/image-path.html` no longer treats an internal path as an external URL
   just because the filename contains the letters `http`.
+- Links to Xanthan's repository and documentation go to their current
+  addresses. The repository moved from `xanthan-web/xanthan` to
+  `xanthan-web/xanthan-web.github.io`, which moved the site from
+  `xanthan-web.github.io/xanthan/` to `xanthan-web.github.io/`, and the old
+  addresses return 404. That broke the footer links on every Xanthan site, the
+  README's documentation links, and the repository icon in core's top menu.
+  Getting Started used core's old address to show how a repository name
+  becomes a web address; it now uses the Portfolio starter's.
 
 ## [1.2.0] - 2026-03-04
 

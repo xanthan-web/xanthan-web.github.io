@@ -71,253 +71,129 @@ A quick checklist to prevent common errors:
 | **File management** | Limited | Full (drag, drop, rename, move) |
 | **Works offline** | No | Yes |
 | **AI assistance** | Limited | Full (Copilot, Cursor, etc.) |
-| **Instant preview** | No | Yes (with Docker, below) |
+| **Instant preview** | No | Yes (see below) |
 
 Most people start in the browser and move to local editing as their site grows. There is no wrong answer---use whatever keeps you productive.
 
 ---
 
-## Previewing with Docker
+## Previewing on your own computer
 
 The rest of this page covers instant local preview. It is the more involved half, and the one you are least likely to need early on.
 
----
+Every push to GitHub means a minute or two of waiting while the site rebuilds. A local preview builds the site on your own computer instead: save a file, refresh the browser, and the change is there. Nothing is published until you push.
 
-## What Docker Does for You
+It takes one app, Docker Desktop, and one command. Docker runs software in a sealed box of its own, so nothing has to be installed on your computer piece by piece. Here the box holds Jekyll, the program GitHub Pages uses to build your site, at the version GitHub uses. That is why a preview on your computer matches what GitHub will publish.
 
-**The issue:** Every time you push changes to GitHub, you wait while GitHub Pages rebuilds your site. If you made a typo or something doesn't look right, you have to fix it, push again, and wait again.
+Two small files in your site folder tell Docker what to do. You never need to open either.
 
-**The solution:** Docker runs Jekyll (the software that builds your site on GitHub Pages) directly on your computer. You see changes instantly in your browser—no pushing, no waiting, no surprises with your live site.
-
-**Think of Docker as:** A self-contained mini-computer that already has everything set up to run your site. You don't need to install Ruby, Jekyll, or any complicated dependencies. Docker handles all that.
-
----
-
-## Step 1: Install Docker Desktop
-
-Docker Desktop is the app that makes this all work.
-
-### For Mac:
-
-1. Go to [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop)
-2. Click **Download for Mac**
-3. Open the downloaded `.dmg` file and drag Docker to your Applications folder
-4. Open Docker from Applications
-5. Follow the setup prompts (you can use the default settings)
-6. Docker Desktop will start running (you'll see a whale icon in your menu bar)
-
-### For Windows:
-
-1. Go to [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop)
-2. Click **Download for Windows**
-3. Run the installer
-4. Follow the setup prompts (you can use the default settings)
-5. Restart your computer when prompted
-6. Launch Docker Desktop from the Start menu
-7. Docker Desktop will start running (you'll see a whale icon in your system tray)
+- **`docker-compose.yaml`** starts the preview.
+- **`Gemfile`** lists the software that builds the site, at the same versions GitHub Pages uses.
 
 ---
 
-## Step 2: Open Your Terminal
+## Install Docker Desktop
 
-You'll need to use the terminal (Mac/Linux) or command prompt (Windows) to run Docker commands.
+You do this once.
 
-### On Mac:
-1. Press `Command + Space` to open Spotlight
-2. Type "Terminal" and press Enter
+1. Download [Docker Desktop](https://www.docker.com/products/docker-desktop) and install it, accepting the default settings. It is [free for personal and educational use](https://docs.docker.com/subscription/desktop-license/).
+2. Open it. When it is running, a whale icon appears in the menu bar (Mac) or the system tray (Windows).
 
-### On Windows:
-1. Press the Windows key
-2. Type "Command Prompt" or "PowerShell"
-3. Press Enter
+Docker Desktop has to be open whenever you want a preview. Leave room for it, too: the app takes nearly 2 GB, and the first preview downloads about 1.6 GB more. On a nearly full disk, Docker fails in confusing ways.
 
 ---
 
-## Step 3: Navigate to Your Site Folder
+## Open a terminal in your site folder
 
-You need to "go into" your website folder using the terminal. Here's how:
+The preview starts from a terminal that is "in" your site folder.
 
-1. In the terminal, type `cd ` (that's "cd" followed by a space—don't press Enter yet!)
-2. Find your site folder in Finder (Mac) or File Explorer (Windows)
-3. Drag the folder into the terminal window
-4. The full path to your folder appears after `cd `
-5. Now press Enter
+1. Open a terminal. On a Mac, press `Command + Space`, type "Terminal", and press Enter. On Windows, press the Windows key, type "PowerShell", and press Enter.
+2. Type `cd ` (the letters "cd" and a space) but do not press Enter yet.
+3. Drag your site folder from Finder or File Explorer into the terminal window. Its full path appears after `cd `.
+4. Press Enter.
 
-**Example of what you'll see:**
 ```bash
 cd /Users/yourname/Documents/my-site
 ```
 
-**How to tell it's working:** Your terminal prompt should now show your site folder name.
+To check that you are in the right place, type `ls` (Mac) or `dir` (Windows). You should see `_config.yml`, `docker-compose.yaml`, and folders such as `assets` and `docs`.
 
 ---
 
-## Step 4: Run Your Site with Docker
+## Start the preview
 
-Now for the magic! Copy and paste this command into your terminal and press Enter:
+1. Make sure Docker Desktop is open.
+2. In the terminal, type:
 
-```bash
-docker run --rm -it -p 4000:4000 -v "$(pwd):/srv/jekyll" jekyll/jekyll:4.2.0 jekyll serve --force_polling --livereload
-```
-
-**What this command does (you don't need to memorize this):**
-- `docker run` - Tells Docker to run a container
-- `jekyll/jekyll:4.2.0` - Uses the official Jekyll Docker image
-- `-p 4000:4000` - Makes your site available at `localhost:4000`
-- `-v "$(pwd):/srv/jekyll"` - Connects your site folder to the container
-- `jekyll serve` - Runs the Jekyll server
-- `--force_polling` - Watches for file changes on your computer
-- `--livereload` - Automatically refreshes your browser when files change
-
-**First time running?** Docker will download the Jekyll image (about 200MB). This takes a few minutes but only happens once.
-
-**What you'll see:**
-```
-Server address: http://0.0.0.0:4000/
-Server running... press ctrl-c to stop.
-```
-
-When you see this, your site is ready!
-
----
-
-## Step 5: View Your Site
-
-1. Open your web browser
-2. Go to: `http://localhost:4000`
-3. Your site appears!
-
-Now the real power: Make a change to any file, save it, and watch your browser automatically refresh with the changes. No waiting!
-
----
-
-## Daily Workflow
-
-Once you have Docker installed, here's your typical workflow to edit your site:
-
-1. **Start Docker Desktop** (if not already running)
-2. **Open terminal** and navigate to your site folder: `cd /path/to/your/site`
-3. **Run the Docker command:**
    ```bash
-   docker run --rm -it -p 4000:4000 -v "$(pwd):/srv/jekyll" jekyll/jekyll:4.2.0 jekyll serve --force_polling --livereload
+   docker compose up
    ```
-4. **Open browser** to `http://localhost:4000`
-5. **Edit files** in VS Code and watch changes appear instantly
-6. **When done**, press `Ctrl + C` in the terminal to stop the server
-7. **Commit and push** your changes to GitHub (see [Editing on your own computer](#editing-on-your-own-computer) above)
 
-{% include typography/alert.html
-  class="info"
-  title="Pro Tip: Save the Command"
-  text="That Docker command is long! Save it in a text file so you can copy/paste it easily. Or better yet, create a file called `start-site.sh` (Mac/Linux) or `start-site.bat` (Windows) with the command inside, and just run that file."
-%}
+3. Wait for these lines:
 
----
+   ```
+   Server address: http://0.0.0.0:4000
+   Server running... press ctrl-c to stop.
+   ```
 
-## Troubleshooting
+4. Open `http://localhost:4000` in your browser. If your `_config.yml` sets a `baseurl`, add it to the address: a site with `baseurl: /medieval-maps` is at `http://localhost:4000/medieval-maps/`.
 
-### "Docker is not running"
+Edit a file, save it, and refresh the browser to see the change. Press `Ctrl + C` in the terminal when you are done.
 
-**Fix:** Make sure Docker Desktop is open and running. Look for the whale icon in your menu bar/system tray.
-
-### "Port 4000 is already in use"
-
-**Fix:** You probably already have Jekyll running. Either:
-- Close the other terminal window running Jekyll, or
-- Use a different port: Change `-p 4000:4000` to `-p 4001:4000` and visit `http://localhost:4001`
-
-### "Permission denied" or "Cannot connect to Docker daemon"
-
-**Fix (Mac/Linux):** Try adding `sudo` before the command:
-```bash
-sudo docker run --rm -it -p 4000:4000 -v "$(pwd):/srv/jekyll" jekyll/jekyll:4.2.0 jekyll serve --force_polling --livereload
-```
-
-**Fix (Windows):** Make sure Docker Desktop is running and you've restarted your computer after installation.
-
-### Site doesn't refresh automatically
-
-**Fix:** The `--livereload` flag should handle this, but if it doesn't work:
-1. Manually refresh your browser after saving files
-2. Make sure you're using the full Docker command with `--force_polling --livereload`
-
-### Changes don't appear
-
-**Fix:**
-1. Check the terminal for error messages
-2. Make sure you saved the file in VS Code
-3. Wait a second or two for Jekyll to rebuild
-4. Try a hard refresh in your browser: `Ctrl + Shift + R` (Windows/Linux) or `Cmd + Shift + R` (Mac)
-
-### "Error: no such file or directory"
-
-**Fix:** Make sure you're in the correct folder. Type `ls` (Mac/Linux) or `dir` (Windows) and you should see folders like `_layouts`, `assets`, `docs`, etc. If not, navigate to the correct folder using `cd`.
+The first run takes a few minutes, because Docker downloads Ruby, the language Jekyll is written in, and the handful of libraries the `Gemfile` lists. It keeps both, so later runs start in a few seconds and need no internet connection.
 
 ---
 
-## Advantages of Local Development
+## A typical session
 
-### Instant feedback
-See changes immediately—no waiting for GitHub Pages to rebuild (which takes 2-3 minutes each time).
+1. Open Docker Desktop, then a terminal in your site folder, and run `docker compose up`.
+2. Edit in VS Code. Save, refresh the browser, look.
+3. Stop the preview with `Ctrl + C`.
+4. Commit and push from GitHub Desktop (see [Editing on your own computer](#editing-on-your-own-computer)).
 
-### Catch errors before publishing
-If something breaks, you'll see it locally before your live site is affected. No more pushing broken code!
-
-### Work offline
-Once Docker has downloaded the Jekyll image, you can work without internet. Only connect when you're ready to push changes to GitHub.
-
-### Test complex changes
-When making big changes (new layouts, CSS refactoring, etc.), you can experiment freely and make sure everything works before going live.
-
-### Better debugging
-Error messages appear immediately in your terminal, making it much easier to figure out what went wrong.
+A preview earns its keep when you are changing layout, colors, or many pages at once, and when you want to catch a mistake before it is published. For fixing a typo, the browser editor is still quicker.
 
 ---
 
-## When to Use Local Development
+## If something goes wrong
 
-**Use local development when:**
-- Making multiple changes and want to see results quickly
-- Testing new features or layouts
-- Working on CSS/design changes
-- Adding complex components
-- Learning and experimenting
+### "Cannot connect to the Docker daemon"
 
-**Stick with GitHub editing when:**
-- Making small text changes (fixing a typo, updating a date)
-- Working on a computer where you can't install Docker
-- Making quick edits from a mobile device
+Docker Desktop is not running. Open it, wait for the whale icon, and try again.
+
+### "Could not reach host index.rubygems.org"
+
+The first run needs an internet connection, and so does the first run after the `Gemfile` changes. Connect, then run `docker compose up` again.
+
+### "Port is already allocated"
+
+Another preview is already running on port 4000, perhaps in a terminal window you forgot about. Stop that one, or use a different port: in `docker-compose.yaml`, change `"4000:4000"` to `"4001:4000"`, then visit `http://localhost:4001`.
+
+### The browser says "Not Found"
+
+Your site has a `baseurl`, and the preview lives under it. Look in the terminal for the line beginning `Server address:`. It ends with the path to add, such as `/medieval-maps/`.
+
+### A change does not appear
+
+1. Check that you saved the file.
+2. Look at the terminal. If a page has an error, Jekyll says so there and names the file.
+3. Refresh the browser. If the page still looks stale, do a hard refresh: `Cmd + Shift + R` (Mac) or `Ctrl + Shift + R` (Windows).
+4. Changes to `_config.yml` are only read when the preview starts. Stop it and start it again.
+
+### There is no `docker-compose.yaml` in my folder
+
+Your site was made before Xanthan included one. Copy [`docker-compose.yaml`](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/docker-compose.yaml) and [`Gemfile`](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/Gemfile) from the Xanthan repository into your site folder, replacing the old `Gemfile`. If the folder has a `Gemfile.lock` or a `Dockerfile`, delete them. They belong to the old setup, and GitHub does not use either to publish your site.
 
 ---
 
-## Next Steps
+## If you already have Ruby
 
-Now that you have local development working:
-
-1. **Explore [Using AI Assistance](../using-ai/)** - AI tools work great with local development
-2. **Learn about [Colors & Fonts](colors-and-fonts)** - Easier to experiment when you can see changes instantly
-3. **Check out the [Typography](typography) and [Images](images) pages** - Test different styles locally before publishing
+You can skip Docker. With Ruby 3.3 or newer, run `bundle install` once, then `bundle exec jekyll serve` whenever you want a preview. It reads the same `Gemfile`, so it builds the same site at the same address. If you are not sure whether you have Ruby, use Docker.
 
 ---
 
-## Summary
+## Next steps
 
-**What we did:**
-1. Installed Docker Desktop
-2. Opened terminal and navigated to site folder
-3. Ran one Docker command to start local server
-4. Viewed site at `localhost:4000`
-
-**The command to remember:**
-```bash
-docker run --rm -it -p 4000:4000 -v "$(pwd):/srv/jekyll" jekyll/jekyll:4.2.0 jekyll serve --force_polling --livereload
-```
-
-**The workflow:**
-1. Start Docker
-2. Run command
-3. Edit files
-4. See changes instantly
-5. Push to GitHub when ready
-
-You now have a professional development workflow that makes building your site much faster and more enjoyable!
+- **[Using AI](../using-ai/)** --- assistants do their best work with the whole site folder open on your computer.
+- **[Colors & Fonts](colors-and-fonts)** --- easier to experiment with when every change shows at once.
+- **[Typography](typography) and [Images](images)** --- try a layout locally before you publish it.

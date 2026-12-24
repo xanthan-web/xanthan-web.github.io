@@ -127,6 +127,18 @@ cp "$SRC/Gemfile"      "$DEST/Gemfile"
 cp "$SRC/.gitignore"   "$DEST/.gitignore"
 cp "$SRC/CHANGELOG.md" "$DEST/XANTHAN_CHANGELOG.md"
 
+# Local preview is two files: the Gemfile above, and this, which runs it for
+# anyone who would rather not install Ruby. A site made from a template gets
+# both, so "docker compose up" works in every copy.
+cp "$SRC/docker-compose.yaml" "$DEST/docker-compose.yaml"
+
+# Nothing commits a Gemfile.lock any more (see the note in .gitignore), and the
+# old Dockerfile belonged to a docker-compose.yaml that no longer refers to it.
+# Both were once template-owned root files, so nothing here would otherwise
+# touch them; remove them, or every template keeps a stale lockfile and hands
+# a copy to each new site made from it.
+rm -f "$DEST/Gemfile.lock" "$DEST/Dockerfile"
+
 # --- Per-template extras -----------------------------------------------------
 case "$NAME" in
   scrollstory)

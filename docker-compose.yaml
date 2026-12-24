@@ -1,8 +1,32 @@
+# Preview this site on your own computer without installing Ruby.
+#
+#   docker compose up        then open http://localhost:4000
+#   Ctrl+C                   to stop
+#
+# It builds with the Gemfile in this folder, the same one every other way of
+# building the site uses, so what you see here is what GitHub will publish.
+# The first run downloads Ruby and a few small libraries; later runs start in
+# a couple of seconds because the "gems" volume below keeps them.
+
 services:
-  jekyll-site:
-    image: jekyll-site
-    build: .
-    volumes: [ .:/usr/src/app ]
-    ports: [ 4000:4000 ]
-    user: 1000:1000
-    command: jekyll serve -H 0.0.0.0 -w
+  site:
+    image: ruby:3.3
+    working_dir: /site
+    volumes:
+      - .:/site
+      - gems:/usr/local/bundle
+    ports:
+      - "4000:4000"
+    # Docker works from its own copy of the Gemfile, so the notes Bundler keeps
+    # beside it stay inside Docker and never land in this folder, where they
+    # would confuse a copy of Ruby installed on the computer itself.
+    environment:
+      BUNDLE_GEMFILE: /tmp/Gemfile
+    # "bundle check" asks whether everything the Gemfile lists is already in
+    # the gems volume. Only when something is missing (the first run, or after
+    # the Gemfile changes) does it go to the internet to install. Every other
+    # start works with no connection at all.
+    command: sh -c "cp Gemfile /tmp/Gemfile && (bundle check > /dev/null 2>&1 || bundle install --quiet) && bundle exec jekyll serve --host 0.0.0.0 --force_polling"
+
+volumes:
+  gems:

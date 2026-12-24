@@ -149,7 +149,7 @@ Or define a named color first and reference it — useful if you plan to use the
 --accent-primary: var(--slate-blue);
 ```
 
-Both work the same way. Save the file. If you're previewing locally with `bundle exec jekyll serve`, the page will refresh automatically. If you're working through GitHub, push your change and wait a minute for the site to rebuild.
+Both work the same way. Save the file. If you're [previewing on your own computer](working-locally#previewing-on-your-own-computer), refresh the browser to see the change. If you're working through GitHub, push your change and wait a minute for the site to rebuild.
 
 ---
 

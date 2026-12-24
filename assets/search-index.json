@@ -3,8 +3,18 @@ layout: null
 ---
 [
   {% assign pages_with_titles = site.pages | where_exp: "p", "p.title" %}
+  {% comment %}
+    The comma goes BEFORE every entry after the first, never after one. Writing
+    it after "unless forloop.last" breaks whenever the last page in the loop is
+    one the filter below skips: the entry before it keeps its comma and the
+    file stops being valid JSON, which silently turns search off. GitHub Pages
+    makes that happen on its own, by turning any stray Markdown file under
+    assets/ into a page.
+  {% endcomment %}
+  {% assign first_entry = true %}
   {% for page in pages_with_titles %}
     {% unless page.url contains '/assets/' or page.url contains '/search-index' or page.searchable == false %}
+    {% unless first_entry %},{% endunless %}{% assign first_entry = false %}
     {
       "title": {{ page.title | jsonify }},
       "url": "{{ site.baseurl }}{{ page.url }}",
@@ -12,7 +22,7 @@ layout: null
       "content": {{ page.content | strip_html | truncatewords: 200 | jsonify }},
       "tags": {{ page.tags | default: "" | jsonify }},
       "date": {{ page.date | date: "%Y-%m-%d" | jsonify }}
-    }{% unless forloop.last %},{% endunless %}
+    }
     {% endunless %}
   {% endfor %}
 ]

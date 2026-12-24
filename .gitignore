@@ -1,5 +1,10 @@
 _site
 .DS_Store
+
+# Written by Bundler on each computer that builds the site. Not shared: the
+# Gemfile already names exact versions for everything that affects the result,
+# and a committed copy goes stale and stops local previews from starting.
+Gemfile.lock
 .claude
 _config.local.yml
 _config.analytics.yml

@@ -48,7 +48,7 @@ Most people don't really choose these platforms so much as arrive at them by def
 
 **Learning real skills.** Wix teaches you how to use Wix. StoryMaps teaches you how to use StoryMaps. Xanthan teaches you web fundamentals—skills that transfer to any digital project you'll ever work on. You build digital literacy while building your site.
 
-**Stability and longevity.** Commercial platforms can change pricing, shut down features, or disappear entirely (remember GeoCities? Google Sites Classic?). Xanthan is built on HTML, CSS, and Markdown—technologies that have worked for decades and will keep working for decades more. GitHub is a company too, and could change its terms. If it does, the same files publish from another host; nothing has to be rebuilt.
+**Stability and longevity.** Commercial platforms can change pricing, shut down features, or disappear entirely (remember GeoCities? Google Sites Classic?). Xanthan is built on HTML, CSS, and Markdown—technologies that have worked for decades and will keep working for decades more. GitHub is a company too, and could change its terms. If it does, the same files publish from another host; nothing has to be rebuilt. [What if GitHub goes away?](#what-if-github-goes-away) says how to keep a copy and where a site can go.
 
 **The tradeoff:** Xanthan has a learning curve. You'll spend 10-15 minutes deploying your first site, then an hour or two learning how to customize it. That investment pays off with complete control, zero ongoing costs, and skills you'll use for years.
 
@@ -133,6 +133,26 @@ People often argue that learning web tools is futile because technology changes 
 
 4. **They teach timeless design thinking.**
    Learning to run a static site is also learning how to structure information clearly, design for readability, and separate content from presentation—all principles that extend far beyond any one technology stack.
+
+---
+
+### What if GitHub goes away?
+
+GitHub is a company. It could change its prices or its terms, or close. A Xanthan site can outlast that, because nothing in it is in a format only GitHub can read. Your pages are text files and your images are ordinary image files. Jekyll, the program that turns them into a website, is free and open source, and GitHub is not the only place that runs it.
+
+What you need is a copy of your own. If you only ever edit in the browser, the copy on GitHub is the only one there is.
+
+**Keep a copy of your files.**
+
+1. Open your repository on GitHub
+2. Click the green **Code** button
+3. Click **Download ZIP**
+
+That file holds every page and image as it stands today. Download a fresh one when you finish a piece of work you care about, and keep it wherever you keep other things you can't afford to lose. If you [work on your own computer](docs/reference/working-locally), you already have a full copy, earlier versions included.
+
+**Keep a copy of the published site.** The Internet Archive's [Wayback Machine](https://web.archive.org/save) saves a public page the way readers see it. Give it your site's address. It saves one page at a time, so start with the home page and the pages that matter most.
+
+**If you ever have to move.** Other hosts build Jekyll sites too: GitLab Pages, Netlify, and Cloudflare Pages are three. Your own computer can build one as well, and the result is a folder of finished pages that any web server can host. Your pages, images, and design go across as they are. The work is in setting up the new host. The one thing that stays behind is the `github.io` address, which belongs to GitHub. A domain name you have registered yourself moves with you.
 
 ---
 

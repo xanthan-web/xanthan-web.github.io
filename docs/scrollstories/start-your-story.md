@@ -14,7 +14,7 @@ Start with a moment you want the reader to understand: a place that changed, a d
 
 Every Xanthan site can hold a ScrollStory.
 
-If you need a site, [choose a starter]({{ site.baseurl }}/docs/getting-started/templates). **Single Story** opens with a scrolling narrative ready to adapt. Choose **Portfolio**, **Essay Collection**, or **Object Collection** when the story belongs within a larger project. Follow [Create Your Site]({{ site.baseurl }}/docs/getting-started/) to publish your starting point.
+If you need a site, [choose a starter]({{ site.baseurl }}/docs/getting-started/templates). The **ScrollStory** starter opens with a scrolling narrative ready to adapt. Choose **Portfolio**, **Essay Collection**, or **Object Collection** when the story belongs within a larger project. Follow [Create Your Site]({{ site.baseurl }}/docs/getting-started/) to publish your starting point.
 
 ## Borrow a pattern
 
@@ -26,7 +26,7 @@ Pick one moment to try. Sketch it in ordinary language: *show the whole building
 
 ## Make one passage yours
 
-You can begin by editing the sample story in the **Single Story** starter. In another starter, copy the `scrollstories/seedling/` folder to a new folder such as `scrollstories/my-story/`. Copy the whole folder so its images stay with the page. Open the `index.md` file inside your copy: that is the story you will edit.
+You can begin by editing the sample story in the **ScrollStory** starter. In another starter, copy the `scrollstories/seedling/` folder to a new folder such as `scrollstories/my-story/`. Copy the whole folder so its images stay with the page. Open the `index.md` file inside your copy: that is the story you will edit.
 
 Change the title, author, and header text at the top of the file. Replace the opening passage and one image, including its caption and description for readers who cannot see it. Replace sample tags and place information with your own, or remove them. [Make Your First Edit]({{ site.baseurl }}/docs/getting-started/first-edit) covers saving and publishing.
 

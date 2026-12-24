@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function() {
     },
     {
       id: 'scrollstory',
-      name: 'Single Story',
+      name: 'ScrollStory',
       description: 'A StoryMaps-style site for an immersive scrolling narrative, built from editable text files instead of a proprietary platform.',
       repoName: 'xanthan-web/scrollstory-template',
       repoUrl: 'https://github.com/xanthan-web/scrollstory-template',

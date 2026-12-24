@@ -8,7 +8,7 @@ Internal development reference for AI assistants and contributors working on the
 
 Xanthan is a Jekyll + Bootstrap framework for building academic websites. It's designed for people who have intellectual and editorial ambitions for their web presence but no interest in becoming web developers. The primary audience is academics, students, and digital humanities practitioners.
 
-The framework has four templates (Portfolio, Essay Collection, Object Collection, Single Story) and a modular design system built on CSS custom properties, Liquid includes with documented parameters, and YAML configuration.
+The framework has four templates (Portfolio, Essay Collection, Object Collection, ScrollStory) and a modular design system built on CSS custom properties, Liquid includes with documented parameters, and YAML configuration.
 
 A core architectural claim: Xanthan is designed to be legible not just to humans but to AI assistants. Named variables, modular components, clear file organization, and YAML config mean that AI can make targeted, predictable changes. This is a genuine technical feature, not marketing.
 
@@ -22,7 +22,7 @@ the chooser pages use the reader-facing ones:
 - **portfolio** — "Portfolio", for personal/professional sites and academic portfolios
 - **class-project** — "Essay Collection", for course websites and collaborative class projects
 - **object-collection** — "Object Collection", for collections built around things rather than prose
-- **scrollstory** — "Single Story", for scroll-driven narrative pages
+- **scrollstory** — "ScrollStory", for scroll-driven narrative pages
 
 The xanthan base repo is the source of truth. GitHub Actions sync core files to the templates on every push to main.
 

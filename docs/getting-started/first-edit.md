@@ -16,14 +16,14 @@ Your site is live. Now let's change something so you can see the full cycle: edi
 
 ## Open the code editor
 
-GitHub has a built-in code editor--right in your browser, so you can do all the editing your need to do without other software.
+GitHub has a built-in code editor--right in your browser, so you can do all the editing you need to do without other software.
 
 1. Go to your repository on GitHub (e.g., `github.com/YOUR-USERNAME/YOUR-REPO`)
 2. Press the **`.`** key on your keyboard
 
-That's it. GitHub opens a code editor in your browser, with your file tree on the left and an editor on the right. Easy to see your files and make quick changes!
+   Sometimes the key does nothing; it depends on your browser and keyboard layout. If so, replace `.com` with `.dev` in the address bar, so `github.com/YOUR-USERNAME/YOUR-REPO` becomes `github.dev/YOUR-USERNAME/YOUR-REPO`, and press Enter. It opens the same editor.
 
-If the key does nothing (it depends on your browser and keyboard layout), change `github.com` to `github.dev` in the address bar, so `github.com/YOUR-USERNAME/YOUR-REPO` becomes `github.dev/YOUR-USERNAME/YOUR-REPO`, and press Enter. It opens the same editor.
+That's it. GitHub opens a code editor in your browser, with your file tree on the left and an editor on the right. Easy to see your files and make quick changes!
 
 ---
 

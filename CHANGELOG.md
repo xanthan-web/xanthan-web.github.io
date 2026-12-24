@@ -87,6 +87,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Make Your First Edit gives the `github.dev` fallback inside the step that
   asks for the `.` key, which is where a reader is when the key does nothing.
   It used to come after the steps had ended.
+  Its commit steps name the button the browser editor shows, **Commit &
+  Push**, in place of a checkmark and a "Sync Changes" prompt that the editor
+  does not have.
 - The Portfolio screenshot on the starter chooser is a fresh capture of the
   live example, which now opens with the profile block rather than the
   sidebar. Its alt text describes the live site rather than calling it the

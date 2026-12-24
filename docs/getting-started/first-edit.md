@@ -55,8 +55,9 @@ I study medieval cartography at UNM and I'm interested in how maps shape politic
 1. In the left sidebar, click the **Source Control** icon (it looks like a branch, and should show a badge with the number of changed files)
 2. You'll see your changed file listed
 3. Type a short message describing what you changed (e.g., "Update homepage title")
-4. Click the **checkmark** icon or press **Ctrl+Enter** (Cmd+Enter on Mac) to commit
-5. When prompted, click **"Sync Changes"** to push your changes to GitHub
+4. Click **Commit & Push**
+
+That one click saves your change and sends it to GitHub. There is no separate step to publish it.
 
 ---
 

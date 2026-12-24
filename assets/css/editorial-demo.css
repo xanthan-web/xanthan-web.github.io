@@ -133,12 +133,13 @@ Not here: ordinary figures and pull quotes (images.css, typography.css), or
 .editorial-demo-opening-figure figcaption a { color: var(--text-muted); opacity: 1; }
 .editorial-demo-opening-figure figcaption a:hover { color: var(--text-body); }
 
+/* The three examples are chosen with buttons: an outline for each, filled for
+   the one on show. Underlined words read as labels, and nobody clicked them. */
 .editorial-demo-choices {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-xs) var(--spacing-md);
-  margin-bottom: var(--spacing-sm);
-  border-bottom: 1px solid color-mix(in srgb, var(--text-section-warm) 25%, transparent);
+  gap: var(--spacing-xs) var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
 }
 
 .editorial-demo-controls[hidden],
@@ -151,22 +152,26 @@ Not here: ordinary figures and pull quotes (images.css, typography.css), or
 }
 
 .editorial-demo-choice {
-  padding: var(--spacing-xs) 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 1px solid color-mix(in srgb, var(--text-section-warm) 55%, transparent);
+  border-radius: var(--radius-sm);
   font: inherit;
+  font-weight: 600;
   color: var(--text-section-warm);
   background: transparent;
   cursor: pointer;
 }
 
-.editorial-demo-choice[aria-selected="true"] {
-  border-bottom-color: var(--text-section-warm);
-  font-weight: 700;
+.editorial-demo-choice:hover {
+  border-color: var(--text-section-warm);
+  background: color-mix(in srgb, var(--text-section-warm) 15%, transparent);
 }
 
-.editorial-demo-choice:hover {
-  border-bottom-color: var(--text-section-warm);
+.editorial-demo-choice[aria-selected="true"],
+.editorial-demo-choice[aria-selected="true"]:hover {
+  border-color: var(--text-section-warm);
+  color: var(--bg-section-warm);
+  background: var(--text-section-warm);
 }
 
 .editorial-demo-choice:focus-visible {

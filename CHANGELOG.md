@@ -233,6 +233,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- The three examples in the homepage's "A page, and the text behind it" are
+  chosen with buttons: an outline for each, filled for the one on show. They
+  were underlined words on the band, which read as labels, so the second and
+  third examples went unseen.
 - The About page and the contributing guide send questions and feature ideas
   to the issue tracker. Both linked to GitHub Discussions, which is not
   switched on for this repository, so the links ended at "page not found".

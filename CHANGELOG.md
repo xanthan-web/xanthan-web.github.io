@@ -99,6 +99,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- The homepage's "Built for AI collaboration" section opens with what the
+  reader gains: an author doesn't set their own type, and an assistant lets
+  your hours go to the argument and the sources instead of the layout code.
+  It used to open with the mechanism, a shared vocabulary of named parts,
+  which is now the second paragraph's explanation of why the request works.
+  The closing line says the code is there to learn from when you want it and
+  no longer has to come first.
 - Previewing a site on your own computer takes two files, `Gemfile` and
   `docker-compose.yaml`, and both now sync to every starter site. The Gemfile
   names eleven gems, with Jekyll, kramdown and the plugins pinned to the

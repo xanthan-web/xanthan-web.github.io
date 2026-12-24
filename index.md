@@ -73,13 +73,13 @@ Digital humanities work should be as open in its process as in its product. Xant
   text="
 
 ## Built for AI collaboration
-AI is more useful when you can direct the work and understand what changed. Xanthan gives you and your assistant a shared vocabulary: a figure with its caption, a pull quote, a gallery. Each is a named piece with a defined job and documented options.
+An author doesn't set their own type. They say what they want and read the proofs. An AI assistant lets you work on your site the same way, so your hours go to the argument and the sources instead of the layout code.
 
 > Put the photograph beside the opening paragraph, keep its caption, and leave the rest of the page as it is.
 
-The assistant can translate that request into a focused change to the relevant component. The same names and documentation let you follow the work, learn the vocabulary, and make the next edit yourself.
+That request works because a Xanthan page is made of named parts: a figure with its caption, a pull quote, a gallery. Each has a defined job and documented options. The assistant changes one part, and you can read what it changed.
 
-You remain the editor: judging the result, asking for revisions, and deciding what serves your argument. The framework supplies the structure; the vision is yours.
+You remain the editor: judging the result, asking for revisions, and deciding what serves your argument. The code is there to learn from whenever you want it. It no longer has to come first.
 
 [See our AI guide →](docs/using-ai/){: .btn-secondary}
 "

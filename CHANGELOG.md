@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Three short reading patterns on the ScrollStories introduction: a photograph
   that leaves after its text, a shared frame that fades as its first passage reaches the top,
   and two stops on the Old Spanish Trail map. Each has a “See the text” reveal.
+- Headings inside top-menu dropdowns. `- heading: "Demos"` in
+  `_data/nav-top.yml` prints a small line of capitals above a group of links,
+  and the links under it step in until the next divider or heading. The
+  ScrollStories menu uses one for its three demonstration stories.
 - `layout/source-example.html`, a keyboard-operable disclosure for escaped,
   copyable source that wraps and grows with the page.
 - Story maps accept an optional heading and introduction. `interactive=false`

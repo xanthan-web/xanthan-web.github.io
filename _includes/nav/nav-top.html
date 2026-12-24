@@ -13,11 +13,21 @@
                 {{ item.title }}
               </a>
               <ul class="top-nav-dropdown">
+                {% comment %}
+                  A heading labels the links that follow it, up to the next
+                  divider or heading. Those links step in slightly so they read
+                  as its group.
+                {% endcomment %}
+                {% assign in_group = false %}
                 {% for subitem in item.items %}
                   {% if subitem.divider %}
+                    {% assign in_group = false %}
                     <li><hr class="top-nav-dropdown-divider"></li>
+                  {% elsif subitem.heading %}
+                    {% assign in_group = true %}
+                    <li class="top-nav-dropdown-heading">{{ subitem.heading }}</li>
                   {% else %}
-                    <li><a class="top-nav-dropdown-item" href="{{site.baseurl}}{{ subitem.url }}">{{ subitem.title }}</a></li>
+                    <li><a class="top-nav-dropdown-item{% if in_group %} top-nav-dropdown-item--grouped{% endif %}" href="{{site.baseurl}}{{ subitem.url }}">{{ subitem.title }}</a></li>
                   {% endif %}
                 {% endfor %}
               </ul>

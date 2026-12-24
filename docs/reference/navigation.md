@@ -88,6 +88,25 @@ Horizontal lines inside a dropdown help organize long menus:
       url: "/reference/working-locally"
 ```
 
+### Adding headings
+
+A heading labels a group of links inside a dropdown. It appears as a small line of capitals, and the links under it step in slightly so they read as its group. A heading is a label, not a link. The group ends at the next divider or the next heading.
+
+```yaml
+- title: "ScrollStories"
+  items:
+    - title: "What ScrollStories Are"
+      url: "/docs/scrollstories/"
+
+    - divider: true
+
+    - heading: "Demos"
+    - title: "Seedling: A Simple Essay"
+      url: "/scrollstories/seedling"
+    - title: "Trail: A Story Map"
+      url: "/scrollstories/trail"
+```
+
 ### Editing the menu in GitHub
 
 The top menu is controlled by one data file, `_data/nav-top.yml`.

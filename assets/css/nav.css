@@ -287,6 +287,30 @@ ul .top-nav-dropdown.show {
   border-left-color: var(--interactive-hover);
 }
 
+/* A small label above a group of links in a dropdown: `- heading: "Demos"` in
+   _data/nav-top.yml. It is not a link. The links that follow it, up to the
+   next divider or heading, step in so they read as its group. */
+.top-nav-dropdown-heading {
+  /* Box Model */
+  padding: 0.3rem 0.9rem 0.15rem;
+
+  /* Typography */
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--text-on-dark);
+
+  /* Visual */
+  opacity: 0.65;
+}
+
+.top-nav-dropdown-item--grouped {
+  /* Box Model */
+  padding-left: 1.4rem;
+}
+
 .top-nav-dropdown-divider {
   /* Box Model */
   margin: 0.35rem 0.75rem;

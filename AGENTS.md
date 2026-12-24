@@ -359,7 +359,7 @@ When adding new includes, components, or framework features:
 
 - **Editing xanthan vs. amaranth**: The Amaranth site at UNM is a separate project that *uses* Xanthan. Changes to the framework go in xanthan; changes to that specific site go in amaranth.
 - **scrollspy-toc heading level**: the component tracks `h2` by default. On pages whose sections are `h3` (e.g. `faqs.md`, where each question is a question-sized heading), pass `headings="h3"` or the TOC comes up empty.
-- **scrollspy-toc reserves its column via `:has()`**: above 1100px, `.container:has(.scrollspy-toc)` redefines the container's `grid-template-columns` to add a sidebar column and narrow the text column. The nav must therefore be absent from the DOM — not merely hidden — when it has nothing to show, or the page keeps an empty column. The include's JS removes itself when no headings match. It is grid-based, not floated; don't reintroduce float/clear workarounds.
+- **scrollspy-toc reserves its column via `:has()`**: from 992px up, `.container:has(.scrollspy-toc)` redefines the container's `grid-template-columns` to add a sidebar column and narrow the text column. 992px is the top navigation's own breakpoint (`nav.css`), so the menu and the sidebar change together; keep the two numbers the same. The nav must therefore be absent from the DOM — not merely hidden — when it has nothing to show, or the page keeps an empty column. The include's JS removes itself when no headings match. It is grid-based, not floated; don't reintroduce float/clear workarounds.
 - **rsync exclude depth**: `--exclude='index.md'` matches at all depths. Use `--exclude='/index.md'` to match only the root.
 - **Navbar centering**: Brand + nav are centered as a group via CSS (`justify-content: center` on container-fluid + `flex-grow: 0` on navbar-collapse), not via Bootstrap margin utilities.
 
@@ -379,6 +379,20 @@ These rules govern all additions to the framework. They exist to keep the codeba
 - New semantic variables go in `base.css` `:root`, named `--{category}-{purpose}` (e.g., `--bg-footer`, `--text-footer-link`).
 - New named palette colors go in `base.css` `:root` palette block and must immediately be mapped to a semantic variable.
 - Themes override semantic variables only, never raw palette names.
+
+**Breakpoints.** Three widths. A media query cannot read a variable, so these
+are a convention kept by hand:
+
+- **992px: the page changes arrangement.** Below it (`max-width: 991px`) the
+  top menu is a button, and the "On this page" sidebar, the side-by-side
+  editors and the landing-page bands fold with it. Nothing should take its
+  small-screen form while the full menu is still showing; that mismatch is
+  what a reader notices.
+- **768px: a component folds.** Cards, grids, and figures beside text.
+- **600px: phones.** Padding and type sizes.
+
+A new width needs a comment saying what breaks without it. `themes/museum.css`
+keeps its own scale in rem; it is a separate layout.
 
 **Class naming.** The framework uses one convention, and it is not full BEM:
 

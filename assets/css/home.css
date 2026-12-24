@@ -694,7 +694,7 @@ LINK INDEX — labelled destinations, one per row
 RESPONSIVE
 *****************************************************/
 
-@media (max-width: 60rem) {
+@media (max-width: 991px) {
   .home-split-grid,
   .home-index-grid,
   .feature-block {
@@ -728,7 +728,7 @@ RESPONSIVE
   }
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 600px) {
   .home-hero {
     min-height: 32rem;
   }

@@ -399,7 +399,17 @@ Not here: ordinary figures and pull quotes (images.css, typography.css), or
   outline-offset: var(--spacing-xs);
 }
 
-@media (max-width: 850px) {
+/* The page and its text sit side by side only while the full menu shows. Two
+   panes need about 400px each, and below 992px they do not reliably get it. */
+@media (max-width: 991px) {
+  .editorial-demo-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The illustration beside the opening folds where other figures beside text
+   do. Folding it sooner left the text alone in half the window. */
+@media (max-width: 768px) {
   .editorial-demo-opening-grid--illustrated {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-lg);
@@ -408,10 +418,6 @@ Not here: ordinary figures and pull quotes (images.css, typography.css), or
   .editorial-demo-opening-figure {
     max-width: 19rem;
     justify-self: center;
-  }
-
-  .editorial-demo-pair {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

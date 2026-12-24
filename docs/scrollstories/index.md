@@ -3,6 +3,25 @@ title: Visual Storytelling with ScrollStories
 layout: default
 date: 2026-10-14
 summary: Give images, maps, and words room to make an argument together, in a story whose materials you can keep and reshape.
+examples:
+  - title: "Where the Name Comes From: Amaranth"
+    link: "https://amaranth.unm.edu/about/name-origins/"
+    thumbnail: "/assets/images/site/scrollstory-amaranth.jpg"
+    alt-text: "Amaranth's naming story opens with a large red title over a botanical illustration."
+    summary: "Botanical illustrations, literary history, and food connect a plant's changing meanings to the work of a humanities studio. Notice how the images help carry the argument. Read it as a finished essay, noticing where the changing view invites you to pause or connects one source to another."
+    position: 1
+  - title: "Forest: explore the possibilities"
+    link: "/scrollstories/forest/"
+    thumbnail: "/assets/images/site/scrollstory-forest.jpg"
+    alt-text: "Forest's opening, with a large title and subtitle over a photograph of misty woodland."
+    summary: "Images hold still, change, and give way to other views. Text moves beside images, and a comparison slider lets the reader inspect differences. Forest brings the toolkit together in one essay; borrow a moment that suits your argument. There is no obligation to use the whole forest."
+    position: 2
+  - title: "Trail: a story map"
+    link: "/scrollstories/trail/"
+    thumbnail: "/assets/images/site/scrollstory-trail.jpg"
+    alt-text: "Trail's historic map with a highlighted route beside the passage Armijo’s crossing, 1829."
+    summary: "Follow a mule route from Santa Fe to Los Angeles across an 1854 survey map. Places and paths come into focus as the argument develops. The route and the historic map tell different stories about the same country; their relationship becomes part of the interpretation."
+    position: 3
 ---
 
 # Visual Storytelling with ScrollStories
@@ -106,41 +125,7 @@ The file names and reusable pieces give you and an assistant a shared vocabulary
 
 Read these first as a visitor, then borrow an arrangement that serves your story.
 
-### [Where the Name Comes From: Amaranth](https://amaranth.unm.edu/about/name-origins/)
-
-{% include images/figure.html
-  image-path="/assets/images/site/scrollstory-amaranth.jpg"
-  image-width="100%"
-  alt-text="Amaranth's naming story opens with a large red title over a botanical illustration."
-%}
-
-Botanical illustrations, literary history, and food connect a plant's changing meanings to the work of a humanities studio. Notice how the images help carry the argument.
-
-Read it as a finished essay, noticing where the changing view invites you to pause or connects one source to another.
-
-### [Forest: explore the possibilities]({{ site.baseurl }}/scrollstories/forest/)
-
-{% include images/figure.html
-  image-path="/assets/images/site/scrollstory-forest.jpg"
-  image-width="100%"
-  alt-text="Forest's opening, with a large title and subtitle over a photograph of misty woodland."
-%}
-
-Images hold still, change, and give way to other views. Forest brings the toolkit together in one essay; borrow a moment that suits your argument.
-
-Text moves beside images, and a comparison slider lets the reader inspect differences. There is no obligation to use the whole forest.
-
-### [Trail: a story map]({{ site.baseurl }}/scrollstories/trail/)
-
-{% include images/figure.html
-  image-path="/assets/images/site/scrollstory-trail.jpg"
-  image-width="100%"
-  alt-text="Trail's historic map with a highlighted route beside the passage Armijo’s crossing, 1829."
-%}
-
-Follow a mule route from Santa Fe to Los Angeles across an 1854 survey map. Places and paths come into focus as the argument develops.
-
-The route and the historic map tell different stories about the same country; their relationship becomes part of the interpretation.
+{% include cards/card-stack.html cards=page.examples show-tags=false card-class="h-card--inset" %}
 
 ---
 

@@ -607,8 +607,9 @@ Wide horizontal cards with larger images, stacked vertically.
 
 | Parameter | Required | Notes |
 |-----------|----------|-------|
-| `cards` | yes | A Liquid-assigned collection of pages |
-| `card-class` | no | Additional CSS class added to each card |
+| `cards` | yes | A Liquid-assigned collection of pages, or a list written in front matter |
+| `show-tags` | no | Set to `false` to leave out tag pills |
+| `card-class` | no | Additional CSS class added to each card. `h-card--inset` shows the whole image instead of cropping it |
 
 
 Cards sort by `position` front matter if present. Pages without `position` appear last.

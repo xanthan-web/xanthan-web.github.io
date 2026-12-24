@@ -374,3 +374,46 @@ The container that lays vertical cards out in columns.
     
   }
 }
+
+
+/*****************************************************
+INSET THUMBNAIL — a horizontal card whose image is shown whole
+
+The default horizontal card crops its image to fill the left edge. That suits
+photographs and ruins screenshots, whose titles run off both sides. Pass
+card-class="h-card--inset" to cards/card-stack.html for images that have to
+be seen complete: the image keeps its own proportions and sits inside the
+card's padding.
+*****************************************************/
+
+.h-card--inset .card-img-left {
+  /* Box Model */
+  flex: 0 0 42%;
+  width: 42%;
+  height: auto;
+  align-self: center;
+  margin: var(--spacing-md) 0 var(--spacing-md) var(--spacing-md);
+
+  /* Visual */
+  border-radius: var(--radius-sm);
+}
+
+.h-card--inset .card-img-left img {
+  /* Display */
+  display: block;
+
+  /* Box Model */
+  height: auto;
+
+  /* Visual */
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .h-card--inset .card-img-left {
+    /* Box Model */
+    width: auto;
+    height: auto;
+    margin: var(--spacing-xs) var(--spacing-xs) 0;
+  }
+}

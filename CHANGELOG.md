@@ -40,6 +40,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `scrollstory/source-demo.html`, an optional editor for teaching pages, with
   editable prose, image order, and text position. It reveals copyable source
   beside a scrolling preview and keeps a static fallback without JavaScript.
+- Stack and grid cards read an optional `alt-text` for their image, the field
+  the gallery grid already uses; without it the title is used, as before.
+  `card-class="h-card--inset"` on `cards/card-stack.html` shows the whole
+  image instead of cropping it, for screenshots and diagrams.
 - Callout type and heading-level selectors in the homepage editor, synchronized
   with its text file. All six heading levels now have visibly different sizes.
 - `layout/profile-intro.html`, a photograph beside a name, a bio, and a row of
@@ -89,6 +93,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The ScrollStories introduction keeps the demonstrations and source reveals
   together, with shorter supporting prose. The separate Try page leaves the
   navigation; its old address forwards to the introduction.
+- The three examples on the ScrollStories introduction are cards: the
+  screenshot at left, the title and description beside it, and the whole card
+  a link. They replace a heading, a full-width figure and two paragraphs each.
 - ScrollStory demonstration passages explain how holding an image, changing
   a view, and arranging a sequence shape the reading. The homepage introduces
   its editable examples before the tabs; its Why Xanthan and AI sections use

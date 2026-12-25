@@ -44,7 +44,7 @@ With no `header-tier` set, the header is a hero by default, and the image fills 
 {% capture firstimage %}
 This paragraph sits next to a **right-aligned image**. The ScrollStory layout leaves room around images, so text is never squeezed against a photo. The spacing and type are meant to feel more like a magazine than a typical web page.
 
-The caption below the image credits the photographer. A caption is the place to credit a source without interrupting the text.
+The caption below the image credits the photographer and links to the photograph's source. A caption is the place to credit a source without interrupting the text.
 
 Sed efficitur leo in magna pretium, euismod malesuada risus interdum. Proin sed libero et enim pulvinar convallis non eget est. Sed ultrices dui vitae enim semper accumsan. Duis quis aliquam nulla.
 
@@ -53,7 +53,8 @@ Sed efficitur leo in magna pretium, euismod malesuada risus interdum. Proin sed 
 {% include images/figure-wrap.html
   image-position="right"
   image-width="48%"
-  caption='Seedlings coming up through mulch at sunrise. Photo by Pao Dayag on Unsplash.'
+  caption='Seedlings coming up through mulch at sunrise. [Photo by Pao Dayag on Unsplash](https://unsplash.com/photos/08-AAUx-WtM).'
+  alt-text="Small green seedlings in mulch with a low sun behind them"
   image-path="images/pao-dayag-08-AAUx-WtM-unsplash.jpg"
   text=firstimage
 %}
@@ -74,7 +75,8 @@ Mixing left and right placement keeps the reader's eye moving, so the page doesn
 {% include images/figure-wrap.html
   image-position="left"
   image-width="50%"
-  caption="Another seedling. Photo by qinghill on Unsplash"
+  caption="Another seedling. [Photo by qinghill on Unsplash](https://unsplash.com/photos/x8MZ2MoEKLE)."
+  alt-text="A leafy young plant growing out of a weathered tree stump"
   image-path="images/qinghill-x8MZ2MoEKLE-unsplash.jpg"
   text=leftimage
 %}
@@ -184,7 +186,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pretium, nibh v
 ## What You've Learned So Far
 If you can create this Seedling essay, you can:
 - Structure content with section headings
-- Add images with captions and photo credits (both standalone and wrapped with text)
+- Add images with captions and source links (both standalone and wrapped with text)
 - Place images on either side of the page (left or right)
 - Include footnotes for citations
 - Use pull quotes for emphasis

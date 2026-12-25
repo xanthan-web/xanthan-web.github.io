@@ -7,9 +7,9 @@ title: Colors & Fonts
 
 # Colors & Fonts
 
-Your site's visual identity shapes how readers experience the work itself. A cool palette with spare layout carries different weight than something warm and textured. A scholarly serif heading reads differently than a clean sans-serif. These are rhetorical choices, not just aesthetic ones, and they're entirely yours to make.
+Color and type are part of how readers take in your work. A cool palette with a spare layout carries different weight than something warm and textured, and a serif heading sounds more like a monograph than a sans-serif does. These are rhetorical choices as much as aesthetic ones, and they are yours to make.
 
-Xanthan keeps all visual decisions — colors, fonts, spacing — in a single file: `assets/css/base.css`. Understanding a little about how that file works will let you make changes with confidence.
+Xanthan keeps all visual decisions (colors, fonts, spacing) in a single file: `assets/css/base.css`. You only need to know a little about how that file works to change it.
 
 If you're only changing your own site, editing `base.css` is fine. If you want a reusable visual identity you can turn on, turn off, or share with someone else, make a separate file in `assets/css/themes/` instead. The [Themes](themes) guide walks through that pattern.
 
@@ -19,7 +19,7 @@ If you're only changing your own site, editing `base.css` is fine. If you want a
 
 Rather than styling each element individually, `base.css` uses named variables. Think of it like a publisher's house style: you define a small palette of colors with human-readable names, then assign those names to roles — background, body text, accent, card surface. Change a color in the palette and it updates everywhere that color appears. Swap which color plays which role, and you shift the whole composition without touching the underlying palette.
 
-Here's what that looks like in the file:
+In the file it looks like this:
 
 ```css
 /* Named colors — your raw palette */
@@ -33,7 +33,7 @@ Here's what that looks like in the file:
 --accent-primary: var(--sage);
 ```
 
-The first group is material — just colors with names. The second group is decision — which color plays which part. Most of the time, you'll only need to change one of these groups.
+The first group is the palette: colors with names. The second group says which color plays which part. Most of the time, you'll only need to change one of the two.
 
 The four variables that make the biggest visual difference:
 
@@ -155,7 +155,7 @@ Both work the same way. Save the file. If you're [previewing on your own compute
 
 ## Changing fonts
 
-Fonts work the same way — three variables control almost everything you see:
+Fonts work the same way. Three variables control almost everything you see:
 
 ```css
 --font-heading: 'Space Grotesk', 'Inter', sans-serif;

@@ -70,7 +70,7 @@ This is the end of the section, and you should see the text and images scrolling
 {% include scrollybox/bg-ss-close.html %}
 
 ### And here we go on our way.
-That was fun!
+That was fun.
 
 Now we're back to our normal page flow.
 

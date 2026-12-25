@@ -8,22 +8,14 @@ date: 2019-04-23
 
 # Typography
 
-Good typography isn't just about looking nice—it's about helping readers understand and engage with your content. Well-chosen typefaces, clear hierarchies, and thoughtful spacing guide readers through your ideas, highlight what matters, and make complex information easier to process.
+Typography tells readers how a page is organized before they have read a word of it. Heading sizes show which topics are major and which are subsections, so a reader can scan for the part they need. Line length and spacing decide whether reading is comfortable: a line much over 75 characters tires the eye, and cramped text looks like work. Blockquotes and pull quotes break up a long stretch of text and point to the passages that matter most.
 
-**Typography helps readers in three key ways:**
-
-**Visual hierarchy** - Different heading sizes, weights, and styles show readers how your content is organized. First-level headings signal major topics, smaller headings introduce subsections, and pull quotes emphasize key ideas. This structure helps readers scan, navigate, and find what they need.
-
-**Readability and flow** - Proper line length, spacing, and font choices reduce eye strain and keep readers engaged. Text that's too long per line (over 75 characters) forces tiring eye movements. Text that's too cramped feels dense and uninviting. Good typography creates comfortable reading rhythms.
-
-**Emphasis and attention** - Strategic use of blockquotes, pull quotes, and text styles draws the eye to important passages without overwhelming the page. These elements break up long text, provide visual interest, and guide attention to your most compelling ideas.
-
-This page shows you how to use Xanthan's typographic features to make your content clear, engaging, and visually organized. Each section includes code examples (in green boxes) followed by live demonstrations of the feature. For image-related typography and captions, see the [image guide](images).
+Each section below gives the code (in a green box) and then the same thing as it appears on a page. For captions and image-related typography, see the [image guide](images).
 
 ---
 
 ## Headings
-It's useful to divide even small pages into clear sections with informative section headings. Longer pages may need several levels of headings. You can easily create headings by using the `#` character in front of your headings. A single `#` is the largest, for top-level headings, `##` gives you a slightly smaller heading, etc. The code in the box below produces the headers and text just below it.
+It's useful to divide even small pages into clear sections with informative section headings. Longer pages may need several levels of headings. You make a heading by putting the `#` character in front of it. A single `#` is the largest, for top-level headings, `##` gives you a slightly smaller heading, and so on. The code in the box below produces the headers and text just below it.
 
 ``` markdown
 ## Second-level heading
@@ -53,7 +45,7 @@ Etc...
 
 ## Editorial Rhythm
 
-Most pages do not need fancy typography. They do need rhythm: a strong opening, clear transitions, and occasional moments that tell the reader, "this part matters." Xanthan includes a few simple CSS classes for that work. They are ordinary Markdown/HTML classes, not includes, so you can use them without learning new component syntax.
+Most pages need rhythm more than they need fancy typography: a strong opening, clear transitions, and the occasional signal that this part matters. Xanthan includes a few CSS classes for that work. They are ordinary Markdown/HTML classes, not includes, so there is no new component syntax to learn.
 
 ### Lede paragraph
 
@@ -123,7 +115,7 @@ Use a feature band when a section deserves a stronger visual break. It is useful
 </div>
 {:/nomarkdown}
 
-Use these sparingly. The goal is not to decorate every paragraph. The goal is to give a page a few editorial decisions that readers can feel.
+Use these sparingly. A page wants a few of them, and readers stop noticing once every paragraph has one.
 
 ---
 
@@ -173,19 +165,15 @@ blockquote {
 
 ## Footnotes
 
-Academic and research writing relies on citations to show sources, provide context, and establish credibility. Xanthan's footnotes appear as clickable numbered buttons[^example] that open elegant popup windows—no need to scroll to the bottom of the page.
+You know what footnotes are for. In Xanthan one appears as a numbered button[^example] that opens the note in a popup, so nobody has to scroll to the bottom of the page and find their way back.
 
-[^example]: Like this! Click any footnote number to see the citation in a popup. Click again to close it.
+[^example]: Like this. Click any footnote number to see the citation in a popup. Click again to close it.
 
-**Perfect for:**
-- Source citations and bibliographic references
-- Additional context without disrupting reading flow
-- Explanatory notes and asides
-- Cross-references to other sections
+Use them for source citations and bibliographic references, for context that would interrupt the sentence, for explanatory asides, and for cross-references to other sections.
 
 ### How to Create Footnotes
 
-Creating footnotes requires two simple steps:
+A footnote takes two steps:
 
 **Step 1:** Place a footnote reference where you want the numbered button to appear. Use the format `[^identifier]` where `identifier` is a unique name (like `source1`, `smith2020`, or `methodology-note`).
 
@@ -223,8 +211,4 @@ Later analysis confirmed these findings.[^confirmation]
 
 [^confirmation]: See Johnson (2019) for independent verification of these results.
 
-**Key features:**
-- **Automatic numbering** - Don't worry about order; numbers update automatically
-- **Click to view** - Readers click the number to see the note
-- **No page jumps** - Popups keep readers in context
-- **Flexible placement** - Define footnotes anywhere in your document
+The numbers are assigned for you and update when you add or move a note, so the order you write the notes in does not matter. You can define them anywhere in the document. Readers click a number to see its note, and the popup leaves them where they were on the page.

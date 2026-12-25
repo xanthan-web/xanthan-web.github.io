@@ -1,21 +1,21 @@
 # Contributing to Xanthan
 
-Thank you for your interest in improving Xanthan! We welcome contributions from educators, historians, developers, and anyone passionate about sustainable digital scholarship.
+Thank you for wanting to help. Contributions come from educators, historians, developers, and people who are none of those, and many of the most useful involve no code at all.
 
 ## Ways to Contribute
 
 ### 🐛 Report Bugs
-Found something broken? [Open an issue](https://github.com/xanthan-web/xanthan-web.github.io/issues) with:
+If something is broken, [open an issue](https://github.com/xanthan-web/xanthan-web.github.io/issues) and include:
 - What you expected to happen
 - What actually happened
 - Steps to reproduce the issue
 - Your browser and operating system
 
 ### 💡 Suggest Features
-Have an idea for a new component or improvement? [Open an issue](https://github.com/xanthan-web/xanthan-web.github.io/issues) first to get feedback before building it. This helps ensure your contribution aligns with the project's goals and avoids duplicate work.
+If you have an idea for a component or an improvement, [open an issue](https://github.com/xanthan-web/xanthan-web.github.io/issues) before you build it. A short conversation first can save you from building something that is already under way or that doesn't fit the project.
 
 ### 📝 Improve Documentation
-Documentation improvements are some of the most valuable contributions! You can:
+Documentation fixes are among the most valuable contributions, because a guide that confused you will confuse the next person. You can:
 - Fix typos or clarify instructions
 - Add examples or screenshots
 - Write tutorials or guides
@@ -58,7 +58,7 @@ Create pull requests with:
 - **Test your changes** - Verify they work in GitHub Pages and don't break existing functionality
 - **Update documentation** - If you add features, document them with examples
 - **Describe your changes** - Explain what you changed and why in the PR description
-- **Keep it simple** - Follow Xanthan's philosophy of simplicity and accessibility
+- **Keep it simple** - A newcomer should be able to follow what you added
 
 ## Code Style
 
@@ -78,7 +78,7 @@ Create pull requests with:
 - Use clear headings and structure
 - Include code blocks with syntax highlighting
 - Provide working examples users can copy-paste
-- Write in an accessible, friendly tone
+- Write plainly, for someone who is new to this
 
 ### Documentation
 - Write for beginners - assume no prior web development knowledge
@@ -97,14 +97,14 @@ Before submitting a PR:
 
 ## Questions?
 
-Not sure about something? Have questions before starting?
+If you are unsure about something, or want to ask before you start:
 - [Open an issue](https://github.com/xanthan-web/xanthan-web.github.io/issues) and ask. Questions are welcome there.
 - Check existing [Issues](https://github.com/xanthan-web/xanthan-web.github.io/issues) and [Pull Requests](https://github.com/xanthan-web/xanthan-web.github.io/pulls)
 - Review the [documentation](https://xanthan-web.github.io/) for context
 
 ## Code of Conduct
 
-Be kind, respectful, and constructive. Xanthan is built for teaching and learning - we're all here to make digital scholarship more accessible.
+Be kind, respectful, and constructive. Xanthan is built for teaching and learning, and everyone here is learning something.
 
 ## License
 
@@ -112,4 +112,4 @@ By contributing, you agree that your contributions will be licensed under the [G
 
 ---
 
-Thank you for helping make Xanthan better! Every contribution, no matter how small, makes a difference.
+Thank you for helping. A fixed typo counts.

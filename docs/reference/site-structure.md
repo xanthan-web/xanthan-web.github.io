@@ -9,7 +9,7 @@ date: 2019-10-03
 
 # Site Structure
 
-Your Xanthan site is organized into folders, each serving a specific purpose. When you look at your repository on GitHub, you'll see these folders and files listed in alphabetical order. Understanding what each folder does will help you know where to find things and where to put your own content.
+Your Xanthan site is a set of folders, and each one has a single job. On GitHub they are listed in alphabetical order, which tells you nothing about which ones matter. This page says what each is for, so you know where to find things and where to put your own.
 
 **Note:** Depending on which template you started with (full Xanthan, Portfolio, Class Project, or ScrollStory), you may see some different files. But all templates share the same core structure explained below.
 
@@ -17,42 +17,42 @@ Your Xanthan site is organized into folders, each serving a specific purpose. Wh
 
 ## Core Folders (In GitHub Display Order)
 
-These folders appear in all Xanthan templates and provide the foundation for your site:
+These folders appear in all Xanthan templates:
 
 ### `_data/`
 **Site configuration files**
 
-This folder contains YAML files that control site-wide settings. The most important file here is `nav-top.yml`, which defines your navigation menu—the links that appear at the top of every page. When you want to add a new page to your navigation menu, you'll edit the file in this folder. Think of `_data` as your site's control panel, where you configure how things work without touching the actual page content.
+This folder holds YAML files with settings for the whole site. The most important file here is `nav-top.yml`, which lists the links in the menu at the top of every page. To add a page to that menu, you edit this file. Think of `_data` as your site's control panel: it changes how things work without touching what any page says.
 
 ### `_includes/`
 **Reusable page components**
 
-This folder holds small, reusable pieces of code that can appear on multiple pages. The subfolders name what each include is for: `cards/` contains public card components, `nav/` contains navigation systems like maps and sidebars, `images/` contains image display components, and `helpers/` contains internal plumbing used by other includes. When you add a component to a page, the folder path should tell you what kind of thing you are using. **Why bother?** If you want to change how a component works across your entire site, you only need to edit one include file. Most learners will use includes before they edit them.
+This folder holds small, reusable pieces of code that can appear on multiple pages. The subfolders name what each include is for: `cards/` contains public card components, `nav/` contains navigation systems like maps and sidebars, `images/` contains image display components, and `helpers/` contains internal plumbing used by other includes. When you add a component to a page, the folder path should tell you what kind of thing you are using. Because each component lives in one file, changing that file changes the component across your entire site. Most people use includes long before they edit one.
 
 ### `_layouts/`
 **Page templates**
 
-Every page on your site uses a layout---a structural template that determines how the page is organized. This folder contains different layout options like `default` (standard page), `scrollstory` (cinematic scrolling), and `nav-left` (sidebar navigation). When you create a new page, you'll specify which layout to use in the page's header. Most of the time you'll just choose an existing layout rather than editing the layout files themselves, which contain the underlying HTML structure.
+Every page on your site uses a layout, a template that decides how the page is arranged. This folder holds the choices, such as `default` (standard page), `scrollstory` (cinematic scrolling), and `nav-left` (sidebar navigation). When you create a new page, you name the layout you want in the page's header. You will almost always pick an existing layout and leave the files here alone; they hold the underlying HTML structure.
 
 ### `_site/`
 **Generated website (don't edit)**
 
-This folder contains the final HTML version of your website that visitors actually see. Jekyll automatically generates this folder when you make changes—you should never edit files in here directly. Any changes you make would be overwritten the next time the site builds. Think of this as the "published" version that's created from all your other files.
+This folder holds the final HTML version of your website, the one visitors see. Jekyll generates it when you make changes, so anything you edit here is overwritten the next time the site builds. Leave it alone. It is the "published" version, made from all your other files.
 
 ### `assets/`
 **Styling, images, and resources**
 
-This is where your site's visual elements live. Inside you'll find:
+Everything visual is kept here:
 - `assets/css/` - Style files that control colors, fonts, spacing, and layout. You'll edit files here when you want to customize your site's appearance.
 - `assets/images/` - Where you upload photos and graphics. Any images you want to use on your site should be stored here.
 - `assets/js/` - JavaScript files for interactive features (you rarely need to touch these).
 
-The assets folder is one you'll interact with frequently—adding images and occasionally tweaking CSS to customize colors or fonts.
+You will be in this folder often, mostly to add images and now and then to change a color or a font in the CSS.
 
 ### `docs/`
 **Documentation and guides**
 
-All the documentation for Xanthan, organized into sections: `getting-started/` (setup tutorials), `reference/` (this page and other lookup resources), `using-ai/` (AI assistance guides), and `scrollstories/` (scrolling narrative documentation). You can safely delete this entire folder when you no longer need the guides—it won't affect your site.
+All the documentation for Xanthan, organized into sections: `getting-started/` (setup tutorials), `reference/` (this page and other lookup resources), `using-ai/` (AI assistance guides), and `scrollstories/` (scrolling narrative documentation). You can safely delete this entire folder when you no longer need the guides; it won't affect your site.
 
 ### `scrollstories/`
 **StoryMaps-style example pages**
@@ -68,7 +68,7 @@ To organize pages into folders (e.g. `projects/my-project.md`) from GitHub's bro
 1. Open the file in the editor
 2. Click the filename at the top of the editor tab
 3. Edit the path to include the folder --- GitHub creates the folder automatically
-4. Commit and sync
+4. Commit and push
 
 Remember that moving a page changes its URL, so update any links pointing at it.
 
@@ -82,7 +82,7 @@ Depending on which template you chose, you might also see folders like:
 - `bibliography/` - Bibliography or references page
 - `cv/` - Curriculum vitae page
 
-These folders are examples to show you how to organize your own content. You can rename them, delete them, or create new folders with names that make sense for your project. For example, if you're documenting historic sites, you might create a folder called `historic-sites/`. The key is that folder names (without underscores) are flexible—they're just for organizing your content.
+These folders are examples of how you might organize your own content. Rename them, delete them, or make new ones with names that suit your project: if you're documenting historic sites, you might create a folder called `historic-sites/`. Folder names without an underscore are yours to choose.
 
 ---
 
@@ -101,23 +101,23 @@ Any `.md` file you create in the root directory becomes a page accessible at `yo
 
 ## Understanding the Underscore Convention
 
-Notice that some folders start with an underscore (`_data`, `_includes`, `_layouts`, `_site`) while others don't (`assets`, `docs`, `scrollstories`)?
+Some folders start with an underscore (`_data`, `_includes`, `_layouts`, `_site`) and others don't (`assets`, `docs`, `scrollstories`). The underscore means something.
 
-**Folders WITH underscores (`_`)** are special Jekyll system folders that control how your site works. You'll occasionally edit files in `_data` and rarely touch `_includes` or `_layouts`.
+**Folders with an underscore (`_`)** are special Jekyll system folders that control how your site works. You'll occasionally edit files in `_data` and rarely touch `_includes` or `_layouts`.
 
-**Folders WITHOUT underscores** are for your content and can be renamed, moved, or deleted as needed. These are where you organize your actual pages, images, and projects.
+**Folders without one** are for your content. Rename, move, or delete them as you need. Your pages, images, and projects go here.
 
 ---
 
 ## What You Need to Know Right Now
-Don't feel overwhelmed by all these folders! Here's what matters for getting started:
+That is a lot of folders. To get started you need four facts about them:
 
 1. **Main pages** are `.md` files in the root directory
 2. **Images** go in `assets/images/`
 3. **Navigation menu** is controlled by `_data/nav-top.yml`
 4. **Style customization** happens in `assets/css/`
 
-Everything else? You'll learn it as you need it. The component files, documentation, and ScrollStory examples are there to help you when you're ready to explore.
+The rest can wait until you need it. The component files, the documentation, and the ScrollStory examples will still be there.
 
 ---
 

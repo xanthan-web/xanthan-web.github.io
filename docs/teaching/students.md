@@ -112,7 +112,7 @@ A pull request asks the class site to take in your work. Your instructor reviews
 2. Click **Contribute**, just above the list of files, then **Open pull request**. If there is no **Contribute** button, click the **Pull requests** tab, then **New pull request**.
 3. Check where it is going. At the top, the left side (the base) should be the class repository, and the right side (the head) your own copy.
 4. Check what it contains. Scroll down to the list of changed files. Every one should be inside your folder. If any is not, stop and ask your instructor.
-5. Add a title and a short note---your instructor's page says what to include---and click **Create pull request**.
+5. Add a title and a short note (your instructor's page says what to include), and click **Create pull request**.
 
 Then hand in the address of your page wherever your instructor asks for it.
 

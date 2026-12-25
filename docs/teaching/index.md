@@ -60,7 +60,7 @@ The starter comes with an `instructions.md` page, already in the menu. Replace w
 - When it is due, and where to hand in the address of the finished page
 - Who to ask for help
 
-Keep the assignment itself---the research, the grading---in your syllabus. For the GitHub steps, link to the student page instead of rewriting it. It is already part of your site, at `/docs/teaching/students`, and instructions written twice drift apart.
+Keep the assignment itself, the research and the grading, in your syllabus. For the GitHub steps, link to the student page instead of rewriting it. It is already part of your site, at `/docs/teaching/students`, and instructions written twice drift apart.
 
 ---
 

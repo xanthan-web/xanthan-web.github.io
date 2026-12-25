@@ -4,7 +4,7 @@ author: Fred Gibbs
 layout: scrollstory
 date: 2025-07-21
 thumbnail: images/forest.jpg
-summary: The kitchen sink of demos. This essay showcases every ScrollStory component — background switching, sticky backgrounds, side-scroll sections, juxtapose comparisons, and more.
+summary: The kitchen sink of demos. This essay uses every ScrollStory component at least once, from background switching and sticky backgrounds to side-scroll sections and juxtapose comparisons.
 header-image: images/sebastian-unrau-sp-p7uuT0tw-unsplash.jpg
 header-title: The Forest
 header-eyebrow: ScrollStory Demo
@@ -61,14 +61,14 @@ header-subtitle: every component, one essay
 
 This essay also has `autoscroll: true` in the page header--you may have noticed a little popup in the lower right of your screen--which enables a hands-free scrolling mode useful for demos and recordings. Anywhere on the page, press **P** to start auto-scrolling; press **P** again to pause. Scrolling manually, pressing **Escape**, or using arrow keys also pauses it.
 
-Auto-scroll is off by default on all pages. To enable it, add `autoscroll: true` to a page's metadat. Remove the line (or set it to `false`) to disable it.
+Auto-scroll is off by default on all pages. To enable it, add `autoscroll: true` to a page's metadata. Remove the line (or set it to `false`) to disable it.
 
 
 ## All the Basics Still Work
 {% capture firstimage %}
-The cinematic components do not replace the plain ones — you mix them. Simple images, footnotes, and section headings sit perfectly well beside the full-screen effects we're about to show you.
+The cinematic components do not replace the plain ones. You mix them. Simple images, footnotes, and section headings sit perfectly well beside the full-screen effects further down the page.
 
-The craft is in knowing when to use which. Not every moment needs a cinematic treatment. Sometimes a simple image alongside text is exactly right.
+Knowing which to use where is most of the craft. Plenty of moments want nothing more than an image beside some text, and this is one of them.
 {% endcapture %}
 {% include images/figure-wrap.html
   image-position="right"
@@ -82,7 +82,7 @@ The craft is in knowing when to use which. Not every moment needs a cinematic tr
 
 
 ## Juxtapose: Before/After Comparisons
-Below you'll see a **juxtapose component**—an interactive slider that lets readers compare two images by dragging a handle left and right.
+Below is a **juxtapose component**: a slider that lets readers compare two images by dragging a handle left and right.
 
 {% include images/juxtapose.html
   image1="images/misty-forest.jpg"
@@ -91,9 +91,9 @@ Below you'll see a **juxtapose component**—an interactive slider that lets rea
   caption="Drag the slider to compare two forest scenes — mist vs. dappled light. The starting position is set to 35% so readers see more of the second image initially."
 %}
 
-**Why use juxtapose?** When you want readers to actively explore the relationship between two images. The interactive slider invites engagement—readers control what they see.
+**When to use it.** When the point is the difference between two images and you want readers to find it for themselves. They move the handle, so they decide what to look at.
 
-**Use cases:** Historical photos showing change over time, different views of the same location, comparing maps or documents, revealing differences that might be subtle.
+**Good candidates:** historical photos showing change over time, different views of the same location, a pair of maps or documents, any difference subtle enough to miss.
 
 The `starting-position="35%"` shifts the slider so readers don't start at the default 50/50 split.
 
@@ -101,7 +101,7 @@ The `starting-position="35%"` shifts the slider so readers don't start at the de
 
 ## Sticky Background
 
-The **sticky background** is similar to a scrollybox but uses CSS `position: sticky` instead of `background-attachment: fixed`. The visual effect is subtly different — the image scrolls *with* you until it reaches the top of the viewport, then sticks while content continues past it.
+The **sticky background** is similar to a scrollybox but uses CSS `position: sticky` instead of `background-attachment: fixed`. The effect is slightly different: the image scrolls *with* you until it reaches the top of the viewport, then sticks while content continues past it.
 
 {% include scrollybox/bg-sticky.html
   image-path="images/misty-forest.jpg"
@@ -112,7 +112,7 @@ The **sticky background** is similar to a scrollybox but uses CSS `position: sti
   box-content="
 **Sticky background with right-aligned text box.**
 
-This works like a standard scrollybox but uses a different CSS technique. The image feels more grounded — it moves with the page before locking into place.
+This works like a standard scrollybox but uses a different CSS technique. The image feels more grounded, because it moves with the page before locking into place.
 
 Use `bg-sticky` when:
 - You want the image to arrive with the scroll rather than being revealed behind content
@@ -212,9 +212,9 @@ Use `above-box-space` and `below-box-space` to control pacing — more space mea
 
 
 ## Background Switching: Multiple Images
-This is the component that makes a scrollstory truly cinematic. You're about to scroll through a section where the background image **switches multiple times** as you read, creating a visual sequence that matches your narrative.
+This is the most cinematic of the components. In the next section the background image **switches multiple times** as you read, so the pictures can keep step with the text.
 
-**Watch carefully:** The background starts with one image, then switches to a second, then a third. The text box stays visible throughout.
+**What to watch for:** the background starts with one image, then switches to a second, then a third. The text box stays visible throughout.
 
 {% include scrollybox/bg-multi-long.html
   bg-id="forest-bg"
@@ -263,7 +263,7 @@ Duis eros odio, fringilla et pulvinar vitae, eleifend quis elit. Sed eleifend le
 
 
 ## Back to Normal Flow
-Notice how smoothly you transitioned from that immersive multi-image sequence back to regular essay format? Mixing intense and calm sections is what creates rhythm — and rhythm is what keeps a long scrolling essay readable.
+You are back in ordinary text now. A long scrolling essay stays readable when busy sections like that one alternate with quiet ones like this.
 
 
 ## Side-Scroll Section
@@ -349,7 +349,7 @@ Mist softens the boundaries between trees." | split: '|'
 
 ## What You've Learned
 - **Basic images and typography** — Images (figure + figure-wrap), headings, footnotes, pull quotes, block quotes, alert boxes
-- **Fancier scrolling images full-width images** — Scrollyboxes (bg.html), carousels, jumbotrons, pacing control
+- **Scrolling and full-width images** — Scrollyboxes (bg.html), carousels, jumbotrons, pacing control
 - **Additional features:**
   - Juxtapose interactive comparisons with custom starting position
   - Sticky backgrounds (bg-sticky)
@@ -359,11 +359,11 @@ Mist softens the boundaries between trees." | split: '|'
   - Header eyebrow, divider, and subtitle fields
   - Auto-scroll for demos
 
-**You've seen most of the Xanthan toolkit.** Not every essay needs every feature, but you now have complete control over how to tell visual stories on the web.
+**That is most of the Xanthan toolkit.** No essay needs all of it. The useful question is which two or three pieces your material asks for.
 
 ---
 
-**Feeling overwhelmed?** You do not have to use all of this. Delete whole sections until what is left is the essay you actually want, then add components back one at a time. There is nothing special about this page — it is an ordinary Markdown file that happens to call a lot of components.
+**If this looks like a lot,** you do not have to use all of it. Delete whole sections until what is left is the essay you actually want, then add components back one at a time. There is nothing special about this page. It is an ordinary Markdown file that happens to call a lot of components.
 
 
 ## Ready to Create Your Own?

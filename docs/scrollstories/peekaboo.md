@@ -10,13 +10,13 @@ summary: An image that stays fixed while the page scrolls down to reveal it — 
 # Peekaboo Images
 
 {: .lede}
-A peekaboo image stays fixed in place while the page scrolls down to reveal it—the opposite of a jumbotron, which moves with the page. As the reader scrolls, the content above slides away and the image comes into view; once fully visible, the page continues scrolling normally with content passing over it.
+A peekaboo image stays fixed in place while the page scrolls down to reveal it. A jumbotron does the opposite and moves with the page. As the reader scrolls, the content above slides away and the image comes into view; once fully visible, the page continues scrolling normally with content passing over it.
 
-This is a ScrollStory technique at heart. It works in any page layout, but it's most effective in longer narrative pages where you want a cinematic visual pause between sections.
+It is a ScrollStory technique, though it works in any page layout. It earns its place in a longer narrative page, where the reader could use a pause between sections.
 
 ## Basic usage
 
-The simplest peekaboo uses just `height` and `image-path`. The image stays fixed until fully revealed, then the page scrolls over it.
+The simplest peekaboo needs only `height` and `image-path`. The image stays fixed until fully revealed, then the page scrolls over it.
 
 ```
 {% raw %}{% include scrollybox/bg.html

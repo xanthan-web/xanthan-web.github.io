@@ -2,7 +2,7 @@
 title: Building with AI
 layout: default
 date: 2026-02-16
-summary: Real prompts for AI assistants in VS Code, organised by what you are trying to accomplish rather than by the technology involved.
+summary: Prompts for AI assistants in VS Code that you can use as they stand, organized by what you are trying to do.
 ---
 
 {% include nav/scrollspy-toc.html %}
@@ -10,7 +10,7 @@ summary: Real prompts for AI assistants in VS Code, organised by what you are tr
 # Building with AI
 
 {: .lede}
-These are real prompts you can use with AI assistants in VS Code. They're organized by what you're trying to accomplish, not by which technology they involve. Each one takes advantage of Xanthan's design system---the AI knows how the framework is structured and will make changes that fit.
+These are prompts you can use as they stand with an AI assistant in VS Code, arranged by what you are trying to do. Each one leans on the way Xanthan is organized: the AI knows how the framework is structured, so the changes it makes fit.
 
 For all of these, you should be working locally with VS Code and an AI assistant. If you haven't set that up, start with the [setup instructions](./).
 
@@ -18,7 +18,7 @@ For all of these, you should be working locally with VS Code and an AI assistant
 
 ## Reshaping the feel of your site
 
-These prompts change how your site looks and feels without altering its content or structure. They work because Xanthan's visual design is controlled by CSS variables---the AI changes a few values and the effect ripples across every page.
+These prompts change how your site looks and feels without touching its content or structure. They work because Xanthan's visual design is controlled by CSS variables: the AI changes a few values and every page follows.
 
 > *"Give my site a warmer feel---cream or off-white background, dark brown body text, and a muted terracotta accent color. Update all the related variables (hover states, borders, card backgrounds) to stay consistent."*
 
@@ -32,13 +32,13 @@ These prompts change how your site looks and feels without altering its content 
 
 ### Why these work
 
-These prompts describe a *feeling*, not a specific CSS property. The AI translates that feeling into concrete changes across `base.css` and sometimes `typography.css`---adjusting colors, fonts, spacing, borders, and shadows as a coordinated set. You judge the result by whether it *feels* right, not by whether the hex codes are correct.
+Each prompt describes a *feeling* and leaves the CSS to the AI, which turns it into changes across `base.css` and sometimes `typography.css`: colors, fonts, spacing, borders, and shadows, adjusted as a set. You judge the result by whether it *feels* right. Nobody will ask you about the hex codes.
 
 ---
 
 ## Adding pages and content
 
-AI can create entire new pages for your site, complete with front matter, content structure, and components. These are some of the most powerful prompts because they save the most time.
+An AI can create a whole new page for your site, with its front matter, structure, and components in place. These prompts save the most time.
 
 > *"Create a new page called 'Field Sites' at essays/field-sites.md. It should have a card grid showing six locations. Each card needs a title, a one-sentence description, and a placeholder for an image. Use the card-grid navigation include."*
 
@@ -60,7 +60,7 @@ Xanthan pages are Markdown files with YAML front matter and Liquid includes. The
 
 ## Working with components
 
-Xanthan's components are reusable pieces you drop into any page. Each has specific parameters. AI is particularly good at assembling these because the syntax is precise and documentable.
+Xanthan's components are reusable pieces you can put on any page, each with its own parameters. An AI is good at assembling them because the syntax is exact and documented.
 
 > *"Add a before/after image slider to my essay comparing the 1920 photograph at /images/main-hall-1920.jpg with the 2024 photo at /images/main-hall-2024.jpg. Caption it 'Main Hall: a century apart.'"*
 
@@ -74,13 +74,13 @@ Xanthan's components are reusable pieces you drop into any page. Each has specif
 
 ### Why these work
 
-Every Xanthan component has a documented include path and parameter list. When you name the component (or describe what you want and the AI identifies it), the AI generates syntactically correct Liquid include tags. If you're unsure which component to use, just describe the visual effect: "I want a draggable slider comparing two images" is enough for the AI to find the juxtapose include.
+Every Xanthan component has a documented include path and parameter list. When you name the component (or describe what you want and the AI identifies it), the AI generates syntactically correct Liquid include tags. If you're unsure which component to use, describe the effect you want: "I want a draggable slider comparing two images" is enough for the AI to find the juxtapose include.
 
 ---
 
 ## Building ScrollStory sections
 
-ScrollStories are Xanthan's StoryMaps-style pages: narratives where images, maps, media, and text interact as you scroll. They can live inside any Xanthan template. They're also among the most technically involved pages you can build, which makes AI assistance especially valuable.
+ScrollStories are Xanthan's StoryMaps-style pages: narratives where images, maps, media, and text interact as you scroll. They can live inside any Xanthan template. They are also among the most technically involved pages you can build, which is where an assistant helps most.
 
 > *"Add a scrolling section to my essay where a background image of the desert stays fixed while three text blocks scroll over it. Each text block should have a semi-transparent background. Use the bg-sticky scrollybox include."*
 
@@ -92,7 +92,7 @@ ScrollStories are Xanthan's StoryMaps-style pages: narratives where images, maps
 
 ### Why these work
 
-ScrollStory components have complex syntax---multiple nested includes, specific parameter combinations, careful ordering. This is exactly the kind of work where AI earns its keep. Describe the *experience* you want the reader to have, and the AI assembles the correct include tags and parameters. The [ScrollStories documentation](../scrollstories/) shows the main patterns and examples you can copy before asking for something more custom.
+ScrollStory components have fiddly syntax: includes nested inside includes, particular combinations of parameters, and an order that matters. This is the kind of work where an AI earns its keep. Describe the *experience* you want the reader to have, and the AI assembles the include tags and parameters. The [ScrollStories documentation](../scrollstories/) shows the main patterns and examples you can copy before asking for something more custom.
 
 ---
 
@@ -108,7 +108,7 @@ Navigation, page organization, and site-wide settings are controlled by YAML con
 
 ### Why these work
 
-Xanthan's navigation lives in `_data/nav-top.yml`---a simple list of titles and URLs that the AI can read and modify directly. Site-wide settings are in `_config.yml`. No templates to hunt through, no complex logic to untangle.
+Xanthan's navigation is in `_data/nav-top.yml`, a list of titles and URLs that the AI can read and change directly. Site-wide settings are in `_config.yml`. There are no templates to hunt through.
 
 ---
 
@@ -128,7 +128,7 @@ Sometimes the most useful thing AI can do is explain what's already there.
 
 ### Why these work
 
-AI assistants can read your entire project and explain it in context. This is different from searching documentation---the AI sees *your specific files* and can point to exact lines, explain relationships between files, and connect what you see in the browser to what's in the code.
+An AI assistant can read your whole project and explain it in context. Documentation describes sites in general. The AI is looking at *your* files, so it can point to the exact line, explain how one file relates to another, and connect what you see in the browser to what is in the code.
 
 ---
 
@@ -210,4 +210,4 @@ When something doesn't look right, AI can diagnose and fix it.
 
 ### Why these work
 
-Debugging is where AI assistants are most immediately useful. They can cross-reference your include syntax against the component's parameters, check YAML indentation, validate file paths, and interpret error messages---all tasks that are tedious for humans and trivial for AI.
+Debugging is where AI assistants are most immediately useful. They can cross-reference your include syntax against the component's parameters, check YAML indentation, validate file paths, and interpret error messages. All of that is tedious for a person and quick for an AI.

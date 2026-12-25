@@ -2,7 +2,7 @@
 title: Your First AI Edit
 layout: default
 date: 2026-02-16
-summary: "Your first few AI edits: change a colour, swap a font, ask what a line does — so you can see how the conversation works before trying anything ambitious."
+summary: "Your first few AI edits: change a color, swap a font, ask what a line does. Enough to see how the conversation goes before you try anything ambitious."
 ---
 
 {% include nav/scrollspy-toc.html %}
@@ -10,7 +10,7 @@ summary: "Your first few AI edits: change a colour, swap a font, ask what a line
 # Your First AI Edit
 
 {: .lede}
-This page is for people who have never used AI to make a technical change. We'll walk through a few real edits---changing a color, swapping a font, asking the AI to explain what's happening---so you can see how the conversation works before trying anything ambitious.
+If you have never asked an AI to change anything technical, start here. Three small edits follow: change a color, swap a font, and ask the AI to explain what it is looking at. They are enough to show how the conversation goes before you try anything ambitious.
 
 You'll need VS Code open with your Xanthan site and an AI assistant installed. If you haven't set that up yet, see the [setup instructions](./).
 
@@ -20,7 +20,7 @@ You'll need VS Code open with your Xanthan site and an AI assistant installed. I
 
 AI assistants in VS Code have a chat panel where you type requests in plain language. You describe what you want; the AI reads your project files and suggests changes. You review the suggestion, accept or reject it, save the file, and refresh your browser to see the result.
 
-That's the whole cycle: **ask, review, save, refresh.** Everything that follows is just variations on this pattern.
+That is the whole cycle: **ask, review, save, refresh.** Everything below is a variation on it.
 
 ---
 
@@ -30,13 +30,13 @@ Open the AI chat panel in VS Code and type:
 
 > *"Change the main highlight color on my site to a deep teal."*
 
-That's it. You don't need to know which file controls colors, what the color is called in the code, or how colors work on websites. The AI figures all of that out.
+That is the whole request. You don't need to know which file controls colors, what the color is called in the code, or how colors work on websites. Finding that out is the AI's job.
 
-Here's what will happen: the AI will find the file that controls your site's visual design (`base.css`) and locate a variable called something like `--accent-primary`---that's the name your site uses internally for its highlight color. It will suggest changing that value to a teal, and it should also adjust related colors (what links look like when you hover over them, border colors, button backgrounds) so everything stays harmonious. You'll see a preview of the changes. Accept them, save the file, and refresh your browser.
+The AI will find the file that controls your site's visual design (`base.css`) and, in it, a variable called something like `--accent-primary`, which is the name your site uses for its highlight color. It will suggest changing that value to a teal, and it should adjust the related colors too (links when you hover over them, borders, button backgrounds) so that everything still goes together. You'll see a preview of the changes. Accept them, save the file, and refresh your browser.
 
-**What you just learned (without having to study anything):** Your site's colors are controlled by named variables in a single file. Change one variable, and the new color ripples across every page. You didn't need to know that going in---but now you do, and your next request to the AI can be more precise because of it.
+**What you just learned, without studying anything:** your site's colors are named variables in a single file. Change one, and the new color appears on every page. You didn't need to know that going in. Now that you do, your next request can be more exact.
 
-**If it's not quite right:** Tell the AI. "That's too green---more blue-teal, like the ocean." AI conversations are iterative. Refining is normal, not a sign that something went wrong.
+**If it's not quite right,** say so: "That's too green---more blue-teal, like the ocean." It usually takes a few rounds. That is how choosing a color goes, with or without an AI.
 
 ---
 
@@ -44,17 +44,17 @@ Here's what will happen: the AI will find the file that controls your site's vis
 
 > *"Change my heading font to something that feels academic but not stuffy---a serif typeface, maybe something like what you'd see in a university press book."*
 
-Notice you're describing a *feeling*, not a technical specification. You don't need to know font names, or how fonts get loaded onto websites, or which file controls typography. "Academic but not stuffy" is enough for the AI to make a smart suggestion.
+You are describing a *feeling* here, which is a perfectly good way to ask. You don't need to know font names, how fonts get loaded onto websites, or which file controls typography. "Academic but not stuffy" is enough to go on.
 
-Behind the scenes, the AI is doing two things: loading a new font (probably from Google Fonts, a free library of web typefaces) and updating the variable that controls heading fonts across your site. You might see it editing two different spots---that's normal. Accept the changes, save, and refresh.
+The AI does two things with that. It loads a new font (probably from Google Fonts, a free library of web typefaces) and updates the variable that controls heading fonts across your site. You may see it edit two different places, which is expected. Accept the changes, save, and refresh.
 
-**You might not love the first suggestion.** That's fine---it's a starting point. "That's too formal, something a little more modern" or "I like it but can we try one with a bit more personality?" are exactly the kind of feedback that gets you to the right answer. The AI will suggest alternatives, and you pick the one that fits.
+**You may not like the first suggestion.** Treat it as a starting point. "That's too formal, something a little more modern" or "I like it but can we try one with a bit more personality?" is the kind of reply that gets you closer. The AI will offer alternatives, and you pick the one that fits.
 
 ---
 
 ## Try it: ask the AI to explain something
 
-Open the file the AI edited in the color exercise (`base.css`) and highlight a chunk that looks unfamiliar---maybe the section with all the `--spacing` or `--radius` variables. Then ask:
+Open the file the AI edited in the color exercise (`base.css`) and highlight a chunk that looks unfamiliar, such as the section with all the `--spacing` or `--radius` variables. Then ask:
 
 > *"What does this section do? Explain it like I've never seen CSS before."*
 
@@ -62,15 +62,15 @@ The AI might say something like: *"These are spacing variables. `--spacing-sm` i
 
 Now you know what "spacing variables" are, and you know the names. Next time you want to tighten up the space between sections, you can tell the AI *"reduce `--spacing-lg` a bit"* instead of *"make things less spread out."* Both will work, but the first gets you exactly what you want on the first try.
 
-**This is the real payoff of asking for explanations: you learn the vocabulary.** Every term you pick up---*variable*, *accent color*, *media query*, *front matter*---makes your next prompt more precise and gives you more control over the result. You don't need to study these terms in advance. You learn them by working with the materials and asking questions as they come up.
+**Asking for explanations is how you learn the vocabulary.** Each term you pick up (*variable*, *accent color*, *media query*, *front matter*) makes your next prompt more exact and gives you more control over the result. There is no need to study them in advance. You pick them up by working with the materials and asking as questions come up.
 
-You don't have to memorize anything. But knowing that you *can* ask---and get a clear, patient answer---changes the dynamic. The code stops being a black box, and you start making editorial decisions with real understanding of what you're choosing between.
+You don't have to memorize anything. It is enough to know that you *can* ask and get a clear, patient answer. Before long the code stops being a black box, and you are making editorial decisions knowing what you are choosing between.
 
 ---
 
 ## How to ask well
 
-The specificity of your prompt shapes the quality of the result. Compare:
+The more specific the request, the better the result. Compare:
 
 | Vague | Specific |
 |-------|----------|
@@ -81,13 +81,13 @@ The specificity of your prompt shapes the quality of the result. Compare:
 
 The specific versions tell the AI *what*, *where*, and *what feeling you're after*. The vague versions force the AI to guess, and it will often guess wrong.
 
-**Referencing Xanthan concepts helps too.** If you know you're working with a "card grid" or a "jumbotron" or "front matter," use those terms. The AI will recognize them and make changes in the right place. But if you don't know the term, describe what you see: "the big image at the top of the page" works fine.
+**Xanthan's own terms help too.** If you know you're working with a "card grid" or a "jumbotron" or "front matter," use those terms. The AI will recognize them and make changes in the right place. But if you don't know the term, describe what you see: "the big image at the top of the page" works fine.
 
 ---
 
 ## When things don't look right
 
-This will happen. It's normal and easy to fix:
+It will happen, and it is easy to fix:
 
 - **Undo** --- press `Cmd+Z` (Mac) or `Ctrl+Z` (Windows) to reverse the change instantly
 - **Be more specific** --- "That's too dark, make the background lighter" or "I meant only the headings, not all the text"
@@ -100,17 +100,17 @@ The AI doesn't get offended by feedback. Tell it what's wrong, and it'll adjust.
 
 ## What you're learning without trying
 
-After a few of these conversations, you'll start to notice things---not because you sat down to study, but because you've been working with the materials:
+After a few of these conversations you will start to notice things, because you have been working with the materials:
 
 - That colors and fonts live in `base.css` and use variables with names like `--accent-primary`
 - That spacing uses a consistent system (`--spacing-sm`, `--spacing-md`, `--spacing-lg`)
 - That components are included with `{% raw %}{% include ... %}{% endraw %}` tags and have parameters
-- That your site's navigation is just a YAML file listing page titles and URLs
+- That your site's navigation is a YAML file listing page titles and URLs
 
-None of this is required knowledge. But it accumulates naturally, and each piece makes your next conversation with the AI more precise and productive.
+None of this is required knowledge. It builds up as you go, and each piece makes your next request more exact.
 
 ---
 
 ## Next step
 
-Now that you've seen how the cycle works---ask, review, save, refresh---you're ready for more substantial changes. [Building with AI](prompts) has examples organized by what you're trying to accomplish, from reshaping your site's visual identity to building entire new pages.
+That is the cycle: ask, review, save, refresh. [Building with AI](prompts) applies it to larger changes, with examples arranged by what you are trying to do, from a new look for the whole site to entire new pages.

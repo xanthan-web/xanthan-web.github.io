@@ -310,7 +310,7 @@ Places an image beside a passage of text as a two-column pair. Nothing floats, s
 
 **File:** `images/jumbotron.html`
 
-Full-browser-width image that breaks out of the page content margins. Use it as a pure visual break, or add text — the gradient fade is applied automatically so text reads cleanly against the image.
+Full-browser-width image that breaks out of the page content margins. Use it as a visual break on its own, or put text over it. A gradient fade is applied automatically so the text stays readable against the image.
 
 ```
 {% raw %}{% include images/jumbotron.html
@@ -384,7 +384,7 @@ unreadable, and it is the mistake worth guarding against.
 | `right` | Right side | Right opaque → left transparent |
 | `center` | Centered over image | No gradient; text shadow used for legibility |
 
-No `text` or `title`? The gradient is omitted — the include renders as a clean full-width image break.
+With no `text` or `title`, the gradient is omitted and the include renders as a plain full-width image.
 
 ---
 
@@ -1012,7 +1012,7 @@ Then place it wherever you want the grid to appear:
 
 **File:** `layout/page-header.html`
 
-Called automatically by the page layout when `header-image` is in the front matter. You don't call it directly — just add fields to your page. Three tiers control the header's visual weight; five filter modes transform how the background image appears.
+Called automatically by the page layout when `header-image` is in the front matter. You never call it yourself; you add fields to your page. Three tiers control the header's visual weight; five filter modes transform how the background image appears.
 
 ```yaml
 ---

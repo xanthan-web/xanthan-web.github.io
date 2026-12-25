@@ -73,7 +73,7 @@ A quick checklist to prevent common errors:
 | **AI assistance** | Limited | Full (Copilot, Cursor, etc.) |
 | **Instant preview** | No | Yes (see below) |
 
-Most people start in the browser and move to local editing as their site grows. There is no wrong answer---use whatever keeps you productive.
+Most people start in the browser and move to local editing as their site grows. Neither is the wrong choice; use whichever you find easier.
 
 ---
 

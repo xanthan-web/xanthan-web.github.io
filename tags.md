@@ -3,28 +3,40 @@ layout: base
 title: Tags
 summary: Browse by tags
 permalink: /tags/
-tag-folders: scrollstories
+# Optional. Name one folder, or several separated by commas, and the page
+# gathers tags from those folders only. Left out, it gathers every page on the
+# site that has tags.
+# tag-folders: essays, scrollstories
 ---
 
 # Tags
 {: #tag-heading}
 
-<!-- Parse tag-folders parameter (comma-separated list or single folder) -->
-{% assign folders_raw = page.tag-folders %}
+<!-- tag-folders is optional: one folder, or several separated by commas -->
+{% assign folders_raw = page.tag-folders | default: "" %}
 {% assign folders = folders_raw | split: "," %}
 
-<!-- Collect pages from specified folders -->
 {% assign tag_pages = "" | split: "" %}
-{% for p in site.pages %}
-  {% for folder_raw in folders %}
-    {% assign folder = folder_raw | strip %}
-    {% assign folder_length = folder | size %}
-    {% assign first_part = p.path | slice: 0, folder_length %}
-    {% if first_part == folder %}
+{% if folders.size == 0 %}
+  <!-- No folders named: every page on the site that has tags -->
+  {% for p in site.pages %}
+    {% if p.tags and p.tags.size > 0 %}
       {% assign tag_pages = tag_pages | push: p %}
     {% endif %}
   {% endfor %}
-{% endfor %}
+{% else %}
+  <!-- Folders named: every page in those folders -->
+  {% for p in site.pages %}
+    {% for folder_raw in folders %}
+      {% assign folder = folder_raw | strip %}
+      {% assign folder_length = folder | size %}
+      {% assign first_part = p.path | slice: 0, folder_length %}
+      {% if first_part == folder %}
+        {% assign tag_pages = tag_pages | push: p %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endif %}
 {% assign tag_pages = tag_pages | sort: "title" %}
 {% assign all_tags = "" | split: "" %}
 {% for p in tag_pages %}

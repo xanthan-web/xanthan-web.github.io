@@ -88,6 +88,15 @@ if [ "$AUDIENCE" = "author" ]; then
     rm -rf "$DEST/docs/teaching"
 fi
 
+# --- The tags page ------------------------------------------------------------
+# The one root page core sends to every template. Root pages are template
+# content (see "Never synced" below), but tags.md is a tool: the listing and
+# the filter script are in the file, and docs/reference/tags.md, which ships,
+# describes it and links to it. Without the page, every template's copy of
+# that guide pointed at a 404. The file names no folders, so it gathers
+# whatever tagged pages the template has, the synced scrollstories included.
+cp "$SRC/tags.md" "$DEST/tags.md"
+
 mkdir -p "$DEST/_data" "$DEST/assets/images" "$DEST/scripts"
 
 # The gallery page — "Sites Built with Xanthan" — is core's own. It is an
@@ -213,5 +222,6 @@ esac
 # .github/workflows/   — apart from optimize-images.yml above; the deploy and
 #                        sync workflows are core's own
 # anything at the root — index.md, about.md and friends are template content
+#                        (tags.md above is the one exception)
 
 echo "✓ ${NAME} synced"

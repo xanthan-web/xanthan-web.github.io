@@ -92,6 +92,7 @@ In addition to folders, you'll see several `.md` files in your main repository f
 - `index.md` - Your homepage (this is what visitors see first)
 - `about.md` - An example about page (the Portfolio starter has `research.md`, `teaching.md`, and `cv.md` instead)
 - `instructions.md` - The instructions that came with your starter: setup notes in Portfolio and ScrollStory, a page for contributors in the class starters
+- `tags.md` - The page that lists your tags and filters by them (see [Tags](tags))
 
 Any `.md` file you create in the root directory becomes a page accessible at `yoursite.com/filename`. 
 

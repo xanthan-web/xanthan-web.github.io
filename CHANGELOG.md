@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Every starter now has a tags page. The sync sends `tags.md` to all five, so
+  the Tags guide's links to it work in a starter as they do here. It is the
+  one root page the sync writes besides the ScrollStory starter's front page.
 - The homepage demonstration has a fourth view, Change the fonts. It shows
   the two lines of a theme stylesheet that set the heading and body fonts,
   and editing a font name restyles the sample passage. The editor accepts
@@ -104,6 +107,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- The tags page no longer needs to be told where to look. With no
+  `tag-folders` line it gathers every page on the site that has tags, which
+  is what lets one file serve every starter. `tag-folders` still limits it to
+  the folders named. On this site the page shows the same four stories as
+  before.
 - The rest of the pages get the voice pass the entry pages had: the reference
   pages, the two other Using AI pages, Customizing, the gallery, the class
   pages, the ScrollStory guides, the Seedling and Forest demonstrations, the

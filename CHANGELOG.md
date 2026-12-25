@@ -107,6 +107,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- Seedling's two photo credits beside the text are links to the photographs
+  on Unsplash, so the essay's remark about a source link in the caption is
+  true again. Both images also have alt text of their own, which keeps the
+  link's address out of what a screen reader says.
 - The tags page no longer needs to be told where to look. With no
   `tag-folders` line it gathers every page on the site that has tags, which
   is what lets one file serve every starter. `tag-folders` still limits it to

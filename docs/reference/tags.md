@@ -9,9 +9,9 @@ date: 2026-01-29
 
 # Using Tags in Xanthan
 
-Tags let you label pages by subject, and let readers filter your site by those labels. The built-in system needs two things: tags in the YAML frontmatter of your pages, and a single tags page to gather them. You can see it work on the Xanthan site's own [tag page](https://xanthan-web.github.io/tags/).
+Tags let you label pages by subject, and let readers filter your site by those labels. The built-in system needs two things: tags in the YAML frontmatter of your pages, and a single tags page to gather them. Your site comes with both: the sample ScrollStories are tagged, and you can see the result on your own [tags page]({{ site.baseurl }}/tags/).
 
-The tags page is a file named `tags.md` at the top level of your site. The starter sites do not include one. To use tags on your site, copy [tags.md](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/tags.md) from the Xanthan repository into the same place in yours.
+The tags page is a file named `tags.md` at the top level of your site, and every starter includes it. If your site has no `tags.md` (starters made before the end of 2026 did not), copy [tags.md](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/tags.md) from the Xanthan repository into the same place in yours.
 
 
 ## How It Works
@@ -44,17 +44,16 @@ layout: base
 title: Tags
 summary: Browse by tags
 permalink: /tags/
-tag-folders: scrollstories
 ---
 ```
 
-The `tag-folders` parameter tells the page which folder(s) to collect tags from. You can specify a single folder or multiple comma-separated folders.
+As it comes, the page gathers every page on your site that has tags, wherever the page is kept. There is nothing to set. To limit it to particular folders, add a `tag-folders` line (see [Change the Source Folder](#change-the-source-folder) below).
 
 The page automatically:
 
-1. **Collects all tags** from pages in the specified folder(s)
+1. **Collects all tags** from your tagged pages
 2. **Displays them as clickable badges** at the top of the page
-3. **Shows cards for all pages**, with tags visible on each card
+3. **Shows a card for each of those pages**, with its tags visible on the card
 4. **Filters by URL parameter** like `?tag=music` to show only matching pages
 
 ### URL-Based Filtering
@@ -70,7 +69,7 @@ Users can click tag badges on the tags page, or you can link directly to filtere
 
 ### Change the Source Folder
 
-By default, the tags page looks for pages in `/scrollstories/`. To change this, edit the `tag-folders` parameter in the frontmatter of `tags.md`:
+By default, the tags page gathers every tagged page on your site. To limit it to one folder or a few, add a `tag-folders` line to the frontmatter of `tags.md`. With `tag-folders` set, the page shows every page in those folders, tagged or not:
 
 **Single folder:**
 ```yaml
@@ -82,7 +81,7 @@ tag-folders: scrollstories
 ---
 ```
 
-Change `scrollstories` to your preferred folder, like `essays` or `projects`.
+Change `scrollstories` to the folder you want, like `essays` or `projects`.
 
 **Multiple folders:**
 ```yaml
@@ -168,9 +167,9 @@ Display tag pills anywhere on your site:
 {% raw %}<a href="{{ site.baseurl }}/tags/?tag=music" class="tag-pill">music</a>{% endraw %}
 ```
 
-<a href="https://xanthan-web.github.io/tags/?tag=music" class="tag-pill">music</a>
+<a href="{{ site.baseurl }}/tags/?tag=music" class="tag-pill">music</a>
 
-The `{% raw %}{{ site.baseurl }}{% endraw %}` at the front keeps the link working when your site's address includes the repository name. The example above goes to the Xanthan site's tag page.
+The `{% raw %}{{ site.baseurl }}{% endraw %}` at the front keeps the link working when your site's address includes the repository name.
 
 Use clickable tags to help readers discover related content. Replace `music` with any tag from your site.
 

@@ -11,6 +11,8 @@ on:
       - 'assets/**'
       - 'docs/**'
       - 'scrollstories/**'
+      # The one root page the templates receive
+      - 'tags.md'
       - 'scripts/sync-core-files.sh'
       # The image tools ship to every template; a fix to them alone should too
       - 'scripts/optimize-images.sh'

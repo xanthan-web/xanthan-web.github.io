@@ -88,7 +88,7 @@ You are still the editor. You judge the result, ask for revisions, and decide wh
 {% include layout/editorial-demo.html
   part="demo"
   demo-heading="A page, and the text behind it"
-  demo-intro="Everything on this page comes from the text behind it. Choose one of the three examples, then change a heading or a few words and watch the page follow."
+  demo-intro="Everything on this page comes from the text behind it. Choose one of the four examples, then change a heading or a few words and watch the page follow."
   story-heading=page.opening.story-heading
   story-text=page.opening.story-text
   image-path=page.opening.image-path

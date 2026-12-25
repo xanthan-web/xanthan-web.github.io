@@ -1,9 +1,10 @@
 {% comment %}
   Editorial Demo — a landing-page opening with a rendered passage beside its include.
 
-  The initial examples use the real figure, pullquote, and alert includes.
-  JavaScript adds three keyboard-accessible views and a small, local source editor.
-  Without JavaScript, all three examples and their source remain readable.
+  The initial examples use the real figure, pullquote, and alert includes; a
+  fourth view sets the passage's fonts from a two-line theme stylesheet.
+  JavaScript adds four keyboard-accessible views and a small, local source editor.
+  Without JavaScript, all four examples and their source remain readable.
   The introduction sits above a contrasting full-width demonstration band.
 
   Placement:
@@ -36,7 +37,7 @@
   Story / image:
     - story-heading:       string, default "Reading a landscape" — sample passage title
     - story-heading-level: integer 1–6, default 2 — sample heading level
-    - story-text:          string, default below — opening prose across all three views
+    - story-text:          string, default below — opening prose across all four views
     - section-heading:     string, default "Look closer" — next section of the passage
     - section-heading-level: integer 1–6, default next level — section heading level
     - section-text:         string, default below — prose following the component
@@ -54,8 +55,9 @@
     - secondary-label:     string, default "Explore real sites" — link label
 
   Live editing covers Markdown headings and paragraphs around the shown
-  includes, plain-text parameter strings, and percentage widths. It does not
-  execute Liquid or HTML supplied by visitors.
+  includes, plain-text parameter strings, percentage widths, and font names for
+  --font-heading and --font-body. It does not execute Liquid, HTML, or other CSS
+  supplied by visitors.
   Styles: assets/css/editorial-demo.css. Behavior: assets/js/editorial-demo.js.
 {% endcomment %}
 {% assign demo_id = include.id | default: 'editorial-demo' %}
@@ -128,6 +130,11 @@
 {{ section_heading_marks }} {{ section_heading }}
 
 {{ section_text }}{% endcapture %}
+{% capture font_source %}/* Your theme's stylesheet */
+:root {
+  --font-heading: 'Lora', serif;
+  --font-body: 'Source Sans 3', sans-serif;
+}{% endcapture %}
 {% assign show_opening = true %}
 {% assign show_band = true %}
 {% if include.part == 'opening' %}{% assign show_band = false %}{% endif %}
@@ -169,6 +176,7 @@
         <button class="editorial-demo-choice" type="button" role="tab" id="{{ demo_id | escape }}-tab-figure" aria-controls="{{ demo_id | escape }}-figure" aria-selected="true" data-demo-tab="figure">Give an image room</button>
         <button class="editorial-demo-choice" type="button" role="tab" id="{{ demo_id | escape }}-tab-quote" aria-controls="{{ demo_id | escape }}-quote" aria-selected="false" tabindex="-1" data-demo-tab="quote">Give a sentence weight</button>
         <button class="editorial-demo-choice" type="button" role="tab" id="{{ demo_id | escape }}-tab-note" aria-controls="{{ demo_id | escape }}-note" aria-selected="false" tabindex="-1" data-demo-tab="note">Make room for context</button>
+        <button class="editorial-demo-choice" type="button" role="tab" id="{{ demo_id | escape }}-tab-font" aria-controls="{{ demo_id | escape }}-font" aria-selected="false" tabindex="-1" data-demo-tab="font">Change the fonts</button>
       </div>
       <section class="editorial-demo-panel" id="{{ demo_id | escape }}-figure" aria-label="Give an image room" data-demo-panel="figure" data-demo-include="images/figure.html">
         <p class="editorial-demo-description">A caption connects what readers see to what you want them to notice.</p>
@@ -252,6 +260,27 @@
             <textarea class="editorial-demo-editor" id="{{ demo_id | escape }}-note-source" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden aria-describedby="{{ demo_id | escape }}-note-hint {{ demo_id | escape }}-note-error" data-demo-source>{{ note_source | escape }}</textarea>
             <p class="editorial-demo-hint" id="{{ demo_id | escape }}-note-hint" data-demo-hint hidden>Rewrite the note's <code>title</code> and <code>text</code>, or edit the prose around it. Edits here stay in this example.</p>
             <p class="editorial-demo-error" id="{{ demo_id | escape }}-note-error" data-demo-error aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+      <section class="editorial-demo-panel" id="{{ demo_id | escape }}-font" aria-label="Change the fonts" data-demo-panel="font">
+        <p class="editorial-demo-description">Fonts are set once, in your theme's stylesheet, and every page follows.</p>
+        <div class="editorial-demo-pair">
+          <div class="editorial-demo-result">
+            <p class="editorial-demo-label">The page readers see</p>
+            <article class="editorial-demo-page editorial-demo-page--fonts" data-demo-page>
+              <h{{ story_heading_level }} class="editorial-demo-story-heading">{{ story_heading | escape }}</h{{ story_heading_level }}>
+              {{ story_text | markdownify }}
+              <h{{ section_heading_level }} class="editorial-demo-section-heading">{{ section_heading | escape }}</h{{ section_heading_level }}>
+              {{ section_text | markdownify }}
+            </article>
+          </div>
+          <div class="editorial-demo-source">
+            <label class="editorial-demo-label" for="{{ demo_id | escape }}-font-source">The stylesheet you edit</label>
+            <pre class="editorial-demo-static-source" data-demo-static><code>{{ font_source | escape }}</code></pre>
+            <textarea class="editorial-demo-editor" id="{{ demo_id | escape }}-font-source" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden aria-describedby="{{ demo_id | escape }}-font-hint {{ demo_id | escape }}-font-error" data-demo-source>{{ font_source | escape }}</textarea>
+            <p class="editorial-demo-hint" id="{{ demo_id | escape }}-font-hint" data-demo-hint hidden>Change a font name. Try <code>'Space Grotesk'</code> for the headings, or <code>Georgia</code> or <code>'Fira Mono'</code> for the body. Edits here stay in this example.</p>
+            <p class="editorial-demo-error" id="{{ demo_id | escape }}-font-error" data-demo-error aria-live="polite"></p>
           </div>
         </div>
       </section>

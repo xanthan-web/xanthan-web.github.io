@@ -16,7 +16,7 @@ Every component in Xanthan, with its parameters and copy-paste code. Drop any of
 
 **File:** `layout/editorial-demo.html`
 
-Put a passage beside its source so readers can see how ordinary writing and includes shape a page. Three views use the actual standalone figure, pull quote, and callout components. With JavaScript, readers can edit headings, paragraphs, and the include together and see local changes. Without it, all three examples and their source remain visible.
+Put a passage beside its source so readers can see how ordinary writing and includes shape a page. Three views use the actual standalone figure, pull quote, and callout components; a fourth sets the passage's fonts from the two lines of a theme stylesheet that control them. With JavaScript, readers can edit headings, paragraphs, and the include together and see local changes. Without it, all four examples and their source remain visible.
 
 Use it on a landing page introducing Xanthan, or in a teaching page where students compare a text file with its published result.
 
@@ -62,7 +62,7 @@ The introduction stays on the page background, with a serif headline, an optiona
 | `demo-intro` | no | Sample explanation | Introduction before the tabs; Markdown supported |
 | `story-heading` | no | Reading a landscape | Title of the sample passage |
 | `story-heading-level` | no | `2` | Sample heading level, 1–6 |
-| `story-text` | no | Sample landscape paragraph | Opening prose across all three views |
+| `story-text` | no | Sample landscape paragraph | Opening prose across all four views |
 | `section-heading` | no | Look closer | Heading following the component |
 | `section-heading-level` | no | Next level after story heading | Section heading level, 1–6 |
 | `section-text` | no | Sample closing paragraph | Prose following the component |
@@ -77,7 +77,7 @@ The introduction stays on the page background, with a serif headline, an optiona
 | `secondary-url` | no | empty | Optional second link |
 | `secondary-label` | no | Explore real sites | Second link label |
 
-The live editor recognises Markdown headings and paragraphs, up to one of the shown includes, quoted plain-text values, a heading-level integer from 1 to 6 (quoted or unquoted), images from the same site, and percentage widths. All six heading levels have distinct sizes in the preview. Readers can reorder the include within the prose, or remove it to see the passage on its own. It does not execute visitor-supplied Liquid or HTML, and edits are never saved to the site. For full Markdown and other width units, edit the real page using the underlying components.
+The live editor recognises Markdown headings and paragraphs, up to one of the shown includes, quoted plain-text values, a heading-level integer from 1 to 6 (quoted or unquoted), images from the same site, and percentage widths. All six heading levels have distinct sizes in the preview. Readers can reorder the include within the prose, or remove it to see the passage on its own. In the fonts view it reads only `--font-heading` and `--font-body`, each a list of font names, and applies them to that one preview. It does not execute visitor-supplied Liquid, HTML, or other CSS, and edits are never saved to the site. For full Markdown and other width units, edit the real page using the underlying components.
 
 The introduction and the demonstration can sit apart, with other sections between them. Call the include twice: once with `part="opening"` and the opening parameters, and once with `part="demo"` and the rest. Give the first call its own `id` so the two don't share one.
 

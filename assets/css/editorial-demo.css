@@ -133,7 +133,7 @@ Not here: ordinary figures and pull quotes (images.css, typography.css), or
 .editorial-demo-opening-figure figcaption a { color: var(--text-muted); opacity: 1; }
 .editorial-demo-opening-figure figcaption a:hover { color: var(--text-body); }
 
-/* The three examples are chosen with buttons: an outline for each, filled for
+/* The four examples are chosen with buttons: an outline for each, filled for
    the one on show. Underlined words read as labels, and nobody clicked them. */
 .editorial-demo-choices {
   display: flex;
@@ -254,6 +254,16 @@ Not here: ordinary figures and pull quotes (images.css, typography.css), or
   text-align: left;
   text-transform: none;
   letter-spacing: normal;
+}
+
+/* The fonts view: editorial-demo.js sets these two properties from the
+   stylesheet the visitor edits. Until then they match the other views. */
+.editorial-demo-page--fonts :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--demo-heading-font, var(--font-serif));
+}
+
+.editorial-demo-page--fonts p {
+  font-family: var(--demo-body-font, var(--font-body));
 }
 
 /* Preserve a visible hierarchy when readers change # marks or heading-level.
@@ -409,6 +419,15 @@ Not here: ordinary figures and pull quotes (images.css, typography.css), or
 @media (max-width: 991px) {
   .editorial-demo-pair {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Four buttons no longer fit on one line here. Two rows of two read better
+     than three and a straggler; the columns narrow on a phone and the labels
+     wrap inside them. */
+  .editorial-demo-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-content: start;
   }
 }
 

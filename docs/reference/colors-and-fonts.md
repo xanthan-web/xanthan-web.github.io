@@ -13,6 +13,8 @@ Xanthan keeps all visual decisions (colors, fonts, spacing) in a single file: `a
 
 If you're only changing your own site, editing `base.css` is fine. If you want a reusable visual identity you can turn on, turn off, or share with someone else, make a separate file in `assets/css/themes/` instead. The [Themes](themes) guide walks through that pattern.
 
+Check one thing first. If `_config.yml` has a `theme_css:` line with a name after it, your site is already using a theme, and the theme's file in `assets/css/themes/` overrides `base.css`. A color you change in `base.css` will not show if the theme sets the same variable, so make the change in the theme's file instead. The Object Collection and Museum Exhibit starters both come with a theme switched on.
+
 ---
 
 ## How the variable system works

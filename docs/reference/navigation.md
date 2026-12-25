@@ -205,7 +205,7 @@ If your navigation disappears after an edit, paste your file into a [YAML valida
 
 ## Card-based navigation
 
-Cards turn a list of items into a visual directory. Each card has a title, a summary, a link, and an image if you want one. There are three card layouts and two ways to supply the data.
+Cards turn a list of items into a visual directory. Each card has a title, a summary, a link, and an image if you want one. There are four layouts and two ways to supply the data.
 
 ### Defining cards in your front matter
 

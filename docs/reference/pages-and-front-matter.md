@@ -134,12 +134,12 @@ The `layout` field determines how the page renders. Xanthan includes several:
 
 | Layout | Use case |
 |--------|----------|
-| `xanthan` | Standard page with top navbar---the default for most pages |
+| `default` | Standard page with top navbar---what most pages use |
 | `scrollstory` | Full-screen scrolling narrative with background images |
 | `nav-left` | Page with a left sidebar listing pages in the same folder |
 | `nav-profile` | Page with a profile sidebar (image, bio, links) |
 
-Most pages use `xanthan`. The other layouts are documented in [Navigation](navigation) and [ScrollStories](../scrollstories/).
+Most pages use `default`. (`xanthan` is an older name for the same layout and still works.) The other layouts are documented in [Navigation](navigation) and [ScrollStories](../scrollstories/).
 
 ---
 

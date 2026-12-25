@@ -437,21 +437,6 @@ rest of the options.
 
 ---
 
-## Troubleshooting
-
-{% include typography/alert.html
-  class="warning"
-  title="Image paths: the most common source of problems"
-  text="Paths can be **relative** or **absolute**, and mixing them up is the number one reason images don't appear.
-
-- **Absolute path** (starts with `/`): `/assets/images/photo.jpg` --- works from any page on your site, because it starts from the site root. **This is the safer choice.**
-- **Relative path** (no leading `/`): `images/photo.jpg` --- relative to the current page's location. A path that works on `essays/my-essay.md` won't work on `index.md` if the image isn't in the right place relative to that page.
-
-**When in doubt, use absolute paths.** They always resolve the same way regardless of which page you're on. And remember: paths are case-sensitive. `Photo.jpg` is not the same as `photo.jpg`."
-%}
-
----
-
 ## Embedding media
 
 Beyond images, you can embed audio, video, and 3D models. In most cases you copy an "embed code" from a service like YouTube or SketchFab and paste it onto your page. For a few formats Xanthan provides an include so the markup stays standardized and easy to maintain.
@@ -472,6 +457,20 @@ To embed a sound file with a simple playback interface, use the `audio.html` inc
 
 For YouTube, Vimeo, SketchFab, and similar services, copy the embed code the service gives you and paste it directly into your page. It will render as-is.
 
+---
+
+## Troubleshooting
+
+{% include typography/alert.html
+  class="warning"
+  title="Image paths: the most common source of problems"
+  text="Paths can be **relative** or **absolute**, and mixing them up is the number one reason images don't appear.
+
+- **Absolute path** (starts with `/`): `/assets/images/photo.jpg` --- works from any page on your site, because it starts from the site root. **This is the safer choice.**
+- **Relative path** (no leading `/`): `images/photo.jpg` --- relative to the current page's location. A path that works on `essays/my-essay.md` won't work on `index.md` if the image isn't in the right place relative to that page.
+
+**When in doubt, use absolute paths.** They always resolve the same way regardless of which page you're on. And remember: paths are case-sensitive. `Photo.jpg` is not the same as `photo.jpg`."
+%}
 
 **Image doesn't appear:**
 - Check that the file path and filename match exactly (paths are case-sensitive)

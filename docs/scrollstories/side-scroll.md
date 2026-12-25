@@ -34,7 +34,7 @@ When the image on the right gets to the top of the page, it will stop scrolling,
   ss-id="ss1"
 %}
 
-#### As you keep scrolling this text, eventually a new image to come up to replace the one currently on the right.
+#### As you keep scrolling this text, eventually a new image comes up to replace the one currently on the right.
 
 
 ##### Just some dummy text

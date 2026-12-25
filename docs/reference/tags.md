@@ -9,7 +9,9 @@ date: 2026-01-29
 
 # Using Tags in Xanthan
 
-Tags let you label pages by subject, and let readers filter your site by those labels. The built-in system needs two things: tags in the YAML frontmatter of your pages, and a single tags page to gather them. You can see it work on our [sample tag page](/tags).
+Tags let you label pages by subject, and let readers filter your site by those labels. The built-in system needs two things: tags in the YAML frontmatter of your pages, and a single tags page to gather them. You can see it work on the Xanthan site's own [tag page](https://xanthan-web.github.io/tags/).
+
+The tags page is a file named `tags.md` at the top level of your site. The starter sites do not include one. To use tags on your site, copy [tags.md](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/tags.md) from the Xanthan repository into the same place in yours.
 
 
 ## How It Works
@@ -54,7 +56,6 @@ The page automatically:
 2. **Displays them as clickable badges** at the top of the page
 3. **Shows cards for all pages**, with tags visible on each card
 4. **Filters by URL parameter** like `?tag=music` to show only matching pages
-5. **Updates the display** dynamically without page reload
 
 ### URL-Based Filtering
 
@@ -69,7 +70,7 @@ Users can click tag badges on the tags page, or you can link directly to filtere
 
 ### Change the Source Folder
 
-By default, the tags page looks for pages in `/scrollstories/`. To change this, edit the `tag-folders` parameter in the frontmatter of [tags.md](/tags):
+By default, the tags page looks for pages in `/scrollstories/`. To change this, edit the `tag-folders` parameter in the frontmatter of `tags.md`:
 
 **Single folder:**
 ```yaml
@@ -121,7 +122,7 @@ tag-folders: scrollstories, essays, projects
 
 ### Styling Tags
 
-Tag styles are defined in [assets/css/cards.css](/assets/css/cards.css):
+Tag styles are defined in `assets/css/tags.css`:
 
 - `.tag-pill` - Small tags shown on cards
 - `.tag-badge` - Large clickable filter tags
@@ -164,10 +165,12 @@ Display tag pills anywhere on your site:
 
 **Clickable tag (links to filtered view):**
 ```html
-<a href="/tags/?tag=music" class="tag-pill">music</a>
+{% raw %}<a href="{{ site.baseurl }}/tags/?tag=music" class="tag-pill">music</a>{% endraw %}
 ```
 
-<a href="/tags/?tag=music" class="tag-pill">music</a>
+<a href="https://xanthan-web.github.io/tags/?tag=music" class="tag-pill">music</a>
+
+The `{% raw %}{{ site.baseurl }}{% endraw %}` at the front keeps the link working when your site's address includes the repository name. The example above goes to the Xanthan site's tag page.
 
 Use clickable tags to help readers discover related content. Replace `music` with any tag from your site.
 
@@ -220,7 +223,7 @@ Add tag filters to your main navigation by editing `_data/nav-top.yml`:
 - Ensure pages have `tags:` in frontmatter (not `tag:`)
 
 **Filtering doesn't work**
-- JavaScript must be enabled (built into [tags.md](/tags))
+- JavaScript must be enabled (the filter is a short script inside `tags.md`)
 - Check browser console for errors
 - Verify tag names match exactly (though matching is case-insensitive)
 

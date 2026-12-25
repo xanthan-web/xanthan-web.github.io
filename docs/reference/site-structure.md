@@ -11,7 +11,7 @@ date: 2019-10-03
 
 Your Xanthan site is a set of folders, and each one has a single job. On GitHub they are listed in alphabetical order, which tells you nothing about which ones matter. This page says what each is for, so you know where to find things and where to put your own.
 
-**Note:** Depending on which template you started with (full Xanthan, Portfolio, Class Project, or ScrollStory), you may see some different files. But all templates share the same core structure explained below.
+**Note:** Depending on which template you started with (Portfolio, Essay Collection, Object Collection, Museum Exhibit, or ScrollStory), you may see some different files. But all templates share the same core structure explained below.
 
 ---
 
@@ -37,7 +37,7 @@ Every page on your site uses a layout, a template that decides how the page is a
 ### `_site/`
 **Generated website (don't edit)**
 
-This folder holds the final HTML version of your website, the one visitors see. Jekyll generates it when you make changes, so anything you edit here is overwritten the next time the site builds. Leave it alone. It is the "published" version, made from all your other files.
+You will not see this folder on GitHub. It appears only if you preview the site on your own computer, where Jekyll writes the final HTML version of your website into it. Anything you edit here is overwritten the next time the site builds, so leave it alone. It is the "published" version, made from all your other files.
 
 ### `assets/`
 **Styling, images, and resources**
@@ -77,10 +77,9 @@ Remember that moving a page changes its URL, so update any links pointing at it.
 
 Depending on which template you chose, you might also see folders like:
 
-- `essays/` - Sample essay pages (Class Project template)
-- `projects/` - Project portfolio pages (Portfolio template)
-- `bibliography/` - Bibliography or references page
-- `cv/` - Curriculum vitae page
+- `essays/` - Sample essay pages (Essay Collection, Object Collection, and Museum Exhibit)
+- `objects/` - One folder per object (Object Collection and Museum Exhibit)
+- `exhibitions/` - One folder per exhibition room (Museum Exhibit)
 
 These folders are examples of how you might organize your own content. Rename them, delete them, or make new ones with names that suit your project: if you're documenting historic sites, you might create a folder called `historic-sites/`. Folder names without an underscore are yours to choose.
 
@@ -91,9 +90,8 @@ These folders are examples of how you might organize your own content. Rename th
 In addition to folders, you'll see several `.md` files in your main repository folder:
 
 - `index.md` - Your homepage (this is what visitors see first)
-- `about.md` - An example about page
-- `faqs.md` - Frequently asked questions page
-- `docs/index.md` - Links to all documentation
+- `about.md` - An example about page (the Portfolio starter has `research.md`, `teaching.md`, and `cv.md` instead)
+- `instructions.md` - The instructions that came with your starter: setup notes in Portfolio and ScrollStory, a page for contributors in the class starters
 
 Any `.md` file you create in the root directory becomes a page accessible at `yoursite.com/filename`. 
 

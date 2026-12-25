@@ -11,11 +11,11 @@ To change a few colors or swap a font, [Colors & Fonts](colors-and-fonts) is eno
 
 ## What a theme is (and isn't)
 
-In Xanthan, a "theme" is a single CSS file that overrides the defaults. You create a `.css` file, put your style overrides in it, and link it in your site's header. There is no theme marketplace, plugin system, or configuration wizard behind it.
+In Xanthan, a "theme" is a single CSS file that overrides the defaults. You create a `.css` file, put your style overrides in it, and name it in `_config.yml`. There is no theme marketplace, plugin system, or configuration wizard behind it.
 
 On WordPress or Squarespace, "theme" means a package of templates, scripts, and settings that you install and configure. In Xanthan, the structure of your site (layouts, includes, navigation) stays the same, and a theme changes only how things *look*: colors, fonts, spacing, borders, shadows.
 
-That has practical advantages. All your visual changes are in one file you can read. Switching looks means commenting out one line and uncommenting another. The original `base.css` stays intact as a working reference, and a design is easy to share or to troubleshoot, because it is only CSS.
+That has practical advantages. All your visual changes are in one file you can read. Switching looks means changing one word in `_config.yml`. The original `base.css` stays intact as a working reference, and a design is easy to share or to troubleshoot, because it is only CSS.
 
 ## How Themes Work
 
@@ -78,7 +78,7 @@ The important design choice is that the visual reference does not take over the 
    ```yaml
    theme_css: canyon-wall
    ```
-2. Save and refresh
+2. Commit the change. The new look appears once the site has rebuilt, usually within a minute or two.
 
 **Example from canyon-wall.css:**
 
@@ -116,7 +116,7 @@ This is the recommended pattern for most custom themes: name your colors first, 
    ```yaml
    theme_css: dark-energy
    ```
-2. Save and refresh
+2. Commit the change and wait for the site to rebuild.
 
 **To create your own advanced theme:**
 
@@ -133,6 +133,8 @@ Copy `assets/css/themes/dark-energy.css` as a starting point and change the elem
 **Simple Theme** (`simple-theme.css`) - A teaching scaffold for creating your own variable-only theme from scratch.
 
 **Dark Energy** (`dark-energy.css`) - An advanced theme that changes variables and adds custom element styling.
+
+**Museum** (`museum.css`) - The look of the Museum Exhibit starter: paper-and-ink neutrals, one warm accent, and its own pair of fonts. Its palette and fonts are two marked blocks at the top of the file.
 
 Activate any theme by setting `theme_css` in `_config.yml` to the theme file name without `.css`.
 
@@ -153,7 +155,7 @@ To switch between themes, edit `_config.yml` and add or change `theme_css`:
 - Use `theme_css: canyon-wall` for `assets/css/themes/canyon-wall.css`
 - Use `theme_css: dark-energy` for `assets/css/themes/dark-energy.css`
 - Leave `theme_css:` blank to use the default Xanthan palette
-- Save and refresh
+- Commit the change and wait for the site to rebuild. `_config.yml` is read only when the site is built, so a local preview has to be stopped and started again before it shows a new theme.
 
 The loading code lives in `_includes/html/html-head.html`, but most users do not need to edit that file.
 

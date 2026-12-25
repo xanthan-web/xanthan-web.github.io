@@ -42,7 +42,7 @@ That division is worth learning early. You do the writing. The machinery around 
 
 > *"Put a two-column image gallery on my projects page, with captions under each image."*
 
-**Reshape the whole site.** Adding a page means writing it, naming it, and adding it to the navigation: three files that have to agree.
+**Reshape the whole site.** Adding a page means writing it, naming it, and adding it to the navigation: two files that have to agree on one name.
 
 > *"Add a page for my CV with proper headings, and put it in the top menu."*
 >

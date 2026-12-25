@@ -88,7 +88,7 @@ Below is a **juxtapose component**: a slider that lets readers compare two image
   image1="images/misty-forest.jpg"
   image2="images/forest-floor-light.jpg"
   starting-position="35%"
-  caption="Drag the slider to compare two forest scenes — mist vs. dappled light. The starting position is set to 35% so readers see more of the second image initially."
+  caption="Drag the slider to compare two forest scenes: a ridge at sunset and a hillside in fog. The starting position is set to 35% so readers see more of the second image initially."
 %}
 
 **When to use it.** When the point is the difference between two images and you want readers to find it for themselves. They move the handle, so they decide what to look at.
@@ -130,7 +130,7 @@ Use `bg-sticky` when:
   text="A center-aligned pull quote at 70% width creates a visual pause that spans nearly the full text column. Use this for the single most important statement in your essay."
 %}
 
-The pull quote above uses `box-align=\"center\"` and `width=\"70%\"` — wider and more prominent than a left- or right-aligned one. Reserve center-aligned quotes for your most important ideas.
+The pull quote above uses `box-align="center"` and `width="70%"` — wider and more prominent than a left- or right-aligned one. Reserve center-aligned quotes for your most important ideas.
 
 
 ## Jumbotron, Two Ways
@@ -145,7 +145,7 @@ sideways to reveal the photograph. The page continues into the picture.
   height="60vh"
   overlay="panel"
   box-align="right"
-  title="Autumn Canopy"
+  title="Under the Canopy"
   text="A panel jumbotron. The band on the right is the page's own colour, fading leftward to let the photograph through. `box-align` sets both which side the text takes and which way the gradient runs."
   background-position="center"
   caption="Panel mode — the words sit on the page, the picture arrives beside them."
@@ -160,7 +160,7 @@ are laid on top.
   height="60vh"
   overlay="image"
   box-align="right"
-  title="Into the Mist"
+  title="Last Light"
   text="An image jumbotron. The photograph is uninterrupted and the scrim only darkens enough to carry the text, which switches to a light colour to suit it."
   background-position="center"
   caption="Image mode — the picture is uninterrupted and the words sit on it."
@@ -235,7 +235,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec ante ligu
   bg-id="forest-bg"
 %}
 
-The background just switched to moss on a log. Each `bg-switch` tag triggers a new background image when the reader scrolls past it. You can chain as many switches as your narrative needs.
+The background just switched to moss on bark. Each `bg-switch` tag triggers a new background image when the reader scrolls past it. You can chain as many switches as your narrative needs.
 
 Duis ut dui dolor. Integer eu lectus at tellus accumsan euismod eget a ligula. Morbi venenatis, elit eu varius fermentum, ligula est dictum massa, sit amet ullamcorper augue nisl ut nunc.
 
@@ -327,14 +327,14 @@ images/mountain-stream.jpg" | split: ','
 %}
 
 {% assign forest_headers =
-"Ferns,Nurse Log,Autumn Canopy,Morning Mist" | split: ','
+"The Trail,Fog,Dusk,The Overlook" | split: ','
 %}
 
 {% assign forest_captions =
-"Ancient plant forms thriving in filtered light.|
-Decomposition feeds the next generation.|
-The canopy transforms with the seasons.|
-Mist softens the boundaries between trees." | split: '|'
+"A path climbs between tall conifers in hazy light.|
+Cloud settles into the valley and the far slope disappears.|
+The sun goes down behind the ridge.|
+One walker on the rocks above the hills." | split: '|'
 %}
 
 {% include images/carousel.html

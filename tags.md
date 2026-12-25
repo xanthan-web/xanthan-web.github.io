@@ -7,6 +7,7 @@ tag-folders: scrollstories
 ---
 
 # Tags
+{: #tag-heading}
 
 <!-- Parse tag-folders parameter (comma-separated list or single folder) -->
 {% assign folders_raw = page.tag-folders %}
@@ -45,6 +46,8 @@ tag-folders: scrollstories
 </div>
 
 
+<p id="tag-summary" class="tag-summary" hidden></p>
+
 <div id="tag-cards">
   {% include cards/card-grid.html cards=tag_pages show-tags=true tag-data=true %}
 </div>
@@ -79,17 +82,22 @@ tag-folders: scrollstories
     if (normalized) {
       tagLinks.forEach((link) => {
         if (link.dataset.tag === normalized) {
-          activeLabel = link.textContent.trim();
+          activeLabel = link.textContent.trim().replace(/\s*\(\d+\)$/, '');
           link.classList.add('active');
         }
       });
       if (clearLink) {
         clearLink.classList.remove('active');
       }
-      heading.textContent = activeLabel ? `Tagged: ${activeLabel}` : 'Tagged results';
-      summary.textContent = shown === 1
-        ? 'Showing 1 ScrollStory with this tag.'
-        : `Showing ${shown} ScrollStories with this tag.`;
+      if (heading) {
+        heading.textContent = activeLabel ? `Tagged: ${activeLabel}` : 'Tagged results';
+      }
+      if (summary) {
+        summary.textContent = shown === 1
+          ? 'Showing 1 page with this tag.'
+          : `Showing ${shown} pages with this tag.`;
+        summary.hidden = false;
+      }
     } else {
       if (clearLink) {
         clearLink.classList.add('active');
@@ -100,7 +108,9 @@ tag-folders: scrollstories
       if (emptyState) {
         emptyState.hidden = false;
       }
-      summary.textContent = 'No ScrollStories match this tag.';
+      if (summary) {
+        summary.hidden = true;
+      }
     }
   })();
 </script>

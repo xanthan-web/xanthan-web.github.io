@@ -8,9 +8,9 @@ date: 2026-02-16
 
 {% include nav/scrollspy-toc.html %}
 
-Minor errors are a normal part of editing---they happen to everyone, and they're almost always easy to fix. Most issues come down to a small typo, a mismatched filename, or a missing character. This page helps you figure out what's going on, fix it, and move on. None of these problems are deep technical rabbit holes. They're the equivalent of a missing period at the end of a sentence: once you see it, the fix is obvious.
+If something has stopped working, the cause is almost certainly small: a typo, a mismatched filename, a missing character. It happens to everyone who edits a site, and nothing is lost when it does: GitHub keeps every earlier version of every file. These errors are the equivalent of a missing period at the end of a sentence: once you see it, the fix is obvious.
 
-**When in doubt, paste the error message into your AI assistant.** It will usually tell you exactly what's wrong and where to fix it. That's often the fastest path to a solution.
+**When in doubt, paste the error message into your AI assistant.** It will usually tell you what's wrong and where to fix it, and that is often the quickest way out.
 
 ---
 
@@ -20,7 +20,7 @@ This is the most common issue, and the fix is almost always one of three things.
 
 ### 1. The filename doesn't match exactly
 
-This is the number one cause. Filenames are case-sensitive and must match character for character---including the extension.
+This is the number one cause. Filenames are case-sensitive and must match character for character, extension included.
 
 - `photo.jpg` is not the same as `Photo.jpg` or `photo.JPG`
 - `.jpg`, `.jpeg`, and `.png` are all different extensions
@@ -74,7 +74,7 @@ This tells you there's a syntax error on line 42 of `essays/water-rights.md`---p
 
 **If the error message makes sense to you:** Go to the file, find the line, fix the typo, and commit the change. GitHub will automatically try to rebuild.
 
-**If the error message doesn't make sense:** Copy the entire error message and paste it into your AI assistant with a question like *"My Jekyll site won't build. Here's the error message---what's wrong and how do I fix it?"* The AI will tell you exactly which file to edit and what to change.
+**If the error message doesn't make sense:** Copy the entire error message and paste it into your AI assistant with a question like *"My Jekyll site won't build. Here's the error message---what's wrong and how do I fix it?"* The AI will tell you which file to edit and what to change.
 
 After you commit the fix, go back to the **Actions** tab and wait for the new build (1-2 minutes). A green checkmark means your site is live again.
 
@@ -82,7 +82,7 @@ After you commit the fix, go back to the **Actions** tab and wait for the new bu
 
 ## Syntax errors in includes
 
-Includes are how you add components to your pages---images, alerts, carousels, audio players. They look like `{%raw%}{% include images/figure.html ... %}{%endraw%}` and have parameters that tell the component what to display. They're just text with a very specific format, which means typos in the wrong place can prevent your site from building. The errors are always small (a missing character, a mismatched quote), but they can be hard to spot because the syntax is unfamiliar. These are one of the most common reasons a [site stops updating](#site-not-updating).
+Includes are how you add components to your pages: images, alerts, carousels, audio players. They look like `{%raw%}{% include images/figure.html ... %}{%endraw%}` and have parameters that tell the component what to display. An include is text in a very specific format, so a typo in the wrong place can prevent your site from building. The errors are always small (a missing character, a mismatched quote), but they are hard to spot while the syntax is still unfamiliar. They are one of the most common reasons a [site stops updating](#site-not-updating).
 
 **Symptom:** A component isn't rendering, or your site won't build and the error mentions "Liquid syntax."
 
@@ -124,7 +124,7 @@ If an include spans multiple lines, it's easy to forget the closing `{%raw%}%}{%
 
 ## Front matter errors
 
-Front matter is the small block of settings at the top of every page---it tells the site the page's title, which layout to use, and other details. It's just a few lines of plain text between two rows of dashes. If the formatting is slightly off (a missing dash, an extra blank line), the page either won't build or will render as unstyled text. Like include errors, these are typos, not deep technical problems, and they're the other common reason a [site stops updating](#site-not-updating).
+Front matter is the small block of settings at the top of every page. It tells the site the page's title, which layout to use, and other details, in a few lines of plain text between two rows of dashes. If the formatting is slightly off (a missing dash, an extra blank line), the page either won't build or will render as unstyled text. As with includes, the cause is a typo, and it is the other common reason a [site stops updating](#site-not-updating).
 
 **Symptom:** A page won't build, or it renders as raw text without any styling.
 
@@ -194,7 +194,7 @@ Your AI assistant is often the fastest way to solve problems you can't diagnose 
 
 > *"This page looks different from my other pages---the layout seems wrong. Can you compare the front matter to a working page and tell me what's different?"*
 
-The AI can cross-reference your code against the component's expected parameters, check YAML formatting, validate file paths, and interpret error messages. These are exactly the tasks that are tedious to do manually and trivial for AI.
+The AI can cross-reference your code against the component's expected parameters, check YAML formatting, validate file paths, and interpret error messages. This is tedious work for a person and quick work for an assistant.
 
 ---
 

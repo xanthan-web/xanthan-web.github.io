@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Using Tags
-summary: How to use the tagging system in Xanthan
+summary: Label pages by subject, and give readers one page that filters by those labels.
 date: 2026-01-29
 ---
 
@@ -9,7 +9,7 @@ date: 2026-01-29
 
 # Using Tags in Xanthan
 
-Xanthan includes a built-in tagging system that makes it easy to organize and filter content across your site. The system is designed to be simple, requiring only YAML frontmatter tags on your pages and a single tags page. This page describes how tagging works, and you can see it work on our [sample tag page](/tags).
+Tags let you label pages by subject, and let readers filter your site by those labels. The built-in system needs two things: tags in the YAML frontmatter of your pages, and a single tags page to gather them. You can see it work on our [sample tag page](/tags).
 
 
 ## How It Works
@@ -29,7 +29,7 @@ tags:
 ---
 ```
 
-Tags are case-insensitive and can contain spaces. Keep them simple and consistent for best results.
+Tags are case-insensitive and can contain spaces. Keep them simple and consistent.
 
 
 ### The Tags Page
@@ -190,7 +190,7 @@ Use clickable tags to help readers discover related content. Replace `music` wit
 
 ### Shared vs. Unique Tags
 - Use shared tags across multiple pages for filtering to be useful
-- If only one page has a tag, consider whether it's needed
+- A tag that only one page has filters nothing; consider whether it's needed
 - Review tag usage periodically and consolidate similar tags
 
 

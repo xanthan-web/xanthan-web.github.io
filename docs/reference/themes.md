@@ -7,21 +7,15 @@ title: Themes
 
 # Themes
 
-If you just want to change a few colors or swap a font, [Colors & Fonts](colors-and-fonts) covers that. A theme is the next step: a coherent visual identity that goes beyond individual tweaks.
+To change a few colors or swap a font, [Colors & Fonts](colors-and-fonts) is enough. A theme is the next step: a whole look, kept in a file of its own.
 
 ## What a theme is (and isn't)
 
-In Xanthan, a "theme" is simply a single CSS file that overrides the defaults. There's no theme marketplace, no plugin system, no configuration wizard. You create a `.css` file, put your style overrides in it, and link it in your site's header. That's it.
+In Xanthan, a "theme" is a single CSS file that overrides the defaults. You create a `.css` file, put your style overrides in it, and link it in your site's header. There is no theme marketplace, plugin system, or configuration wizard behind it.
 
-This is deliberately different from platforms like WordPress or Squarespace, where "theme" means a complex package of templates, scripts, and settings that you install and configure. In Xanthan, the structure of your site---layouts, includes, navigation---stays the same. A theme only changes how things *look*: colors, fonts, spacing, borders, shadows. You're writing CSS, not installing software.
+On WordPress or Squarespace, "theme" means a package of templates, scripts, and settings that you install and configure. In Xanthan, the structure of your site (layouts, includes, navigation) stays the same, and a theme changes only how things *look*: colors, fonts, spacing, borders, shadows.
 
-This keeps things transparent and portable:
-
-- All your visual changes live in one file you can read and understand
-- Switching looks means commenting out one line and uncommenting another
-- The original `base.css` stays intact as a working reference
-- Sharing or troubleshooting your design is straightforward---it's just CSS
-- You own the design, because you wrote it
+That has practical advantages. All your visual changes are in one file you can read. Switching looks means commenting out one line and uncommenting another. The original `base.css` stays intact as a working reference, and a design is easy to share or to troubleshoot, because it is only CSS.
 
 ## How Themes Work
 
@@ -31,7 +25,7 @@ CSS files load in order, and later files override earlier ones:
 2. `typography.css`, `nav.css`, `cards.css` (component styles)
 3. **Your theme file** (overrides everything above)
 
-Your theme file only needs to include what you're changing---everything else is inherited from the defaults.
+Your theme file needs only what you are changing. Everything else is inherited from the defaults.
 
 ---
 
@@ -110,7 +104,7 @@ This is the recommended pattern for most custom themes: name your colors first, 
 
 **Best for:** Changing visual styles beyond colors---typography, navigation, component styling.
 
-Study `dark-energy.css` to see what's possible. It demonstrates:
+`dark-energy.css` shows how far a theme can go. It includes:
 - Color variable overrides
 - Typography customization (sizes, transforms, weights)
 - Navigation styling (custom underlines)
@@ -126,7 +120,7 @@ Study `dark-energy.css` to see what's possible. It demonstrates:
 
 **To create your own advanced theme:**
 
-Copy `assets/css/themes/dark-energy.css` as a starting point and modify the element overrides to match your design vision.
+Copy `assets/css/themes/dark-energy.css` as a starting point and change the element overrides to suit your design.
 
 ---
 

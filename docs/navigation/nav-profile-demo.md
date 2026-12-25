@@ -11,9 +11,9 @@ This page uses the `nav-profile` layout, which displays a profile sidebar on the
 
 The profile sidebar is configured via `_data/nav-profile.yml`. The sidebar displays:
 
-- **Profile image**: A circular profile photo at the top
-- **Name and description**: Personal branding and bio information
-- **Social links**: Quick links to your website, GitHub, social media, and contact information
+- **Profile image**: a circular profile photo at the top
+- **Name and description**: your name and a short bio
+- **Social links**: your website, GitHub, social media, and contact information
 
 ## Profile sidebar configuration
 

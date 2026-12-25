@@ -8,7 +8,7 @@ examples:
     link: "https://amaranth.unm.edu/about/name-origins/"
     thumbnail: "/assets/images/site/scrollstory-amaranth.jpg"
     alt-text: "Amaranth's naming story opens with a large red title over a botanical illustration."
-    summary: "Botanical illustrations, literary history, and food connect a plant's changing meanings to the work of a humanities studio. Notice how the images help carry the argument. Read it as a finished essay, noticing where the changing view invites you to pause or connects one source to another."
+    summary: "Botanical illustrations, literary history, and food connect a plant's changing meanings to the work of a humanities studio. Read it as a finished essay, and notice where a change of view makes you pause or ties one source to another."
     position: 1
   - title: "Forest: explore the possibilities"
     link: "/scrollstories/forest/"
@@ -105,13 +105,13 @@ Open **See the text** beneath an example to inspect the words and instructions b
 
 Use the form where looking closely matters: a painting, an archive, a field report, or a changing landscape. Ask what the reader should see while reading each passage. Keep movement that helps the argument, and let a still image linger when it needs time.
 
-A ScrollStory can also stay simple, with generous images, captions, and footnotes. You choose the rhythm.
+A ScrollStory can also stay simple, with generous images, captions, and footnotes.
 
 ---
 
 ## Keep the work in your hands
 
-If you know Esri's ArcGIS StoryMaps, the reading experience will feel familiar. In Xanthan, the story is part of a website whose files you control. Keep your writing, images, and design together; download the project, revise it, or move it to another host. Using the framework requires no Xanthan subscription.
+If you know Esri's ArcGIS StoryMaps, the reading experience will feel familiar. In Xanthan, the story is part of a website whose files you control. Keep your writing, images, and design together; download the project, revise it, or move it to another host. Nothing about the framework needs a subscription.
 
 You can publish on GitHub Pages, a university server, or another host. A future collaborator can open the same materials, understand how the story was assembled, and reuse a section in another project.
 

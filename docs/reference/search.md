@@ -8,11 +8,11 @@ date: 2026-03-04
 
 # Search
 
-Every site needs a way to find things. Even a well-organized navigation menu won't help someone who remembers a *word* but not which page it's on. Search solves that.
+A menu helps a reader who knows where they are going. It is no use to someone who remembers a *word* but not the page it was on, and that reader needs search.
 
-Xanthan includes a built-in search system that works entirely in the browser---no server, no database, no third-party service. When Jekyll builds your site, it creates a small file listing every page's title, summary, tags, and content. When someone searches, a JavaScript library called [Lunr](https://lunrjs.com/) scans that file and ranks the results by relevance. Everything happens on the visitor's computer.
+Xanthan's built-in search runs entirely in the visitor's browser, with no server, database, or third-party service behind it. When Jekyll builds your site, it creates a small file listing every page's title, summary, tags, and content. When someone searches, a JavaScript library called [Lunr](https://lunrjs.com/) scans that file and ranks the results by relevance.
 
-This matters for two reasons: your search works even on a simple GitHub Pages site (which has no server-side processing), and your visitors' search queries never leave their browser.
+Two things follow. Search works even on a simple GitHub Pages site (which has no server-side processing), and what your visitors type never leaves their browser.
 
 ---
 
@@ -24,7 +24,7 @@ Search is controlled by a single line in your site's configuration file. Open `_
 search: true
 ```
 
-That's it. When Jekyll rebuilds, a magnifying glass icon appears in the navbar and the search system is active. Visitors can click the icon or press <kbd>/</kbd> on any page to open search.
+When Jekyll rebuilds, a magnifying glass icon appears in the navbar and search is on. Visitors can click the icon or press <kbd>/</kbd> on any page to open it.
 
 To turn search off, change the value to `false` or remove the line entirely. The icon disappears, the extra CSS and JavaScript stop loading, and no search index is generated.
 
@@ -51,7 +51,7 @@ searchable: false
 
 ### Making pages easier to find
 
-The most effective thing you can do for search quality is write good front matter. A clear title and a one-sentence summary will surface your pages reliably:
+What helps search most is good front matter. A clear title and a one-sentence summary are usually enough for a page to be found:
 
 ```yaml
 ---
@@ -62,7 +62,7 @@ tags: [images, figures, media]
 ---
 ```
 
-Search ranks title matches highest, then tags, then summary, then body content. If a page has a good title and relevant tags, people will find it. If it only has body text, it still works---just not as precisely.
+Search ranks title matches highest, then tags, then summary, then body content. If a page has a good title and relevant tags, people will find it. If it only has body text, search still finds it, with less precision.
 
 ---
 
@@ -72,13 +72,13 @@ Understanding the pieces helps if you ever need to troubleshoot or customize.
 
 ### The search index
 
-When Jekyll builds your site, it processes a special file (`assets/search-index.json`) that loops through every page and outputs their metadata as JSON---a structured text format that JavaScript can read. This file is what makes client-side search possible: instead of querying a database, the browser downloads a small file containing everything it needs.
+When Jekyll builds your site, it processes a special file (`assets/search-index.json`) that loops through every page and outputs their metadata as JSON, a structured text format that JavaScript can read. This file stands in for a database: the browser downloads it and has everything it needs.
 
-You can see your search index by visiting `your-site-url/assets/search-index.json` in a browser. It's just a list of your pages with their titles, summaries, and content snippets.
+You can see your search index by visiting `your-site-url/assets/search-index.json` in a browser. It is a list of your pages with their titles, summaries, and content snippets.
 
 ### The Lunr library
 
-[Lunr.js](https://lunrjs.com/) is a small, well-established JavaScript library for full-text search. When the search page loads, Lunr reads the index file and builds an *inverted index*---essentially a lookup table from every word to the pages that contain it. This is the same technique large search engines use, just at a smaller scale.
+[Lunr.js](https://lunrjs.com/) is a small, well-established JavaScript library for full-text search. When the search page loads, Lunr reads the index file and builds an *inverted index*, a lookup table from every word to the pages that contain it. Large search engines use the same technique, on a rather larger scale.
 
 Lunr also handles stemming (so "running" matches "run"), stop word removal (ignoring "the", "and", etc.), and relevance scoring (pages where the search term appears in the title rank higher than pages where it appears once in the body).
 
@@ -96,7 +96,7 @@ The overlay works the same way on every page because it's part of the site's lay
 
 Search styles live in `assets/css/search.css`. The overlay uses the same CSS custom properties as the rest of your site (`--bg-nav`, `--text-on-dark`, `--interactive-hover`, etc.), so it automatically matches your theme. If you've customized your site's colors, search will already look right.
 
-To change the overlay's visual treatment, edit `search.css`. The class names are straightforward:
+To change how the overlay looks, edit `search.css`. Its classes are named for what they style:
 
 | Class | What it styles |
 |-------|---------------|
@@ -124,13 +124,13 @@ Visit `your-site-url/assets/search-index.json` directly. If it's empty or shows 
 The page needs a `title` in its front matter and must not have `searchable: false`. Pages under `/assets/` paths are automatically excluded.
 
 **Results feel irrelevant**
-Add `summary` and `tags` to your pages' front matter. Lunr weights these fields more heavily than body content, so even a short summary dramatically improves result quality.
+Add `summary` and `tags` to your pages' front matter. Lunr weights these fields more heavily than body content, so even a short summary makes a noticeable difference.
 
 ---
 
 ## Using AI to set this up
 
-If you're using an AI assistant to help manage your site, here are useful prompts:
+If you work with an AI assistant, these prompts are a start:
 
 > "Turn on search for my Xanthan site."
 
@@ -140,4 +140,4 @@ If you're using an AI assistant to help manage your site, here are useful prompt
 
 > "I want to exclude my draft pages from search. Add searchable: false to pages in the drafts folder."
 
-The AI can read your `_config.yml`, your front matter, and the search CSS to make targeted changes. These are the kinds of small, well-defined tasks where AI assistance works best.
+The AI can read your `_config.yml`, your front matter, and the search CSS to make targeted changes. These are small, well-defined tasks, which is where an assistant does its best work.

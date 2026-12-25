@@ -8,11 +8,11 @@ summary: Real examples of websites built using Xanthan templates — portfolios,
 # Sites Built with Xanthan
 
 {: .lede}
-These are working Xanthan sites, not polished marketing demos. They show the range of things people can make from the same underlying system: class archives, visual essays, research collections, map-based directories, annual reports, and small public projects that can keep growing after the first version goes live.
+These are working Xanthan sites, rough edges included. They show the range of things people make from the same underlying system: class archives, visual essays, research collections, map-based directories, annual reports, and small public projects that can keep growing after the first version goes live.
 
 The gallery leans toward collaborative teaching examples on purpose. Xanthan is useful for individual sites, but its strongest argument is often collective work: many contributors, readable files, public audiences, and projects that remain editable after the course or workshop ends.
 
-Several of these have been extended well past what Xanthan ships---custom layouts, bespoke listing pages, project-specific styling. That is the point of owning the files, and it is worth knowing which parts are which. The structure you can see in all of them---card directories that assemble contributions, a page per essay or object, maps built from coordinates in front matter, images and captions---is standard. The distinctive surface styling on a few is not, and was written by the projects themselves.
+Several of these have been extended well past what Xanthan ships, with custom layouts, bespoke listing pages, and project-specific styling. That is the point of owning the files, and it is worth knowing which parts are which. The structure you can see in all of them (card directories that assemble contributions, a page per essay or object, maps built from coordinates in front matter, images and captions) is standard. The distinctive surface styling on a few is not, and was written by the projects themselves.
 
 If something here looks like what you want, the [Component Library](../reference/component-library) lists what comes as standard, and an AI assistant is good at closing the gap between the two.
 
@@ -29,4 +29,4 @@ Use this page for browsing. If you are ready to make your own site, start with t
 
 ---
 
-Built something with Xanthan? Open an issue or pull request on the [Xanthan GitHub repository](https://github.com/xanthan-web/xanthan-web.github.io) and we'll add it here.
+If you have built something with Xanthan, open an issue or a pull request on the [Xanthan GitHub repository](https://github.com/xanthan-web/xanthan-web.github.io) and we'll add it here.

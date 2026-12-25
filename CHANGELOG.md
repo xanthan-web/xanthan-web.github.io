@@ -104,6 +104,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- The rest of the pages get the voice pass the entry pages had: the reference
+  pages, the two other Using AI pages, Customizing, the gallery, the class
+  pages, the ScrollStory guides, the Seedling and Forest demonstrations, the
+  map page, and CONTRIBUTING. The same patterns come out (reversals, mirrored
+  slogans, bold-label lists standing in for an argument, exclamation marks,
+  stock reassurance), and Site Structure and Troubleshooting now say what a
+  newcomer can ignore and that nothing is lost when a page breaks. Headings,
+  code, links, and include parameters are unchanged. Trail and the Milton
+  Snow essay are untouched.
 - The homepage explains its name in the caption under the photograph of
   xanthan gum, where the question comes up, and no longer gives it a section
   of its own near the bottom of the page.
@@ -269,6 +278,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- Three reference pages told readers to "Commit and sync"; the button is
+  **Commit & Push**. Navigation, Pages & Front Matter, and Site Structure now
+  say "Commit and push". Several typos in the ScrollStory guides and the
+  Seedling captions ("seeding", "metadat", "labled") are corrected.
 - The three examples in the homepage's "A page, and the text behind it" are
   chosen with buttons: an outline for each, filled for the one on show. They
   were underlined words on the band, which read as labels, so the second and

@@ -19,7 +19,7 @@ Nunc id urna eget nunc hendrerit aliquam. Fusce maximus eleifend ipsum, nec aliq
 
 In laoreet, risus ac porttitor congue, libero eros ullamcorper nisl, vel volutpat est nunc sed nisi. Integer dolor ipsum, aliquam ac fermentum dapibus, accumsan eu tortor. Etiam laoreet tellus a dignissim porta. Vivamus et sapien nec urna mollis placerat id nec neque. Phasellus mattis non arcu vitae ultrices. Etiam a posuere ipsum. Nam nunc ex, aliquet eu consequat et, scelerisque quis lorem. Suspendisse sapien tortor, rutrum vitae sollicitudin vel, gravida ut nunc. Fusce non egestas lacus. Maecenas dictum commodo ultricies.
 
-Keep scrolling! Once the whole image is visible, the regular story will continue scrolling up on top of the image. The code snippet below creates this effect. You can customize how large you want the background image to be. `100vh` means 100% viewport height. The viewport is the part of the browser that's showing your webpage. 
+Keep scrolling. Once the whole image is visible, the regular story will continue scrolling up on top of the image. The code snippet below creates this effect. You can customize how large you want the background image to be. `100vh` means 100% viewport height. The viewport is the part of the browser that's showing your webpage. 
 
 ```{%raw%}
 {%
@@ -67,9 +67,9 @@ Here is a new paragraph."
 
 Notice in the code snippet a few additional parameters to create the scrolly box effect. `above-box-space` and `below-box-space` indicate how much space above and below the scrolly text box should appear between it and the "main" part of your story. As we saw in the last example, using `100vh` means a background image will be completely revealed before the scrolly box starts scrolling up.
 
-In this case, as you can see above, we demonstrate `50vh` to have the scrolly box and main story appear sooner. Adjust this to whatever feels right for your story!
+In this case, as you can see above, we demonstrate `50vh` to have the scrolly box and main story appear sooner. Adjust this to whatever feels right for your story.
 
-The `box-content` parameter is the text you want to appear. You can use markdown to create headers, italics, bold, etc. The context has to be in double quotes. If you want to use quotes **in your text**, put a backslash (`\`) before each quote like \\"quote in a quote\\".
+The `box-content` parameter is the text you want to appear. You can use markdown to create headers, italics, bold, etc. The content has to be in double quotes. If you want to use quotes **in your text**, put a backslash (`\`) before each quote like \\"quote in a quote\\".
 
 Use `box-align` to position the text box relative to the background image. This is especially useful when the subject in the image is on one side — put the text on the other to keep both visible:
 
@@ -103,7 +103,7 @@ In the above examples, we've seen how to have a large background image "revealed
 
 As we demonstrate below, you can also have a large background image scroll into view instead of remaining still.
 
-The image freezes when it when it gets to the top of the viewport, and a textbox scrolls past, grabbing the background with it as it scrolls away. 
+The image freezes when it gets to the top of the viewport, and a textbox scrolls past, grabbing the background with it as it scrolls away. 
 
 Notice in the snippet we use a slightly different include file. For this effect, we use `scrollybox/bg-sticky.html`. Everything else is the same — including `box-align` — so the same left/right/center positioning works here. Notice just for fun we use `below-box-space="80vh"` so that the story returns just before the scrolly box finishes scrolling off.
 

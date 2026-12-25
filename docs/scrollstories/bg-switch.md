@@ -35,7 +35,7 @@ blah
 
 ## OK now to the real show...
 
-When the image gets to the top of the page, it will stop scrolling and a large text box will begin scroll over top of it. This is described in more detail on the [backgrounds-with-scrollyboxes page](bg-scrollbox). As the text is scrolled, the background image will change at certain points. We'll demo the effect first and explain the code snippet used to make it.
+When the image gets to the top of the page, it will stop scrolling and a large text box will begin to scroll over the top of it. This is described in more detail on the [backgrounds-with-scrollyboxes page](bg-scrollbox). As the text is scrolled, the background image will change at certain points. We'll demo the effect first and explain the code snippet used to make it.
 
 
 <!-- this is an unclosed div that needs to be closed with bg-multi-long-close-->
@@ -45,7 +45,7 @@ When the image gets to the top of the page, it will stop scrolling and a large t
   above-box-space="0"
 %}
 
-Now we have a text box scrolling up over the image. At various points (clearly labled in the following text) **the background image will switch.**
+Now we have a text box scrolling up over the image. At various points (clearly labeled in the following text) **the background image will switch.**
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec ante ligula. Nulla fringilla ligula sit amet nisl consectetur ultricies. Mauris ac tellus eu ante lobortis rhoncus non eu nisl. Curabitur consectetur placerat commodo. Maecenas sagittis facilisis turpis vel porta. Nulla facilisi. Nam viverra eget metus eget efficitur.
 

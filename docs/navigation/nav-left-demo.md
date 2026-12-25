@@ -5,7 +5,7 @@ title: Left Nav Demo
 
 # Left Navigation Sidebar Demo
 
-This page demonstrates the `nav-left` layout, which creates and displays a fixed sidebar on the left side of your page that:
+The sidebar on the left of this page comes from the `nav-left` layout. It is a fixed sidebar that:
 - **Stays visible** as you scroll down the page
 - **Takes up 25% of the screen width** on desktop
 - **Stacks vertically** on mobile devices
@@ -43,10 +43,12 @@ Pages are automatically grouped and sorted by their `toc-section` and `order` fi
 
 ## Common use cases
 
-- **Course documentation** - Organize lessons or topics in a left sidebar
-- **Project portfolios** - Display student essays with organized navigation
-- **Collections of essays** - Create a hierarchical structure for related content
-- **Documentation sites** - Easy navigation through complex information
+The layout suits any set of related pages that a reader moves between:
+
+- **Course documentation**, with lessons or topics listed in the sidebar
+- **Project portfolios**, such as a set of student essays
+- **Collections of essays**, grouped into sections
+- **Documentation sites**, where there is a lot to find
 
 ## Customization
 

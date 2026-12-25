@@ -4,7 +4,7 @@ author: Fred Gibbs
 layout: scrollstory
 date: 2025-07-21
 thumbnail: images/seedling-card.jpg
-summary: Perfect for beginners getting comfortable with Markdown and digital essays. Section headings, a few images, pull quotes, and footnotes. Nothing fancy, but enough to make a visually compelling essay.
+summary: For anyone getting used to Markdown and digital essays. Section headings, a few images, pull quotes, and footnotes. Nothing fancy, and it doesn't need to be.
 header-image: images/gurau-felicia-AVu1uHyoCBg-unsplash.jpg
 header-title: The Seedling
 header-subtitle: a beginner scrollstory
@@ -18,16 +18,16 @@ tags:
     - campus
 ---
 
-This essay demonstrates the **simplest ScrollStory approach**—perfect if you're just learning Markdown or want students to focus on writing rather than complex formatting. As you scroll through, notice the clean, uncluttered design that lets content breathe.
+This essay is the **simplest kind of ScrollStory**. It suits anyone who is learning Markdown, and any class where the writing should get more attention than the formatting. The design stays out of the way on purpose.
 
-**What makes this a "Seedling" essay?** It uses only basic components: section headings, images with captions, pull quotes, alert boxes, and footnotes. No background switching, no side-scrolling—just straightforward digital storytelling that's more visually engaging than a standard web page.
+A "Seedling" essay uses only the basic components: section headings, images with captions, pull quotes, alert boxes, and footnotes. Nothing switches behind the text and nothing scrolls sideways. It still looks better than a standard web page.
 
-The text below is mostly filler to show how an essay flows, but we'll call out key features as you encounter them.
+Most of the text below is filler, there to show how an essay flows. The parts in English point out each feature as you reach it.
 
 
 ## The Hero Header
 
-When you loaded this page, the image above filled the entire browser window — that's a **hero header**. The site navigation bar disappeared into the image rather than sitting above it, keeping the full visual impact intact. Scroll down a little and notice the essay content begins below the image.
+When this page opened, the image above filled the whole browser window. That is a **hero header**. The site navigation bar sits inside the image instead of above it, so nothing interrupts the picture. The essay begins below the image.
 
 Hero headers are controlled by three front matter fields at the top of this file:
 
@@ -37,14 +37,14 @@ header-title: Your Title Here
 header-subtitle: a short description
 ```
 
-No `header-tier` means hero by default — the image fills 100% of the viewport height. You can also set `header-position` to adjust which part of the image is visible (useful when the focal point isn't centered).
+With no `header-tier` set, the header is a hero by default, and the image fills 100% of the viewport height. You can also set `header-position` to adjust which part of the image is visible (useful when the focal point isn't centered).
 
 
 ## Images
 {% capture firstimage %}
-This paragraph sits next to a **right-aligned image**. The ScrollStory layout gives images breathing room—you'll never see cramped text squished against a photo. The spacing and typography are designed to feel more like a magazine than a typical web page.
+This paragraph sits next to a **right-aligned image**. The ScrollStory layout leaves room around images, so text is never squeezed against a photo. The spacing and type are meant to feel more like a magazine than a typical web page.
 
-Notice the caption below the image includes a clickable source link. This is how you maintain scholarly rigor while keeping the visual design clean.
+Notice the caption below the image includes a clickable source link. A caption is the place to credit a source without interrupting the text.
 
 Sed efficitur leo in magna pretium, euismod malesuada risus interdum. Proin sed libero et enim pulvinar convallis non eget est. Sed ultrices dui vitae enim semper accumsan. Duis quis aliquam nulla.
 
@@ -58,23 +58,23 @@ Sed efficitur leo in magna pretium, euismod malesuada risus interdum. Proin sed 
   text=firstimage
 %}
 
-Footnotes work normally in ScrollStories — you can place them anywhere in the page flow.[^1]
+Footnotes work as usual in ScrollStories, and you can place them anywhere in the page flow.[^1]
 
-[^1]: Click a footnote number to see it pop up. Click anywhere else to dismiss. This keeps your main text flowing while providing space for citations and elaboration.
+[^1]: Click a footnote number to see it pop up. Click anywhere else to dismiss. The main text keeps moving, and the citation or the aside has somewhere to go.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pretium, nibh vel posuere pretium, neque ipsum maximus libero, ac maximus quam ante sit amet dolor. Integer pharetra semper sem sed sagittis. Curabitur mauris tortor, elementum non felis id, hendrerit efficitur metus.
 
 
 ## Another image
 {% capture leftimage %}
-Images don't have to be on the right. Here's a **left-aligned** image — the text wraps on the other side. Left-aligned images work well when you want to create a different visual rhythm within your essay.
+Images don't have to be on the right. Here is a **left-aligned** image, with the text wrapping on the other side. A change of side gives a long essay a different look partway through.
 
-Mixing left and right placement keeps readers' eyes moving, which prevents the page from feeling monotonous. Try alternating sides as you write.
+Mixing left and right placement keeps the reader's eye moving, so the page doesn't look the same all the way down. Try alternating sides as you write.
 {% endcapture %}
 {% include images/figure-wrap.html
   image-position="left"
   image-width="50%"
-  caption="Another seeding! Photo by qinghill on Unsplash"
+  caption="Another seedling. Photo by qinghill on Unsplash"
   image-path="images/qinghill-x8MZ2MoEKLE-unsplash.jpg"
   text=leftimage
 %}
@@ -85,7 +85,7 @@ Mixing left and right placement keeps readers' eyes moving, which prevents the p
 
 Not every image needs text beside it. The **standalone figure** sits within the text flow with its own caption. Here's one centered in the page:
 
-{% include images/figure.html image-width="80%" caption="Close up of a seeding in beautiful soil, centered, at 80% width." image-path="images/daniel-dan--FMxvHTCRmw-unsplash.jpg" %}
+{% include images/figure.html image-width="80%" caption="Close up of a seedling in beautiful soil, centered, at 80% width." image-path="images/daniel-dan--FMxvHTCRmw-unsplash.jpg" %}
 
 
 
@@ -124,9 +124,9 @@ photographers.
 
 
 ## Section Headings Create Visual Breaks
-Each section heading (marked with `##` in Markdown) creates a clear visual break in your essay. This helps readers navigate long-form content and gives you natural places to shift topics or introduce new ideas.
+Each section heading (marked with `##` in Markdown) makes a visible break in your essay. Readers use the breaks to find their way through a long piece, and you can use them to change the subject.
 
-**Why this matters:** Breaking essays into clear sections makes both writing and reading much easier. You can also use **bold** text to start paragraphs or inside, just put `**` at the beginning and end of the bold part, like `**Why this matters:**`
+**Why this matters:** An essay in sections is easier to write and easier to read. Bold text can start a paragraph, as it does here, or sit inside one: put `**` at the beginning and end of the bold part, like `**Why this matters:**`
 
 Praesent sed vehicula velit, vel hendrerit neque. Vivamus scelerisque sed nunc nec congue. Curabitur sapien risus, finibus id tincidunt iaculis, porta et ipsum. Cras eu mollis sapien. Sed a mauris finibus orci molestie mollis.
 
@@ -135,9 +135,9 @@ Praesent sed vehicula velit, vel hendrerit neque. Vivamus scelerisque sed nunc n
 Pellentesque viverra hendrerit sapien eu consequat. Curabitur leo ante, vestibulum a tincidunt eget, placerat eu nunc. Donec ut sem mi. Vivamus commodo nec sem eget pretium. Nulla ullamcorper volutpat venenatis.
 
 {% include typography/pullquote.html text="
-This is a pull quote—a design element that highlights important text or quotations. Place it between paragraphs for visual emphasis. Use these sparingly for maximum impact." %}
+This is a pull quote. It lifts a sentence or a quotation out of the text so the reader can't miss it. Place it between paragraphs, and use it sparingly." %}
 
-The pull quote you just saw is created with a simple `include` component, one of many reusable components in Xanthan. You can put important quotes, key statistics, or memorable phrases in these boxes to create visual interest and emphasize crucial points.
+The pull quote you just saw is made with an `include`, one of the reusable components that come with Xanthan. It suits a quotation, a statistic, or a phrase the argument turns on.
 
 Duis eros odio, fringilla et pulvinar vitae, eleifend quis elit. Sed eleifend lectus in bibendum elementum. Vivamus ut velit dignissim, cursus libero nec, commodo orci. Morbi lacus metus, posuere ut pretium ac, malesuada id ligula. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed consequat, lacus id blandit ornare, mi nisi rutrum ante, vitae dignissim mauris nisl mattis nisl.
 
@@ -152,12 +152,12 @@ Duis ut dui dolor. Integer eu lectus at tellus accumsan euismod eget a ligula. M
 
 
 ## Alert Boxes for Key Information
-Sometimes you need to draw attention to something important — a tip, a warning, or a key piece of context. Alert boxes do this:
+Sometimes one thing has to stand out: a tip, a warning, or a piece of context the reader needs. Alert boxes do this:
 
 {% include typography/alert.html
   class="info"
   title="Tip"
-  text="Alert boxes come in several colors: **info** (blue), **warning** (yellow), **danger** (red), and **success** (green). Use them sparingly — if everything is highlighted, nothing stands out."
+  text="Alert boxes come in several colors: **info** (blue), **warning** (yellow), **danger** (red), and **success** (green). Use them sparingly. If everything is highlighted, nothing stands out."
 %}
 
 Alert boxes support full Markdown inside, including bold, links, and lists. They're especially useful in instructional essays where you need to flag things readers should pay attention to.
@@ -167,16 +167,16 @@ Alert boxes support full Markdown inside, including bold, links, and lists. They
 Block quotes work well when you want to quote an entire paragraph or passage, while pull quotes are better for short, punchy excerpts you want to highlight visually.
 
 
-> This is a block quote, created by putting a `>` symbol before your text. Use these for extended quotations from primary sources, scholarly works, or historical documents. They're visually distinct from pull quotes—block quotes span the full text width, while pull quotes float to the side.
+> This is a block quote, created by putting a `>` symbol before your text. Use these for extended quotations from primary sources, scholarly works, or historical documents. They look different from pull quotes: a block quote spans the full text width, while a pull quote floats to the side.
 
 Sed efficitur leo in magna pretium, euismod malesuada risus interdum. Proin sed libero et enim pulvinar convallis non eget est. Sed ultrices dui vitae enim semper accumsan. Duis quis aliquam nulla. Aenean scelerisque lacus vel pretium viverra.
 
 
 
 ## The Rhythm of a ScrollStory
-By now you've scrolled through several sections and noticed the **rhythm** of a ScrollStory: heading, text, image, text, pull quote, text. This creates a visual cadence that keeps readers engaged without overwhelming them.
+By now you have scrolled through several sections and seen the **rhythm** of a ScrollStory: heading, text, image, text, pull quote, text. The variety gives the reader's eye somewhere to rest between stretches of prose.
 
-**Think about pacing.** Where do readers need a visual break? Where should an image reinforce your argument? When does a pull quote emphasize a key point? These decisions make the difference between a wall of text and an engaging narrative.
+**Think about pacing.** Where does a reader need a break? Which image carries part of the argument? Which sentence deserves a pull quote? Those choices separate an essay people finish from a wall of text.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pretium, nibh vel posuere pretium, neque ipsum maximus libero, ac maximus quam ante sit amet dolor. Integer pharetra semper sem sed sagittis. Aliquam in sapien mauris. Aliquam erat volutpat.
 
@@ -192,15 +192,15 @@ If you can create this Seedling essay, you can:
 - Add alert boxes for tips and warnings
 - Show several images in one place with a carousel
 
-**That's enough to create compelling digital scholarship.** The Forest essay uses additional Xanthan components, but this foundation works for many projects, especially when just getting used to designing an essay.
+**That is enough for a good many projects.** The Forest essay uses more of Xanthan's components, but plenty of essays never need them, least of all a first one.
 
 Duis eros odio, fringilla et pulvinar vitae, eleifend quis elit. Sed eleifend lectus in bibendum elementum. Vivamus ut velit dignissim, cursus libero nec, commodo orci. Morbi lacus metus, posuere ut pretium ac, malesuada id ligula.
 
 
 ## Ready to Create Your Own?
 
-**New to Xanthan?** Start with the [Getting Started guide](../../../docs/getting-started/) to create your own site first. Once you have a working site, you'll have your own scrollstory you can edit.
+If you are new to Xanthan, start with the [Getting Started guide](../../../docs/getting-started/) to create your own site first. Once you have a working site, you'll have your own scrollstory you can edit.
 
-Start simple. Get comfortable with the basics. You can always add complexity later by copying and pasting components out of the Forest essay.
+Start with this much. When you want more, copy a component out of the Forest essay and paste it into yours.
 
-To see the rest of them in action, head over to the [Forest Essay](../forest).
+The [Forest Essay](../forest) shows the rest of them at work.

@@ -8,7 +8,7 @@ Internal development reference for AI assistants and contributors working on the
 
 Xanthan is a Jekyll + Bootstrap framework for building academic websites. It's designed for people who have intellectual and editorial ambitions for their web presence but no interest in becoming web developers. The primary audience is academics, students, and digital humanities practitioners.
 
-The framework has four templates (Portfolio, Essay Collection, Object Collection, ScrollStory) and a modular design system built on CSS custom properties, Liquid includes with documented parameters, and YAML configuration.
+The framework has five templates (Portfolio, Essay Collection, Object Collection, Museum Exhibit, ScrollStory) and a modular design system built on CSS custom properties, Liquid includes with documented parameters, and YAML configuration.
 
 A core architectural claim: Xanthan is designed to be legible not just to humans but to AI assistants. Named variables, modular components, clear file organization, and YAML config mean that AI can make targeted, predictable changes. This is a genuine technical feature, not marketing.
 
@@ -16,12 +16,13 @@ A core architectural claim: Xanthan is designed to be legible not just to humans
 
 ## Templates vs. the base repo
 
-Users never interact with the xanthan base repo directly. They use one of four
+Users never interact with the xanthan base repo directly. They use one of five
 templates. The repository names and the names readers see are not the same, and
 the chooser pages use the reader-facing ones:
 - **portfolio** — "Portfolio", for personal/professional sites and academic portfolios
 - **class-project** — "Essay Collection", for course websites and collaborative class projects
 - **object-collection** — "Object Collection", for collections built around things rather than prose
+- **museum-exhibit** — "Museum Exhibit", for exhibition rooms that lead visitors through selected objects
 - **scrollstory** — "ScrollStory", for scroll-driven narrative pages
 
 The xanthan base repo is the source of truth. GitHub Actions sync core files to the templates on every push to main.
@@ -294,7 +295,7 @@ Workshop mode is a live-presentation feature that highlights bullet points one a
 **It is currently unreachable, and this description used to say otherwise.** There is no `assets/js/workshop.js`, and no workshop checkbox in `nav-top.html` — the CSS for that toggle was dead and has been removed. The script is gated on `page.url contains '/guides/'` or `page.workshop_mode`; there is no `guides/` directory any more (docs moved to `/docs/`) and no page sets the flag, so nothing activates it. Setting `workshop_mode: true` in a page's front matter still works. Decide whether to restore a toggle, repoint the gate at `/docs/`, or retire the feature.
 
 ### Templates and syncing
-- Four template repos (portfolio, scrollstory, class-project, object-collection) are synced from xanthan via `.github/workflows/sync-templates.yml`, which calls `scripts/sync-core-files.sh`
+- Five template repos (portfolio, scrollstory, class-project, object-collection, museum-exhibit) are synced from xanthan via `.github/workflows/sync-templates.yml`, which calls `scripts/sync-core-files.sh`
 - The script is the spec. It copies `_includes/`, `_layouts/`, `assets/css/`, `assets/js/`, `assets/search-index.json`, `scrollstories/`, `docs/` (including its root index.md), Gemfile, docker-compose.yaml, .gitignore and CHANGELOG. It deletes `Gemfile.lock` and the old `Dockerfile` from each template
 - It also copies the assets the shipped docs depend on: `assets/images/backgrounds/`, `assets/images/site/`, and the sample headshot. **A doc page that gains a data or image dependency needs a line here, or every template breaks on the next sync** — that has happened once already
 - `docs/getting-started/gallery.md` and `_data/gallery.yml` are deleted from the destination rather than copied. The gallery is core's argument for choosing Xanthan, aimed at someone still deciding, and it cost 11MB of screenshots in every template. The handful of gallery images that *other* shipped docs use are copied by reading the references back out of the synced `docs/`, so the list cannot rot
@@ -302,7 +303,7 @@ Workshop mode is a live-presentation feature that highlights bullet points one a
 - `_data/nav-profile.yml` syncs everywhere except portfolio, where the file is the user's own profile rather than core's sample
 - `docs/teaching/` is deleted from portfolio and scrollstory after the docs sync, because those starters have one author and the pages are for a class. Before it writes anything, the script greps the docs and the sample stories for links into that folder and exits with the page's name if it finds one, so a failed check leaves the starter untouched
 - `scrollstories/milton-snow/` is excluded *and* deleted from the destination. Excluding alone is not enough: rsync protects excluded paths from `--delete`, so an old copy would sit there forever
-- All four jobs are live. The object-collection job was held back while that repository was empty; it has been syncing since the repository was filled, and the sync bot's commits are in its history
+- All five jobs are live. The object-collection job was held back while that repository was empty; it has been syncing since the repository was filled, and the sync bot's commits are in its history
 
 **A file that sits outside the synced directories needs its own line.**
 `assets/search-index.json` is the case that proves it: the search index is a
@@ -341,7 +342,7 @@ Two more traps worth ruling out before blaming the code:
 
 - **A PAT cannot push workflow files without the `workflow` scope.** GitHub
   rejects the entire push, not just that file, so a sync that starts carrying
-  anything under `.github/workflows/` fails on all four templates at once. That
+  anything under `.github/workflows/` fails on all five templates at once. That
   is why `optimize-images.yml` sits behind `SYNC_WORKFLOW_FILE`: off by default
   in the script, switched on in `sync-templates.yml` once the token had the scope.
   If every template job starts failing at the push, check that scope first.

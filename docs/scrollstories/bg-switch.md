@@ -116,7 +116,7 @@ When this text is roughly in the middle of the screen, the background image shou
   bg-id="bg1"
 %}
 
-Here is the text that scolls past after the image has switched.
+Here is the text that scrolls past after the image has switched.
 
 {% include scrollybox/bg-multi-long-close.html %}
 

@@ -278,6 +278,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- The tags page stopped with a script error whenever a tag was chosen: it
+  wrote to a heading and a summary line that were not on the page. Both are
+  there now, so a filtered view is headed "Tagged: music" with a count under
+  it, and a tag that matches nothing shows the "No pages match" message. The
+  count says "pages", since the folders it reads are set per site.
+- Statements in the docs that did not match the site are corrected:
+  - CONTRIBUTING named a repository that does not exist in its clone command
+    and pull request target.
+  - Themes said a theme is linked in the site header and switched by
+    commenting lines; the setting is `theme_css` in `_config.yml`. It now
+    lists the Museum theme, and says a change needs a commit and a rebuild
+    where it said "Save and refresh".
+  - Colors & Fonts says to check for an active theme first, because a theme
+    overrides `base.css`.
+  - Site Structure names the five starters, says `_site/` is never seen on
+    GitHub, and lists the content folders and top-level files the starters
+    have (it listed `projects/`, `cv/`, `bibliography/`, and `faqs.md`, which
+    none of them has).
+  - Pages & Front Matter said most pages use the `xanthan` layout; every page
+    uses `default`, which is the same layout under its current name.
+  - The Tags reference pointed to `cards.css` for tag styles (they are in
+    `tags.css`), claimed the page filters without reloading, and used links
+    that break when a site's address includes the repository name. It now
+    says that starters do not ship `tags.md` and where to copy it from.
+  - Navigation counted three card layouts and showed four.
+  - On Images & Media, three troubleshooting lists sat under "Embed codes
+    from other services"; Troubleshooting is now the last section and holds
+    them.
+- In the Seedling and Forest demonstrations, captions, titles and alt text
+  that described other pictures now describe the ones shown (the "garden
+  path" is seedlings at sunrise; "Autumn Canopy" is a trail under conifers).
+  Seedling's link to Getting Started climbed one folder too many, and a code
+  example in Forest showed stray backslashes.
 - Three reference pages told readers to "Commit and sync"; the button is
   **Commit & Push**. Navigation, Pages & Front Matter, and Site Structure now
   say "Commit and push". Several typos in the ScrollStory guides and the

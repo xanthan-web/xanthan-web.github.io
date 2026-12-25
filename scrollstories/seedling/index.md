@@ -44,7 +44,7 @@ With no `header-tier` set, the header is a hero by default, and the image fills 
 {% capture firstimage %}
 This paragraph sits next to a **right-aligned image**. The ScrollStory layout leaves room around images, so text is never squeezed against a photo. The spacing and type are meant to feel more like a magazine than a typical web page.
 
-Notice the caption below the image includes a clickable source link. A caption is the place to credit a source without interrupting the text.
+The caption below the image credits the photographer. A caption is the place to credit a source without interrupting the text.
 
 Sed efficitur leo in magna pretium, euismod malesuada risus interdum. Proin sed libero et enim pulvinar convallis non eget est. Sed ultrices dui vitae enim semper accumsan. Duis quis aliquam nulla.
 
@@ -53,7 +53,7 @@ Sed efficitur leo in magna pretium, euismod malesuada risus interdum. Proin sed 
 {% include images/figure-wrap.html
   image-position="right"
   image-width="48%"
-  caption='A garden path winding through lush greenery. Photo by Pao Dayag on Unsplash.'
+  caption='Seedlings coming up through mulch at sunrise. Photo by Pao Dayag on Unsplash.'
   image-path="images/pao-dayag-08-AAUx-WtM-unsplash.jpg"
   text=firstimage
 %}
@@ -104,12 +104,12 @@ images/qinghill-x8MZ2MoEKLE-unsplash.jpg,
 images/pao-dayag-08-AAUx-WtM-unsplash.jpg" | split: ',' %}
 
 {% assign growth_captions = "A young rowan catching a shaft of light on the forest floor. Photo by Oskari Manninen on Unsplash.|
-A seedling just clear of the soil. Photo by qinghill on Unsplash.|
-A garden path winding through lush greenery. Photo by Pao Dayag on Unsplash." | split: '|' %}
+A young plant growing from the top of an old stump. Photo by qinghill on Unsplash.|
+Seedlings coming up through mulch at sunrise. Photo by Pao Dayag on Unsplash." | split: '|' %}
 
 {% assign growth_alts = "A slender young rowan lit by sunlight in dark woodland,
-A small green seedling emerging from dark soil,
-A narrow path between dense green planting" | split: ',' %}
+A leafy young plant growing out of a weathered tree stump,
+Small green seedlings in mulch with a low sun behind them" | split: ',' %}
 
 {% include images/carousel.html
   images=growth_images
@@ -184,7 +184,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus pretium, nibh v
 ## What You've Learned So Far
 If you can create this Seedling essay, you can:
 - Structure content with section headings
-- Add images with captions and source links (both standalone and wrapped with text)
+- Add images with captions and photo credits (both standalone and wrapped with text)
 - Place images on either side of the page (left or right)
 - Include footnotes for citations
 - Use pull quotes for emphasis
@@ -199,7 +199,7 @@ Duis eros odio, fringilla et pulvinar vitae, eleifend quis elit. Sed eleifend le
 
 ## Ready to Create Your Own?
 
-If you are new to Xanthan, start with the [Getting Started guide](../../../docs/getting-started/) to create your own site first. Once you have a working site, you'll have your own scrollstory you can edit.
+If you are new to Xanthan, start with the [Getting Started guide](../../docs/getting-started/) to create your own site first. Once you have a working site, you'll have your own scrollstory you can edit.
 
 Start with this much. When you want more, copy a component out of the Forest essay and paste it into yours.
 

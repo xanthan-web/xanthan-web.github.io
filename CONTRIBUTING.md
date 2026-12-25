@@ -32,8 +32,8 @@ Create pull requests with:
 1. **Fork the repository** to your GitHub account
 2. **Clone your fork** locally:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/xanthan.git
-   cd xanthan
+   git clone https://github.com/YOUR-USERNAME/xanthan-web.github.io.git
+   cd xanthan-web.github.io
    ```
 3. **Create a branch** for your changes:
    ```bash
@@ -50,7 +50,7 @@ Create pull requests with:
    ```bash
    git push origin my-improvement
    ```
-7. **Open a Pull Request** from your branch to `xanthan-web/xanthan:main`
+7. **Open a Pull Request** from your branch to `xanthan-web/xanthan-web.github.io:main`
 
 ## Pull Request Guidelines
 

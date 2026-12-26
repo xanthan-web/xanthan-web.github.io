@@ -138,6 +138,21 @@ p:has(+ ol) {
   hyphens: auto;
 }
 
+/* A section's claim in one sentence, set large in the serif. Put a .kicker
+   on the heading above it, so the heading becomes a small label and the two
+   do not compete; the working-out goes in the paragraph after. */
+.statement {
+  max-width: 48rem;
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--text-h2);
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  text-wrap: balance;
+}
+
 .section-intro {
   max-width: 42rem;
   margin: 0 0 var(--spacing-lg) 0;
@@ -151,8 +166,8 @@ p:has(+ ol) {
 
 /* Editorial vocabulary you apply in Markdown with {: .class}. Not used by any
    include, which is the point — these are for authors, not components. The
-   documented siblings are .lede, .field-note, .metadata-strip and
-   .section-intro in docs/reference/typography.md; .editorial-label and
+   documented siblings are .lede, .statement, .field-note, .metadata-strip
+   and .section-intro in docs/reference/typography.md; .editorial-label and
    .evidence-note work the same way and are not yet written up there. */
 .editorial-label,
 .kicker {

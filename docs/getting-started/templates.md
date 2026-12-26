@@ -12,7 +12,7 @@ summary: "Five starter sites, one per shape of project: a portfolio, a collectio
 {: .lede}
 Xanthan offers five starter sites, each a different shape of project: one person's work, a collection of writing, a collection of objects, a curated exhibit, or a single continuous narrative. Pick the closest one---you can always add features later.
 
-Each one below has a live example, which is a real site somebody made, and a starter, which is the nearly empty version you would begin from. GitHub calls the last step "Use this template," and that is the green button you will click.
+Each one below has a starter, which is the nearly empty version you would begin from, and a live example, which is a real site somebody made. GitHub calls the last step "Use this template," and that is the green button you will click.
 
 ---
 
@@ -23,8 +23,8 @@ A site for one person's work. It comes with an About page, a CV, and sample proj
 
 <div class="template-buttons">
   <div class="template-btn-row">
-    <a class="template-btn" href="https://xanthan-web.github.io/alexandra-ruiz/" target="_blank">Live example</a>
     <a class="template-btn" href="https://xanthan-web.github.io/portfolio-template" target="_blank">View starter site</a>
+    <a class="template-btn" href="https://xanthan-web.github.io/alexandra-ruiz/" target="_blank">Live example</a>
   </div>
   <a class="template-btn primary" href="./?template=portfolio">Start with this one →</a>
 </div>
@@ -47,8 +47,8 @@ A site that gathers writing by many people around a shared theme: student essays
 
 <div class="template-buttons">
   <div class="template-btn-row">
-    <a class="template-btn" href="https://amaranth.unm.edu/campus-history/" target="_blank">Live example</a>
     <a class="template-btn" href="https://xanthan-web.github.io/class-project-template" target="_blank">View starter site</a>
+    <a class="template-btn" href="https://amaranth.unm.edu/campus-history/" target="_blank">Live example</a>
   </div>
   <a class="template-btn primary" href="./?template=class-project">Start with this one →</a>
 </div>
@@ -73,8 +73,8 @@ Choose this over Essay Collection when the object *is* the entry and the writing
 
 <div class="template-buttons">
   <div class="template-btn-row">
-    <a class="template-btn" href="https://amaranth.unm.edu/silk-road/" target="_blank">Live example</a>
     <a class="template-btn" href="https://xanthan-web.github.io/object-collection-template" target="_blank">View starter site</a>
+    <a class="template-btn" href="https://amaranth.unm.edu/silk-road/" target="_blank">Live example</a>
   </div>
   <a class="template-btn primary" href="./?template=object-collection">Start with this one →</a>
 </div>
@@ -99,8 +99,8 @@ Choose this when the order in which a visitor meets things is part of the argume
 
 <div class="template-buttons">
   <div class="template-btn-row">
-    <a class="template-btn" href="https://allisonrlove.github.io/museum-of-energy/" target="_blank">Live example</a>
     <a class="template-btn" href="https://xanthan-web.github.io/museum-exhibit-template" target="_blank">View starter site</a>
+    <a class="template-btn" href="https://allisonrlove.github.io/museum-of-energy/" target="_blank">Live example</a>
   </div>
   <a class="template-btn primary" href="./?template=museum-exhibit">Start with this one →</a>
 </div>
@@ -126,8 +126,8 @@ Every Xanthan site can hold ScrollStories, so you don't need this starter to mak
 
 <div class="template-buttons">
   <div class="template-btn-row">
-    <a class="template-btn" href="https://amaranth.unm.edu/studio/name-origins/" target="_blank">Live example</a>
     <a class="template-btn" href="https://xanthan-web.github.io/scrollstory-template" target="_blank">View starter site</a>
+    <a class="template-btn" href="https://amaranth.unm.edu/studio/name-origins/" target="_blank">Live example</a>
   </div>
   <a class="template-btn primary" href="./?template=scrollstory">Start with this one →</a>
 </div>

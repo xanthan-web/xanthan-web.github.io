@@ -6,6 +6,12 @@
     - background-position: CSS background-position (default: "center")
     - zoom:                CSS background-size (default: "cover")
     - box-align:           left | right | center — text position + gradient direction (default: "left")
+    - width:               callout | wide (default: callout)
+                           callout — the text sits further out than the page's
+                             text column, so the panel reads as a break
+                           wide — the text starts on the landing-page measure,
+                             level with a wide band (layout/section.html
+                             width="wide") above or below it
     - fade-start:          where gradient starts (default: "0%")
     - fade-end:            where gradient becomes transparent (default: "60%")
     - overlay:             panel | image (default: panel)
@@ -69,7 +75,7 @@
 {% endif %}
 
 {% if img_url %}
-  <div class="jumbotron jumbotron--{{ box_align }} jumbotron--{{ overlay }}{% unless include.text-shadow == false %} jumbotron--text-shadow{% endunless %}" style="
+  <div class="jumbotron jumbotron--{{ box_align }} jumbotron--{{ overlay }}{% if include.width == 'wide' %} jumbotron--wide{% endif %}{% unless include.text-shadow == false %} jumbotron--text-shadow{% endunless %}" style="
         {% if text_color %}--jumbotron-text: {{ text_color }};{% endif %}
         {% if include.height %}height: {{ include.height }};{% endif %}
         background-size: {{ include.zoom | default: 'cover' }};

@@ -7,7 +7,8 @@ small headings.
 
 Loads:    every page
 Used by:  layout/feature-grid.html
-Needs:    base.css tokens (--bg-feature-card, --text-feature-card, --spacing-*)
+Needs:    base.css tokens (--accent-border, --bg-page, --border-light,
+          --shadow-md, --radius-md, --spacing-*)
 Not here: the feature block, which gives one item the full width with an image
           (home.css), and the feature row, a text-plus-button line (buttons.css)
 *****************************************************/
@@ -34,21 +35,48 @@ Not here: the feature block, which gives one item the full width with an image
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* Each point is a title, a rule under it, and its text. The title and the
+   text sit on two rows that every point in the same line of the grid shares
+   (subgrid), so when one title runs to a second line the rules beside it
+   still line up. A browser without subgrid draws the same thing; only that
+   alignment is lost. */
 .feature-grid-item {
-  /* Box Model */
-  padding-top: var(--spacing-sm);
-
-  /* Visual */
-  border-top: 2px solid var(--accent-border);
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 0;
 }
 
 .feature-grid-item h3 {
-  /* Box Model */
-  margin-top: 0;
-  margin-bottom: var(--spacing-xs);
+  /* A short title sits down on its rule, beside a longer one. */
+  align-self: end;
+  margin: 0 0 var(--spacing-sm);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 2px solid var(--accent-border);
 
-  /* Typography */
-  font-size: 1.25rem;
+  /* Bold capitals with a little tracking set the title off from its
+     paragraph, as h5 does. Capitals read a size larger than lower case, so
+     the type is smaller than an h3's. */
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+/* Panels. Each point sits on a surface in the page's own colour, so on a
+   tinted band the four read as objects laid on it instead of text printed on
+   it. The page colour is used because a band is by definition not that colour.
+   👉 Pass style="panels" to the include. */
+.feature-grid--panels {
+  gap: var(--spacing-md);
+}
+
+.feature-grid--panels .feature-grid-item {
+  padding: var(--spacing-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
 }
 
 .feature-grid-item p:last-child {
@@ -60,6 +88,15 @@ Not here: the feature block, which gives one item the full width with an image
   .feature-grid--2,
   .feature-grid--3 {
     grid-template-columns: 1fr;
+  }
+
+  /* On small screens base.css insets every heading and paragraph in the text
+     column. A panel already has padding of its own, and the two together
+     squeeze the words into the middle of it. */
+  .feature-grid--panels .feature-grid-item h3,
+  .feature-grid--panels .feature-grid-item p {
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 

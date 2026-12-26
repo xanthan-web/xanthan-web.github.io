@@ -1,4 +1,4 @@
-import { parameters, passage, markdownNodes, percentage, localImage, fitEditor } from './demo-source.js';
+import { parameters, passage, markdownNodes, percentage, localImage } from './demo-source.js';
 
 // Editorial demo: enhance a server-rendered passage with local source edits.
 // This recognises only the four displayed examples. It never evaluates Liquid,
@@ -29,6 +29,19 @@ import { parameters, passage, markdownNodes, percentage, localImage, fitEditor }
       values[parts[1]] = names.join(', ');
     });
     return values;
+  }
+
+  // Give the editor the least height that shows every line, and leave its
+  // actual height to the stylesheet, which stretches it to match the page
+  // beside it. Setting the height itself here would hold the pair at its
+  // tallest and leave a gap under the page whenever an edit made it shorter.
+  function fitEditor(editor) {
+    if (!editor.clientWidth) return;
+    editor.style.minHeight = '0';
+    editor.style.height = '0';
+    var needed = editor.scrollHeight + 2;
+    editor.style.height = '';
+    editor.style.minHeight = needed + 'px';
   }
 
   function start() {

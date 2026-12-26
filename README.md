@@ -63,7 +63,7 @@ Full documentation lives on the Xanthan site and is also bundled in each templat
 Scholars shouldn't have to rent their place on the web from a platform, and it shouldn't take a computer science degree to avoid one. Digital humanists will recognize the approach as minimal computing.
 
 - **Own your content** — Everything lives in a Git repository you control. Move it to any host. Take it between institutions.
-- **Learn by doing** — You meet Markdown, GitHub, HTML, and CSS one at a time, each attached to something you wanted to do.
+- **Read and edit every page directly** — A page is a text file: your sentences, plus a few plainly named lines that place a figure or a gallery. Hand the technical parts to an AI assistant, and what comes back is still a page you can open and change yourself.
 - **Built to last** — A static site is published as finished pages, with no database or software running behind them. Nothing needs updating for it to keep working.
 - **Open by default** — No vendor lock-in, no subscriptions, no terms-of-service surprises.
 

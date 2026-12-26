@@ -4,11 +4,10 @@ layout: default
 date: 2026-01-01
 summary: Websites for scholars, instructors, and students, made of text files you can read and keep. Free to host, and built to be left alone.
 opening:
-  kicker: "Xanthan for digital scholarship"
   title: "Academic websites that you control with simple text files."
   lead: "Xanthan gives your research, a class, or a collection a website of its own. You start from a working site and change it until it is yours."
   text: |
-    Your pages are text files you can read, edit, and keep. Write in them yourself, or ask an AI assistant to handle the layout while you decide what the page should say.
+    Your pages are text files you can read and keep, and they are built to be edited two ways. Write in them yourself, or ask an AI assistant to handle the layout while you decide what the page should say. You can start a page one way and finish it the other.
 
     Text files also last: a Xanthan site has no updates to run, so a class project or an exhibit left alone for ten years should still look the way you left it.
   intro-image-path: "/assets/images/site/xanthan-gum.png"
@@ -32,17 +31,23 @@ reasons:
     text: "Your site is text files in a repository you control. Take it between institutions; keep it after the grant ends. Hosting on GitHub Pages is free, with no ads and no subscription---and if that ever changes, the same files move to another host."
   - title: "Built to last"
     text: "A WordPress or Omeka site is a program: on each visit it pulls your words from a database and builds the page on the spot. That program needs updating for as long as the site is online. A Xanthan site is built once, each time you change it, and published as finished pages. Nothing runs behind them, so there is far less to look after, and only when you make a change."
-  - title: "You learn by working"
-    text: "Start with Markdown and plain-language requests, then pick up HTML, CSS, and Git as you meet them. You will learn more about how the web works than you planned to, because each piece arrives attached to something you wanted to do."
+  - title: "You can read and edit every page directly"
+    text: "A Xanthan page is a text file: your sentences, plus a few plainly named lines that place a figure or a gallery. Nothing lives in a database or an admin panel. Hand the technical parts to an AI assistant, and what comes back is still a page you can open and change yourself."
   - title: "Built for collaboration"
     text: "Your site is a folder of plain documents. A colleague can fix a typo, a student can add an essay, and you can hand the whole thing to whoever comes next. Nobody has to arrive with the same technical confidence."
+audiences:
+  - title: "Scholars who want readers"
+    text: "An article behind a paywall reaches the people who already have a login. A research portfolio, an illustrated essay, or an argument made with maps can reach everyone else, on a site that belongs to you."
+  - title: "Instructors with a class project"
+    text: "Students write for the public instead of for a submission folder. The class builds one site around a shared subject, a local history archive or a themed collection, and learns how the web works in the course of making it. The site is still there when the semester is over."
+  - title: "Students starting out"
+    text: "One address for your research, teaching, and projects, which stays yours after you graduate and the campus login stops working."
 ---
 
 {% include layout/editorial-demo.html
   part="opening"
   id="opening"
   heading=page.opening.title
-  kicker=page.opening.kicker
   lead=page.opening.lead
   intro=page.opening.text
   intro-image-path=page.opening.intro-image-path
@@ -55,9 +60,14 @@ reasons:
 {% include layout/section.html style="cool" width="wide" %}
 
 ## Why Xanthan?
-Digital humanities work should be as open in its process as in its product. It is hard to be open about a process that happens inside someone else's platform, and it shouldn't take a computer science degree to avoid one.
+{: .kicker}
 
-{% include layout/feature-grid.html features=page.reasons %}
+{: .statement}
+Digital humanities work should be as open in its process as in its product.
+
+It is hard to be open about a process that happens inside someone else's platform, and it shouldn't take a computer science degree to avoid one.
+
+{% include layout/feature-grid.html features=page.reasons style="panels" %}
 
 {: .link-callout}
 [See more in our FAQs →](faqs#why-not-use-a-commercial-platform){: .btn-secondary}
@@ -69,6 +79,7 @@ Digital humanities work should be as open in its process as in its product. It i
   fade-start="50%"
   fade-end="100%"
   text-shadow=false
+  width="wide"
   bg-color="var(--bg-page)"
   text="
 
@@ -87,8 +98,8 @@ You are still the editor. You judge the result, ask for revisions, and decide wh
 
 {% include layout/editorial-demo.html
   part="demo"
-  demo-heading="A page, and the text behind it"
-  demo-intro="Everything on this page comes from the text behind it. Choose one of the four examples, then change a heading or a few words and watch the page follow."
+  demo-heading="A quick demo"
+  demo-intro="Each example shows a short sample page and the text behind it. Choose one of the four, then change a heading or a few words and watch the page follow."
   story-heading=page.opening.story-heading
   story-text=page.opening.story-text
   image-path=page.opening.image-path
@@ -103,35 +114,49 @@ You are still the editor. You judge the result, ask for revisions, and decide wh
   secondary-url="/docs/getting-started/gallery"
 %}
 
-{% include layout/section.html style="alt" %}
+{% include layout/section.html style="alt" width="wide" %}
 
 {% assign featured_sites = site.data.gallery | where: "featured", true %}
 {% include nav/gallery-grid.html
   items=featured_sites
-  heading="What Can You Build?"
+  heading="What can you build?"
   intro="A course archive, an oral history collection, a digital exhibit, a scrolling narrative, a mapped directory, an annual report. Each of these is a real Xanthan site, and each is plain text underneath."
   variant="uniform"
-  class="gallery-grid--wide"
-  min-width="190px"
+  class="gallery-grid--wide gallery-grid--strip"
+  min-width="240px"
   gap="var(--spacing-md)"
   show-summary=true
 %}
 
 {% include layout/section-end.html %}
 
+{% include layout/section.html style="plain" width="wide" %}
+
 ## Who is Xanthan for?
 
-**Scholars who want readers.** An article behind a paywall reaches the people who already have a login. A research portfolio, an illustrated essay, or an argument made with maps can reach everyone else, on a site that belongs to you.
+{% include layout/feature-grid.html features=page.audiences columns=3 %}
 
-**Instructors with a class project.** Students write for the public instead of for a submission folder. The class builds one site around a shared subject, a local history archive or a themed collection, and learns how the web works in the course of making it. The site is still there when the semester is over.
+{% include layout/section-end.html %}
 
-**Students starting out.** One address for your research, teaching, and projects, which stays yours after you graduate and the campus login stops working.
+{% include layout/section.html style="cool" width="wide" %}
 
 ## Easier done than said.
 
+{% capture closing_text %}
 This is one of those things that takes longer to describe than to do. The guides run long because every step is written out---you shouldn't have to work anything out on your own, or guess what a page means by "commit."
 
 The doing is short. Make a site from one of the starting points, change a line of text, watch it go live. Ten minutes of that will teach you more about how this works than any paragraph here can.
 
-{: style="text-align: right;"}
-[Choose a Starter Site →](docs/getting-started/templates){: .btn-primary}
+[Choose a starter site →](docs/getting-started/templates){: .btn-primary}
+{% endcapture %}
+
+{% include images/figure-wrap.html
+  image-path="/assets/images/gallery/portfolio-screenshot.png"
+  image-position="right"
+  image-width="42%"
+  alt-text="The example portfolio site: a drawn portrait beside a name and a short biography, with links to research, teaching, and a CV across the top."
+  caption="The example portfolio, made from the Portfolio starter site."
+  text=closing_text
+%}
+
+{% include layout/section-end.html %}

@@ -137,6 +137,9 @@ document.addEventListener('DOMContentLoaded', function() {
         viewBtn.target = '_blank';
       }
 
+      // The starter comes first: it is what the reader is choosing.
+      if (viewBtn) buttonContainer.appendChild(viewBtn);
+
       // Live example button (only for starter sites with a real-world example)
       if (template.liveUrl) {
         const liveBtn = document.createElement('a');
@@ -147,7 +150,6 @@ document.addEventListener('DOMContentLoaded', function() {
         buttonContainer.appendChild(liveBtn);
       }
 
-      if (viewBtn) buttonContainer.appendChild(viewBtn);
       buttonContainer.appendChild(useBtn);
 
       card.appendChild(input);

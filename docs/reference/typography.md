@@ -73,6 +73,30 @@ These pages show how a class project can become a shared public archive rather t
 {: .section-intro}
 These pages show how a class project can become a shared public archive rather than a stack of isolated assignments.
 
+### Statement
+
+Use a statement when a section turns on one sentence. It sets that sentence large, in the serif, and leaves the explaining to the paragraph after it. Put `{: .kicker}` under the heading above: the heading shrinks to a small label, so the two are not competing for the same attention.
+
+```markdown
+## Why this project
+{: .kicker}
+
+{: .statement}
+A class archive should outlast the semester that made it.
+
+Most course websites disappear with the course account. This one is a folder of text files the department can keep.
+```
+
+{: .kicker}
+Why this project
+
+{: .statement}
+A class archive should outlast the semester that made it.
+
+Most course websites disappear with the course account. This one is a folder of text files the department can keep.
+
+Keep it to one sentence, and to one statement in a section. Inside a tinted band it takes the band's heading color.
+
 ### Field note or evidence note
 
 Use a field note for contextual asides, source notes, or editorial explanations that should stay close to the argument.

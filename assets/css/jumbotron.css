@@ -6,7 +6,7 @@ The full-bleed image band with text laid over it, placed in a page body.
 Loads:    every page
 Used by:  images/jumbotron.html
 Needs:    base.css tokens; breaks out of the text column via the `.container`
-          grid's `full` line
+          grid's `full` line; --home-measure (home.css) for width="wide"
 Not here: the page header drawn from front matter (page-header.css) and the
           home hero (home.css) — three ways to put text on a picture, and this
           is the one you place mid-page
@@ -37,6 +37,14 @@ Not here: the page header drawn from front matter (page-header.css) and the
   /* Visual */
   background-size: cover;
   background-repeat: no-repeat;
+}
+
+/* On a page of wide bands the callout inset leaves this text on a left edge
+   of its own. This puts it on theirs: the same measure and gutters as
+   .section--wide in base.css.
+   👉 Pass width="wide" to the include. */
+.jumbotron--wide {
+  padding-inline: max(var(--spacing-md), calc(50% - var(--home-measure, 64rem) / 2));
 }
 
 /* Text position + gradient direction — set via box-align parameter */
@@ -82,8 +90,8 @@ Not here: the page header drawn from front matter (page-header.css) and the
   margin-top: 0;
   margin-bottom: var(--spacing-md);
 
-  /* Typography */
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  /* No size here: the h2 rule in typography.css sets it, so this heading
+     matches the section headings above and below it. */
   color: var(--jumbotron-text, var(--text-h2));
 }
 
@@ -112,12 +120,16 @@ Not here: the page header drawn from front matter (page-header.css) and the
     padding: var(--spacing-md) 0;
   }
 
-  .jumbotron-content h2 {
-    font-size: 1.5rem;
-  }
-
   .jumbotron-text {
     font-size: 1rem;
+  }
+}
+
+/* The wide gutter narrows on phones exactly as .section--wide's does, so the
+   text keeps the same left edge as the bands around it at every width. */
+@media (max-width: 600px) {
+  .jumbotron--wide {
+    padding-inline: var(--spacing-sm);
   }
 }
 

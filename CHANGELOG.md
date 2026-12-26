@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- A feature grid can set its points on panels. `style="panels"` on
+  `layout/feature-grid.html` gives each point a raised surface in the page's
+  own color, for a grid on a tinted band where plain text looked flat. The
+  homepage's "Why Xanthan?" band uses it.
+- `.statement`, a class for the one sentence a section turns on. It sets the
+  sentence large, in the serif, under a heading marked `.kicker`, which
+  shrinks to a small label. Typography has the entry.
+- `layout/section.html` takes `style="plain"`: a band's spacing and width
+  with no color, for a stretch of page between two bands that should start
+  on the same left edge as they do.
+- `images/jumbotron.html` takes `width="wide"`, which starts its text on the
+  same left edge as a wide band above or below it.
+- `gallery-grid--strip`, a class for `nav/gallery-grid.html`. Each title sits
+  on a tinted strip along the bottom of its picture, and the strip grows on
+  hover to show the description. The pictures are a little muted until
+  hovered, and in full color on a touch screen, which has no hover. A theme
+  can set `--gallery-strip-bg` and `--gallery-strip-text`.
 - Every starter now has a tags page. The sync sends `tags.md` to all five, so
   the Tags guide's links to it work in a starter as they do here. It is the
   one root page the sync writes besides the ScrollStory starter's front page.
@@ -36,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ScrollStories introduction, using the existing figure component.
 - Three short reading patterns on the ScrollStories introduction: a photograph
   that leaves after its text, a shared frame that fades as its first passage reaches the top,
-  and two stops on the Old Spanish Trail map. Each has a “See the text” reveal.
+  and two stops on the Old Spanish Trail map. Each has a “See how this is made” reveal.
 - Headings inside top-menu dropdowns. `- heading: "Demos"` in
   `_data/nav-top.yml` prints a small line of capitals above a group of links,
   and the links under it step in until the next divider or heading. The
@@ -107,6 +124,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- The homepage, after a readthrough. Every section heading starts on one left
+  edge and uses one heading font at every width; the AI band, the
+  demonstration, the gallery and the last two sections each had their own.
+  The label above the headline is gone, and "Why Xanthan?" opens with one
+  sentence set large over four panels. The opening says a page can be edited
+  by hand or with an AI assistant, and the card "You learn by working" gives
+  way to "You can read and edit every page directly", here and in the README.
+  The demonstration is headed "A quick demo", and its page and its text are
+  two boxes of one size in all four views; the note view's two menus moved
+  below the text box to allow it. The gallery shows the sites four across,
+  with titles on green strips. "Who is Xanthan for?" is three columns, and
+  the closing section sits on a tinted band beside a picture of the example
+  portfolio.
+- Feature grid titles sit above their rule, in bold capitals, and the rules
+  stay level across a row when one title runs to a second line. Every
+  feature grid changes.
+- A heading inside a jumbotron is the size of any other second-level
+  heading. It had a scale of its own, a little smaller at tablet widths.
+- The reveal under a ScrollStory example or a source example is labelled
+  "See how this is made" in place of "See the text". A page that passes its
+  own `label` is unchanged.
+- On Choose a Starter Site and in the Getting Started chooser, "View starter
+  site" comes before "Live example": the starter is what the reader is
+  choosing.
 - Seedling's two photo credits beside the text are links to the photographs
   on Unsplash, so the essay's remark about a source link in the caption is
   true again. Both images also have alt text of their own, which keeps the

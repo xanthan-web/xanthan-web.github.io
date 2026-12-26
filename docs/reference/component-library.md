@@ -148,7 +148,7 @@ story_scenes:
 | `heading-level` | no | `2` | Sequence heading level, 1–6 |
 | `scene-heading-level` | no | Next level, up to 6 | Heading level for the passages |
 | `transition` | no | `scroll` | `scroll` lets each image leave after its card clears; `fade` shows the following image when the current card reaches the top, holding the final image |
-| `show-source` | no | `false` | Add a native “See the text” disclosure with a complete copyable page |
+| `show-source` | no | `false` | Add a native “See how this is made” disclosure with a complete copyable page |
 
 Each scene's `alt-text` describes its photograph; the scene heading is the
 fallback. Passages support Markdown. Cards enter at the bottom and clear the
@@ -160,7 +160,7 @@ readable; reduced-motion and print layouts stack them without pinning.
 
 Styles live in `story-sequence.css`; the viewport-height token in `base.css`
 controls the image height and the space that lets each card cross the screen.
-`story-sequence.js` handles fade mode. “See the text” uses
+`story-sequence.js` handles fade mode. “See how this is made” uses
 `layout/source-example.html` and displays the actual scene settings and include,
 with no code evaluated in the reader's browser.
 
@@ -187,7 +187,7 @@ The same landscape takes on another scale from the shore.
 {% endcapture %}
 {% include layout/source-example.html
   source=example_source
-  label="See the text"
+  label="See how this is made"
   intro="The passage above, as it appears in the page file."
 %}{% endraw %}
 ```
@@ -195,7 +195,7 @@ The same landscape takes on another scale from the shore.
 | Parameter | Required | Default | Notes |
 |-----------|----------|---------|-------|
 | `source` | yes | — | Source string, displayed as escaped text |
-| `label` | no | See the text | Native disclosure label |
+| `label` | no | See how this is made | Native disclosure label |
 | `intro` | no | empty | Context for the fragment; Markdown supported |
 
 For source containing Liquid instructions, put those instructions inside a
@@ -328,6 +328,7 @@ Full-browser-width image that breaks out of the page content margins. Use it as 
 | `image-path` | yes | --- | Path to image |
 | `height` | no | --- | CSS height; e.g. `50vh` |
 | `box-align` | no | `left` | `left`, `right`, or `center` — positions text and sets gradient direction |
+| `width` | no | `callout` | `wide` lines the text up with a wide [Section Band](#section-band) above or below it. By default it sits further out toward the edge than the page's text |
 | `title` | no | --- | Heading above the text |
 | `text` | no | --- | Body text; supports Markdown. Gradient applied automatically when present |
 | `fade-start` | no | `35%` | How far the solid colour extends before it starts fading. At `0%` there is no solid region and the text sits on a wash |
@@ -734,6 +735,7 @@ is what you want instead.
 | Class | Notes |
 |-------|-------|
 | `gallery-grid--wide` | Breaks out of the text column to 64rem, centred |
+| `gallery-grid--strip` | Puts each title on a tinted strip along the bottom of its picture, in place of the dark scrim. The pictures are partly grayed until hovered, when the strip grows to show the description and the picture comes up to full color. A touch screen has no hover, so there the pictures are in full color from the start. Suits a gallery of screenshots on a pale band |
 | `gallery-grid--bleed` | Runs the full width of the page |
 
 ---
@@ -955,13 +957,16 @@ Ordinary Markdown goes here---headings, paragraphs, images, other includes.
 
 | Parameter | Required | Default | Notes |
 |-----------|----------|---------|-------|
-| `style` | no | `alt` | `alt`, `cool`, or `warm` |
+| `style` | no | `alt` | `alt`, `cool`, `warm`, or `plain` |
 | `width` | no | `content` | `wide` runs headings and grids out to the landing-page width, so the band lines up with a wide opening or gallery beside it. Paragraphs keep the text column's width |
 
 - **`alt`** --- a subtle tint. The everyday band.
 - **`cool`** --- a second tint, for when two bands would otherwise sit close
   enough to read as the same interruption twice.
 - **`warm`** --- a dark band with light text, for a deliberate change of voice.
+- **`plain`** --- no color at all: the page background, with a band's spacing
+  and width. Use it with `width="wide"` for a stretch between two bands that
+  should start on the same left edge as they do.
 
 **Always close what you open.** A band without its `section-end` will run to
 the bottom of the page.
@@ -1003,8 +1008,21 @@ Then place it wherever you want the grid to appear:
 |-----------|----------|---------|-------|
 | `features` | yes | --- | Array of `title` / `text` pairs, usually `page.<name>` |
 | `columns` | no | `2` | `2` or `3` columns on wide screens |
+| `style` | no | `plain` | `plain` sets the points straight on the page; `panels` gives each one its own raised surface |
 
 `text` accepts Markdown, so links and emphasis work inside a point.
+
+Each title is set in capitals over a rule. On a tinted band the points can look flat against the color, and `style="panels"` lifts each one onto a surface in the page's own color. The "Why Xanthan?" band on the Xanthan homepage is set this way:
+
+```
+{% raw %}{% include layout/section.html style="cool" %}
+
+## Why this project
+
+{% include layout/feature-grid.html features=page.principles style="panels" %}
+
+{% include layout/section-end.html %}{% endraw %}
+```
 
 ---
 

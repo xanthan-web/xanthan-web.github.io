@@ -124,6 +124,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- Customizing Your Site speaks to a reader who expects to pick a template.
+  The opening says what that costs (the closest match, and living with the
+  parts that do not fit) and that a starter site is only where you begin: you
+  describe the design you have in mind instead of choosing one. "Change how it
+  looks" now points to the ready-made themes, as something to change too.
 - The homepage, after a readthrough. Every section heading starts on one left
   edge and uses one heading font at every width; the AI band, the
   demonstration, the gallery and the last two sections each had their own.

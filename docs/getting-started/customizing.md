@@ -14,6 +14,8 @@ You have a live website, and it looks exactly like the starter site you copied: 
 
 It is also the right place to be standing. You are not facing a blank page. Every change from here is a small edit to something that already works, which is a much easier problem than building a site from nothing and hoping it runs.
 
+If you have used a website builder, you may be expecting a gallery of templates at this point. That way of working has a cost. You choose the closest match, and then you live with the parts that do not fit, because the design belongs to the template and you are a guest in it. The starter you copied is only where you begin. Everything about it can be changed, so you do not have to settle for a design someone else made. You can describe the one you have in mind.
+
 ---
 
 ## The technical work is the part you can hand off
@@ -37,6 +39,8 @@ That division is worth learning early. You do the writing. The machinery around 
 **Change how it looks.** Color and type do more than anything else to make a site feel yours, and they are set in variables spread across a stylesheet. You can find them by hand; keeping them consistent by hand is tedious.
 
 > *"Give the site a warmer feel---a cream background, dark brown text, and a muted terracotta accent. Keep the hover and border colors in step with it."*
+
+Xanthan also comes with a handful of finished [themes](../reference/themes), each a whole look you can switch on with one line. Treat a theme the way you treat the starter, as something to change.
 
 **Add a component.** Galleries, side-by-side images, scrolling sections and maps all take named parameters. You can copy them out of the Component Library yourself; asking is faster than looking up which parameter does what.
 

@@ -97,7 +97,7 @@ The view shifts across the Mojave while the passage continues. A change of scale
   intro="This is one passage from the map above. Its place and scale tell the map where to move. The map image and route are set once, before the passages."
 %}
 
-Open **See the text** beneath an example to inspect the words and instructions behind it. Borrow an arrangement, then replace its images and passages with your own.
+Open **See how this is made** beneath an example to inspect the words and instructions behind it. Borrow an arrangement, then replace its images and passages with your own.
 
 ---
 

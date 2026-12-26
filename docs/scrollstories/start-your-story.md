@@ -89,7 +89,7 @@ A photograph straight from a camera or phone is usually far larger than a web pa
 
 ## Borrow one move at a time
 
-Now the demos are useful. Explore the [three reading patterns]({{ site.baseurl }}/docs/scrollstories/), then open **See the text** beneath an example to inspect the passage and instructions you can borrow.
+Now the demos are useful. Explore the [three reading patterns]({{ site.baseurl }}/docs/scrollstories/), then open **See how this is made** beneath an example to inspect the passage and instructions you can borrow.
 
 Open [Seedling]({{ site.baseurl }}/scrollstories/seedling/) for an illustrated essay, [Forest]({{ site.baseurl }}/scrollstories/forest/) for visual movement, or [Trail]({{ site.baseurl }}/scrollstories/trail/) for a story map.
 

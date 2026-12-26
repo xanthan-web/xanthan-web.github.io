@@ -3,7 +3,7 @@
 
   Parameters:
     - source: string, required — exact source text; rendered as escaped text
-    - label: string, default "See the text" — disclosure label
+    - label: string, default "See how this is made" — disclosure label
     - intro: string, default empty — context for the fragment; Markdown supported
 
   Capture source containing Liquid with raw/endraw inside the capture, so it
@@ -13,7 +13,7 @@
 {::nomarkdown}
 {% if include.source and include.source != '' %}
 <details class="source-example">
-  <summary>{{ include.label | default: 'See the text' | escape }}</summary>
+  <summary>{{ include.label | default: 'See how this is made' | escape }}</summary>
   {% if include.intro %}<div class="source-example-intro">{{ include.intro | markdownify }}</div>{% endif %}
   <pre><code>{{ include.source | strip | escape }}</code></pre>
 </details>

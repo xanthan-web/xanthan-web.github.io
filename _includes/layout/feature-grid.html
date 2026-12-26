@@ -10,6 +10,10 @@
                  Usually written in page front matter and passed as page.<name>.
                  `text` accepts Markdown, so links and emphasis work.
     - columns:   2 or 3 — columns on wide screens (default: 2)
+    - style:     plain | panels (default: plain)
+                 plain  — text straight on the page, a rule under each title
+                 panels — each point on its own raised surface, for a grid
+                          that sits on a tinted band (layout/section.html)
 
   Front matter:
     principles:
@@ -23,15 +27,16 @@
 {% endcomment %}
 
 {% assign columns = include.columns | default: 2 %}
+{% assign grid_style = include.style | default: 'plain' %}
 
 {::nomarkdown}
 {% if include.features and include.features.size > 0 %}
-  <div class="feature-grid feature-grid--{{ columns }}">
+  <div class="feature-grid feature-grid--{{ columns }}{% if grid_style == 'panels' %} feature-grid--panels{% endif %}">
     {% for feature in include.features %}
       {% if feature.title and feature.title != "" %}
         <div class="feature-grid-item">
           <h3>{{ feature.title }}</h3>
-          {{ feature.text | markdownify }}
+          <div class="feature-grid-text">{{ feature.text | markdownify }}</div>
         </div>
       {% endif %}
     {% endfor %}

@@ -239,6 +239,8 @@
           </div>
           <div class="editorial-demo-source">
             <label class="editorial-demo-label" for="{{ demo_id | escape }}-note-source">The text you edit</label>
+            <pre class="editorial-demo-static-source" data-demo-static><code>{{ note_source | escape }}</code></pre>
+            <textarea class="editorial-demo-editor" id="{{ demo_id | escape }}-note-source" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden aria-describedby="{{ demo_id | escape }}-note-hint {{ demo_id | escape }}-note-error" data-demo-source>{{ note_source | escape }}</textarea>
             <div class="editorial-demo-controls" data-demo-controls hidden>
               <div>
                 <label for="{{ demo_id | escape }}-note-style">Note style</label>
@@ -256,8 +258,6 @@
                 </select>
               </div>
             </div>
-            <pre class="editorial-demo-static-source" data-demo-static><code>{{ note_source | escape }}</code></pre>
-            <textarea class="editorial-demo-editor" id="{{ demo_id | escape }}-note-source" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden aria-describedby="{{ demo_id | escape }}-note-hint {{ demo_id | escape }}-note-error" data-demo-source>{{ note_source | escape }}</textarea>
             <p class="editorial-demo-hint" id="{{ demo_id | escape }}-note-hint" data-demo-hint hidden>Rewrite the note's <code>title</code> and <code>text</code>, or edit the prose around it. Edits here stay in this example.</p>
             <p class="editorial-demo-error" id="{{ demo_id | escape }}-note-error" data-demo-error aria-live="polite"></p>
           </div>
@@ -278,7 +278,7 @@
           <div class="editorial-demo-source">
             <label class="editorial-demo-label" for="{{ demo_id | escape }}-font-source">The stylesheet you edit</label>
             <pre class="editorial-demo-static-source" data-demo-static><code>{{ font_source | escape }}</code></pre>
-            <textarea class="editorial-demo-editor" id="{{ demo_id | escape }}-font-source" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden aria-describedby="{{ demo_id | escape }}-font-hint {{ demo_id | escape }}-font-error" data-demo-source>{{ font_source | escape }}</textarea>
+            <textarea class="editorial-demo-editor" id="{{ demo_id | escape }}-font-source" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden aria-describedby="{{ demo_id | escape }}-font-hint {{ demo_id | escape }}-font-error" data-demo-source>{{ font_source | escape }}</textarea>
             <p class="editorial-demo-hint" id="{{ demo_id | escape }}-font-hint" data-demo-hint hidden>Change a font name. Try <code>'Space Grotesk'</code> for the headings, or <code>Georgia</code> or <code>'Fira Mono'</code> for the body. Edits here stay in this example.</p>
             <p class="editorial-demo-error" id="{{ demo_id | escape }}-font-error" data-demo-error aria-live="polite"></p>
           </div>

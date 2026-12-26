@@ -10,7 +10,8 @@ with `.gallery-grid--wide`.
 
 Loads:    every page
 Used by:  nav/gallery-grid.html
-Needs:    base.css tokens (--gallery-caption-rest, --gallery-caption-active) and
+Needs:    base.css tokens (--gallery-caption-rest, --gallery-caption-active,
+          --gallery-strip-bg, --gallery-strip-text) and
           the `full` column of the base.css `.container` grid
 Not here: cards, which put the caption beside or beneath the image (cards.css);
           the picks component, which selects items editorially rather than
@@ -84,6 +85,17 @@ Not here: cards, which put the caption beside or beneath the image (cards.css);
 
 .wide-header > p {
   max-width: 44rem;
+}
+
+/* Inside a wide band (layout/section.html width="wide") the content column is
+   already the wide measure. The header and the grid sit in it and share the
+   band's gutters; centring themselves a second time left them a few pixels
+   further in than the band's other contents on a narrow window. */
+.section--wide > .container > .wide-header,
+.section--wide > .container > .gallery-grid--wide {
+  grid-column: content;
+  width: auto;
+  margin-inline: 0;
 }
 
 /* A gallery is pictures, not prose, so it has no reading measure to respect.
@@ -179,6 +191,105 @@ Not here: cards, which put the caption beside or beneath the image (cards.css);
       opacity: 1;
       transform: none;
     
+  }
+}
+
+/*****************************************************
+CAPTION STRIP
+
+The default tile dims its picture and lays a dark scrim across it, which
+suits photographs on a dark or neutral page. A row of website screenshots on
+a pale band reads as a row of grey boxes that way. This variant leaves the
+picture undimmed and puts the title on a tinted strip along the bottom. On
+hover the strip grows upward to make room for the description.
+
+At rest the pictures are 40% grey, enough for a dozen unrelated palettes to
+sit together on one band as a set while each site still looks like itself;
+the tile under the pointer gets all of its colour back. A touch screen has no
+hover, so there the pictures are in full colour from the start rather than
+greyed for good.
+
+The strip is one box: the caption itself, anchored to the bottom of the tile
+and as tall as its contents. The title and description have no background of
+their own, so they cannot be seen to move separately. The box is a two-row
+grid whose second row opens from 0fr to 1fr, which animates to exactly the
+height of the description and back again; the description only fades. The
+title's row is min-content rather than auto: an auto row is stretched to take
+up the slack while the other row is part-way open, which made the title drift
+down and back as the strip grew. As it is, the title rides the top edge.
+
+The tint is the `warm` section band's colour, let through a little, and the
+picture behind it is blurred so that a screenshot's own text does not compete
+with the title. (The default caption avoids backdrop-filter because its box
+covers the whole tile; this box is only the strip, so the blur stays under
+the words.) A theme can set --gallery-strip-bg and --gallery-strip-text to
+choose its own colours.
+👉 Pass class="gallery-grid--strip" to the include (alongside any other class).
+*****************************************************/
+
+.gallery-grid--strip .gallery-grid-link img {
+  opacity: 1;
+  filter: grayscale(0.4);
+}
+
+.gallery-grid--strip .gallery-grid-link:hover img,
+.gallery-grid--strip .gallery-grid-link:focus-visible img {
+  filter: grayscale(0);
+}
+
+.gallery-grid--strip .gallery-grid-caption,
+.gallery-grid--strip .gallery-grid-link:hover .gallery-grid-caption,
+.gallery-grid--strip .gallery-grid-link:focus-visible .gallery-grid-caption {
+  inset: auto 0 0;
+  display: grid;
+  /* One column the width of the strip. The default caption is a flex column
+     aligned to the bottom, and that alignment, inherited by a grid, would
+     push a short description and its title to the right-hand side. */
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: normal;
+  align-content: start;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--gallery-strip-bg);
+  backdrop-filter: blur(6px);
+  text-shadow: none;
+}
+
+.gallery-grid--strip .gallery-grid-caption {
+  grid-template-rows: min-content 0fr;
+  row-gap: 0;
+  transition: grid-template-rows var(--transition-normal), row-gap var(--transition-normal);
+}
+
+.gallery-grid--strip .gallery-grid-link:hover .gallery-grid-caption,
+.gallery-grid--strip .gallery-grid-link:focus-visible .gallery-grid-caption {
+  grid-template-rows: min-content 1fr;
+  row-gap: var(--spacing-xs);
+}
+
+.gallery-grid--strip .gallery-grid-caption h3,
+.gallery-grid--strip .gallery-grid-caption p {
+  color: var(--gallery-strip-text);
+}
+
+/* The row does the opening, so the description gives up the default's own
+   height, margin and slide. min-height: 0 is what lets the row close fully. */
+.gallery-grid--strip .gallery-grid-caption p,
+.gallery-grid--strip .gallery-grid-link:hover .gallery-grid-caption p,
+.gallery-grid--strip .gallery-grid-link:focus-visible .gallery-grid-caption p {
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  transform: none;
+}
+
+@media (hover: none) {
+  .gallery-grid--strip .gallery-grid-link img {
+    filter: grayscale(0);
+  }
+
+  .gallery-grid--strip .gallery-grid-caption {
+    grid-template-rows: min-content 1fr;
+    row-gap: var(--spacing-xs);
   }
 }
 

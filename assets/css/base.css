@@ -183,6 +183,11 @@ PAGE SETUP & CUSTOMIZATION
   --overlay-dark: rgba(0, 0, 0, 0.8);
   --gallery-caption-rest: color-mix(in srgb, var(--overlay-dark) 82%, transparent);
   --gallery-caption-active: color-mix(in srgb, var(--overlay-dark) 94%, transparent);
+  /* The caption strip of gallery-grid--strip. It borrows the warm band's pair,
+     which every theme keeps legible together, and lets a little of the
+     picture through so the strip does not sit on the tile as a solid block. */
+  --gallery-strip-bg: color-mix(in srgb, var(--bg-section-warm) 80%, transparent);
+  --gallery-strip-text: var(--text-section-warm);
   --white: #ffffff;
   /* Pure white, not the warm off-white of --text-on-dark. For text sitting on a
      photograph or a near-black overlay, where the extra contrast is doing real
@@ -346,6 +351,33 @@ SECTION BACKGROUNDS - Subtle visual rhythm
   color: var(--text-section-cool-heading);
 }
 
+/* A band with no colour of its own. It exists for its spacing and its
+   width: a plain stretch of page between two bands, starting on the same
+   left edge as they do. */
+.section-plain {
+  grid-column: full;
+  padding: var(--spacing-xl) max(var(--spacing-sm), calc(50% - 24rem));
+}
+
+.section-plain h2:first-child {
+  margin-top: 0;
+}
+
+/* A band heading set as a small label (.kicker) keeps the label colour, and
+   the statement under it takes the band's heading colour in its place. */
+.section-alt h2.kicker,
+.section-cool h2.kicker {
+  color: var(--text-kicker);
+}
+
+.section-alt .statement {
+  color: var(--text-section-alt-heading);
+}
+
+.section-cool .statement {
+  color: var(--text-section-cool-heading);
+}
+
 /* Themed section background - for special emphasis moments */
 .section-warm {
   grid-column: full;
@@ -364,6 +396,7 @@ SECTION BACKGROUNDS - Subtle visual rhythm
    the rest of the page. Let the inner container do the centering instead. */
 .section-alt:has(> .container),
 .section-cool:has(> .container),
+.section-plain:has(> .container),
 .section-warm:has(> .container) {
   padding-left: 0;
   padding-right: 0;

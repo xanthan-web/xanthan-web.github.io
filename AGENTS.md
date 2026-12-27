@@ -242,6 +242,7 @@ guess the file, the answer is in the header block at the top of each one.
 | `feature-grid.css` | short titled points side by side |
 | `jumbotron.css` | full-bleed image band with text over it |
 | `images.css` | figures, image-plus-text, carousel |
+| `media.css` | the media player: sound, video, YouTube and Vimeo frames, the PDF button |
 | `footer.css` | site footer |
 | `cards.css` | image-and-text cards, vertical and horizontal |
 | `gallery.css` | image-first tiles, caption over the picture |

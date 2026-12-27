@@ -1,0 +1,185 @@
+{% comment %}
+  Media Player — a sound file, a video, or a PDF, from one address
+
+  Give it a file in your site or a link, and it works out what to show from
+  the address: a player for sound, a player for a video file, the YouTube or
+  Vimeo player for a link to either, and a button for a PDF.
+
+  Parameters:
+    The media
+    - src:       the file or link (required). One of:
+                   a sound file    .mp3 .m4a .wav .ogg
+                   a video file    .mp4 .m4v .webm
+                   a PDF           .pdf
+                   a YouTube link  youtube.com/watch?v=…, youtu.be/…
+                   a Vimeo link    vimeo.com/…
+                 A file is a path from the top of the site (/assets/media/talk.mp3)
+                 or one beside the page (media/talk.mp3).
+    - poster:    picture shown before a video file plays (optional; video files only)
+    - captions:  a .vtt captions file for a video file (optional; video files only)
+
+    The words
+    - caption:   a line under the player (optional; markdown supported)
+    - title:     what this is, for readers using a screen reader (optional;
+                 falls back to the caption, then to "Video", "Recording" or "Document")
+    - label:     the words on a PDF's button (default: Open the PDF)
+
+    Layout
+    - class:     extra classes on the wrapper (optional)
+
+  A YouTube link may carry a start time (?t=90) and it is kept. YouTube and
+  Vimeo videos stay on those services; everything else is a file in the site.
+  Styles: assets/css/media.css
+{% endcomment %}
+
+{%- assign media_src = include.src | default: "" | strip -%}
+{%- assign media_address = media_src | split: "#" | first | split: "?" | first -%}
+{%- assign media_lower = media_address | downcase -%}
+{%- assign media_ext = media_lower | split: "." | last -%}
+{%- assign media_sound_types = "mp3,m4a,wav,ogg,oga" | split: "," -%}
+{%- assign media_video_types = "mp4,m4v,webm,ogv" | split: "," -%}
+
+{%- assign media_kind = "" -%}
+{%- if media_lower contains "youtube.com/" or media_lower contains "youtu.be/" or media_lower contains "youtube-nocookie.com/" -%}
+  {%- assign media_kind = "youtube" -%}
+{%- elsif media_lower contains "vimeo.com/" -%}
+  {%- assign media_kind = "vimeo" -%}
+{%- elsif media_sound_types contains media_ext -%}
+  {%- assign media_kind = "sound" -%}
+{%- elsif media_video_types contains media_ext -%}
+  {%- assign media_kind = "video" -%}
+{%- elsif media_ext == "pdf" -%}
+  {%- assign media_kind = "pdf" -%}
+{%- endif -%}
+
+{%- comment -%} The id of a YouTube or Vimeo video, read out of whichever form of link was pasted. {%- endcomment -%}
+{%- assign media_id = "" -%}
+{%- assign media_query = "" -%}
+{%- if media_kind == "youtube" -%}
+  {%- if media_src contains "youtu.be/" -%}
+    {%- assign media_id = media_src | split: "youtu.be/" | last -%}
+  {%- elsif media_src contains "?v=" -%}
+    {%- assign media_id = media_src | split: "?v=" | last -%}
+  {%- elsif media_src contains "&v=" -%}
+    {%- assign media_id = media_src | split: "&v=" | last -%}
+  {%- elsif media_src contains "/embed/" -%}
+    {%- assign media_id = media_src | split: "/embed/" | last -%}
+  {%- elsif media_src contains "/shorts/" -%}
+    {%- assign media_id = media_src | split: "/shorts/" | last -%}
+  {%- elsif media_src contains "/live/" -%}
+    {%- assign media_id = media_src | split: "/live/" | last -%}
+  {%- endif -%}
+  {%- assign media_id = media_id | split: "?" | first | split: "&" | first | split: "#" | first | split: "/" | first | strip -%}
+
+  {%- assign media_start = "" -%}
+  {%- if media_src contains "?t=" -%}
+    {%- assign media_start = media_src | split: "?t=" | last -%}
+  {%- elsif media_src contains "&t=" -%}
+    {%- assign media_start = media_src | split: "&t=" | last -%}
+  {%- elsif media_src contains "?start=" -%}
+    {%- assign media_start = media_src | split: "?start=" | last -%}
+  {%- elsif media_src contains "&start=" -%}
+    {%- assign media_start = media_src | split: "&start=" | last -%}
+  {%- endif -%}
+  {%- assign media_start = media_start | split: "&" | first | split: "#" | first -%}
+  {%- comment -%} "90s" is ninety seconds; "1m30s" is left alone, and the video starts at the beginning. {%- endcomment -%}
+  {%- assign media_start_tail = media_start | slice: -1, 1 -%}
+  {%- if media_start_tail == "s" -%}
+    {%- assign media_start = media_start | remove: "s" -%}
+  {%- endif -%}
+  {%- assign media_start_number = media_start | plus: 0 -%}
+  {%- assign media_start_text = media_start_number | append: "" -%}
+  {%- if media_start_number > 0 and media_start_text == media_start -%}
+    {%- assign media_query = "?start=" | append: media_start_text -%}
+  {%- endif -%}
+{%- elsif media_kind == "vimeo" -%}
+  {%- assign media_hash = "" -%}
+  {%- assign media_parts = media_address | split: "vimeo.com/" | last | split: "/" -%}
+  {%- for part in media_parts -%}
+    {%- assign part_number = part | plus: 0 -%}
+    {%- assign part_text = part_number | append: "" -%}
+    {%- if media_id == "" -%}
+      {%- if part_number > 0 and part_text == part -%}
+        {%- assign media_id = part -%}
+      {%- endif -%}
+    {%- elsif media_hash == "" -%}
+      {%- comment -%} An unlisted video's link ends in a second, private part. {%- endcomment -%}
+      {%- assign media_hash = part -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if media_src contains "?h=" -%}
+    {%- assign media_hash = media_src | split: "?h=" | last | split: "&" | first | split: "#" | first -%}
+  {%- elsif media_src contains "&h=" -%}
+    {%- assign media_hash = media_src | split: "&h=" | last | split: "&" | first | split: "#" | first -%}
+  {%- endif -%}
+  {%- assign media_query = "?dnt=1" -%}
+  {%- if media_hash != "" -%}
+    {%- assign media_query = "?h=" | append: media_hash | append: "&dnt=1" -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} A file's address, worked out the way image paths are: from the top of the site, or beside the page. {%- endcomment -%}
+{%- capture media_url -%}{% include helpers/image-path.html image-path=media_src %}{%- endcapture -%}
+{%- assign media_url = media_url | strip -%}
+
+{%- assign media_caption_text = include.caption | default: "" | markdownify | strip_html | strip -%}
+{%- assign media_default_title = "Video" -%}
+{%- if media_kind == "sound" -%}{%- assign media_default_title = "Recording" -%}{%- endif -%}
+{%- if media_kind == "pdf" -%}{%- assign media_default_title = "Document" -%}{%- endif -%}
+{%- assign media_title = include.title | default: media_caption_text -%}
+{%- if media_title == "" -%}{%- assign media_title = media_default_title -%}{%- endif -%}
+
+{%- assign media_missing_id = false -%}
+{%- if media_kind == "youtube" or media_kind == "vimeo" -%}
+  {%- if media_id == "" -%}{%- assign media_missing_id = true -%}{%- endif -%}
+{%- endif -%}
+
+{%- if media_src == "" -%}
+  <div class="xanthan-warning">
+    media player needs a src: a sound file, a video file, a PDF, or a YouTube or Vimeo link.
+  </div>
+{%- elsif media_kind == "" -%}
+  <div class="xanthan-warning">
+    media player cannot show "{{ media_src | escape }}". It takes a sound file (.mp3, .m4a, .wav, .ogg), a video file (.mp4, .m4v, .webm), a PDF, or a YouTube or Vimeo link. A .mov video needs exporting as .mp4 first.
+  </div>
+{%- elsif media_missing_id -%}
+  <div class="xanthan-warning">
+    media player could not find the video in "{{ media_src | escape }}". Use the link from the video's own page, such as https://www.youtube.com/watch?v=… or https://vimeo.com/123456789.
+  </div>
+{%- else -%}
+<figure class="media-player media-player--{{ media_kind }}{% if include.class %} {{ include.class }}{% endif %}">
+  {%- if media_kind == "youtube" %}
+  <div class="media-player-frame">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ media_id | url_encode }}{{ media_query }}" title="{{ media_title | escape }}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  {%- elsif media_kind == "vimeo" %}
+  <div class="media-player-frame">
+    <iframe src="https://player.vimeo.com/video/{{ media_id | url_encode }}{{ media_query }}" title="{{ media_title | escape }}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  {%- elsif media_kind == "video" %}
+  {%- capture media_poster -%}{% if include.poster %}{% include helpers/image-path.html image-path=include.poster %}{% endif %}{%- endcapture -%}
+  {%- capture media_captions -%}{% if include.captions %}{% include helpers/image-path.html image-path=include.captions %}{% endif %}{%- endcapture -%}
+  {%- assign media_poster = media_poster | strip -%}
+  {%- assign media_captions = media_captions | strip %}
+  <video controls preload="metadata" playsinline src="{{ media_url }}" aria-label="{{ media_title | escape }}"{% if media_poster != "" %} poster="{{ media_poster }}"{% endif %}>
+    {%- if media_captions != "" %}
+    <track kind="captions" src="{{ media_captions }}" srclang="{{ site.lang | default: 'en' }}" label="Captions" default>
+    {%- endif %}
+    <a href="{{ media_url }}">Download the video</a>
+  </video>
+  {%- elsif media_kind == "sound" %}
+  <audio controls preload="metadata" src="{{ media_url }}" aria-label="{{ media_title | escape }}">
+    <a href="{{ media_url }}">Download the recording</a>
+  </audio>
+  {%- elsif media_kind == "pdf" %}
+  <p class="media-player-document">
+    <a class="btn-secondary" href="{{ media_url }}">{{ include.label | default: "Open the PDF" }}{% if include.title %}<span class="visually-hidden">: {{ include.title | escape }}</span>{% endif %}</a>
+  </p>
+  {%- endif %}
+  {%- if include.caption %}
+  <figcaption>
+    {{ include.caption | markdownify }}
+  </figcaption>
+  {%- endif %}
+</figure>
+{%- endif -%}

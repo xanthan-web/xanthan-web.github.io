@@ -528,6 +528,58 @@ HTML5 audio player. See [Images & Media](images#embedding-media) for details on 
 |-----------|----------|---------|-------|
 | `src` | yes | --- | Path to audio file (MP3, WAV, OGG) |
 
+For a caption under the player, or for video and PDFs, use the [Media Player](#media-player).
+
+---
+
+## Media Player
+
+**File:** `media/player.html`
+
+One include for sound, video and PDFs. Give it a file in your site, or a link to a video on YouTube or Vimeo, and it shows whatever fits: audio controls for a recording, a video player for a film, a button for a PDF.
+
+```
+{% raw %}{% include media/player.html
+  src="media/interview.mp3"
+  caption="The interview, recorded in the kitchen in March 2019."
+%}{% endraw %}
+```
+
+A video on YouTube or Vimeo needs only its link, copied from the address bar or the Share button. There is no embed code to paste.
+
+```
+{% raw %}{% include media/player.html
+  src="https://www.youtube.com/watch?v=VIDEO_ID"
+  caption="The same talk, as filmed."
+%}{% endraw %}
+```
+
+| Parameter | Required | Default | Notes |
+|-----------|----------|---------|-------|
+| `src` | yes | --- | A sound file, a video file, a PDF, or a YouTube or Vimeo link |
+| `caption` | no | --- | A line under the player; Markdown supported |
+| `title` | no | the caption | What this is, for readers using a screen reader |
+| `poster` | no | --- | A picture shown before a video file plays |
+| `captions` | no | --- | A `.vtt` captions file for a video file |
+| `label` | no | `Open the PDF` | The words on a PDF's button |
+| `class` | no | --- | Extra classes on the wrapper |
+
+What it shows depends on what `src` ends in:
+
+| `src` | What appears |
+|-------|--------------|
+| `.mp3`, `.m4a`, `.wav`, `.ogg` | Audio controls, the width of the text |
+| `.mp4`, `.m4v`, `.webm` | A video player |
+| `.pdf` | A button that opens the document |
+| A YouTube link | YouTube's player. A start time in the link (`?t=90`) is kept |
+| A Vimeo link | Vimeo's player |
+
+A file can be given from the top of the site (`/assets/media/interview.mp3`) or beside the page it is on (`media/interview.mp3`), the same two ways as an image. A `.mov` file needs exporting as MP4 first, since most browsers will not play one. Anything it cannot show gets a visible note saying what it does take.
+
+Sound files, video files and PDFs are part of your site and go wherever it goes. A YouTube or Vimeo video stays on that service, so that one player depends on the video staying up. GitHub refuses a file over 100 MB, which is the practical reason to keep long video there.
+
+Someone who cannot hear a recording, and the site's search, both need the words. Put a transcript or a summary on the page under the player.
+
 ---
 
 ## Scrollspy Table of Contents

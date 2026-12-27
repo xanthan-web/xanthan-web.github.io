@@ -439,23 +439,36 @@ rest of the options.
 
 ## Embedding media
 
-Beyond images, you can embed audio, video, and 3D models. In most cases you copy an "embed code" from a service like YouTube or SketchFab and paste it onto your page. For a few formats Xanthan provides an include so the markup stays standardized and easy to maintain.
+A page can hold sound, video and documents as well as pictures. One include covers all three.
 
-### Sound files
+### Sound, video and PDFs
 
-To embed a sound file with a simple playback interface, use the `audio.html` include and set `src` to the path of your file.
+Use the Media Player and set `src` to your file. It looks at what the file is and shows the right thing: audio controls for a recording, a video player for a film, a button for a PDF.
 
 ```
 {% raw %}
-{% include media/audio.html
-  src="/assets/audio/sample-audio.mp3"
+{% include media/player.html
+  src="/assets/media/interview.mp3"
+  caption="The interview, recorded in March 2019."
 %}
 {% endraw %}
 ```
 
+For a video on YouTube or Vimeo, give it the video's link, copied from the address bar. There is no embed code to paste.
+
+```
+{% raw %}
+{% include media/player.html
+  src="https://vimeo.com/123456789"
+%}
+{% endraw %}
+```
+
+Put your own files in `assets/media/`, or in a `media/` folder beside the page that uses them. Sound can be MP3, M4A, WAV or OGG, and video MP4 or WebM. GitHub refuses any file over 100 MB, so a long video is better on YouTube or Vimeo. The [Component Library](component-library#media-player) lists every option.
+
 ### Embed codes from other services
 
-For YouTube, Vimeo, SketchFab, and similar services, copy the embed code the service gives you and paste it directly into your page. It will render as-is.
+For SketchFab and other services the Media Player does not know, copy the embed code the service gives you and paste it directly into your page. It will render as-is.
 
 ---
 

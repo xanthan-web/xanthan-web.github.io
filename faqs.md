@@ -99,6 +99,30 @@ The [ScrollStory examples](../scrollstories/) show what is possible today: text 
 
 ---
 
+### How does this compare to CollectionBuilder?
+
+CollectionBuilder is an open-source project from the University of Idaho Library for publishing digital collections. You give it a spreadsheet describing your items and a folder of the files themselves, and it builds a site around them: pages for browsing, a map, a timeline, and a page for each item. It is made of the same things Xanthan is (plain files, Jekyll, a free home on GitHub), so what this page says about owning your work and about sites that last is as true of CollectionBuilder as it is of Xanthan.
+
+The two start from different ends. CollectionBuilder starts from the catalog: the spreadsheet is the collection, and the site is a way to look through it. Xanthan starts from the page. Each object has one, with its facts at the top and room underneath to write about it, and the collection is what those pages add up to.
+
+**What CollectionBuilder does better:**
+
+- **Large collections.** It was built for collections in the hundreds and thousands, and its own library runs more than a hundred of them. A Xanthan collection is comfortable up to a few hundred objects.
+- **More kinds of item.** An item can be made of several parts, such as the pages of a scrapbook or the two sides of a postcard, and each kind of item has a page designed for it. A Xanthan object page has one picture, and can carry one recording, video or PDF with it.
+- **More ways to look across a collection.** A timeline and clouds of subjects and places come ready-made, alongside the map and the browsing pages.
+- **Library practice.** Its fields follow the conventions catalogers use, and it has a team, thorough documentation, and years of published collections behind it.
+
+**What Xanthan does better:**
+
+- **Writing about the objects.** Every object's page has room for as much as you want to say, from a paragraph to an essay with its own images and notes. If you keep the facts in a spreadsheet, importing it again updates the facts and leaves the writing alone.
+- **A collection inside a larger site.** The objects sit beside essays, scrolling stories, story maps, a course's pages, or your own portfolio, under one menu and one design. An essay can show the objects it discusses and link to their pages.
+- **A spreadsheet only if you want one.** Twenty objects can be twenty pages typed by hand, with no sheet anywhere. The sheet is there for when the list gets long, or when a class is filling it in together.
+- **Made to be changed.** The design is yours to alter, the object page included. Xanthan also writes down its own conventions for AI assistants, so one can make a change the way the rest of the site is made.
+
+If the collection is the project, say a thousand photographs that need to be findable, CollectionBuilder is the better tool. If the objects are what you are writing about, and the writing matters as much as the catalog, Xanthan is. The [Object Collection starter](https://xanthan-web.github.io/object-collection-template) shows what that looks like.
+
+---
+
 
 ### Technology is always changing. Why spend time on this?
 It's a fair worry: web tools seem to be replaced every few years. A site like this is made of the parts that don't get replaced.

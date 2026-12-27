@@ -201,6 +201,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   parts that do not fit) and that a starter site is only where you begin: you
   describe the design you have in mind instead of choosing one. "Change how it
   looks" now points to the ready-made themes, as something to change too.
+- The FAQ answers "How does this compare to CollectionBuilder?", beside its
+  answers for StoryMaps and WordPress. It says what each does better:
+  CollectionBuilder for large collections, more kinds of item and more ways
+  to look across a collection; Xanthan for writing about the objects, and
+  for a collection that is one part of a larger site.
 - The homepage, after a readthrough. Every section heading starts on one left
   edge and uses one heading font at every width; the AI band, the
   demonstration, the gallery and the last two sections each had their own.

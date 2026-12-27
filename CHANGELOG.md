@@ -124,6 +124,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- What ScrollStories Are says at the top what they are for: the kind of story
+  ArcGIS StoryMaps tells, made in an open and sustainable way. It also says
+  what they leave out (layers of spatial data, analysis), that most stories do
+  not need those, and that a ScrollStory shows simple maps but is mostly about
+  visual storytelling. The comparison used to wait until halfway down.
 - Customizing Your Site speaks to a reader who expects to pick a template.
   The opening says what that costs (the closest match, and living with the
   parts that do not fit) and that a starter site is only where you begin: you

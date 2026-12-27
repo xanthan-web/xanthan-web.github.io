@@ -2,7 +2,7 @@
 title: Visual Storytelling with ScrollStories
 layout: default
 date: 2026-10-14
-summary: Give images, maps, and words room to make an argument together, in a story whose materials you can keep and reshape.
+summary: Scrolling stories modeled on ArcGIS StoryMaps and made of text files you keep. Images, simple maps, and words make an argument together.
 examples:
   - title: "Where the Name Comes From: Amaranth"
     link: "https://amaranth.unm.edu/about/name-origins/"
@@ -27,7 +27,9 @@ examples:
 # Visual Storytelling with ScrollStories
 
 {: .lede}
-A photograph establishes a place. A change of view can turn an argument. A ScrollStory lets words, images, and maps unfold together as the reader moves down the page.
+ScrollStories are modeled on Esri's ArcGIS StoryMaps: words, images, and maps unfold together as the reader moves down the page. The aim is the same kind of story, made in an open and sustainable way. A ScrollStory is plain text files in a website you own, with no subscription behind it.
+
+They are not a replacement for a mapping platform. There are no layers of spatial data to switch on and off, and nothing here will analyze a dataset. Most stories get along fine without them. A ScrollStory can show a simple map (a route, a few places, a historic map laid over a modern one) and move it as the narrative goes along. Mostly, though, the work went into visual storytelling: holding a photograph while its passage goes by, and changing the view at the moment the argument turns.
 
 You decide what stays in view, what changes, and when. The reader sets the pace.
 {% assign forest = site.pages | where: 'path', 'scrollstories/forest/index.md' | first %}
@@ -111,7 +113,7 @@ A ScrollStory can also stay simple, with generous images, captions, and footnote
 
 ## Keep the work in your hands
 
-If you know Esri's ArcGIS StoryMaps, the reading experience will feel familiar. In Xanthan, the story is part of a website whose files you control. Keep your writing, images, and design together; download the project, revise it, or move it to another host. Nothing about the framework needs a subscription.
+A ScrollStory is part of a website whose files you control. Keep your writing, images, and design together; download the project, revise it, or move it to another host. Nothing about the framework needs a subscription.
 
 You can publish on GitHub Pages, a university server, or another host. A future collaborator can open the same materials, understand how the story was assembled, and reuse a section in another project.
 

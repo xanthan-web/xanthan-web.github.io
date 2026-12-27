@@ -285,7 +285,11 @@ A request to map the site's own content wants `nav/map.html`.
 - Top nav configured in `_data/nav-top.yml` (YAML list of titles, URLs, dividers)
 - Supports dropdowns, dividers, and direct links
 - Left-nav and profile-nav are alternative layouts (nav-left, nav-profile) with their own data files
-- The profile sidebar has a full-width successor, `layout/profile-intro.html`, which reads the same `_data/nav-profile.yml`. The portfolio template opens with it; the sidebar layout and its demo stay for sites that want a permanent rail
+- A profile has three presentations, all reading `_data/nav-profile.yml`:
+  - The rail: `profile_sidebar: true` in `_config.yml` makes `base.html` and `default.html` add `layout/profile-rail.html`, fixed at the left of every page at 992px and up and hidden below. It is a layout-level include, never placed by a page. Its width is `--profile-rail-width`; its styles are the PROFILE RAIL section of `nav-profile.css`. `scrollstory`, `map`, `xanthan` and the two `nav-*` layouts do not get it
+  - `layout/profile-intro.html`: the full-width opening block of a homepage. With the rail on it is hidden at 992px and up, so it is the rail's stand-in on small screens. When a page's `h1` is the intro's name, the layout passes `heading=true` to the rail so the page keeps exactly one visible `h1` at every width
+  - `layout: nav-profile`: the older per-page sidebar layout, kept with its demo. It has no page header and does not show `role`
+- `footer_text` in `_config.yml` (Markdown) replaces the footer's Xanthan credit with the site's own line, followed by a small "Made with Xanthan". Without it the footer is unchanged
 - Nav demos live as unlisted pages in `docs/navigation/`
 
 ### Workshop mode

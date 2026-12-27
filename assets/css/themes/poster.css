@@ -1,0 +1,835 @@
+/* === Poster Theme === */
+/*
+  The design-led look for a personal site, drawn like a printed poster: one
+  loud yellow, black, and a condensed grotesque set as large as the window
+  allows. The homepage opens on the name, in capitals from edge to edge, over
+  a thick rule; under it the statement is set large in a serif, and the
+  portrait is printed onto the yellow in black. The lead item is a black
+  band, and the cards become an index of very large titles.
+
+  Loads:    after the base Xanthan CSS. Set theme_css: poster in _config.yml.
+  Used by:  any site, though it was drawn for a portfolio: layout/profile-intro,
+            layout/feature-block and the card components get the most attention.
+  Needs:    Archivo (with its width axis) and Instrument Serif from Google
+            Fonts (imported below).
+  Not here: the structure of any component. A theme changes how things look;
+            the includes and layouts stay as they are.
+
+  Teaching purpose:
+  - One typeface can be two: Archivo is a variable font, and narrowing its
+    width gives the condensed capitals without loading a second family
+  - A picture can be printed in two colours with a blend mode, so the same
+    image file serves every theme
+  - Scale is a design decision: the name is sized from the window's width
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap');
+
+/*****************************************************
+CSS VARIABLE OVERRIDES
+*****************************************************/
+:root {
+  /* ===== Poster palette ===== */
+  --poster-yellow: #ffd81f;       /* The colour. Black reads on it at 13.6:1; nothing lighter is set on it */
+  --poster-black: #111111;        /* Text, rules, the lead band and the footer */
+  --poster-paper: #fbfaf4;        /* Page; 18.1:1 on black as text */
+  --poster-paper-deep: #efede3;   /* A band or a panel that is not yellow */
+  --poster-grey: #55554f;         /* Summaries and captions; 7.2:1 on paper, 5.4:1 on yellow */
+  --poster-red: #c42a0f;          /* Links, on paper only: 5.5:1 there, 4.9:1 on the deeper paper */
+  --poster-rule: 3px;             /* Every rule on the site is this thick */
+
+  /* ===== Fonts ===== */
+  --font-heading: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* ===== Corners: none ===== */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+
+  /* ===== Backgrounds ===== */
+  --bg-page: var(--poster-paper);
+  --bg-card: var(--poster-paper-deep);
+  --bg-accent: var(--poster-paper-deep);
+  --bg-code: color-mix(in srgb, var(--poster-black) 8%, var(--poster-paper));
+  --bg-code-block: var(--poster-black);
+  --text-code-block: var(--poster-paper);
+  --bg-nav: var(--poster-yellow);
+  --bg-footer: var(--poster-black);
+  --bg-footer-bottom: var(--poster-black);
+
+  /* Bands. Yellow is kept for the places the theme draws itself, because a
+     red link cannot be read on it; the bands a page can ask for are paper
+     or black. */
+  --bg-section-alt: var(--poster-paper-deep);
+  --bg-section-alt-flat: var(--poster-paper-deep);
+  --border-section-alt: var(--poster-black);
+  --text-section-alt-heading: var(--poster-black);
+  --bg-section-cool: var(--poster-paper-deep);
+  --border-section-cool: var(--poster-black);
+  --text-section-cool-heading: var(--poster-black);
+  --bg-section-warm: var(--poster-black);
+  --text-section-warm: var(--poster-paper);
+  --text-section-warm-heading: var(--poster-yellow);
+  --text-section-warm-link: var(--poster-yellow);
+  --text-section-warm-link-hover: var(--poster-paper);
+  --border-section-warm: var(--poster-yellow);
+  --border-section-accent: var(--poster-black);
+
+  --bg-feature-card: var(--poster-black);
+  --text-feature-card: var(--poster-paper);
+  --text-feature-card-muted: color-mix(in srgb, var(--poster-paper) 78%, transparent);
+  --border-feature-card: var(--poster-black);
+  --border-feature-card-hover: var(--poster-yellow);
+  --bg-feature-band: var(--poster-black);
+  --text-feature-band: var(--poster-paper);
+  --text-feature-band-muted: color-mix(in srgb, var(--poster-paper) 80%, transparent);
+  --text-feature-band-link: var(--poster-yellow);
+  --text-feature-band-link-hover: var(--poster-paper);
+  --bg-editorial-note: var(--poster-paper-deep);
+  --border-editorial-note: var(--poster-black);
+  --bg-scrim: var(--poster-black);
+  --bg-tile: var(--poster-black);
+
+  /* ===== Text ===== */
+  --text-body: var(--poster-black);
+  --text-on-dark: var(--poster-paper);
+  --text-muted: var(--poster-grey);
+  --text-lede: var(--poster-black);
+  --text-kicker: var(--poster-red);
+  --text-footer-link: var(--poster-paper);
+  --text-footer-bottom: color-mix(in srgb, var(--poster-paper) 72%, transparent);
+  --hero-tagline-color: var(--poster-grey);
+  --metadata-border: var(--poster-black);
+
+  /* ===== Accent and interaction ===== */
+  --accent-primary: var(--poster-red);
+  --accent-primary-dark: var(--poster-black);
+  --accent-border: var(--poster-black);
+  --interactive-hover: var(--poster-black);
+  --interactive-hover-bg: var(--poster-red);
+  --interactive-subtle: color-mix(in srgb, var(--poster-black) 7%, transparent);
+  --interactive-subtle-hover: color-mix(in srgb, var(--poster-black) 13%, transparent);
+  --link-underline-width: 2px;
+  --link-underline-style: solid;
+  --button-bg: var(--poster-black);
+  --button-hover-bg: var(--poster-red);
+  --card-bg: transparent;
+  --card-border: var(--poster-black);
+  --card-hover-border: var(--poster-black);
+  --card-heading-color: var(--poster-black);
+  --card-text-color: var(--poster-grey);
+  --border-light: color-mix(in srgb, var(--poster-black) 22%, transparent);
+  --border-medium: var(--poster-black);
+
+  /* ===== Headings ===== */
+  --text-h1: var(--poster-black);
+  --text-h2: var(--poster-black);
+  --text-h3: var(--poster-black);
+  --text-h4: var(--poster-black);
+  --text-h5: var(--poster-grey);
+
+  /* ===== Status ===== */
+  --success: #1f6b3a;
+  --warning: #b8860b;
+  --warning-bg: color-mix(in srgb, var(--poster-yellow) 35%, var(--poster-paper));
+  --error: var(--poster-red);
+
+  /* ===== Page headers ===== */
+  --bg-page-header: var(--poster-black);
+  --page-header-subtitle: color-mix(in srgb, var(--poster-paper) 85%, transparent);
+  --page-header-caption: color-mix(in srgb, var(--poster-paper) 85%, transparent);
+  --page-header-caption-hover: var(--poster-paper);
+
+  /* ===== Maps ===== */
+  --map-route: var(--poster-red);
+  --map-marker-edge: var(--poster-black);
+}
+
+
+/*****************************************************
+SURFACES
+
+The red that marks a link on paper cannot be read on yellow or on black, so
+each of those surfaces re-points the accent and the hover colour at something
+that can, and every rule inside that asks for them gets it. On yellow the
+answer is black; on black it is yellow.
+*****************************************************/
+.top-nav {
+  --text-on-dark: var(--poster-black);
+  --interactive-hover: var(--poster-black);
+}
+
+.home-profile,
+.feature-grid--panels .feature-grid-item {
+  --accent-primary: var(--poster-black);
+  --interactive-hover: var(--poster-grey);
+}
+
+.feature-block,
+.page-header,
+footer,
+.search-overlay {
+  --accent-primary: var(--poster-yellow);
+  --interactive-hover: var(--poster-yellow);
+}
+
+/* Over a full-height header image the menu bar is transparent, so its text
+   goes back to pale. */
+.page-wrap:has(.page-header--hero) .top-nav {
+  --text-on-dark: var(--poster-paper);
+  --interactive-hover: var(--poster-yellow);
+}
+
+
+/*****************************************************
+TYPE
+
+Titles are Archivo at its narrowest and heaviest, in capitals. Text is the
+same family at its normal width.
+*****************************************************/
+h1,
+h2 {
+  font-stretch: 62%;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.92;
+  /* Until Archivo arrives a title is set in a wider face, and a long word in
+     capitals can be wider than a phone. It may break then, not push the page. */
+  overflow-wrap: break-word;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+}
+
+h2 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+h3 {
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+h4,
+.kicker {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* A heading in the running text of a page starts under a rule. */
+main .container > h2 {
+  padding-top: 0.5rem;
+  border-top: var(--poster-rule) solid var(--poster-black);
+}
+
+/* The title over a header picture. page-header.css loads after a theme and
+   sets its own size and weight, so these rules name the page wrapper as well
+   to outrank it. */
+.page-wrap .page-header h1 {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 900;
+  line-height: 0.86;
+  overflow-wrap: break-word;
+  text-indent: 0;
+}
+
+/* The two shorter headers (section and banner). The picture is printed in
+   two colours, black on the yellow, like every other picture this look
+   handles, and the title is a black label in the bottom corner with the
+   yellow showing through as its letters. The label reads on any picture, so
+   the title needs no shadow. */
+.page-wrap .page-header--section,
+.page-wrap .page-header--banner {
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border-bottom: var(--poster-rule) solid var(--poster-black);
+  background: var(--poster-yellow);
+  isolation: isolate;
+}
+
+.page-wrap .page-header--section .page-header-bg,
+.page-wrap .page-header--banner .page-header-bg {
+  filter: grayscale(1) contrast(1.25);
+  mix-blend-mode: multiply;
+  opacity: 1;
+}
+
+.page-wrap .page-header--section .page-header-grid,
+.page-wrap .page-header--section .page-header-bar,
+.page-wrap .page-header--banner .page-header-grid,
+.page-wrap .page-header--banner .page-header-bar {
+  display: none;
+}
+
+.page-wrap .page-header--section .page-header-content,
+.page-wrap .page-header--banner .page-header-content {
+  height: auto;
+  max-width: min(100%, 60rem);
+  margin: 0;
+  padding: clamp(0.9rem, 2vw, 1.4rem) clamp(1.25rem, 3vw, 2.25rem) clamp(0.5rem, 1.2vw, 0.8rem) var(--spacing-md);
+  background: var(--poster-black);
+}
+
+.page-wrap .page-header--section h1,
+.page-wrap .page-header--banner h1 {
+  margin: 0;
+  color: var(--poster-yellow);
+  text-shadow: none;
+}
+
+.page-wrap .page-header--banner h1 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+}
+
+.btn-primary,
+.btn-secondary {
+  border-radius: 0;
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+
+/*****************************************************
+MENU BAR
+
+Yellow, over a thick rule, with everything on it in black capitals. A link
+shows it is pointed at with a bar under it, since the colour has nowhere
+darker to go.
+*****************************************************/
+.top-nav {
+  border-bottom: var(--poster-rule) solid var(--poster-black);
+  background-color: var(--poster-yellow);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.top-nav-link:hover,
+.top-nav-link:focus {
+  border-radius: 0;
+  box-shadow: inset 0 -3px 0 currentColor;
+}
+
+/* The three bars of the phone toggle are drawn in a pale colour by nav.css. */
+.top-nav-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(17, 17, 17, 1)' stroke-linecap='square' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.page-wrap:has(.page-header--hero) .top-nav {
+  border-bottom: 0;
+}
+
+.page-wrap:has(.page-header--hero) .top-nav-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(251, 250, 244, 1)' stroke-linecap='square' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+@media (min-width: 992px) {
+  .top-nav-inner {
+    justify-content: space-between;
+    max-width: none;
+  }
+}
+
+
+/*****************************************************
+PROFILE INTRO — the poster
+
+Yellow, edge to edge. The text block gives up its own box so that the name,
+the role, the statement, the links and the portrait can each be placed on
+one grid: the name across the top, and under its rule the small print on the
+left, the statement in the middle and the portrait on the right.
+*****************************************************/
+.home-profile {
+  padding: clamp(1rem, 2.5vw, 2.25rem) clamp(1rem, 3vw, 3rem) clamp(2rem, 5vw, 4rem);
+  border-bottom: var(--poster-rule) solid var(--poster-black);
+  background: var(--poster-yellow);
+  color: var(--poster-black);
+}
+
+.home-profile .home-profile-inner {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 var(--spacing-md);
+  align-items: start;
+  max-width: none;
+}
+
+.home-profile-text {
+  display: contents;
+}
+
+/* The size comes from the window's width, so the name fills the poster on a
+   phone and on a wide screen alike. About fourteen letters fit on one line;
+   a longer name takes two. */
+.home-profile-name {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: 0.06em;
+  border-bottom: var(--poster-rule) solid var(--poster-black);
+  color: var(--poster-black);
+  font-family: var(--font-heading);
+  font-size: clamp(4.5rem, 13.6vw, 17rem);
+  font-stretch: 62%;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.home-profile .home-profile-role {
+  grid-column: 5 / -1;
+  grid-row: 2;
+  align-self: end;
+  margin: 0;
+  color: var(--poster-black);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+/* The portrait is printed on the yellow: grey first, then multiplied onto
+   whatever is behind it, so white becomes yellow and black stays black. */
+.home-profile-photo {
+  grid-column: 1 / span 4;
+  grid-row: 2;
+  max-width: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: grayscale(1) contrast(1.35);
+  mix-blend-mode: multiply;
+}
+
+.home-profile--circle .home-profile-photo {
+  border-radius: 50%;
+}
+
+.home-profile-bio {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: var(--spacing-md);
+}
+
+.home-profile-bio p {
+  color: var(--poster-black);
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.1vw, 3rem);
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  text-wrap: pretty;
+}
+
+.home-profile-bio small {
+  display: block;
+  margin-top: var(--spacing-sm);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.home-profile-links {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  gap: 0.35rem var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.home-profile-links a {
+  padding: 0.15rem 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--poster-black);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-profile-links a:hover,
+.home-profile-links a:focus-visible {
+  background: none;
+  box-shadow: inset 0 -3px 0 currentColor;
+  color: var(--poster-black);
+}
+
+/* On a tablet the portrait stands on the left and the text runs down
+   beside it. */
+@media (min-width: 600px) and (max-width: 991px) {
+  .home-profile-photo {
+    grid-row: 2 / span 3;
+  }
+
+  .home-profile .home-profile-role {
+    align-self: start;
+  }
+
+  .home-profile-bio,
+  .home-profile-links {
+    grid-column: 5 / -1;
+  }
+}
+
+@media (min-width: 992px) {
+  .home-profile .home-profile-role {
+    grid-column: 1 / span 3;
+    align-self: start;
+  }
+
+  .home-profile-links {
+    grid-column: 1 / span 3;
+    grid-row: 3;
+    align-self: end;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: var(--spacing-md);
+  }
+
+  .home-profile-bio {
+    grid-column: 4 / span 6;
+    grid-row: 2 / span 2;
+    margin-top: 0;
+  }
+
+  .home-profile-photo {
+    grid-column: 10 / -1;
+    grid-row: 2 / span 2;
+  }
+}
+
+
+/*****************************************************
+FEATURE BLOCK — the lead item
+
+A black band. Its picture is printed in black on yellow, the same way as the
+portrait, and shows its own colours when it is pointed at.
+*****************************************************/
+.feature-block {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  background: var(--poster-black);
+  color: var(--poster-paper);
+}
+
+.feature-block-image,
+.v-card .card-img-top {
+  isolation: isolate;
+  border-radius: 0;
+  background: var(--poster-yellow);
+  box-shadow: none;
+}
+
+.feature-block-image img,
+.v-card .card-img-top img {
+  filter: grayscale(1) contrast(1.25);
+  mix-blend-mode: multiply;
+  transition: filter var(--transition-normal);
+}
+
+.feature-block-image:hover img,
+.feature-block-image:focus-visible img,
+.v-card:hover .card-img-top img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.feature-block .home-section-label {
+  color: var(--poster-yellow);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.feature-block-text h2 {
+  color: var(--poster-paper);
+  font-family: var(--font-heading);
+  font-size: clamp(3.2rem, 7.4vw, 7rem);
+  line-height: 0.84;
+}
+
+.feature-block-text p {
+  color: color-mix(in srgb, var(--poster-paper) 88%, transparent);
+  font-size: 1.15rem;
+}
+
+.feature-block-cta,
+.feature-block-cta:visited {
+  padding: 0.8rem 1.4rem;
+  border: var(--poster-rule) solid var(--poster-yellow);
+  border-radius: 0;
+  background: var(--poster-yellow);
+  color: var(--poster-black);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.feature-block-cta:hover {
+  border-color: var(--poster-yellow);
+  background: none;
+  color: var(--poster-yellow);
+}
+
+
+/*****************************************************
+CARDS — the index
+
+No boxes and no columns. Each vertical card is a line of the index, between
+thick rules: its title very large on the left, its summary in the middle and
+its picture, printed in black on yellow, on the right. The line turns yellow
+when it is pointed at.
+*****************************************************/
+.card-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: var(--poster-rule) solid var(--poster-black);
+}
+
+.card {
+  border: 0;
+  border-bottom: var(--poster-rule) solid var(--poster-black);
+  border-radius: 0;
+  opacity: 1;
+  transition: background-color var(--transition-fast);
+}
+
+.card:hover,
+.v-card:hover {
+  background: var(--poster-yellow);
+  box-shadow: none;
+  transform: none;
+}
+
+/* On yellow the grey summary goes black, to keep its contrast. */
+.card:hover .card-text {
+  color: var(--poster-black);
+}
+
+.v-card {
+  min-height: 0;
+}
+
+.v-card a.card-link {
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-xs);
+}
+
+.v-card .card-img-top {
+  flex: 0 0 clamp(5.5rem, 16%, 11rem);
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.v-card .card-body {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.card :is(h2, h3, h4) {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  font-stretch: 62%;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.86;
+  overflow-wrap: break-word;
+  text-transform: uppercase;
+}
+
+.card .card-text {
+  max-width: 26rem;
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* With room to spare, the title and the summary sit side by side. Anything
+   else a card carries (a kicker, a byline) joins the summary. */
+@media (min-width: 768px) {
+  .v-card .card-body > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 0.3rem var(--spacing-md);
+    align-items: center;
+  }
+
+  .v-card .card-body > div:first-child > * {
+    grid-column: 2;
+    margin-block: 0;
+  }
+
+  .v-card .card-body > div:first-child > :is(h2, h3, h4) {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+}
+
+/* An entry gives up most of the side margin cards.css adds on a phone, so
+   the rules run the width of the blocks above them. The title and the
+   picture come down a size, to leave a long word room on one line. */
+@media (max-width: 768px) {
+  .v-card {
+    margin-inline: var(--spacing-xs);
+  }
+}
+
+@media (max-width: 600px) {
+  .v-card a.card-link {
+    gap: var(--spacing-sm);
+  }
+
+  .v-card .card-img-top {
+    flex-basis: 4.75rem;
+  }
+
+  .card :is(h2, h3, h4) {
+    font-size: 2.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .feature-block-image img,
+  .v-card .card-img-top img {
+    transition: none;
+  }
+}
+
+
+/*****************************************************
+FEATURE GRID AND PANELS
+
+A point's title sits under a thick rule, like every heading on the page. As
+panels the points are blocks of yellow.
+*****************************************************/
+.feature-grid-item h3 {
+  align-self: start;
+  padding: 0.5rem 0 0;
+  border-top: var(--poster-rule) solid var(--poster-black);
+  border-bottom: 0;
+  font-size: 1.5rem;
+  font-stretch: 62%;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+
+.feature-grid--panels .feature-grid-item {
+  border: 0;
+  border-radius: 0;
+  background: var(--poster-yellow);
+  box-shadow: none;
+}
+
+.feature-grid--panels .feature-grid-item h3 {
+  padding-top: 0;
+  border-top: 0;
+}
+
+
+/*****************************************************
+PULL QUOTES, TABLES, LISTS AND CAPTIONS
+*****************************************************/
+/* A pulled quotation is a block of yellow with the words set large in the
+   serif, upright, hard against the left. No quotation mark: the block does
+   that job. */
+.pullquote {
+  width: auto;
+  margin-block: var(--spacing-xl);
+  padding: clamp(1.25rem, 3.5vw, 2.25rem);
+  background: var(--poster-yellow);
+}
+
+.pullquote::before {
+  content: none;
+}
+
+.pullquote p {
+  margin: 0;
+  color: var(--poster-black);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-style: normal;
+  line-height: 1.02;
+  text-align: left;
+  text-wrap: balance;
+}
+
+/* A table starts under a thick rule, with its headings in condensed
+   capitals and a hairline under each row. */
+table {
+  border-top: var(--poster-rule) solid var(--poster-black);
+}
+
+th,
+td {
+  padding: 0.7rem var(--spacing-md) 0.7rem 0;
+  vertical-align: top;
+}
+
+th {
+  border-bottom: 1px solid var(--poster-black);
+  color: var(--poster-black);
+  font-size: 0.85rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+td {
+  border-bottom: 1px solid color-mix(in srgb, var(--poster-black) 22%, transparent);
+}
+
+td:first-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+tr:last-child td {
+  border-bottom: 1px solid var(--poster-black);
+}
+
+/* A phone has no room for a column that will not wrap. */
+@media (max-width: 600px) {
+  th,
+  td {
+    padding-right: var(--spacing-xs);
+    font-size: 0.85rem;
+  }
+
+  td:first-child {
+    white-space: normal;
+  }
+}
+
+/* Lists and captions are set smaller than the text around them in the base
+   styles. Here a list keeps the text's size. */
+.container :is(ul, ol) {
+  font-size: 1rem;
+}
+
+figcaption {
+  color: var(--poster-grey);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: left;
+}

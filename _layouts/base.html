@@ -6,8 +6,23 @@
   <body>
 
     {% include nav/skip-link.html %}
-    
-    <div class="page-wrap">
+
+    {%- comment -%}
+      The profile rail: the site owner's profile down the left of every page.
+      One line in _config.yml (profile_sidebar: true) turns it on, and it needs
+      a name in _data/nav-profile.yml to have anything to show.
+    {%- endcomment -%}
+    {% assign profile_rail = false %}
+    {% if site.profile_sidebar and site.data.nav-profile.name %}{% assign profile_rail = true %}{% endif %}
+
+    <div class="page-wrap{% if profile_rail %} page-wrap--rail{% endif %}">
+
+    {% if profile_rail %}
+      {%- comment -%} A page that opens with the profile intro has the name as its h1. Beside the rail that block is hidden, so the rail's name becomes the h1. {%- endcomment -%}
+      {% assign rail_heading = false %}
+      {% if content contains '<h1 class="home-profile-name"' %}{% assign rail_heading = true %}{% endif %}
+      {% include layout/profile-rail.html heading=rail_heading %}
+    {% endif %}
       
     {% unless page.nav-below-hero %}
       {% include nav/nav-top.html %}

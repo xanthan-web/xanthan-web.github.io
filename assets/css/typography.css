@@ -268,7 +268,7 @@ a {
   color: var(--accent-primary);
 
   /* Visual */
-  border-bottom: 1px dotted var(--accent-primary);
+  border-bottom: var(--link-underline-width) var(--link-underline-style) var(--accent-primary);
 }
 
 a:visited {
@@ -276,7 +276,7 @@ a:visited {
   color: var(--accent-primary);
 
   /* Visual */
-  border-bottom: 1px dotted var(--accent-primary);
+  border-bottom: var(--link-underline-width) var(--link-underline-style) var(--accent-primary);
 }
 
 a:hover {

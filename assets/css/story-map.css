@@ -65,6 +65,11 @@ THE MAP ITSELF
 }
 
 .story-map-figure > .story-map {
+  /* Positioning */
+  /* Leaflet numbers its layers into the hundreds. Without a stacking context
+     of its own here, the map slides over the menu bar as the page scrolls. */
+  isolation: isolate;
+
   /* Visual */
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);

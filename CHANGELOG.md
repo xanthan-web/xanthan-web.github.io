@@ -12,6 +12,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `layout/feature-grid.html` gives each point a raised surface in the page's
   own color, for a grid on a tinted band where plain text looked flat. The
   homepage's "Why Xanthan?" band uses it.
+- Three themes drawn for a portfolio, from conventional to loud: Folio,
+  Studio and Poster. Folio is the standard one, set like a book from a
+  university press: the profile is a cover in oxblood cloth, made to stay at
+  the left of every page with `profile_sidebar`, a page's title sits over
+  its header picture, which becomes a mounted plate, and the cards are a
+  contents list. Studio is the modern one: an opening band of cobalt blue,
+  the name set very large, blush pink, round corners, cards as tiles of
+  different sizes, and each page's header picture as a rounded card hung
+  off the blue. Poster is the one for people who care about design: yellow
+  and black, the name in condensed capitals as wide as the window, pictures
+  printed in black on the yellow, and page titles on black labels. All
+  three show a header picture in its own colors or a deliberate two, with
+  no tint laid over it. They restyle the same includes and change no page,
+  so one site can be switched from one to another with `theme_css`. Themes
+  lists all three.
+- `profile_sidebar: true` in `_config.yml` keeps the profile at the left of
+  every page on a wide screen: photo, name, role, bio and links from
+  `_data/nav-profile.yml`, with the menu bar, page headers and text beside
+  it. No page changes. Below 992px the sidebar is not shown, and a homepage
+  that opens with the profile intro shows that block there instead, so a
+  phone sees the profile once. Navigation has the entry. The older
+  `layout: nav-profile` page is unchanged.
+- `footer_text` in `_config.yml` puts a site's own line at the foot of every
+  page in place of the credit to Xanthan's maintainers, with a small "Made
+  with Xanthan" under it. Markdown works. A site without the setting keeps
+  the footer it had.
+- `--link-underline-width` and `--link-underline-style` set the line under a
+  text link. A theme can now change that line without writing a rule on `a`,
+  which also reached every card, button and menu item built from a link. The
+  defaults are the 1px dotted line links already had.
 - `.statement`, a class for the one sentence a section turns on. It sets the
   sentence large, in the serif, under a heading marked `.kicker`, which
   shrinks to a small label. Typography has the entry.
@@ -336,6 +366,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- A map placed in a page with `maps/figure-map.html` no longer slides over
+  the menu bar as the page scrolls. The map's layers were numbered above the
+  bar; the map now keeps them to itself.
+- The picture in a figure no longer has a link's underline beneath it. The
+  picture links to its full-size file, and the line every text link carries
+  was showing under it.
+- On a phone, the text in a homepage band lines up with the picture and the
+  button beside it. The profile intro, the feature block and the other
+  homepage bands were indenting their text twice, once for the band and once
+  for the page, so a heading began further in than the image above it.
 - The tags page stopped with a script error whenever a tag was chosen: it
   wrote to a heading and a summary line that were not on the page. Both are
   there now, so a filtered view is headed "Tagged: music" with a count under

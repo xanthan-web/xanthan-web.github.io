@@ -1,0 +1,72 @@
+{% comment %}
+  Profile Rail — the site owner's portrait, name, short bio and links, in a
+  column down the left of every page.
+
+  This is not placed by a page. The base and default layouts add it when
+  `_config.yml` has `profile_sidebar: true`, so one line turns it on for the
+  whole site and no page changes. It reads `_data/nav-profile.yml`, the same
+  file as layout/profile-intro.html.
+
+  On a wide screen the rail is fixed at the left and the menu bar, the page
+  and the footer sit to its right. A homepage that also opens with
+  layout/profile-intro.html hides that block there, because the rail has
+  already said it. Below 992px the rail is hidden and the page is as it would
+  be without it, so on a phone the profile shows once, on the homepage.
+
+  The name links to the homepage. It is a paragraph, not a heading: every
+  page has its own h1, and a second one in the rail would compete with it.
+  The one exception is a page whose own h1 is the name in a profile intro.
+  That block is hidden beside the rail, which would leave the page with no
+  h1 at all, so there the layout passes heading=true and the rail's name
+  takes over as the h1. On a phone it is the other way round: the rail is
+  hidden and the intro's h1 shows. Either way the page has exactly one.
+
+  Parameters:
+    heading  optional  true to set the name as the page's h1 (the layouts
+                       decide this; nothing else needs to pass it)
+
+  Data (_data/nav-profile.yml):
+    image_url: /assets/images/profile/headshot.jpg
+    alt_text: A photograph of Your Name
+    name: Your Name
+    role: Associate Professor of History     # optional
+    description: One or two sentences. Markdown works.
+    links:
+      - title: GitHub
+        url: https://github.com/you
+        icon: fab fa-github
+{% endcomment %}
+
+{% assign profile = site.data.nav-profile %}
+
+<aside class="profile-rail" aria-label="About {{ profile.name | escape }}">
+  <div class="profile-rail-inner">
+    {% if profile.image_url %}
+      {% capture profile_image %}{% include helpers/image-path.html image-path=profile.image_url %}{% endcapture %}
+      <img class="profile-rail-photo" src="{{ profile_image | strip }}" alt="{{ profile.alt_text | default: profile.name | escape }}">
+    {% endif %}
+
+    {% if include.heading %}
+      <h1 class="profile-rail-name"><a href="{{ '/' | relative_url }}">{{ profile.name }}</a></h1>
+    {% else %}
+      <p class="profile-rail-name"><a href="{{ '/' | relative_url }}">{{ profile.name }}</a></p>
+    {% endif %}
+
+    {% if profile.role %}<p class="profile-rail-role">{{ profile.role }}</p>{% endif %}
+    {% if profile.description %}<div class="profile-rail-bio">{{ profile.description | markdownify }}</div>{% endif %}
+
+    {% if profile.links %}
+      <ul class="profile-rail-links">
+        {% for link in profile.links %}
+          {% capture link_url %}{% include helpers/link-path.html link=link.url %}{% endcapture %}
+          <li>
+            <a href="{{ link_url | strip }}"{% if link.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+              {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
+              {{ link.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</aside>

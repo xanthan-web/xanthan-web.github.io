@@ -136,6 +136,12 @@ Copy `assets/css/themes/dark-energy.css` as a starting point and change the elem
 
 **Museum** (`museum.css`) - The look of the Museum Exhibit starter: paper-and-ink neutrals, one warm accent, and its own pair of fonts. Its palette and fonts are two marked blocks at the top of the file.
 
+**Folio** (`folio.css`) - The standard one of three looks drawn for a portfolio, set the way a university press sets a book. The profile is the cover, in oxblood cloth with gilt for the small print. Add `profile_sidebar: true` beside `theme_css: folio` in `_config.yml` and the cover stays at the left of every page, which is what the theme was drawn for; [Navigation](navigation#profile-sidebar) explains the setting. Beside it each page opens with its title set large in italic and its header picture underneath as a mounted plate, in its own colors, and cards become a contents list with roman numerals. One typeface does everything. Good for showing that a theme can rearrange a page without touching its text file.
+
+**Studio** (`studio.css`) - The modern one. The same pages open on a field of cobalt blue with the name set very large, blush pink is the second color, the corners go round, and three cards become one large tile with two smaller ones beside it. Every other page puts its title on the same blue and hangs its header picture off the bottom of the band as a rounded card. Put it next to Folio to see how far apart two themes can take one set of text files.
+
+**Poster** (`poster.css`) - The one for people who care about design. Yellow, black, and the name in condensed capitals as wide as the window. The portrait and the card pictures are printed in black on the yellow, and show their own colors when you point at them. A page's header picture is printed the same way, with the title on a black label in its corner. It is loud on purpose. Good for showing how much of a page's character comes from type and scale.
+
 Activate any theme by setting `theme_css` in `_config.yml` to the theme file name without `.css`.
 
 ## Best Practices
@@ -145,6 +151,8 @@ Activate any theme by setting `theme_css` in `_config.yml` to the theme file nam
 - **Add comments** - explain your design decisions for your future self
 - **Test thoroughly** - check all page types with your theme
 - **Keep base.css untouched** - preserve it as a fallback
+- **Change link underlines with their two variables** - `--link-underline-width` and `--link-underline-style`. A rule written on `a` also lands on every card, button and menu item, because those are links too.
+- **Look at your accent on the dark parts** - a color that reads well on the page can disappear on the footer or over a header picture. Folio, Studio and Poster all handle this by pointing the variable at a color that reads there, inside those areas only.
 
 ---
 

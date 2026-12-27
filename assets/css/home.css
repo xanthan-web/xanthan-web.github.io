@@ -748,6 +748,18 @@ RESPONSIVE
   }
 }
 
+/* On a small screen base.css gives the text in .container some side padding,
+   because the container has none of its own there. A band already has its
+   own, so its text was pushed in twice and stopped lining up with the picture
+   and the button in the same band. */
+@media (max-width: 768px) {
+  :is(.home-hero, .home-profile, .home-split, .home-picks, .home-index, .feature-block) :is(h1, h2, h3, h4, p),
+  .home-profile .home-profile-links,
+  .home-index .home-index-links {
+    padding-inline: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-pick img,
   .home-hero-actions a,

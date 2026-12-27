@@ -1,0 +1,1039 @@
+/* === Folio Theme === */
+/*
+  The standard look for a personal site: the plan most academic sites use, a
+  profile down the left and the work on the right, set the way a university
+  press sets a monograph. The profile is the cover of the book (oxblood
+  cloth, with gilt for the small print) and the pages beside it are paper:
+  a page's title set large above its picture, the picture as a mounted
+  plate, and cards as a contents list with roman numerals.
+
+  Loads:    after the base Xanthan CSS. Set theme_css: folio in _config.yml.
+            Add profile_sidebar: true beside it to keep the profile at the
+            left of every page, which is what this theme was drawn for.
+            Without that line the profile is a cloth band across the top of
+            the homepage.
+  Used by:  any site, though it was drawn for a portfolio: the profile rail,
+            layout/profile-intro, layout/feature-block, the page header and
+            the card components get the most attention.
+  Needs:    EB Garamond from Google Fonts (imported below). One family does
+            everything: text, titles, italics and small capitals.
+  Not here: the structure of any component. A theme changes how things look;
+            the includes and layouts stay as they are.
+
+  Teaching purpose:
+  - One typeface, used well, is enough: size, italic and small capitals carry
+    the whole hierarchy
+  - A texture can be drawn in CSS: the cloth weave is two sets of fine lines
+  - A component can be turned inside out: the page header's picture, which
+    Xanthan lays faintly behind the title, is set under it here as a plate
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap');
+
+/*****************************************************
+CSS VARIABLE OVERRIDES
+*****************************************************/
+:root {
+  /* ===== Folio palette ===== */
+  --folio-cloth: #4b1622;         /* Oxblood book cloth: the profile, and the menu bar on a phone */
+  --folio-cloth-deep: #35101a;    /* The cloth in shadow: the footer on a phone */
+  --folio-gilt: #d9b96a;          /* Gilt stamping. Only on cloth: 7.7:1 there */
+  --folio-paper: #faf8f3;         /* Book paper; 13.8:1 on the cloth as text */
+  --folio-paper-deep: #efeadf;    /* The paper in shadow, for bands and panels */
+  --folio-ink: #1c1a17;           /* Warm black */
+  --folio-ink-soft: #5a554c;      /* Summaries and captions; 7.0:1 on paper, 6.2:1 on the deeper paper */
+  --folio-claret: #7a2236;        /* The cloth's colour, lifted, for links and labels on paper; 9.4:1 */
+  --folio-rule: color-mix(in srgb, var(--folio-ink) 20%, transparent);
+  --folio-gilt-rule: color-mix(in srgb, var(--folio-gilt) 45%, transparent);
+  /* The weave of the cloth: fine lines one way, then the other. */
+  --folio-weave:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px);
+
+  /* ===== Folio measures ===== */
+  --profile-rail-width: clamp(19rem, 27vw, 24rem);  /* Width of the profile rail */
+  --folio-pad: clamp(2rem, 5vw, 5.5rem);            /* Margin between the rail and the page beside it */
+  --folio-measure: 44rem;                           /* Widest a line of the page gets beside the rail */
+
+  /* ===== Fonts ===== */
+  --font-heading: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --font-serif: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --font-body: 'EB Garamond', Garamond, 'Times New Roman', serif;
+
+  /* ===== Corners: nearly square, everywhere ===== */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+
+  /* ===== Backgrounds ===== */
+  --bg-page: var(--folio-paper);
+  --bg-card: var(--folio-paper-deep);
+  --bg-accent: var(--folio-paper-deep);
+  --bg-code: color-mix(in srgb, var(--folio-ink) 7%, var(--folio-paper));
+  --bg-code-block: var(--folio-ink);
+  --text-code-block: var(--folio-paper);
+  --bg-nav: var(--folio-cloth);
+  --bg-footer: var(--folio-cloth-deep);
+  --bg-footer-bottom: var(--folio-cloth-deep);
+
+  /* Bands */
+  --bg-section-alt: var(--folio-paper-deep);
+  --bg-section-alt-flat: var(--folio-paper-deep);
+  --border-section-alt: transparent;
+  --text-section-alt-heading: var(--folio-ink);
+  --bg-section-cool: color-mix(in srgb, var(--folio-ink) 5%, var(--folio-paper));
+  --border-section-cool: transparent;
+  --text-section-cool-heading: var(--folio-ink);
+  --bg-section-warm: var(--folio-cloth);
+  --text-section-warm: var(--folio-paper);
+  --text-section-warm-heading: var(--folio-paper);
+  --text-section-warm-link: var(--folio-gilt);
+  --text-section-warm-link-hover: var(--folio-paper);
+  --border-section-warm: var(--folio-gilt);
+  --border-section-accent: var(--folio-claret);
+
+  --bg-feature-card: var(--folio-paper);
+  --text-feature-card: var(--folio-ink);
+  --text-feature-card-muted: var(--folio-ink-soft);
+  --border-feature-card: var(--folio-rule);
+  --border-feature-card-hover: var(--folio-claret);
+  --bg-feature-band: var(--folio-cloth);
+  --text-feature-band: var(--folio-paper);
+  --text-feature-band-muted: color-mix(in srgb, var(--folio-paper) 80%, transparent);
+  --text-feature-band-link: var(--folio-gilt);
+  --text-feature-band-link-hover: var(--folio-paper);
+  --bg-editorial-note: var(--folio-paper-deep);
+  --border-editorial-note: var(--folio-claret);
+  --bg-scrim: var(--folio-ink);
+  --bg-tile: var(--folio-ink);
+
+  /* ===== Text ===== */
+  --text-body: var(--folio-ink);
+  --text-on-dark: var(--folio-paper);
+  --text-muted: var(--folio-ink-soft);
+  --text-lede: var(--folio-ink);
+  --text-kicker: var(--folio-claret);
+  --text-footer-link: var(--folio-paper);
+  --text-footer-bottom: color-mix(in srgb, var(--folio-paper) 72%, transparent);
+  --hero-tagline-color: var(--folio-ink-soft);
+  --metadata-border: var(--folio-rule);
+
+  /* ===== Accent and interaction ===== */
+  --accent-primary: var(--folio-claret);
+  --accent-primary-dark: var(--folio-cloth);
+  --accent-border: var(--folio-rule);
+  --interactive-hover: var(--folio-cloth-deep);
+  --interactive-hover-bg: var(--folio-cloth);
+  --interactive-subtle: color-mix(in srgb, var(--folio-claret) 9%, transparent);
+  --interactive-subtle-hover: color-mix(in srgb, var(--folio-claret) 15%, transparent);
+  --link-underline-style: solid;
+  --card-bg: transparent;
+  --card-border: var(--folio-rule);
+  --card-hover-border: var(--folio-rule);
+  --card-heading-color: var(--folio-ink);
+  --card-text-color: var(--folio-ink-soft);
+  --border-light: var(--folio-rule);
+
+  /* ===== Headings ===== */
+  --text-h1: var(--folio-ink);
+  --text-h2: var(--folio-ink);
+  --text-h3: var(--folio-ink);
+  --text-h4: var(--folio-ink);
+  --text-h5: var(--folio-ink-soft);
+
+  /* ===== Status ===== */
+  --success: #3f6b4a;
+  --warning: #b98a2c;
+  --warning-bg: color-mix(in srgb, var(--warning) 18%, var(--folio-paper));
+  --error: var(--folio-claret);
+
+  /* ===== Page headers =====
+     Only a full-height header still lays its picture over this colour. A
+     neutral dark keeps the picture's own colours; the cloth would stain it. */
+  --bg-page-header: var(--folio-ink);
+  --page-header-subtitle: color-mix(in srgb, var(--folio-paper) 80%, transparent);
+  --page-header-caption: color-mix(in srgb, var(--folio-paper) 80%, transparent);
+  --page-header-caption-hover: var(--folio-paper);
+
+  /* ===== Maps ===== */
+  --map-route: var(--folio-claret);
+  --map-marker-edge: var(--folio-ink);
+}
+
+
+/*****************************************************
+DARK SURFACES
+
+The claret that reads on paper is too dark to read on the cloth. Wherever the
+background is cloth (the profile, the menu bar, the footer) or black (the
+search screen, a full-height header), the accent and the hover colour are
+re-pointed at the gilt, and every rule inside that asks for them gets it.
+*****************************************************/
+.top-nav,
+.home-profile,
+.profile-rail,
+footer,
+.search-overlay,
+.page-header--hero {
+  --accent-primary: var(--folio-gilt);
+  --interactive-hover: var(--folio-gilt);
+}
+
+
+/*****************************************************
+TYPE
+
+One family. Running text is set a size up, because Garamond is small on the
+body, with the old-style figures a book would use. The hierarchy is size,
+then italic, then small capitals.
+*****************************************************/
+body {
+  font-size: 1.25rem;
+  font-variant-numeric: oldstyle-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+}
+
+h2 {
+  margin-top: var(--spacing-xl);
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 2.6vw, 1.8rem);
+  font-style: italic;
+}
+
+h4,
+.btn-primary,
+.btn-secondary {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+
+.btn-primary,
+.btn-secondary {
+  font-size: 1.15rem;
+}
+
+/* Lists and captions are set smaller than the text around them in the base
+   styles. In a book the list is the text's size and the caption a step down. */
+.container :is(ul, ol) {
+  font-size: 1.15rem;
+}
+
+figcaption {
+  color: var(--folio-ink-soft);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.35;
+  text-align: left;
+}
+
+hr {
+  border-color: var(--folio-rule);
+}
+
+/* A section's label: small capitals in claret, widely spaced. */
+.kicker {
+  font-size: 1.2rem;
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: none;
+}
+
+/* The sentence a section turns on. */
+.statement {
+  max-width: none;
+  margin-bottom: var(--spacing-lg);
+  color: var(--folio-ink);
+  font-size: clamp(1.9rem, 3.1vw, 2.55rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.16;
+}
+
+/* A pulled quotation: italic, between two hairlines, with no ornament. */
+.pullquote {
+  width: auto;
+  max-width: 36rem;
+  margin-block: var(--spacing-xl);
+  padding: var(--spacing-lg) var(--spacing-md);
+  border-block: 1px solid var(--folio-rule);
+}
+
+.pullquote::before {
+  content: none;
+}
+
+.pullquote p {
+  margin: 0;
+  color: var(--folio-claret);
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+/* Tables: small capitals for the headings, a full rule under them and a
+   hairline under each row, and nothing else. */
+th,
+td {
+  padding: 0.7rem var(--spacing-md) 0.7rem 0;
+  font-size: 1.1rem;
+  vertical-align: top;
+}
+
+th {
+  border-bottom: 1px solid var(--folio-ink);
+  color: var(--folio-ink-soft);
+  font-size: 1.1rem;
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+td {
+  border-bottom: 1px solid var(--folio-rule);
+}
+
+td:first-child {
+  font-style: italic;
+  white-space: nowrap;
+}
+
+tr:last-child td {
+  border-bottom: 1px solid var(--folio-rule);
+}
+
+/* A phone has no room for a column that will not wrap. */
+@media (max-width: 600px) {
+  th,
+  td {
+    padding-right: var(--spacing-xs);
+    font-size: 1rem;
+  }
+
+  td:first-child {
+    white-space: normal;
+  }
+}
+
+
+/*****************************************************
+MENU BAR
+
+On a phone, and on a site without the profile rail, the bar is cloth, with
+the name in italic and the links in small capitals. Beside the rail it is
+paper: see THE RAIL, below.
+*****************************************************/
+.top-nav {
+  background-color: var(--folio-cloth);
+  background-image: var(--folio-weave);
+  font-family: var(--font-heading);
+}
+
+.top-nav-brand {
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.top-nav-link {
+  font-size: 1.1rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+  .top-nav-inner {
+    justify-content: space-between;
+    max-width: none;
+  }
+
+  .top-nav-list {
+    gap: var(--spacing-xs);
+  }
+}
+
+
+/*****************************************************
+THE PROFILE — the cover
+
+The same dress in both places it can appear: the rail down the left of every
+page, and the block a homepage opens with. Cloth, the portrait under an arch
+with a gilt line round it, the name large, the role in gilt small capitals,
+and the links in a column under a gilt hairline.
+*****************************************************/
+.home-profile,
+.profile-rail {
+  background-color: var(--folio-cloth);
+  background-image: var(--folio-weave);
+  color: var(--folio-paper);
+}
+
+.home-profile {
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.home-profile .home-profile-inner {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-lg);
+}
+
+@media (min-width: 600px) {
+  .home-profile .home-profile-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--spacing-xl);
+    align-items: start;
+  }
+}
+
+.home-profile-photo,
+.profile-rail-photo {
+  width: 10.5rem;
+  max-width: 10.5rem;
+  margin: 0.45rem;
+  border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+  box-shadow: none;
+  outline: 1px solid var(--folio-gilt);
+  outline-offset: 0.45rem;
+}
+
+.home-profile--circle .home-profile-photo {
+  border-radius: 50%;
+}
+
+.home-profile-name,
+.profile-rail-name {
+  color: var(--folio-paper);
+  font-family: var(--font-heading);
+  font-size: clamp(2.7rem, 3.7vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+.profile-rail-name {
+  margin-top: var(--spacing-lg);
+}
+
+.profile-rail-name a,
+.profile-rail-name a:visited {
+  color: var(--folio-paper);
+}
+
+.home-profile-role,
+.profile-rail-role {
+  margin-top: var(--spacing-sm);
+  color: var(--folio-gilt);
+  font-size: 1.15rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+}
+
+/* A short gilt rule between the title and the text, as on a title page. */
+.home-profile-role::after,
+.profile-rail-role::after {
+  display: block;
+  width: 2.75rem;
+  height: 1px;
+  margin-top: var(--spacing-md);
+  background: var(--folio-gilt);
+  content: "";
+}
+
+.home-profile-bio p,
+.profile-rail-bio p {
+  color: color-mix(in srgb, var(--folio-paper) 90%, transparent);
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.profile-rail-bio {
+  margin-top: var(--spacing-md);
+}
+
+.home-profile-links,
+.profile-rail-links {
+  gap: 0.1rem var(--spacing-md);
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--folio-gilt-rule);
+}
+
+.home-profile-links a,
+.home-profile-links a:visited,
+.profile-rail-links a,
+.profile-rail-links a:visited {
+  padding: 0.2rem 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--folio-paper);
+  font-size: 1.15rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+
+.home-profile-links i,
+.profile-rail-links i {
+  color: var(--folio-gilt);
+}
+
+.home-profile-links a:hover,
+.home-profile-links a:focus-visible,
+.profile-rail-name a:hover,
+.profile-rail-links a:hover,
+.profile-rail-links a:focus-visible {
+  background: none;
+  color: var(--folio-gilt);
+}
+
+
+/*****************************************************
+THE RAIL — wide screens, with profile_sidebar: true
+
+The rail is the cover and everything beside it is the book. So the menu bar
+there is paper (Xanthan has already taken the name off it, since the rail
+has the name), and the page's text starts on one left margin and keeps a
+book's line length, instead of sitting in the middle of whatever width is
+left.
+*****************************************************/
+@media (min-width: 992px) {
+  .profile-rail {
+    padding: clamp(1.5rem, 5vh, 3rem) var(--spacing-lg) var(--spacing-md);
+    border-right: 0;
+    scrollbar-color: var(--folio-gilt-rule) transparent;
+    scrollbar-width: thin;
+  }
+
+  /* The rail is as tall as the window, so the links go to its foot and the
+     portrait and text give way first on a short screen. */
+  .profile-rail-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .profile-rail-photo {
+    width: clamp(6.5rem, 17vh, 10.5rem);
+  }
+
+  .profile-rail-links {
+    margin-top: auto;
+  }
+
+  .profile-rail-bio {
+    margin-bottom: var(--spacing-md);
+  }
+
+  /* The bar. Its own rules ask for --bg-nav and --text-on-dark throughout,
+     so re-pointing those two turns the bar, its links, the search button and
+     any dropdown at once. */
+  .page-wrap--rail .top-nav {
+    --bg-nav: var(--folio-paper);
+    --text-on-dark: var(--folio-ink);
+    --accent-primary: var(--folio-claret);
+    --interactive-hover: var(--folio-claret);
+    border-bottom: 1px solid var(--folio-rule);
+    background-color: color-mix(in srgb, var(--folio-paper) 94%, transparent);
+    background-image: none;
+  }
+
+  /* The first link starts on the page's left margin; the search button goes
+     to the far right. */
+  .page-wrap--rail .top-nav-inner {
+    padding-left: calc(var(--folio-pad) - var(--spacing-sm) - 0.6rem);
+  }
+
+  .page-wrap--rail .top-nav-collapse {
+    flex: 1 1 auto;
+  }
+
+  /* The rail takes a good part of a small laptop's screen, so the links
+     close up as the window narrows and open out again as it widens. */
+  .page-wrap--rail .top-nav-list {
+    gap: 0;
+  }
+
+  .page-wrap--rail .top-nav-link {
+    padding-inline: clamp(0.3rem, 0.9vw - 0.25rem, 0.75rem);
+  }
+
+  .page-wrap--rail .search-toggle {
+    margin-left: auto;
+  }
+
+  /* Over a full-height header picture the bar is clear and its text pale,
+     as it is everywhere else. */
+  .page-wrap--rail:has(.page-header--hero) .top-nav {
+    --text-on-dark: var(--folio-paper);
+    --accent-primary: var(--folio-gilt);
+    --interactive-hover: var(--folio-gilt);
+    border-bottom: 0;
+    background-color: transparent;
+  }
+
+  /* The page: one left margin, one measure. */
+  .page-wrap--rail .container {
+    grid-template-columns:
+      [full-start] var(--folio-pad)
+      [content-start] minmax(0, var(--folio-measure))
+      [content-end] minmax(var(--folio-pad), 1fr)
+      [full-end];
+  }
+
+  .page-wrap--rail .feature-block {
+    justify-self: start;
+    width: 100%;
+    max-width: calc(var(--folio-measure) + 2 * var(--folio-pad));
+    padding: var(--spacing-xl) var(--folio-pad) var(--spacing-lg);
+  }
+
+  .page-wrap--rail .section-plain {
+    padding-block: var(--spacing-md) var(--spacing-xl);
+  }
+
+  /* The footer. Beside the cloth of the rail a second dark block would make
+     an L round the page, so here the footer is paper too. */
+  .page-wrap--rail footer {
+    --bg-footer: var(--folio-paper);
+    --bg-footer-bottom: var(--folio-paper);
+    --text-footer-link: var(--folio-claret);
+    --text-footer-bottom: var(--folio-ink-soft);
+    --accent-primary: var(--folio-claret);
+    --interactive-hover: var(--folio-cloth-deep);
+    border-top: 1px solid var(--folio-rule);
+    background-image: none;
+    color: var(--folio-ink-soft);
+  }
+
+  .page-wrap--rail .footer-tagline {
+    color: var(--folio-ink-soft);
+  }
+
+  .page-wrap--rail .footer-bottom {
+    padding-inline: 0;
+  }
+
+  .page-wrap--rail .footer-bottom p {
+    text-align: left;
+  }
+}
+
+
+/*****************************************************
+PAGE HEADER — a chapter opening
+
+Xanthan's page header lays its picture faintly behind a pale title, on a dark
+ground. Here the two are taken apart: the title is set large in italic on
+the paper, and the picture goes under it at its own strength, as a plate with
+a white mount and a hairline round it.
+
+This is for the two shorter headers (section and banner). A full-height
+header keeps Xanthan's arrangement.
+
+page-header.css loads after a theme, so these rules name the page wrapper as
+well to outrank it.
+*****************************************************/
+.page-wrap .page-header--section,
+.page-wrap .page-header--banner {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  height: auto;
+  padding: clamp(2rem, 5vw, 3.5rem) max(var(--spacing-sm), calc(50% - 24rem)) 0;
+  overflow: visible;
+  background: none;
+}
+
+.page-wrap .page-header--section .page-header-grid,
+.page-wrap .page-header--section .page-header-bar,
+.page-wrap .page-header--banner .page-header-grid,
+.page-wrap .page-header--banner .page-header-bar {
+  display: none;
+}
+
+.page-wrap .page-header--section .page-header-content,
+.page-wrap .page-header--banner .page-header-content {
+  position: static;
+  order: 1;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page-wrap .page-header--section h1,
+.page-wrap .page-header--banner h1 {
+  margin: 0 0 var(--spacing-md);
+  color: var(--folio-ink);
+  font-size: clamp(3.2rem, 7vw, 5.6rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  text-indent: 0;
+  text-shadow: none;
+}
+
+.page-wrap .page-header--section .page-header-bg,
+.page-wrap .page-header--banner .page-header-bg {
+  position: relative;
+  inset: auto;
+  order: 2;
+  height: clamp(15rem, 46vh, 27rem);
+  border: 1px solid var(--folio-rule);
+  /* The mount is a white line drawn inside the picture's own box. White
+     behind as well, for a picture with clear corners (a cut-out map). */
+  background-clip: padding-box;
+  background-color: var(--white);
+  box-shadow: inset 0 0 0 0.5rem var(--white);
+  filter: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+.page-wrap .page-header--banner .page-header-bg {
+  height: clamp(10rem, 26vh, 15rem);
+}
+
+.page-wrap .page-header--section .page-header-caption,
+.page-wrap .page-header--banner .page-header-caption {
+  position: static;
+  order: 3;
+  padding: 0.5rem 0 0;
+  background: none;
+  color: var(--folio-ink-soft);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+/* On a small screen Xanthan sets text in from the edge further than
+   pictures. The title follows the text, and the plate the pictures. */
+@media (max-width: 768px) {
+  .page-wrap .page-header--section h1,
+  .page-wrap .page-header--banner h1,
+  .page-wrap .page-header--section .page-header-caption,
+  .page-wrap .page-header--banner .page-header-caption {
+    padding-inline: var(--spacing-md);
+  }
+}
+
+/* Beside the rail, the header keeps the page's left margin and measure. */
+@media (min-width: 992px) {
+  .page-wrap--rail .page-header--section,
+  .page-wrap--rail .page-header--banner {
+    max-width: calc(var(--folio-measure) + 2 * var(--folio-pad));
+    padding-inline: var(--folio-pad);
+  }
+}
+
+/* A full-height header: the caption and the small label above the title are
+   set in the monospace by page-header.css, which this book does not own. */
+.page-wrap .page-header-eyebrow,
+.page-wrap .page-header-divider span,
+.page-wrap .page-header-caption {
+  font-family: var(--font-body);
+}
+
+.page-wrap .page-header-eyebrow {
+  font-size: 1.15rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  text-transform: none;
+}
+
+.page-wrap .page-header--hero h1 {
+  font-weight: 500;
+}
+
+
+/*****************************************************
+FEATURE BLOCK — the frontispiece
+
+The picture is a mounted plate: a white mount, a hairline round it. The title
+sits under it in italic, and the way in is a line of small capitals with a
+chevron, not a button.
+*****************************************************/
+.feature-block {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-md);
+  background: none;
+}
+
+.feature-block-image {
+  padding: 0.5rem;
+  border: 1px solid var(--folio-rule);
+  border-radius: 0;
+  background: var(--white);
+}
+
+.feature-block-image img {
+  aspect-ratio: 16 / 9;
+}
+
+.feature-block .home-section-label {
+  margin-bottom: 0.4rem;
+  color: var(--folio-claret);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: none;
+}
+
+.feature-block-text h2 {
+  margin-top: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.7rem, 4.8vw, 4.3rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.feature-block-text p {
+  max-width: 36rem;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.feature-block-cta,
+.feature-block-cta:visited {
+  gap: 0.6rem;
+  min-height: 0;
+  padding: 0 0 0.1rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: var(--folio-claret);
+  font-size: 1.2rem;
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.feature-block-cta:hover {
+  border-color: currentColor;
+  background: none;
+  color: var(--folio-ink);
+}
+
+/* The chevron: two sides of a small square, turned. It is drawn, not typed,
+   so a screen reader has nothing to read out. */
+.feature-block-cta::after,
+.v-card a.card-link::after {
+  flex: 0 0 auto;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  content: "";
+  transform: rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.feature-block-cta:hover::after {
+  transform: translateX(0.25rem) rotate(45deg);
+}
+
+
+/*****************************************************
+CARDS — the contents
+
+No boxes and no columns. Each vertical card is an entry: a roman numeral,
+the title and its summary, and a small plate at the end of the line, with a
+hairline between one entry and the next.
+*****************************************************/
+.card-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  counter-reset: folio-entry;
+}
+
+.card {
+  border: 0;
+  border-top: 1px solid var(--folio-rule);
+  border-radius: 0;
+  opacity: 1;
+}
+
+.card-grid > .card:last-child {
+  border-bottom: 1px solid var(--folio-rule);
+}
+
+.card:hover,
+.v-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.v-card {
+  min-height: 0;
+}
+
+.v-card a.card-link {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding-block: var(--spacing-md);
+}
+
+.v-card a.card-link::before {
+  flex: 0 0 2.25rem;
+  align-self: flex-start;
+  padding-top: 0.35rem;
+  color: var(--folio-claret);
+  content: counter(folio-entry, lower-roman) ".";
+  counter-increment: folio-entry;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-style: italic;
+}
+
+.v-card .card-body {
+  display: block;
+  flex: 1 1 auto;
+  order: 2;
+  padding: 0;
+}
+
+.v-card .card-img-top {
+  flex: 0 0 clamp(6rem, 22%, 11rem);
+  order: 3;
+  width: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  padding: 0.3rem;
+  border: 1px solid var(--folio-rule);
+  border-radius: 0;
+  background: var(--white);
+}
+
+.v-card a.card-link::after {
+  order: 4;
+  margin-inline: var(--spacing-xs);
+  color: var(--folio-claret);
+}
+
+.v-card:hover a.card-link::after {
+  transform: translateX(0.25rem) rotate(45deg);
+}
+
+.card :is(h2, h3, h4) {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-heading);
+  font-size: 2.1rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.card:hover :is(h2, h3, h4) {
+  color: var(--folio-claret);
+}
+
+.card .card-text {
+  max-width: 32rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+/* On a phone an entry has little width to spare. The plate goes square, the
+   chevron goes, and the entry gives up most of the side margin cards.css
+   adds there, so it starts on the same edge as the blocks above it. */
+@media (max-width: 600px) {
+  .v-card {
+    margin-inline: var(--spacing-xs);
+  }
+
+  .v-card a.card-link {
+    gap: var(--spacing-sm);
+  }
+
+  .v-card a.card-link::before {
+    flex-basis: 1.6rem;
+    font-size: 1.25rem;
+  }
+
+  .v-card .card-img-top {
+    flex-basis: 5rem;
+    aspect-ratio: 1;
+    padding: 0.2rem;
+  }
+
+  .v-card a.card-link::after {
+    display: none;
+  }
+
+  .card :is(h2, h3, h4) {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-block-cta::after,
+  .v-card a.card-link::after {
+    transition: none;
+  }
+
+  .feature-block-cta:hover::after,
+  .v-card:hover a.card-link::after {
+    transform: rotate(45deg);
+  }
+}
+
+
+/*****************************************************
+FEATURE GRID, PANELS AND THE FOOTER
+*****************************************************/
+.feature-grid-item h3 {
+  border-bottom: 1px solid var(--folio-ink);
+  font-size: 1.2rem;
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: none;
+}
+
+.feature-grid-text {
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.feature-grid--panels .feature-grid-item {
+  border: 0;
+  border-top: 2px solid var(--folio-claret);
+  border-radius: 0;
+  background: var(--folio-paper);
+  box-shadow: none;
+}
+
+.feature-grid--panels .feature-grid-item h3 {
+  align-self: start;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+footer {
+  background-image: var(--folio-weave);
+}

@@ -446,21 +446,27 @@ _includes/nav/nav-left.html     # Navigation component
 
 ## Profile sidebar
 
-The profile sidebar layout puts a personal card on the left, with your photo, name, bio, and links, and the page content on the right.
+A profile sidebar is the plan a great many academic sites use: your photo, your name, a few lines about your work and your links down the left, and the pages on the right. Xanthan has two ways to get one, and a third way to say the same things without a sidebar at all.
 
-**[The profile sidebar demo](../navigation/nav-profile-demo)** shows this layout on a working page.
+### On every page
 
-### Or the same material at the top of the page
+Add one line to `_config.yml`:
 
-A sidebar earns a permanent column when a reader needs what is in it while reading any page. A profile usually is not that: it is the thing you say once, on the way in. And on a phone the sidebar stacks above the content anyway, which makes it an opening block --- one that pushes your actual homepage text below the fold.
+```yaml
+profile_sidebar: true
+```
 
-The **[Profile Intro](component-library#profile-intro)** component says the same thing at full width, at the top of the homepage, and leaves every page its whole column. It reads the same `_data/nav-profile.yml` described below, so you can try both without moving any content. The Portfolio template opens with it.
+On a wide screen the profile now stays at the left of every page, with the menu bar, the page headers and the text beside it. None of your pages change. Your name comes off the menu bar, since it is already in the sidebar, where it links home.
 
-Use the sidebar when your links really do belong on every page. Use the intro block otherwise.
+A sidebar needs room, so on a phone or a small tablet it is not shown. That is the job of the **[Profile Intro](component-library#profile-intro)**: open your homepage with it, and a phone gets the same photo, name and links as a block at the top of the homepage, while a wide screen, which has the sidebar, leaves the block out. The Portfolio template's homepage already opens this way.
 
-### Setting it up
+The setting works with any theme. [Folio](themes#included-themes) was drawn around it.
 
-Set the layout in your page's front matter:
+Story pages (`layout: scrollstory`) fill the whole window and do not get the sidebar.
+
+### On one page
+
+To give a single page a sidebar and leave the rest of the site alone, set that page's layout:
 
 ```yaml
 ---
@@ -469,7 +475,17 @@ title: Your Page Title
 ---
 ```
 
-Configure the sidebar in `_data/nav-profile.yml`:
+**[The profile sidebar demo](../navigation/nav-profile-demo)** shows this layout on a working page. It is the older of the two. A page that uses it has no page header, and on a phone the sidebar stacks above the text.
+
+### Or at the top of the homepage
+
+A sidebar spends a column of every page on something a reader takes in once. If you would sooner keep the column, use the **[Profile Intro](component-library#profile-intro)** by itself: the same material at full width, at the top of the homepage, and nowhere else.
+
+All three read the same file, so you can try each without moving any content.
+
+### What goes in it
+
+The profile lives in `_data/nav-profile.yml`:
 
 ```yaml
 settings:
@@ -478,6 +494,7 @@ settings:
 image_url: /assets/images/profile/profile-sample.jpg
 alt_text: "Description of your photo"
 name: Your Name
+role: Your title, your department
 description: A brief bio or tagline
 
 links:
@@ -491,6 +508,8 @@ links:
     url: mailto:you@example.com
     icon: fas fa-envelope
 ```
+
+`role` is optional. The one-page layout does not show it; the other two do.
 
 ### Common icons
 
@@ -611,6 +630,18 @@ Breadcrumbs show the current page's location in the site hierarchy:
 ```
 
 This renders a trail like: Home > Research > Current Projects
+
+---
+
+## Footer
+
+Every page ends with a line or two of small print. Out of the box it credits Xanthan, which is generous of you but probably not what your site is about. To say something of your own, add a line to `_config.yml`:
+
+```yaml
+footer_text: "© 2026 Your Name. Photographs are mine unless a caption says otherwise."
+```
+
+Markdown works, so the line can carry a link. A small "Made with Xanthan" stays underneath it.
 
 ---
 

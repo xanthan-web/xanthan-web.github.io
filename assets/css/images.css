@@ -23,6 +23,13 @@ figure {
   clear: none;
 }
 
+/* A figure's picture links to its full-size file. The underline every link
+   carries is a stray line under a picture, so it comes off here. */
+figure a.image,
+figure a.image:visited {
+  border-bottom: 0;
+}
+
 .right {
   /* Grid alignment within content column */
   justify-self: end;

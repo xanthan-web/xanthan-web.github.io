@@ -164,6 +164,11 @@ PAGE SETUP & CUSTOMIZATION
   --interactive-hover-bg: var(--interactive-hover);
   --interactive-subtle: color-mix(in srgb, var(--accent-primary) 18%, transparent);
   --interactive-subtle-hover: color-mix(in srgb, var(--interactive-hover) 18%, transparent);
+  /* The line under a text link: its weight and its style. A theme changes
+     these instead of restyling `a`, because a rule on `a` also reaches every
+     component that is built from a link. The line's colour is the accent. */
+  --link-underline-width: 1px;
+  --link-underline-style: dotted;
 
   /* Status colors */
   --success: #28a745;
@@ -231,6 +236,10 @@ PAGE SETUP & CUSTOMIZATION
   --spacing-md: 1.5rem;
   --spacing-lg: 2rem;
   --spacing-xl: 3rem;
+
+  /* The profile rail (layout/profile-rail.html): how wide the column down the
+     left of every page is, on a site that turns it on. */
+  --profile-rail-width: clamp(17rem, 24vw, 22rem);
 
   /* Border radius */
   --radius-sm: 4px;

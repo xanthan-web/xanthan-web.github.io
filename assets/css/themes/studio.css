@@ -1,0 +1,801 @@
+/* === Studio Theme === */
+/*
+  The modern look for a personal site. The homepage opens on a field of
+  cobalt with the name set very large in a heavy grotesque, the portrait on a
+  tilted block of blush pink, and the role in a pill. Below, the lead item
+  sits on a rounded blush panel, and the cards become tiles of different
+  sizes with a round arrow button in the corner of each. Every other page
+  opens the same way: its title on the cobalt, and its picture as a rounded
+  card that hangs off the bottom of the band.
+
+  Loads:    after the base Xanthan CSS. Set theme_css: studio in _config.yml.
+  Used by:  any site, though it was drawn for a portfolio: layout/profile-intro,
+            layout/feature-block, the page header and the card components get
+            the most attention.
+  Needs:    Bricolage Grotesque and Instrument Sans from Google Fonts
+            (imported below).
+  Not here: the structure of any component. A theme changes how things look;
+            the includes and layouts stay as they are.
+
+  Teaching purpose:
+  - Two colours used as surfaces, not as trim: whole areas are cobalt or
+    blush, and each carries text chosen to read on it
+  - Corners are three tokens, so the whole site goes round at once
+  - A rule can ask how many cards there are: three get a large tile and two
+    small ones, any other number gets an even grid
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+
+/*****************************************************
+CSS VARIABLE OVERRIDES
+*****************************************************/
+:root {
+  /* ===== Studio palette ===== */
+  --studio-cobalt: #2438d6;        /* The opening band and the menu bar; links on the page, 7.7:1 there */
+  --studio-cobalt-deep: #16259a;   /* The cobalt for hover, and behind header pictures; 11.4:1 on paper */
+  --studio-blush: #ffd6dd;         /* The second surface. Ink reads on it at 14.0:1, cobalt at 6.1:1 */
+  --studio-paper: #fbfaf7;         /* Page; 7.7:1 on cobalt as text */
+  --studio-mist: #eceef7;          /* A cool pale tint for tiles and panels on the page */
+  --studio-ink: #12131a;           /* Blue-black: text, the footer, solid buttons */
+  --studio-muted: #565a6b;         /* Summaries and captions; 6.5:1 on paper, 5.9:1 on mist, 5.2:1 on blush */
+  /* The arrow in the corner of a tile: a line and a head, pointing up and right. */
+  --studio-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312131a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M7 17 17 7M8 7h9v9'/%3e%3c/svg%3e");
+
+  /* ===== Fonts ===== */
+  --font-heading: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  /* No serif in this look. Whatever asks for one gets the grotesque. */
+  --font-serif: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+
+  /* ===== Corners: round, everywhere ===== */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+
+  /* ===== Backgrounds ===== */
+  --bg-page: var(--studio-paper);
+  --bg-card: var(--studio-mist);
+  --bg-accent: var(--studio-blush);
+  --bg-code: var(--studio-mist);
+  --bg-code-block: var(--studio-ink);
+  --text-code-block: var(--studio-paper);
+  --bg-nav: var(--studio-cobalt);
+  --bg-footer: var(--studio-ink);
+  --bg-footer-bottom: var(--studio-ink);
+
+  /* Bands */
+  --bg-section-alt: var(--studio-mist);
+  --bg-section-alt-flat: var(--studio-mist);
+  --border-section-alt: transparent;
+  --text-section-alt-heading: var(--studio-ink);
+  --bg-section-cool: var(--studio-blush);
+  --border-section-cool: transparent;
+  --text-section-cool-heading: var(--studio-ink);
+  --bg-section-warm: var(--studio-cobalt);
+  --text-section-warm: var(--studio-paper);
+  --text-section-warm-heading: var(--studio-paper);
+  --text-section-warm-link: var(--studio-blush);
+  --text-section-warm-link-hover: var(--studio-paper);
+  --border-section-warm: var(--studio-blush);
+  --border-section-accent: var(--studio-cobalt);
+
+  --bg-feature-card: var(--studio-ink);
+  --text-feature-card: var(--studio-paper);
+  --text-feature-card-muted: color-mix(in srgb, var(--studio-paper) 78%, transparent);
+  --border-feature-card: transparent;
+  --border-feature-card-hover: var(--studio-blush);
+  --bg-feature-band: var(--studio-cobalt);
+  --text-feature-band: var(--studio-paper);
+  --text-feature-band-muted: color-mix(in srgb, var(--studio-paper) 85%, transparent);
+  --text-feature-band-link: var(--studio-blush);
+  --text-feature-band-link-hover: var(--studio-paper);
+  --bg-editorial-note: var(--studio-blush);
+  --border-editorial-note: var(--studio-cobalt);
+  --bg-scrim: var(--studio-ink);
+  --bg-tile: var(--studio-ink);
+
+  /* ===== Text ===== */
+  --text-body: var(--studio-ink);
+  --text-on-dark: var(--studio-paper);
+  --text-muted: var(--studio-muted);
+  --text-lede: var(--studio-ink);
+  --text-kicker: var(--studio-cobalt);
+  --text-footer-link: var(--studio-paper);
+  --text-footer-bottom: color-mix(in srgb, var(--studio-paper) 72%, transparent);
+  --hero-tagline-color: var(--studio-muted);
+  --metadata-border: color-mix(in srgb, var(--studio-ink) 18%, transparent);
+
+  /* ===== Accent and interaction ===== */
+  --accent-primary: var(--studio-cobalt);
+  --accent-primary-dark: var(--studio-cobalt-deep);
+  --accent-border: var(--studio-cobalt);
+  --interactive-hover: var(--studio-cobalt-deep);
+  --interactive-hover-bg: var(--studio-cobalt);
+  --interactive-subtle: color-mix(in srgb, var(--studio-cobalt) 9%, transparent);
+  --interactive-subtle-hover: color-mix(in srgb, var(--studio-cobalt) 16%, transparent);
+  --link-underline-width: 2px;
+  --link-underline-style: solid;
+  --button-bg: var(--studio-ink);
+  --button-hover-bg: var(--studio-cobalt);
+  --card-bg: var(--studio-mist);
+  --card-border: transparent;
+  --card-hover-border: transparent;
+  --card-heading-color: var(--studio-ink);
+  --card-text-color: var(--studio-muted);
+  --border-light: color-mix(in srgb, var(--studio-ink) 12%, transparent);
+  --shadow-lg: 0 1.25rem 2.5rem -1.25rem color-mix(in srgb, var(--studio-ink) 45%, transparent);
+
+  /* ===== Headings ===== */
+  --text-h1: var(--studio-ink);
+  --text-h2: var(--studio-ink);
+  --text-h3: var(--studio-ink);
+  --text-h4: var(--studio-ink);
+  --text-h5: var(--studio-muted);
+
+  /* ===== Status ===== */
+  --success: #23724f;
+  --warning: #c98a12;
+  --warning-bg: color-mix(in srgb, var(--warning) 18%, var(--studio-paper));
+  --error: #b3261e;
+
+  /* ===== Page headers =====
+     Only a full-height header still lays its picture over this colour. A
+     neutral dark keeps the picture's own colours; cobalt would stain it. */
+  --bg-page-header: var(--studio-ink);
+  --page-header-subtitle: color-mix(in srgb, var(--studio-paper) 85%, transparent);
+  --page-header-caption: color-mix(in srgb, var(--studio-paper) 85%, transparent);
+  --page-header-caption-hover: var(--studio-paper);
+
+  /* ===== Maps ===== */
+  --map-route: var(--studio-cobalt);
+  --map-marker-edge: var(--studio-ink);
+}
+
+
+/*****************************************************
+DARK SURFACES
+
+The cobalt that reads on the page cannot be seen on itself, or on the footer.
+Wherever the background is cobalt or ink (the menu bar, the opening band, the
+footer, the search screen, a page header) the accent and the hover colour are
+re-pointed at the blush, and every rule inside that asks for them gets it.
+*****************************************************/
+.top-nav,
+.home-profile,
+footer,
+.search-overlay {
+  --interactive-hover: var(--studio-blush);
+}
+
+.home-profile,
+.page-header,
+footer,
+.search-overlay {
+  --accent-primary: var(--studio-blush);
+}
+
+
+/*****************************************************
+TYPE
+*****************************************************/
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+}
+
+.btn-primary,
+.btn-secondary {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* A section's label, and the sentence the section turns on. */
+.kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.statement {
+  max-width: none;
+  margin-bottom: var(--spacing-lg);
+  color: var(--studio-ink);
+  font-size: clamp(1.8rem, 3.3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+/* A pulled quotation: a blush panel, with the words set large and upright. */
+.pullquote {
+  width: auto;
+  margin-block: var(--spacing-xl);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  background: var(--studio-blush);
+}
+
+.pullquote::before {
+  content: none;
+}
+
+.pullquote p {
+  margin: 0;
+  color: var(--studio-ink);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: left;
+  text-wrap: balance;
+}
+
+/* Lists and captions are set smaller than the text around them in the base
+   styles. Here they keep the text's size, or near it. */
+.container :is(ul, ol) {
+  font-size: 1rem;
+}
+
+figcaption {
+  color: var(--studio-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* Tables: a mist panel with round corners, the headings in small capitals. */
+table {
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-md);
+  background: var(--studio-mist);
+}
+
+th,
+td {
+  padding: 0.8rem 1.1rem;
+  font-size: 0.95rem;
+  vertical-align: top;
+}
+
+th {
+  border-bottom: 0;
+  background: var(--studio-ink);
+  color: var(--studio-paper);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+td {
+  border-bottom: 1px solid color-mix(in srgb, var(--studio-ink) 10%, transparent);
+}
+
+td:first-child {
+  color: var(--studio-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* A phone has no room for a column that will not wrap. */
+@media (max-width: 600px) {
+  th,
+  td {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  td:first-child {
+    white-space: normal;
+  }
+}
+
+
+/*****************************************************
+MENU BAR
+
+The same cobalt as the band under it, so the page opens on one field of
+colour. On a wide screen the name and the links sit on the edges of the
+page's measure.
+*****************************************************/
+.top-nav {
+  background-color: var(--studio-cobalt);
+}
+
+.top-nav-brand {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.top-nav-link {
+  font-weight: 500;
+}
+
+@media (min-width: 992px) {
+  .top-nav-inner {
+    justify-content: space-between;
+    max-width: calc(var(--home-measure, 64rem) + 2 * var(--spacing-sm));
+  }
+}
+
+
+/*****************************************************
+PAGE HEADER — the band, and a card hung off it
+
+Xanthan's page header lays its picture faintly behind the title, over a dark
+colour. Here the title is set very large on the cobalt, the same field the
+menu bar is on, and the picture is a rounded card in its own colours whose
+lower part hangs below the band onto the page.
+
+This is for the two shorter headers (section and banner). A full-height
+header keeps Xanthan's arrangement.
+
+page-header.css loads after a theme, so these rules name the page wrapper as
+well to outrank it.
+*****************************************************/
+.page-wrap .page-header--section,
+.page-wrap .page-header--banner {
+  /* How far the card hangs below the band. */
+  --studio-header-drop: clamp(3.5rem, 9vw, 7rem);
+
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) max(var(--spacing-sm), calc(50% - var(--home-measure, 64rem) / 2)) 0;
+  overflow: visible;
+  background: linear-gradient(to bottom, var(--studio-cobalt) calc(100% - var(--studio-header-drop)), transparent 0);
+}
+
+.page-wrap .page-header--section .page-header-grid,
+.page-wrap .page-header--section .page-header-bar,
+.page-wrap .page-header--banner .page-header-grid,
+.page-wrap .page-header--banner .page-header-bar {
+  display: none;
+}
+
+.page-wrap .page-header--section .page-header-content,
+.page-wrap .page-header--banner .page-header-content {
+  position: static;
+  order: 1;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page-wrap .page-header--section h1,
+.page-wrap .page-header--banner h1 {
+  margin: 0 0 clamp(1.25rem, 3vw, 2.25rem);
+  color: var(--studio-paper);
+  font-size: clamp(3.4rem, 10vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-shadow: none;
+}
+
+.page-wrap .page-header--section .page-header-bg,
+.page-wrap .page-header--banner .page-header-bg {
+  position: relative;
+  inset: auto;
+  order: 2;
+  height: clamp(15rem, 50vh, 30rem);
+  border-radius: var(--radius-lg);
+  /* A picture with clear corners (a cut-out map) still makes a whole card. */
+  background-color: var(--white);
+  box-shadow: 0 1.5rem 3rem -1.75rem color-mix(in srgb, var(--studio-ink) 55%, transparent);
+  filter: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+.page-wrap .page-header--banner .page-header-bg {
+  height: clamp(10rem, 28vh, 16rem);
+}
+
+.page-wrap .page-header--section .page-header-caption,
+.page-wrap .page-header--banner .page-header-caption {
+  position: static;
+  order: 3;
+  padding: 0.6rem 0 0;
+  background: none;
+  color: var(--studio-muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+
+/* On a small screen Xanthan sets text in from the edge further than
+   pictures. The title follows the text, and the card the pictures. */
+@media (max-width: 768px) {
+  .page-wrap .page-header--section h1,
+  .page-wrap .page-header--banner h1,
+  .page-wrap .page-header--section .page-header-caption,
+  .page-wrap .page-header--banner .page-header-caption {
+    padding-inline: var(--spacing-md);
+  }
+}
+
+/* A full-height header: the caption and the small label above the title are
+   set in the monospace by page-header.css. This look has no monospace. */
+.page-wrap .page-header-eyebrow,
+.page-wrap .page-header-divider span,
+.page-wrap .page-header-caption {
+  font-family: var(--font-body);
+}
+
+
+/*****************************************************
+PROFILE INTRO — the opening band
+
+Cobalt, edge to edge. The name is the picture: very large, very heavy, set
+tight. The portrait sits on a block of blush that is turned a few degrees,
+so a corner of pink shows on each side of it.
+*****************************************************/
+.home-profile {
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
+  background: var(--studio-cobalt);
+  color: var(--studio-paper);
+}
+
+.home-profile .home-profile-inner {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-lg);
+}
+
+/* The blush block. It shares the portrait's cell of the grid and is the
+   same size, so it needs no measurements of its own. */
+.home-profile .home-profile-inner::before {
+  grid-area: 1 / 1;
+  justify-self: start;
+  width: 9rem;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  background: var(--studio-blush);
+  content: "";
+  transform: rotate(-7deg);
+}
+
+.home-profile--circle .home-profile-inner::before {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-0.6rem, 0.6rem);
+}
+
+.home-profile-photo {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 9rem;
+  max-width: 9rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.home-profile-name {
+  color: var(--studio-paper);
+  font-family: var(--font-heading);
+  font-size: clamp(3.6rem, 10vw, 8.6rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 0.88;
+}
+
+/* Named twice over so that the pill keeps its padding on a phone, where
+   home.css takes the side padding off the text in a homepage band. */
+.home-profile .home-profile-role {
+  display: inline-block;
+  margin-top: var(--spacing-md);
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--studio-blush);
+  color: var(--studio-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.home-profile-bio p {
+  max-width: 34rem;
+  color: color-mix(in srgb, var(--studio-paper) 92%, transparent);
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.home-profile-links a {
+  border: 1.5px solid color-mix(in srgb, var(--studio-paper) 55%, transparent);
+  color: var(--studio-paper);
+  font-weight: 500;
+}
+
+.home-profile-links a:hover,
+.home-profile-links a:focus-visible {
+  border-color: var(--studio-paper);
+  background: var(--studio-paper);
+  color: var(--studio-cobalt-deep);
+}
+
+/* Side by side: the text on the left, the portrait large on the right. */
+@media (min-width: 992px) {
+  .home-profile .home-profile-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .home-profile .home-profile-inner::before {
+    grid-area: 1 / 2;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .home-profile-photo {
+    grid-area: 1 / 2;
+    width: 100%;
+    max-width: none;
+  }
+
+  .home-profile-text {
+    grid-area: 1 / 1;
+  }
+}
+
+
+/*****************************************************
+FEATURE BLOCK — the lead item
+
+A rounded panel of blush, drawn behind the block so that it reaches a little
+past the picture and the text on every side.
+*****************************************************/
+.feature-block {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  background: none;
+}
+
+.feature-block::before {
+  position: absolute;
+  inset-block: clamp(1.5rem, 3.5vw, 3rem);
+  inset-inline: max(var(--spacing-xs), calc(50% - var(--home-measure, 64rem) / 2 - 2.25rem));
+  z-index: -1;
+  border-radius: calc(var(--radius-lg) + 0.75rem);
+  background: var(--studio-blush);
+  content: "";
+}
+
+.feature-block-image {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.feature-block .home-section-label {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--studio-cobalt);
+  border-radius: 999px;
+  color: var(--studio-cobalt);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.feature-block-text h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.feature-block-text p {
+  font-size: 1.2rem;
+}
+
+.feature-block-cta,
+.feature-block-cta:visited {
+  padding: 0.75rem 1.4rem;
+  border-color: var(--studio-ink);
+  border-radius: 999px;
+  background: var(--studio-ink);
+  color: var(--studio-paper);
+  font-weight: 600;
+}
+
+.feature-block-cta:hover {
+  border-color: var(--studio-cobalt);
+  background: var(--studio-cobalt);
+  color: var(--studio-paper);
+}
+
+
+/*****************************************************
+CARDS — tiles
+
+Every card is a rounded tile in the pale tint with its picture inset, and a
+vertical card has a round arrow button in its corner that turns when the
+tile is pointed at.
+*****************************************************/
+.card {
+  border: 0;
+  border-radius: var(--radius-lg);
+  opacity: 1;
+}
+
+.card:hover,
+.v-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.v-card {
+  min-height: 0;
+}
+
+.v-card a.card-link {
+  position: relative;
+}
+
+.v-card .card-img-top {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: 0.6rem 0.6rem 0;
+  border-radius: var(--radius-md);
+}
+
+.v-card .card-body {
+  display: block;
+  flex: 0 0 auto;
+  padding: var(--spacing-md);
+}
+
+.v-card a.card-link::after {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--studio-paper) var(--studio-arrow) center / 42% no-repeat;
+  content: "";
+  transition: transform var(--transition-normal), background-color var(--transition-normal);
+}
+
+.v-card:hover a.card-link::after {
+  background-color: var(--studio-blush);
+  transform: rotate(45deg);
+}
+
+.card :is(h2, h3, h4) {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+}
+
+.card .card-text {
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* Exactly three cards, on a wide screen: one large tile on the left, two
+   wide ones stacked on the right with their pictures beside their text. Any
+   other number keeps the even grid. */
+@media (min-width: 992px) {
+  .card-grid:has(> .v-card:nth-child(3):last-child) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .card-grid:has(> .v-card:nth-child(3):last-child) > .v-card:first-child {
+    grid-row: span 2;
+  }
+
+  /* The large tile's picture takes whatever height the two beside it leave. */
+  .card-grid:has(> .v-card:nth-child(3):last-child) > .v-card:first-child .card-img-top {
+    flex: 1 1 auto;
+    min-height: 14rem;
+    aspect-ratio: auto;
+  }
+
+  .card-grid:has(> .v-card:nth-child(3):last-child) > .v-card:not(:first-child) :is(h2, h3, h4) {
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  }
+
+  .card-grid:has(> .v-card:nth-child(3):last-child) > .v-card:not(:first-child) a.card-link {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .card-grid:has(> .v-card:nth-child(3):last-child) > .v-card:not(:first-child) .card-img-top {
+    flex: 0 0 42%;
+    align-self: stretch;
+    min-height: 11.5rem;
+    aspect-ratio: auto;
+    margin: 0.6rem 0 0.6rem 0.6rem;
+  }
+
+  .card-grid:has(> .v-card:nth-child(3):last-child) > .v-card:not(:first-child) .card-body {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* The arrow stays on the picture, as it is on the large tile, so the
+     title has the full width of its side. */
+  .card-grid:has(> .v-card:nth-child(3):last-child) > .v-card:not(:first-child) a.card-link::after {
+    right: auto;
+    left: calc(42% - 2.6rem);
+  }
+
+  .card-grid:has(> .v-card:nth-child(3):last-child) > .v-card:first-child :is(h2, h3, h4) {
+    font-size: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-card a.card-link::after {
+    transition: none;
+  }
+
+  .card:hover,
+  .v-card:hover,
+  .v-card:hover a.card-link::after {
+    transform: none;
+  }
+}
+
+
+/*****************************************************
+FEATURE GRID AND PANELS
+
+Each point starts under a short cobalt bar, in place of the rule under its
+title. As panels they are mist tiles, or paper ones on a tinted band.
+*****************************************************/
+.feature-grid-item h3 {
+  align-self: start;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.feature-grid-item h3::before {
+  display: block;
+  width: 2.5rem;
+  height: 0.3rem;
+  margin-bottom: var(--spacing-sm);
+  border-radius: 999px;
+  background: var(--studio-cobalt);
+  content: "";
+}
+
+.feature-grid--panels .feature-grid-item {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--studio-mist);
+  box-shadow: none;
+}
+
+.section-alt .feature-grid--panels .feature-grid-item,
+.section-cool .feature-grid--panels .feature-grid-item {
+  background: var(--studio-paper);
+}

@@ -1,14 +1,18 @@
 /*****************************************************
 PROFILE SIDEBAR
 
-Profile-based sidebar for portfolio sites, for sites using
-`layout: nav-profile`.
+Two ways to keep a profile at the side of a page. The first half of this file
+is the older one, for a page that uses `layout: nav-profile`. The second half
+is the profile rail, which `profile_sidebar: true` in _config.yml adds to
+every page of the base and default layouts.
 
 Loads:    every page (the layout decides whether the markup exists)
-Used by:  nav/nav-profile.html, layouts nav-left.html and nav-profile.html
-Needs:    base.css tokens
+Used by:  nav/nav-profile.html, layouts nav-left.html and nav-profile.html;
+          layout/profile-rail.html, layouts base.html and default.html
+Needs:    base.css tokens (--profile-rail-width for the rail)
 Not here: the left nav, which shares the `.left-bar` class (nav-left.css) —
-          read both files before changing anything on `.left-bar`
+          read both files before changing anything on `.left-bar`.
+          The profile block a homepage opens with (home.css)
 *****************************************************/
 
 .left-bar {
@@ -99,4 +103,144 @@ Not here: the left nav, which shares the `.left-bar` class (nav-left.css) —
     width: 80px;
     height: 80px;
   }
+}
+
+
+/*****************************************************
+PROFILE RAIL
+
+The rail is fixed at the left on a wide screen, and the page wrapper makes
+room for it with padding, so the menu bar, the page header, the page and the
+footer all sit to its right without knowing it is there. Below 992px it is
+not shown at all.
+*****************************************************/
+
+.profile-rail {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .page-wrap--rail {
+    padding-left: var(--profile-rail-width);
+  }
+
+  .profile-rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: var(--profile-rail-width);
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
+    overflow-y: auto;
+    background: var(--bg-card);
+    border-right: 1px solid var(--border-light);
+  }
+
+  /* A homepage that opens with layout/profile-intro.html would say the same
+     thing twice, once in the rail and once in the page. */
+  .page-wrap--rail .home-profile {
+    display: none;
+  }
+
+  /* The rail has the name, and the name there links home. The menu bar
+     drops its copy, so the name is not set twice side by side. */
+  .page-wrap--rail .top-nav-brand {
+    display: none;
+  }
+
+  /* Over a full-height header picture the menu bar is taken out of the page
+     and given the window's width, which would run it under the rail. */
+  .page-wrap--rail:has(.page-header--hero) .top-nav {
+    left: var(--profile-rail-width);
+    right: 0;
+    width: auto;
+  }
+
+  /* A full-bleed background measures itself against the window. Beside the
+     rail it has to measure against what is left. */
+  .page-wrap--rail .bg-image {
+    width: calc(100vw - var(--profile-rail-width));
+    max-width: calc(100vw - var(--profile-rail-width));
+    margin-left: calc(50% - (100vw - var(--profile-rail-width)) / 2);
+    margin-right: calc(50% - (100vw - var(--profile-rail-width)) / 2);
+  }
+}
+
+.profile-rail-photo {
+  display: block;
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.profile-rail-name {
+  margin: var(--spacing-md) 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.profile-rail-role {
+  margin: var(--spacing-xs) 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.profile-rail-bio {
+  margin-top: var(--spacing-sm);
+}
+
+.profile-rail-bio p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.profile-rail-bio p:last-child {
+  margin-bottom: 0;
+}
+
+.profile-rail-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: var(--spacing-md) 0 0;
+  padding: var(--spacing-sm) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--border-light);
+}
+
+/* The name and the links are links, but not text links: no line under them. */
+.profile-rail-name a,
+.profile-rail-name a:visited,
+.profile-rail-links a,
+.profile-rail-links a:visited {
+  color: var(--text-body);
+  border-bottom: 0;
+}
+
+.profile-rail-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.95rem;
+  transition: color var(--transition-fast);
+}
+
+.profile-rail-name a:hover,
+.profile-rail-links a:hover,
+.profile-rail-links a:focus-visible {
+  color: var(--interactive-hover);
+}
+
+/* Fixed width so the labels line up whether or not Font Awesome has loaded. */
+.profile-rail-links i {
+  width: 1.1em;
+  text-align: center;
 }

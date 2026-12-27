@@ -1204,15 +1204,15 @@ baked into your image, so you can drop in any photo without editing it first.
 A photograph beside a name, a short bio, and a row of links. The opening block
 of a personal or portfolio homepage.
 
-This is the successor to the profile sidebar. The sidebar puts the same
-material in a permanent left rail, which costs a column of the window on every
-page it appears on --- and on a phone it stacks above the content anyway, so it
-becomes this block, only pushing your actual homepage text below the fold.
-Reach for the sidebar when a reader genuinely needs your links present on every
-page. Reach for this when they need them once, on the way in.
+It works alone or with the [profile sidebar](navigation#profile-sidebar).
+Alone, it is the whole profile: said once, at the top of the homepage, with
+every page left its full width. With `profile_sidebar: true` in `_config.yml`
+it is the sidebar's stand-in on small screens: a phone has no room for a
+sidebar and shows this block instead, and a wide screen, which has the
+sidebar, leaves this block out.
 
 It reads `_data/nav-profile.yml`, the same file the sidebar uses, so a site
-already set up for the sidebar can switch without editing any data.
+can go from one arrangement to the other without editing any data.
 
 ```yaml
 {% raw %}# _data/nav-profile.yml
@@ -1250,8 +1250,8 @@ beneath it. Pass `width="wide"` on a page that really is built from bands.
 The name is set as the page's `h1` by default, so the page body should not also
 open with a `# Heading` --- that would give the page two.
 
-`role` is optional and new; the sidebar does not display it. Everything else
-comes from keys the sidebar already reads.
+`role` is optional. The sidebar that `profile_sidebar` adds shows it; the older
+`layout: nav-profile` page does not.
 
 Icons come from [Font Awesome](https://fontawesome.com/icons), the same set the
 sidebar uses. Links to other sites open in a new tab; internal links, anchors,

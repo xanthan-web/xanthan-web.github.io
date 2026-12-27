@@ -1,0 +1,237 @@
+{% comment %}
+  Collection Table — every object in a folder, in rows that sort and filter
+
+  Lists the pages under one folder as a table: the title first, then whichever
+  front matter fields you name. A reader can sort by any column and type in a
+  box to narrow the rows. It reads the same front matter as the picture grid
+  and the map, so nothing is listed twice and a new page appears by itself.
+
+  Example:
+
+    {% raw %}{% include nav/collection-table.html
+         folder="objects"
+         columns="object-date,placename,medium"
+         download="/collection.csv"
+         class="collection-table--wide" %}{% endraw %}
+
+  What goes in it:
+    - folder:   list the pages under this folder, e.g. "objects" (required)
+    - columns:  comma-separated front matter fields, one column each, after
+                the title (optional; default "object-date,placename,medium")
+    - labels:   comma-separated column headings, in the same order as columns
+                (optional; by default object-date is headed Date, placename
+                Place, collection Held by, and any other field takes its own
+                name with the hyphens removed)
+
+  How it looks:
+    - heading:       optional heading above the table, on the table's left edge
+    - intro:         optional paragraph under the heading (Markdown)
+    - heading-level: 2–6, the level of that heading (default: 2)
+    - thumbnails:    false leaves the small pictures out (default: true)
+    - filter:        false leaves the filter box out (default: true)
+    - download:      path to a data file to offer beside the table, such as
+                     "/collection.csv", the copy the collection import keeps
+    - download-label: the words on that link (default: "Download the data")
+    - class:         extra classes on the wrapper. Pass
+                     class="collection-table--wide" to break out of the text
+                     column, which a table of four or more columns wants.
+    - id:            unique id, needed only if one page holds two tables
+                     (default: collection-table)
+
+  Each page contributes title and thumbnail, and anything named in columns. A
+  page missing a field leaves that cell empty. The Date column sorts by the
+  page's `year` when it has one, so "4th century" comes before "1210 CE"; every
+  other column sorts by its text, numbers by their value. The filter reads the
+  cells and also each page's tags, summary, category, maker and collection,
+  whether or not they have a column.
+
+  Without JavaScript the table is still all there, in order of title; the sort
+  buttons and the filter box are added by the script at the bottom.
+{% endcomment %}
+
+{% assign table_id = include.id | default: "collection-table" %}
+{% assign table_class = include.class | default: "" %}
+{% assign table_columns = include.columns | default: "object-date,placename,medium" | split: "," %}
+{% assign table_labels = include.labels | default: "" | split: "," %}
+{% assign table_level = include.heading-level | default: 2 %}
+{% assign table_download_label = include.download-label | default: "Download the data" %}
+{% assign show_thumbnails = true %}
+{% if include.thumbnails == false or include.thumbnails == "false" %}{% assign show_thumbnails = false %}{% endif %}
+{% assign show_filter = true %}
+{% if include.filter == false or include.filter == "false" %}{% assign show_filter = false %}{% endif %}
+
+{% comment %}
+  Compare the start of each page's address with the folder, rather than asking
+  whether the path contains its name: "objects" should not also collect
+  "reused-objects/". The folder's own index page, if it has one, is the list
+  rather than something in it, so it is left out.
+{% endcomment %}
+{% assign table_folder = include.folder | default: "" | strip | remove_first: "/" %}
+{% assign table_prefix = "/" | append: table_folder | append: "/" | replace: "//", "/" %}
+{% assign table_rows = "" | split: "" %}
+{% if table_folder != "" %}
+  {% assign titled_pages = site.pages | where_exp: "p", "p.title" | sort: "title" %}
+  {% for candidate in titled_pages %}
+    {% assign candidate_start = candidate.url | slice: 0, table_prefix.size %}
+    {% if candidate_start == table_prefix and candidate.url != table_prefix %}
+      {% assign table_rows = table_rows | push: candidate %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{::nomarkdown}
+{% if table_folder == "" %}
+  <div class="xanthan-warning">collection-table: no <code>folder</code> was given. Name the folder whose pages the table should list, e.g. <code>folder="objects"</code>.</div>
+{% elsif table_rows.size == 0 %}
+  <div class="xanthan-warning">collection-table: there are no pages with a title under <code>{{ table_folder | escape }}/</code>. Check the folder's name, or add a page to it.</div>
+{% else %}
+<div class="collection-table {{ table_class }}" id="{{ table_id }}">
+  {% if include.heading or include.intro %}
+    {% comment %} Rendered here so the heading shares the table's left edge when the table is wide. {% endcomment %}
+    <div class="collection-table-header">
+      {% if include.heading %}<h{{ table_level }}>{{ include.heading }}</h{{ table_level }}>{% endif %}
+      {% if include.intro %}{{ include.intro | markdownify }}{% endif %}
+    </div>
+  {% endif %}
+
+  <div class="collection-table-tools">
+    {% if show_filter %}
+    <label class="collection-table-filter" for="{{ table_id }}-filter" hidden>
+      Filter
+      <input type="search" id="{{ table_id }}-filter" autocomplete="off" aria-controls="{{ table_id }}-rows">
+    </label>
+    {% endif %}
+    <p class="collection-table-count" aria-live="polite" data-total="{{ table_rows.size }}">{{ table_rows.size }} {% if table_rows.size == 1 %}entry{% else %}entries{% endif %}</p>
+    {% if include.download %}
+    {% capture download_url %}{% include helpers/link-path.html link=include.download %}{% endcapture %}
+    <p class="collection-table-download"><a href="{{ download_url | strip }}" download>{{ table_download_label }}</a></p>
+    {% endif %}
+  </div>
+
+  <div class="collection-table-scroll" role="region" aria-label="{{ include.heading | default: 'Collection' | escape }}, as a table" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="ascending">Title</th>
+          {% for column in table_columns %}
+            {% assign column_name = column | strip %}
+            {% assign column_label = table_labels[forloop.index0] | strip %}
+            {% unless column_label and column_label != "" %}
+              {% case column_name %}
+                {% when "object-date" %}{% assign column_label = "Date" %}
+                {% when "placename" %}{% assign column_label = "Place" %}
+                {% when "collection" %}{% assign column_label = "Held by" %}
+                {% else %}{% assign column_label = column_name | replace: "-", " " | capitalize %}
+              {% endcase %}
+            {% endunless %}
+            <th scope="col">{{ column_label | escape }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody id="{{ table_id }}-rows">
+        {% for row in table_rows %}
+          {% capture row_url %}{% include helpers/link-path.html link=row.url %}{% endcapture %}
+          {% assign row_image = row.thumbnail | default: row.header-image %}
+          {% comment %} What the filter reads besides the visible cells, so "ceramics" finds a row tagged ceramics. {% endcomment %}
+          {% capture row_search %}{{ row.tags | join: " " | replace: "-", " " }} {{ row.summary }} {{ row.category }} {{ row.maker }} {{ row.collection }}{% endcapture %}
+          <tr data-search="{{ row_search | strip_html | downcase | normalize_whitespace | escape }}">
+            <th scope="row" data-sort="{{ row.title | downcase | escape }}">
+              <a class="collection-table-title" href="{{ row_url | strip }}">
+                {% if show_thumbnails and row_image %}
+                  {% capture row_image_url %}{% include helpers/image-path.html image-path=row_image page-dir=row.dir %}{% endcapture %}
+                  {% comment %} Decorative here: the title beside it is the link's name. {% endcomment %}
+                  <img src="{{ row_image_url | strip }}" alt="" loading="lazy">
+                {% endif %}
+                <span>{{ row.title | escape }}</span>
+              </a>
+            </th>
+            {% for column in table_columns %}
+              {% assign column_name = column | strip %}
+              {% assign cell = row[column_name] %}
+              {% assign cell_sort = cell %}
+              {% if column_name == "object-date" and row.year != nil %}{% assign cell_sort = row.year %}{% endif %}
+              {% assign cell_first = cell | first %}
+              {% if cell_first %}{% assign cell = cell | join: ", " %}{% assign cell_sort = cell %}{% endif %}
+              <td data-sort="{{ cell_sort | downcase | escape }}">{{ cell | escape }}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="collection-table-empty" hidden>Nothing matches. Try fewer words.</p>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById({{ table_id | jsonify }});
+  if (!root) { return; }
+  var table = root.querySelector("table");
+  var body = table.tBodies[0];
+  if (!body) { return; }
+  var rows = Array.prototype.slice.call(body.rows);
+  var count = root.querySelector(".collection-table-count");
+  var empty = root.querySelector(".collection-table-empty");
+  var total = rows.length;
+
+  // Numbers sort by value, so 350 comes before 1210 and -300 before both;
+  // anything else sorts as text, and an empty cell always goes last.
+  function compare(a, b, direction) {
+    if (a === "" || b === "") { return a === b ? 0 : (a === "" ? 1 : -1); }
+    var x = Number(a), y = Number(b);
+    var order = (!isNaN(x) && !isNaN(y)) ? x - y
+      : a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+    return direction * order;
+  }
+
+  function sortBy(index, direction) {
+    var sorted = rows.slice().sort(function (first, second) {
+      return compare(first.cells[index].getAttribute("data-sort") || "",
+                     second.cells[index].getAttribute("data-sort") || "", direction);
+    });
+    sorted.forEach(function (row) { body.appendChild(row); });
+  }
+
+  // Each column heading becomes a button. The heading keeps its text, so the
+  // table reads the same to a screen reader as it did before the script ran.
+  var headings = Array.prototype.slice.call(table.tHead.rows[0].cells);
+  headings.forEach(function (heading, index) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "collection-table-sort";
+    button.textContent = heading.textContent;
+    heading.textContent = "";
+    heading.appendChild(button);
+    button.addEventListener("click", function () {
+      var direction = heading.getAttribute("aria-sort") === "ascending" ? -1 : 1;
+      headings.forEach(function (other) { other.removeAttribute("aria-sort"); });
+      heading.setAttribute("aria-sort", direction === 1 ? "ascending" : "descending");
+      sortBy(index, direction);
+    });
+  });
+
+  var label = root.querySelector(".collection-table-filter");
+  if (!label) { return; }
+  var input = label.querySelector("input");
+  label.hidden = false;
+
+  // Every word typed has to appear somewhere in the row, in any column.
+  input.addEventListener("input", function () {
+    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var shown = 0;
+    rows.forEach(function (row) {
+      var text = row.textContent.toLowerCase() + " " + (row.getAttribute("data-search") || "");
+      var match = words.every(function (word) { return text.indexOf(word) !== -1; });
+      row.hidden = !match;
+      if (match) { shown += 1; }
+    });
+    if (count) {
+      count.textContent = words.length ? shown + " of " + total + (total === 1 ? " entry" : " entries")
+        : total + (total === 1 ? " entry" : " entries");
+    }
+    if (empty) { empty.hidden = shown !== 0; }
+  });
+})();
+</script>
+{% endif %}
+{:/nomarkdown}

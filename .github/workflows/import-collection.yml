@@ -1,0 +1,131 @@
+name: Import Collection
+
+# Run from the Actions tab — no command line needed.
+#   Actions → Import Collection → Run workflow
+#
+# Reads the collection's spreadsheet and writes one page for each row. The
+# link to the sheet is the collection_sheet line in _config.yml; a link typed
+# into the form is used for that run instead.
+#
+# Defaults to a dry run, so the first click only reports what it would do.
+# Read the summary, then run it again with "Actually change the files" ticked.
+#
+# The guide is docs/reference/collection-from-a-spreadsheet.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sheet:
+        description: 'Link to the sheet. Leave empty to use collection_sheet from _config.yml'
+        required: false
+        default: ''
+      apply:
+        description: 'Actually change the files. Leave unticked to preview first.'
+        type: boolean
+        required: true
+        default: false
+      prune:
+        description: 'Also remove pages whose rows are gone from the sheet, if nothing was written on them'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: write   # commit the pages and the pictures
+  actions: write    # start the site's deploy workflow, if it has one (below)
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    # Inputs reach the steps through env, not pasted into their commands:
+    # ${{ }} inside run: is substituted before bash parses it, so a link
+    # containing quotes or $(...) would run as code.
+    env:
+      SHEET: ${{ inputs.sheet }}
+      APPLY: ${{ inputs.apply }}
+      PRUNE: ${{ inputs.prune }}
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      # GitHub's runners come with Ruby. This is for the day one does not.
+      - name: Check Ruby is here
+        run: |
+          if ! command -v ruby >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ruby
+          fi
+          ruby --version
+
+      - name: Import
+        run: |
+          ARGS=()
+          if [ -n "$SHEET" ];        then ARGS+=("$SHEET");   fi
+          if [ "$APPLY" != "true" ]; then ARGS+=(--preview);  fi
+          if [ "$PRUNE" = "true" ];  then ARGS+=(--prune);    fi
+
+          # Without pipefail, tee's success hides the script stopping. The
+          # report is still wanted when it does, so the exit code is kept and
+          # returned after the summary is written.
+          set -o pipefail
+          status=0
+          ruby scripts/import-collection.rb "${ARGS[@]}" 2>&1 | tee /tmp/out.txt || status=$?
+
+          {
+            echo "## Collection import"
+            echo ""
+            if [ "$status" -ne 0 ]; then
+              echo "**The import stopped before changing anything.** The reason is below."
+            elif [ "$APPLY" != "true" ]; then
+              echo "**Preview only — nothing was changed.**"
+              echo ""
+              echo "If the list below looks right, run this again with"
+              echo "**Actually change the files** ticked."
+            fi
+            echo ""
+            echo '```'
+            # The annotation lines are for GitHub's own display, not for reading
+            grep -v '^::' /tmp/out.txt | head -n 600
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - name: Commit the collection
+        if: inputs.apply
+        run: |
+          git config user.name  "Xanthan Collection Bot"
+          git config user.email "actions@github.com"
+
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "The site already matches the sheet — nothing to commit."
+            exit 0
+          fi
+
+          git add -A
+          git commit -m "Import the collection from its sheet
+
+          Run from the Actions tab."
+          # No [skip ci]: a push made with GITHUB_TOKEN can't start other
+          # workflows anyway, and the tag risks skipping the Pages rebuild
+          git push
+          echo "Committed. Your site will rebuild in a minute or two."
+
+      - name: Rebuild a site that deploys through its own workflow
+        if: inputs.apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Sites on GitHub's own Pages builder rebuild on the push above. A
+          # site that deploys through a workflow (actions/deploy-pages) would
+          # not: a push made with GITHUB_TOKEN never starts other workflows.
+          # workflow_dispatch is the exception, so start the deploy that way.
+          # Match a real "uses:" step: matching the name anywhere would find
+          # this file's own comments and restart this job as well.
+          for wf in .github/workflows/*.yml .github/workflows/*.yaml; do
+            [ -f "$wf" ] || continue
+            if grep -qE '^[[:space:]]*(-[[:space:]]*)?uses:[[:space:]]*actions/deploy-pages' "$wf" \
+               && grep -q 'workflow_dispatch' "$wf"; then
+              gh workflow run "$(basename "$wf")" --ref "$GITHUB_REF_NAME" \
+                && echo "Started $(basename "$wf") to publish the collection."
+            fi
+          done

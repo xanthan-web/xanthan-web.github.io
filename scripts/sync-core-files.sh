@@ -149,9 +149,16 @@ cp "$SRC/scripts/optimize-images.sh"   "$DEST/scripts/optimize-images.sh"
 cp "$SRC/scripts/update-image-refs.sh" "$DEST/scripts/update-image-refs.sh"
 cp "$SRC/scripts/README.md"            "$DEST/scripts/README.md"
 
-# The Optimize Images workflow is what makes those scripts usable without a
-# command line, so a template really should carry it — a site made from the
-# template inherits .github/workflows/ along with everything else.
+# --- Collection import --------------------------------------------------------
+# Turns a spreadsheet of objects into pages. It goes to every starter, not only
+# the two built around objects, because the guide to it is in docs/, which
+# every starter receives, and a guide to a script that is not there is a trap.
+cp "$SRC/scripts/import-collection.rb" "$DEST/scripts/import-collection.rb"
+
+# The Optimize Images and Import Collection workflows are what make those
+# scripts usable without a command line, so a template really should carry
+# them — a site made from the template inherits .github/workflows/ along with
+# everything else.
 #
 # It is off by default because GitHub refuses to let a Personal Access Token
 # create or update a file under .github/workflows/ unless the token carries the
@@ -163,9 +170,10 @@ cp "$SRC/scripts/README.md"            "$DEST/scripts/README.md"
 # SYNC_WORKFLOW_FILE=true in the workflow env.
 if [ "${SYNC_WORKFLOW_FILE:-false}" = "true" ]; then
     mkdir -p "$DEST/.github/workflows"
-    cp "$SRC/.github/workflows/optimize-images.yml" "$DEST/.github/workflows/optimize-images.yml"
+    cp "$SRC/.github/workflows/optimize-images.yml"  "$DEST/.github/workflows/optimize-images.yml"
+    cp "$SRC/.github/workflows/import-collection.yml" "$DEST/.github/workflows/import-collection.yml"
 else
-    echo "  (skipping optimize-images.yml — set SYNC_WORKFLOW_FILE=true once SYNC_TOKEN has the workflow scope)"
+    echo "  (skipping optimize-images.yml and import-collection.yml — set SYNC_WORKFLOW_FILE=true once SYNC_TOKEN has the workflow scope)"
 fi
 
 # --- Dependency and housekeeping files ---------------------------------------
@@ -219,7 +227,7 @@ esac
 # _data/nav-sections.yml
 # assets/images/*      — apart from gallery/, backgrounds/, site/ and the
 #                        sample headshot above
-# .github/workflows/   — apart from optimize-images.yml above; the deploy and
+# .github/workflows/   — apart from the two copied above; the deploy and
 #                        sync workflows are core's own
 # anything at the root — index.md, about.md and friends are template content
 #                        (tags.md above is the one exception)

@@ -1,0 +1,82 @@
+/*****************************************************
+MEDIA
+
+The media player: a sound file, a video file, a YouTube or Vimeo video, or the
+button that opens a PDF, each with an optional caption underneath.
+
+Loads:    every page
+Used by:  media/player.html
+Needs:    base.css tokens; images.css for the caption's type; buttons.css for
+          the PDF button
+Not here: the bare audio element from media/audio.html, which is left to the
+          browser, and pictures of any kind (images.css)
+*****************************************************/
+
+.media-player {
+  margin-block: var(--spacing-md) var(--spacing-lg);
+}
+
+/* YouTube and Vimeo arrive in an iframe, which has no shape of its own. The
+   frame holds the space at a film's proportions before the video loads, so
+   the page below does not jump when it does. */
+.media-player-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--overlay-dark);
+}
+
+.media-player-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* A video file knows its own proportions. The height cap keeps a tall phone
+   video from being longer than the window it is watched in. */
+.media-player video {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+  border-radius: var(--radius-md);
+  background: var(--overlay-dark);
+}
+
+/* A browser draws its audio controls about 300px wide unless told otherwise. */
+.media-player audio {
+  display: block;
+  width: 100%;
+}
+
+.media-player-document {
+  margin: 0;
+}
+
+/* Captions elsewhere are justified, which suits a block of text under a
+   picture and leaves rivers in one line under a player. */
+.media-player figcaption {
+  margin-top: var(--spacing-xs);
+  text-align: left;
+}
+
+.media-player figcaption p {
+  margin: 0;
+}
+
+/* On small screens base.css takes the page's side padding away so pictures
+   can run edge to edge, and pads paragraphs back in. Video runs edge to edge
+   with the pictures. A row of audio controls reads as text, so it is set in
+   with the text; the caption and the PDF button are paragraphs and already
+   are. */
+@media (max-width: 768px) {
+  .media-player audio {
+    width: calc(100% - 2 * var(--spacing-md));
+    margin-inline: var(--spacing-md);
+  }
+
+  .media-player-frame,
+  .media-player video {
+    border-radius: 0;
+  }
+}

@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- A media player, `media/player.html`: one include for a sound file, a video
+  file, a PDF, or a video on YouTube or Vimeo. It works out which from the
+  file's name or the link, so a YouTube video needs only its address and no
+  embed code. It takes a caption, a captions file for video, and a poster
+  picture, and says so on the page when it is given something it cannot show.
+  The Component Library has the entry.
 - A feature grid can set its points on panels. `style="panels"` on
   `layout/feature-grid.html` gives each point a raised surface in the page's
   own color, for a grid on a tinted band where plain text looked flat. The

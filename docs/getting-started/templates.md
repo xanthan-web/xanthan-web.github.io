@@ -12,7 +12,7 @@ summary: "Five starter sites, one per shape of project: a portfolio, a collectio
 {: .lede}
 Xanthan offers five starter sites, each a different shape of project: one person's work, a collection of writing, a collection of objects, a curated exhibit, or a single continuous narrative. Pick the closest one---you can always add features later.
 
-Each one below has a starter, which is the nearly empty version you would begin from, and a live example, which is a real site somebody made. GitHub calls the last step "Use this template," and that is the green button you will click.
+Each one below has a starter, which is the nearly empty version you would begin from, and a live example, which is a real site somebody made. The pictures show the top of a page from one or the other. GitHub calls the last step "Use this template," and that is the green button you will click.
 
 ---
 
@@ -20,6 +20,8 @@ Each one below has a starter, which is the nearly empty version you would begin 
 
 {% capture portfolio_text %}
 A site for one person's work. It comes with an About page, a CV, and sample project pages, joined by a menu across the top. Most people working alone start here. It also gives you an answer to "do you have a website?" that doesn't involve LinkedIn.
+
+The pictures show one portfolio in three looks: Folio, Studio and Poster. The text files underneath are the same in all three, and moving from one look to another takes a line or two in a settings file. They are here for inspiration. We expect you to change the colors, the type and the layout until the site looks like yours, whether you do that by hand or tell an AI assistant what you want. [Customizing Your Site](customizing) explains both.
 
 <div class="template-buttons">
   <div class="template-btn-row">
@@ -30,11 +32,35 @@ A site for one person's work. It comes with an About page, a CV, and sample proj
 </div>
 {% endcapture %}
 
+{% assign portfolio_looks =
+"/assets/images/gallery/starter-portfolio-folio.jpg,
+/assets/images/gallery/starter-portfolio-studio.jpg,
+/assets/images/gallery/starter-portfolio-poster.jpg" | split: ','
+%}
+
+{% assign portfolio_look_names = "Folio,Studio,Poster" | split: ',' %}
+
+{% assign portfolio_look_captions =
+"is the conventional one.|
+is the modern one.|
+is the loud one." | split: '|'
+%}
+
+{% assign portfolio_look_alts =
+"The Alexandra Ruiz portfolio in the Folio look: a dark red panel down the left with a portrait and a name, beside a route map, a project title in italic, and a numbered list of pages|
+The same portfolio in the Studio look: the name very large on a band of cobalt blue, the current project on a pink card, and rounded tiles for the other pages|
+The same portfolio in the Poster look: the name in black capitals across a yellow band, the current project on black, and page names in heavy capitals" | split: '|'
+%}
+
 {% include images/figure-wrap.html
-  image-path="/assets/images/gallery/portfolio-screenshot.png"
+  class="starter-preview"
+  images=portfolio_looks
+  headers=portfolio_look_names
+  captions=portfolio_look_captions
+  alt-texts=portfolio_look_alts
+  carousel-id="portfolio-looks"
   image-position="right"
   image-width="45%"
-  alt-text="The Alexandra Ruiz portfolio site: a photograph, name, and links across the top of the homepage, above cards linking to research, teaching, and CV pages"
   text=portfolio_text
 %}
 
@@ -55,10 +81,12 @@ A site that gathers writing by many people around a shared theme: student essays
 {% endcapture %}
 
 {% include images/figure-wrap.html
-  image-path="/assets/images/gallery/class-project-screenshot.png"
+  class="starter-preview"
+  image-path="/assets/images/gallery/starter-essay-collection.jpg"
   image-position="right"
   image-width="45%"
-  alt-text="Essay Collection starter site screenshot"
+  alt-text="The UNM Campus Histories homepage: the title over an old photograph of the campus, an introduction beside a quotation from one of the essays, and a featured essay on Hodgin Hall"
+  caption="The live example, UNM Campus Histories."
   text=class_project_text
 %}
 
@@ -81,10 +109,12 @@ Choose this over Essay Collection when the object *is* the entry and the writing
 {% endcapture %}
 
 {% include images/figure-wrap.html
-  image-path="/assets/images/gallery/silk-road.jpg"
+  class="starter-preview"
+  image-path="/assets/images/gallery/starter-object-collection.jpg"
   image-position="right"
   image-width="45%"
-  alt-text="Material Objects of the Silk Road, a finished site of this shape"
+  alt-text="The Silk Road homepage: the title over a photograph of a figure riding a camel, an opening argument in large type, and a featured essay on chess beside a photograph of a chess set"
+  caption="The live example, Material Objects of the Silk Road."
   text=object_collection_text
 %}
 
@@ -108,10 +138,12 @@ Choose this when the order in which a visitor meets things is part of the argume
 {% endcapture %}
 
 {% include images/figure-wrap.html
-  image-path="/assets/images/gallery/museum-astrolabe.jpg"
+  class="starter-preview"
+  image-path="/assets/images/gallery/starter-museum-exhibit.jpg"
   image-position="right"
   image-width="45%"
-  alt-text="A brass planispheric astrolabe, one of the sample objects in the Museum Exhibit starter"
+  alt-text="The Museum Exhibit starter's homepage: the museum's name beside a framed photograph of a brass astrolabe on a dark ground, a band of figures counting objects and rooms, a statement in large type, and the first of the exhibition rooms"
+  caption="The starter site, with its sample museum."
   text=museum_exhibit_text
 %}
 
@@ -134,10 +166,12 @@ Every Xanthan site can hold ScrollStories, so you don't need this starter to mak
 {% endcapture %}
 
 {% include images/figure-wrap.html
-  image-path="/assets/images/gallery/forest-scroll.gif"
+  class="starter-preview"
+  image-path="/assets/images/gallery/starter-scrollstory.jpg"
   image-position="right"
   image-width="45%"
-  alt-text="ScrollStory starter site example"
+  alt-text="Three views of the ScrollStory starter: its title over a misty forest, a box of text over a mountain lake at sunset, and a box of text over a foggy valley"
+  caption="Three moments from the starter's one long page."
   text=scrollstory_text
 %}
 

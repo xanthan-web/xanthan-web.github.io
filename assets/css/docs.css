@@ -154,6 +154,45 @@ Not here: anything a reader's own site would use
   flex-grow: 1;
 }
 
+/*
+  Starter previews: the pictures on the starter chooser are whole pages,
+  reduced. Most of them are pale, so a hairline keeps their edges from
+  dissolving into the page behind them. The carousel's captions are set like
+  the captions under the single pictures, so the five sections match.
+*/
+.starter-preview .figure-wrap-image img {
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+}
+
+.starter-preview .xanthan-carousel-slide figcaption {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  background: transparent;
+  font-size: 0.8rem;
+  line-height: 1.1rem;
+  color: var(--text-body);
+}
+
+/* Below this width the page's text is inset and its pictures are not (see
+   base.css). A paragraph carries that inset itself; the carousel's caption is
+   not a paragraph, so it is given the same one here. */
+@media (max-width: 768px) {
+  .starter-preview .xanthan-carousel-slide figcaption {
+    padding-inline: var(--spacing-md);
+  }
+}
+
+/* On a phone the picture comes before the words. Shown whole it would fill
+   the screen, so it is cut to its upper part there. */
+@media (max-width: 600px) {
+  .starter-preview .figure-wrap-image img {
+    max-height: 24rem;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
 .template-buttons {
   display: flex;
   flex-direction: column;

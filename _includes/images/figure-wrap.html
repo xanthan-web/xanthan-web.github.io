@@ -1,28 +1,59 @@
 {% comment %}
   Figure Wrap — image alongside text in a two-column layout
   Parameters:
-    - image-path:     path to image (required)
+    One picture
+    - image-path:     path to image (required, unless images is given)
     - alt-text:       accessibility description (optional; falls back to caption)
     - caption:        caption below the image (optional; markdown supported)
+    Several pictures, shown as a carousel in place of the one
+    - images:         list of image paths (optional; used instead of image-path)
+    - headers:        list of slide titles (optional)
+    - captions:       list of slide captions (optional)
+    - alt-texts:      list of image descriptions (optional)
+    - carousel-id:    unique ID if the page has more than one carousel
+    Text
     - text:           text to appear alongside the image (required; markdown supported)
+    Layout
     - image-position: left | right — which side the image is on (default: left)
     - image-width:    CSS width of the image column (default: 40%)
+    - class:          extra classes on the wrapper (optional)
+
+  The lists are made the same way as for images/carousel.html. Each slide keeps
+  its picture's own shape, so give the carousel pictures of one shape.
 {% endcomment %}
 
 {% capture img_url %}{% include helpers/image-path.html image-path=include.image-path %}{% endcapture %}
 {% assign img_url = img_url | strip %}
 {% assign img_pos = include.image-position | default: 'left' %}
 
-{% if img_url and include.text %}
-  <div class="figure-wrap figure-wrap--{{ img_pos }}"
+{% assign wrap_has_images = false %}
+{% if include.images and include.images.size > 0 %}{% assign wrap_has_images = true %}{% endif %}
+{% assign wrap_has_picture = wrap_has_images %}
+{% if img_url != '' %}{% assign wrap_has_picture = true %}{% endif %}
+
+{% if wrap_has_picture and include.text %}
+  <div class="figure-wrap figure-wrap--{{ img_pos }}{% if include.class %} {{ include.class }}{% endif %}"
     style="--figure-wrap-image-width: {{ include.image-width | default: '40%' }};">
 
-    <figure class="figure-wrap-image">
-      <img src="{{ img_url }}" alt="{{ include.alt-text | default: include.caption | default: '' }}">
-      {% if include.caption %}
-        <figcaption>{{ include.caption | markdownify }}</figcaption>
-      {% endif %}
-    </figure>
+    {% if wrap_has_images %}
+      <div class="figure-wrap-image figure-wrap-image--carousel">
+        {% include images/carousel.html
+          images=include.images
+          headers=include.headers
+          captions=include.captions
+          alt-texts=include.alt-texts
+          id=include.carousel-id
+          height="auto"
+        %}
+      </div>
+    {% else %}
+      <figure class="figure-wrap-image">
+        <img src="{{ img_url }}" alt="{{ include.alt-text | default: include.caption | default: '' }}">
+        {% if include.caption %}
+          <figcaption>{{ include.caption | markdownify }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
 
     <div class="figure-wrap-text">
       {{ include.text | markdownify }}
@@ -31,6 +62,6 @@
   </div>
 {% else %}
   <div class="xanthan-warning">
-    figure-wrap include needs image-path and text parameters.
+    figure-wrap include needs text, and either image-path or an images list.
   </div>
 {% endif %}

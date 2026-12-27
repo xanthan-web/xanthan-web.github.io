@@ -6,16 +6,20 @@
     - captions:  list of slide captions (optional; split on | to allow commas in text)
     - alt-texts: list of image descriptions (optional; falls back to caption or header)
     - width:     CSS width (default: 100%)
+    - height:    height of every slide as a CSS length, or auto to let each
+                 picture keep its own shape (default: 420px). With auto, use
+                 pictures of one shape, or the slides will differ in height.
     - class:     left | center | right — alignment (default: center)
     - id:        unique ID if you have multiple carousels on one page
 {% endcomment %}
 
 {% assign carousel_id = include.id | default: 'splide-carousel' %}
 {% assign carousel_class = include.class | default: 'center' %}
+{% assign carousel_height = include.height | default: '420px' %}
 
 {% if include.images and include.images.size > 0 %}
-  <div id="{{ carousel_id }}" class="splide xanthan-carousel xanthan-carousel--{{ carousel_class }}"
-    style="width: {{ include.width | default: '100%' }}; margin: 0 auto var(--spacing-lg);" aria-label="Image carousel">
+  <div id="{{ carousel_id }}" class="splide xanthan-carousel xanthan-carousel--{{ carousel_class }}{% if carousel_height == 'auto' %} xanthan-carousel--auto-height{% endif %}"
+    style="width: {{ include.width | default: '100%' }};" aria-label="Image carousel">
     <div class="splide__track">
       <ul class="splide__list">
         {% for image in include.images %}
@@ -76,7 +80,7 @@
         pauseOnHover: true,
         arrows: true,
         pagination: true,
-        fixedHeight: '420px',
+        {% unless carousel_height == 'auto' %}fixedHeight: '{{ carousel_height }}',{% endunless %}
       }).mount();
     }
 

@@ -42,6 +42,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   text link. A theme can now change that line without writing a rule on `a`,
   which also reached every card, button and menu item built from a link. The
   defaults are the 1px dotted line links already had.
+- `images/figure-wrap.html` can show several pictures beside its text. Give
+  it a list in `images` and the pictures become a carousel in the image
+  column. It also takes `class`, for extra classes on its wrapper.
+- `images/carousel.html` takes `height`. The default is the 420px it always
+  had; `height="auto"` shows each picture whole at its own height and puts
+  the arrows and dots in a row underneath, where they cover nothing.
 - `.statement`, a class for the one sentence a section turns on. It sets the
   sentence large, in the serif, under a heading marked `.kicker`, which
   shrinks to a small label. Typography has the entry.
@@ -172,6 +178,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with titles on green strips. "Who is Xanthan for?" is three columns, and
   the closing section sits on a tinted band beside a picture of the example
   portfolio.
+- Choose a Starter Site shows a tall picture of each starter in place of the
+  short ones: the upper part of a whole page, so more of the design is on
+  view. The Portfolio's picture is a carousel of one portfolio in the Folio,
+  Studio and Poster looks, and its text says the looks are there for
+  inspiration, to be changed by hand or with an AI assistant. The ScrollStory
+  picture is three moments from the starter. It replaces an animation of
+  nearly ten megabytes that every starter carried.
 - Feature grid titles sit above their rule, in bold capitals, and the rules
   stay level across a row when one title runs to a second line. Every
   feature grid changes.

@@ -297,12 +297,40 @@ Places an image beside a passage of text as a two-column pair. Nothing floats, s
 
 | Parameter | Required | Default | Options / Notes |
 |-----------|----------|---------|-----------------|
-| `image-path` | yes | --- | Relative or absolute path to image |
+| `image-path` | yes | --- | Relative or absolute path to image. Not needed when `images` is given |
 | `text` | yes | --- | Text beside the image; supports Markdown |
 | `image-position` | no | `left` | `left` or `right` — which side the image is on |
 | `image-width` | no | `40%` | CSS width of the image column |
 | `caption` | no | --- | Caption below the image; supports Markdown |
 | `alt-text` | no | uses caption | Accessibility text for screen readers |
+| `images` | no | --- | A list of image paths, shown as a carousel in place of the one image |
+| `headers`, `captions`, `alt-texts` | no | --- | Lists for the carousel's slides, made as for the [Image Carousel](#image-carousel) |
+| `carousel-id` | no | `splide-carousel` | A unique ID, needed when a page has more than one carousel |
+| `class` | no | --- | Extra classes on the wrapper |
+
+To show several pictures beside one passage of text, give it a list in `images` and leave `image-path` out. The pictures turn into a carousel that fills the image column, with its arrows and dots underneath so that nothing covers the picture. Each slide is as tall as its picture, so use pictures of one shape. [Choose a Starter Site](../getting-started/templates#portfolio) does this to show one portfolio in three looks.
+
+```
+{% raw %}{% assign looks =
+"/assets/images/look-1.jpg,
+/assets/images/look-2.jpg,
+/assets/images/look-3.jpg" | split: ','
+%}
+
+{% assign look_alts =
+"Description of the first picture|
+Description of the second picture|
+Description of the third picture" | split: '|'
+%}
+
+{% include images/figure-wrap.html
+  images=looks
+  alt-texts=look_alts
+  image-position="right"
+  image-width="45%"
+  text="The text that sits beside the pictures."
+%}{% endraw %}
+```
 
 ---
 
@@ -463,8 +491,9 @@ Description of third image" | split: '|'
 | `captions` | no | --- | Slide captions (pipe-separated to allow commas in text) |
 | `alt-texts` | no | uses caption or header | Image descriptions (pipe-separated) |
 | `width` | no | `100%` | CSS width |
+| `height` | no | `420px` | Height of every slide, which crops each picture to fit. `auto` shows each picture whole at its own height, with the arrows and dots underneath; use pictures of one shape |
 | `class` | no | `center` | `left`, `center`, `right` |
-| `id` | no | `carouselExample` | Unique ID (required for multiple carousels on one page) |
+| `id` | no | `splide-carousel` | Unique ID (required for multiple carousels on one page) |
 
 ---
 

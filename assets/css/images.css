@@ -98,17 +98,17 @@ FIGURE WRAP — two-column image + text layout
   order: 2;
 }
 
-.figure-wrap--right /* A lede set beside an image has roughly half the measure it was designed for,
+.figure-wrap--right .figure-wrap-text {
+  order: 1;
+}
+
+/* A lede set beside an image has roughly half the measure it was designed for,
    and justification opens rivers of white at that width even with hyphenation
    doing its best. Ragged right is the lesser evil in a narrow column. */
 .figure-wrap-text .lede,
 .figure-wrap-text .lead {
   text-align: left;
   hyphens: manual;
-}
-
-.figure-wrap-text {
-  order: 1;
 }
 
 .figure-wrap-image {
@@ -119,6 +119,18 @@ FIGURE WRAP — two-column image + text layout
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Several pictures in place of the one: the carousel takes the column's
+   width. A grid item will not shrink below its content unless told it may,
+   and the carousel's track is as wide as all its slides together. */
+.figure-wrap-image--carousel {
+  min-width: 0;
+}
+
+.figure-wrap-image--carousel .xanthan-carousel {
+  width: 100%;
+  margin-bottom: 0;
 }
 
 @media (max-width: 600px) {
@@ -140,6 +152,9 @@ Uses Splide.js — see _includes/images/carousel.html
 
 /* Carousel wrapper — height is set via fixedHeight in Splide options */
 .xanthan-carousel {
+  /* Box Model */
+  margin: 0 auto var(--spacing-lg);
+
   /* Visual */
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -168,6 +183,58 @@ Uses Splide.js — see _includes/images/carousel.html
 
   /* Visual */
   object-fit: cover;
+}
+
+/* height="auto": each slide is as tall as its picture, which is shown whole
+   and not cropped to a fixed height. */
+.xanthan-carousel--auto-height .xanthan-carousel-slide img {
+  flex: none;
+  height: auto;
+}
+
+/* The arrows and dots usually sit on the picture. Here the picture is not to
+   be covered, so they make one row under the slide: arrow, dots, arrow, in
+   the page's own colors. */
+.xanthan-carousel--auto-height .splide__pagination {
+  position: static;
+  height: 2rem;
+  margin-top: var(--spacing-xs);
+  padding: 0;
+}
+
+.xanthan-carousel--auto-height .splide__arrow {
+  top: auto;
+  bottom: 0;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  opacity: 1;
+  transform: none;
+}
+
+.xanthan-carousel--auto-height .splide__arrow--prev {
+  left: calc(50% - 4.5rem);
+}
+
+.xanthan-carousel--auto-height .splide__arrow--next {
+  right: calc(50% - 4.5rem);
+}
+
+.xanthan-carousel--auto-height .splide__arrow svg {
+  fill: var(--text-body);
+}
+
+.xanthan-carousel--auto-height .splide__arrow:hover:not(:disabled) svg {
+  fill: var(--accent-primary);
+}
+
+.xanthan-carousel--auto-height .splide__pagination__page {
+  background: var(--border-medium);
+  opacity: 1;
+}
+
+.xanthan-carousel--auto-height .splide__pagination__page.is-active {
+  background: var(--accent-primary);
 }
 
 /* Figcaption — appears below the image */

@@ -5,7 +5,7 @@ The media player: a sound file, a video file, a YouTube or Vimeo video, or the
 button that opens a PDF, each with an optional caption underneath.
 
 Loads:    every page
-Used by:  media/player.html
+Used by:  media/player.html, and through it _layouts/record.html
 Needs:    base.css tokens; images.css for the caption's type; buttons.css for
           the PDF button
 Not here: the bare audio element from media/audio.html, which is left to the

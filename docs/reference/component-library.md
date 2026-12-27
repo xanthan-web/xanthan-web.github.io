@@ -580,6 +580,8 @@ Sound files, video files and PDFs are part of your site and go wherever it goes.
 
 Someone who cannot hear a recording, and the site's search, both need the words. Put a transcript or a summary on the page under the player.
 
+On an object's page the [record layout](collection-from-a-spreadsheet#the-record-layout) uses this player for whatever its `media` field names, so a collection's recordings need no include at all.
+
 ---
 
 ## Scrollspy Table of Contents
@@ -789,6 +791,57 @@ is what you want instead.
 | `gallery-grid--wide` | Breaks out of the text column to 64rem, centred |
 | `gallery-grid--strip` | Puts each title on a tinted strip along the bottom of its picture, in place of the dark scrim. The pictures are partly grayed until hovered, when the strip grows to show the description and the picture comes up to full color. A touch screen has no hover, so there the pictures are in full color from the start. Suits a gallery of screenshots on a pale band |
 | `gallery-grid--bleed` | Runs the full width of the page |
+
+---
+
+## Collection Table
+
+**File:** `nav/collection-table.html`
+
+Every page in a folder as rows: the title first, then whichever front matter fields you name. Readers sort by clicking a column heading and narrow the rows by typing. Use it beside a [Gallery Grid](#gallery-grid) when a collection has grown past the point where looking is enough, and someone needs to find the three glass objects from Syria. It reads the same front matter as the grid and the map, so a new page shows up in all three.
+
+```
+{% raw %}{% include nav/collection-table.html
+  folder="objects"
+  columns="object-date,placename,medium"
+  download="/collection.csv"
+  class="collection-table--wide"
+%}{% endraw %}
+```
+
+| Parameter | Required | Default | Notes |
+|-----------|----------|---------|-------|
+| `folder` | yes | --- | List the pages under this folder, e.g. `objects` |
+| `columns` | no | date, place, medium | Front matter fields, comma-separated, one column each after the title |
+| `labels` | no | from the field names | Column headings, comma-separated, in the same order as `columns` |
+| `thumbnails` | no | `true` | `false` leaves out the small picture beside each title |
+| `filter` | no | `true` | `false` leaves out the filter box |
+| `download` | no | --- | Path to a data file to offer beside the table |
+| `download-label` | no | `Download the data` | The words on that link |
+| `class` | no | --- | Extra classes on the wrapper; `collection-table--wide` breaks out of the text column |
+| `id` | no | `collection-table` | Unique ID, needed only when one page holds two tables |
+
+With no `columns`, the table shows `object-date,placename,medium`. A column is headed with its field's name, hyphens removed, unless you pass `labels`. Three fields have friendlier headings: `object-date` is Date, `placename` is Place, and `collection` is Held by. The Date column sorts by each page's `year` when it has one, so "4th century" lands before "1210 CE" and not after it. The filter looks through the cells and also through each page's tags, summary, category, maker and collection, whether or not they have a column.
+
+A table of four or more columns wants more room than the text column gives it. Pass `class="collection-table--wide"`, and pass `heading` and `intro` to the include so they share the table's left edge:
+
+| Parameter | Notes |
+|-----------|-------|
+| `heading` | Section heading, aligned to the table's left edge |
+| `intro` | Paragraph under the heading; Markdown supported |
+| `heading-level` | 2--6, level of that heading (default 2) |
+
+Here it is listing this site's sample stories, with their authors and tags as the columns:
+
+{% include nav/collection-table.html
+  folder="scrollstories"
+  columns="author,tags"
+  id="stories-table"
+%}
+
+The table is there without JavaScript, in order of title; the script adds the sorting and the filter box. On a phone it scrolls sideways inside its own frame. Give it a folder with no titled pages in it and it prints a visible note saying so.
+
+The pages it lists are usually made by the collection import; see [Collections from a Spreadsheet](collection-from-a-spreadsheet).
 
 ---
 

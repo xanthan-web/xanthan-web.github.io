@@ -14,10 +14,13 @@ on:
       # The one root page the templates receive
       - 'tags.md'
       - 'scripts/sync-core-files.sh'
-      # The image tools ship to every template; a fix to them alone should too
+      # The image tools and the collection import ship to every template; a
+      # fix to them alone should too
       - 'scripts/optimize-images.sh'
       - 'scripts/update-image-refs.sh'
+      - 'scripts/import-collection.rb'
       - '.github/workflows/optimize-images.yml'
+      - '.github/workflows/import-collection.yml'
       - 'Gemfile'
       - '.gitignore'
       - '_config.yml'

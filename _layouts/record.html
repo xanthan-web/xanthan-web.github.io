@@ -1,0 +1,193 @@
+---
+layout: base
+---
+{% comment %}
+  Record layout — the page for one object in a collection.
+
+  Set `layout: record` in the page's front matter. The picture, the title and
+  the list of facts at the top are built from the front matter, so the body of
+  the page holds nothing but what its author writes about the object. Pages
+  made by the collection import (scripts/import-collection.rb) use this layout,
+  and a page written by hand can use it too.
+
+  It works in every look. The Museum look has its own object page,
+  `layout: object`, which belongs to that theme and its exhibition rooms.
+
+  Front matter it reads, all optional except the title:
+    - title:        the object's name; becomes the page's h1
+    - summary:      a sentence, printed under the title
+    - description:  a longer label, printed above the page's own writing
+                    (Markdown, any number of paragraphs)
+
+  The picture:
+    - thumbnail:    path or web address of the picture
+    - alt-text:     what the picture shows, for readers who cannot see it
+                    (falls back to the title)
+    - image-credit: a line under the picture (Markdown)
+
+  Sound, video or a document, shown under the picture and the facts:
+    - media:         a sound file, a video file, a PDF, or a YouTube or Vimeo
+                     link; anything media/player.html takes
+    - media-caption: a line under the player (Markdown)
+
+  The facts, printed in this order, each one only if it is there:
+    - category, object-date, maker, placename, medium, dimensions,
+      collection, accession
+    - facts:        a list of `label:` and `value:` pairs for anything else;
+                    the import writes one for every column it does not know
+    - record-url:   web address of the object's record at the place that holds it
+    - tags:         printed as links to the tags page, if the site has one
+    - author:       who wrote the entry
+
+  Below the writing, links lead to the previous and next record in the same
+  folder, in order of title, and back to the page that lists them.
+{% endcomment %}
+
+{% assign record_image = page.thumbnail | default: page.image %}
+{% capture record_image_url %}{% include helpers/image-path.html image-path=record_image %}{% endcapture %}
+{% assign record_image_url = record_image_url | strip %}
+
+<header class="record-head{% unless record_image %} record-head--plain{% endunless %}">
+  {% if record_image %}
+  <figure class="record-picture">
+    <a href="{{ record_image_url }}" aria-label="Open the picture of {{ page.title | escape }} on its own">
+      <img src="{{ record_image_url }}" alt="{{ page.alt-text | default: page.image-alt | default: page.title | escape }}">
+    </a>
+    {% if page.image-credit %}<figcaption>{{ page.image-credit | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="record-label">
+    <h1>{{ page.title | escape }}</h1>
+
+    {% comment %}
+      The import lends a page the opening of its description as a summary, for
+      tiles and search results. Printing both here would say the same sentence
+      twice, so the summary is left out when the description begins with it.
+    {% endcomment %}
+    {% assign record_summary = page.summary | strip %}
+    {% if record_summary != "" and page.description %}
+      {% assign summary_stem = record_summary | remove: "…" | strip %}
+      {% assign description_start = page.description | normalize_whitespace | strip | slice: 0, summary_stem.size %}
+      {% if description_start == summary_stem %}{% assign record_summary = "" %}{% endif %}
+    {% endif %}
+    {% if record_summary != "" %}<p class="record-summary">{{ record_summary | escape }}</p>{% endif %}
+
+    <dl class="record-facts">
+      {% if page.category %}<div><dt>Type</dt><dd>{{ page.category | escape }}</dd></div>{% endif %}
+      {% if page.object-date %}<div><dt>Date</dt><dd>{{ page.object-date | escape }}</dd></div>{% endif %}
+      {% if page.maker %}<div><dt>Maker</dt><dd>{{ page.maker | escape }}</dd></div>{% endif %}
+      {% if page.placename %}<div><dt>Place</dt><dd>{{ page.placename | escape }}</dd></div>{% endif %}
+      {% if page.medium %}<div><dt>Medium</dt><dd>{{ page.medium | escape }}</dd></div>{% endif %}
+      {% if page.dimensions %}<div><dt>Dimensions</dt><dd>{{ page.dimensions | escape }}</dd></div>{% endif %}
+      {% if page.collection %}<div><dt>Held by</dt><dd>{{ page.collection | escape }}</dd></div>{% endif %}
+      {% if page.accession %}<div><dt>Accession</dt><dd>{{ page.accession | escape }}</dd></div>{% endif %}
+      {% for fact in page.facts %}
+        {% if fact.label and fact.value %}
+          {% assign fact_value = fact.value | strip %}
+          {% assign fact_start = fact_value | slice: 0, 4 %}
+          <div>
+            <dt>{{ fact.label | escape }}</dt>
+            {% comment %} A value that is nothing but a web address becomes a link. {% endcomment %}
+            {% if fact_start == "http" and fact_value contains "://" %}{% unless fact_value contains " " %}{% assign fact_is_link = true %}{% endunless %}{% endif %}
+            {% if fact_is_link %}<dd><a href="{{ fact_value | escape }}">{{ fact_value | escape }}</a></dd>
+            {% else %}<dd>{{ fact_value | escape | newline_to_br }}</dd>{% endif %}
+            {% assign fact_is_link = false %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </dl>
+
+    {% if page.tags and page.tags.size > 0 %}
+    {% assign tags_page = site.pages | where: "url", "/tags/" | first %}
+    <ul class="record-tags" aria-label="Tags">
+      {% for tag in page.tags %}
+        {% if tags_page %}
+        <li><a class="tag-pill" href="{{ '/tags/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | replace: '-', ' ' | escape }}</a></li>
+        {% else %}
+        <li><span class="tag-pill">{{ tag | replace: '-', ' ' | escape }}</span></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if page.record-url %}
+    <p class="record-source"><a href="{{ page.record-url | escape }}">{% if page.collection %}See this at {{ page.collection | escape }}{% else %}See the original record{% endif %}</a></p>
+    {% endif %}
+
+    {% if page.author %}<p class="record-credit">Entry by {{ page.author | escape }}</p>{% endif %}
+  </div>
+</header>
+
+{% if page.media %}
+<div class="record-media">
+  {% include media/player.html src=page.media caption=page.media-caption title=page.title %}
+</div>
+{% endif %}
+
+{% if page.description %}
+<div class="record-description">
+  {{ page.description | markdownify }}
+</div>
+{% endif %}
+
+{{ content }}
+
+{% comment %}
+  Previous and next: the other records in this page's folder, by title. The
+  folder is this page's address without its last part, so /objects/bowl/ looks
+  among the pages under /objects/.
+
+  Every record page runs this, so a collection of a thousand runs it a
+  thousand times over a thousand pages. The loop therefore does one comparison
+  per page and stops as soon as it has found this one; the neighbours are then
+  read straight out of the list by position.
+{% endcomment %}
+{% assign record_slug = page.dir | split: "/" | last | append: "/" %}
+{% assign parent_size = page.dir.size | minus: record_slug.size %}
+{% assign record_parent = page.dir | slice: 0, parent_size %}
+{% assign record_siblings = site.pages | where: "layout", "record" | where_exp: "p", "p.dir contains record_parent" | sort: "title" %}
+{% assign record_previous = nil %}
+{% assign record_next = nil %}
+{% for sibling in record_siblings %}
+  {% if sibling.url == page.url %}
+    {% unless forloop.first %}
+      {% assign previous_index = forloop.index0 | minus: 1 %}
+      {% assign record_previous = record_siblings[previous_index] %}
+    {% endunless %}
+    {% unless forloop.last %}
+      {% assign record_next = record_siblings[forloop.index] %}
+    {% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% comment %} The page that lists the folder: /objects.html or /objects/, whichever the site has. {% endcomment %}
+{% assign listing_size = record_parent.size | minus: 1 %}
+{% assign listing_stem = record_parent | slice: 0, listing_size %}
+{% assign listing_file = listing_stem | append: ".html" %}
+{% assign record_listing = site.pages | where: "url", listing_file | first %}
+{% unless record_listing %}{% assign record_listing = site.pages | where: "url", record_parent | first %}{% endunless %}
+
+{% if record_previous or record_next or record_listing %}
+<nav class="record-nav" aria-label="More in this collection">
+  <div class="record-nav-previous">
+    {% if record_previous %}
+    {% capture previous_url %}{% include helpers/link-path.html link=record_previous.url %}{% endcapture %}
+    <a href="{{ previous_url | strip }}"><span>Previous</span> {{ record_previous.title | escape }}</a>
+    {% endif %}
+  </div>
+  <div class="record-nav-all">
+    {% if record_listing %}
+    {% capture listing_url %}{% include helpers/link-path.html link=listing_stem %}{% endcapture %}
+    <a href="{{ listing_url | strip }}">{{ record_listing.title | default: "All" | escape }}</a>
+    {% endif %}
+  </div>
+  <div class="record-nav-next">
+    {% if record_next %}
+    {% capture next_url %}{% include helpers/link-path.html link=record_next.url %}{% endcapture %}
+    <a href="{{ next_url | strip }}"><span>Next</span> {{ record_next.title | escape }}</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}

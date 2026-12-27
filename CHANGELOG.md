@@ -8,12 +8,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- A collection can be built from a spreadsheet. The new **Import Collection**
+  job in the Actions tab reads a Google Sheet, or a CSV file, and writes one
+  page for each row into `objects/`. The facts at the top of each page come
+  from the sheet and are rewritten on every import; whatever is written
+  underneath belongs to the page and is never touched. It previews before it
+  changes anything, downloads pictures the sheet links to, reports rows it
+  could not make sense of in plain words, and keeps a copy of the sheet as
+  `collection.csv`. A column it does not know becomes a fact under its own
+  heading, and a column whose heading starts with an underscore stays private.
+  The script is `scripts/import-collection.rb`, which also runs on a laptop.
+  Collections from a Spreadsheet is the guide.
 - A media player, `media/player.html`: one include for a sound file, a video
   file, a PDF, or a video on YouTube or Vimeo. It works out which from the
   file's name or the link, so a YouTube video needs only its address and no
   embed code. It takes a caption, a captions file for video, and a poster
   picture, and says so on the page when it is given something it cannot show.
   The Component Library has the entry.
+- A collection's sheet can name a recording, a video or a PDF for each object
+  in a **Media** column. A file given as a web address is downloaded into the
+  object's folder, as pictures are, so the site holds its own copy; a YouTube
+  or Vimeo link is kept as a link. The object's page shows it under the
+  picture and the facts.
+- `layout: record`, the page for one object in a collection. It builds the
+  picture, the title and the list of facts from the front matter, leaves the
+  body for writing, and links to the previous and next object. It works in
+  every look; the Museum look keeps its own `layout: object`.
+- `nav/collection-table.html`, a table of the pages in a folder. Readers sort
+  it by any column and narrow it by typing, and it can offer the collection's
+  data file as a download. The Component Library has the entry.
+- The Object Collection starter's sample is now a collection of twenty-six
+  objects, twenty-five of them made from the `collection.csv` it ships with.
 - A feature grid can set its points on panels. `style="panels"` on
   `layout/feature-grid.html` gives each point a raised surface in the page's
   own color, for a grid on a tinted band where plain text looked flat. The

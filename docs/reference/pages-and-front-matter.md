@@ -138,8 +138,9 @@ The `layout` field determines how the page renders. Xanthan includes several:
 | `scrollstory` | Full-screen scrolling narrative with background images |
 | `nav-left` | Page with a left sidebar listing pages in the same folder |
 | `nav-profile` | Page with a profile sidebar (image, bio, links) |
+| `record` | One object in a collection: its picture, title and facts, built from the front matter, with your writing underneath |
 
-Most pages use `default`. (`xanthan` is an older name for the same layout and still works.) The other layouts are documented in [Navigation](navigation) and [ScrollStories](../scrollstories/).
+Most pages use `default`. (`xanthan` is an older name for the same layout and still works.) The other layouts are documented in [Navigation](navigation), [ScrollStories](../scrollstories/), and [Collections from a Spreadsheet](collection-from-a-spreadsheet).
 
 ---
 

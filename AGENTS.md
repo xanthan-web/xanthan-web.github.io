@@ -246,6 +246,7 @@ guess the file, the answer is in the header block at the top of each one.
 | `footer.css` | site footer |
 | `cards.css` | image-and-text cards, vertical and horizontal |
 | `gallery.css` | image-first tiles, caption over the picture |
+| `collection.css` | the record layout's picture and facts, and the collection table |
 | `toc.css` | table-of-contents rows |
 | `tags.css` | tag pills and the tag filter UI |
 | `home.css` | landing page bands: hero, profile intro, split intro, feature block, picks, link index |
@@ -282,6 +283,51 @@ There are two different maps and they are not interchangeable:
 A request to put a historic or hand-drawn map behind some routes wants `maps/`.
 A request to map the site's own content wants `nav/map.html`.
 
+### Collections from a spreadsheet
+
+`scripts/import-collection.rb` reads a Google Sheet or a CSV and writes one
+page per row into `objects/<id>/index.md`. `.github/workflows/import-collection.yml`
+runs it from the Actions tab; `_layouts/record.html` displays the pages;
+`nav/collection-table.html` lists them; `media/player.html` plays whatever a
+page's `media` field names. The guide is
+`docs/reference/collection-from-a-spreadsheet.md`.
+
+- **The page is split in two, and the split is the whole contract.** Front
+  matter between the `# From the collection sheet` and `# Yours` comment lines
+  is the sheet's, regenerated on every import. Everything after `# Yours`,
+  and the body, is the person's, and the script copies it back byte for byte.
+  Never write a default, a fix or a tidy-up into the person's half.
+- **It never deletes writing.** A page whose row has gone is reported. With
+  `--prune` it is removed only if its body is empty. Keep it that way: the
+  promise that an import cannot lose anyone's prose is why people will run it.
+- **Preview is the default in the workflow**, as with Optimize Images, and a
+  preview must not write a single file.
+- **Standard library only, and nothing newer than Ruby 2.6**, which is what
+  macOS ships. No gems, no `filter_map`, no pattern matching.
+- **Messages are for someone who has never seen a stack trace.** Each names
+  the row, says what was wrong in the sheet's terms, and says what was done
+  about it. A new check needs a message in the same shape.
+- **The column table in the guide is the spec.** A heading added to `ALIASES`
+  needs a row there, and the starter's `instructions.md` lists the front
+  matter fields.
+- **The sheet makes the pages; the site keeps them.** The import is the only
+  thing that ever reads the sheet. Whatever a row points to (a picture, a sound
+  file, a video file, a PDF) is downloaded into the object's folder, so the
+  site builds from its own files and would not notice the sheet being deleted.
+  A YouTube or Vimeo link is the one deliberate exception. Do not add anything
+  that reads the sheet at build time or in the reader's browser, and say this
+  plainly wherever the import is described.
+- **File names are compared letter by letter** (`exact_file?`). A Mac says
+  `bowl.jpg` exists when the file is `Bowl.JPG`; GitHub Pages does not.
+- **`link` is not written to front matter.** The cards and the gallery read a
+  page's `link` as "send the reader here instead", so the sheet's Link column
+  is stored as `record-url`.
+- `scripts/test-import-collection.rb` runs the import against awkward sheets
+  in temporary folders. Run it with both `ruby` and `/usr/bin/ruby` after any
+  change to the script. It is core's own and does not sync.
+- `collection.csv` sits at the root of a site, so the sync never touches it,
+  and the Object Collection starter's copy is that starter's own content.
+
 ### Navigation
 - Top nav configured in `_data/nav-top.yml` (YAML list of titles, URLs, dividers)
 - Supports dropdowns, dividers, and direct links
@@ -297,7 +343,7 @@ Workshop mode is a live-presentation feature that highlights bullet points one a
 
 ### Templates and syncing
 - Five template repos (portfolio, scrollstory, class-project, object-collection, museum-exhibit) are synced from xanthan via `.github/workflows/sync-templates.yml`, which calls `scripts/sync-core-files.sh`
-- The script is the spec. It copies `_includes/`, `_layouts/`, `assets/css/`, `assets/js/`, `assets/search-index.json`, `scrollstories/`, `docs/` (including its root index.md), Gemfile, docker-compose.yaml, .gitignore and CHANGELOG. It deletes `Gemfile.lock` and the old `Dockerfile` from each template
+- The script is the spec. It copies `_includes/`, `_layouts/`, `assets/css/`, `assets/js/`, `assets/search-index.json`, `scrollstories/`, `docs/` (including its root index.md), Gemfile, docker-compose.yaml, .gitignore and CHANGELOG. It also copies `scripts/import-collection.rb` and, with the workflow file switched on, `.github/workflows/import-collection.yml`, to every starter: the guide to them is in `docs/`, which every starter receives. It deletes `Gemfile.lock` and the old `Dockerfile` from each template
 - It also copies the assets the shipped docs depend on: `assets/images/backgrounds/`, `assets/images/site/`, and the sample headshot. **A doc page that gains a data or image dependency needs a line here, or every template breaks on the next sync** — that has happened once already
 - `docs/getting-started/gallery.md` and `_data/gallery.yml` are deleted from the destination rather than copied. The gallery is core's argument for choosing Xanthan, aimed at someone still deciding, and it cost 11MB of screenshots in every template. The handful of gallery images that *other* shipped docs use are copied by reading the references back out of the synced `docs/`, so the list cannot rot
 - Does NOT sync: `_config.yml`, `nav-top.yml`, `nav-sections.yml`, or any root content page (template-specific)
@@ -511,6 +557,7 @@ why gets a comment saying why — see the `overflow` note on `.home-pick img` in
 
 ### Layouts
 - The default layout is `default.html`. Other layouts extend or parallel it: `scrollstory.html`, `nav-left.html`, `nav-profile.html`.
+- `record.html` is the page for one object in a collection, in any look. `object.html`, `essay.html` and `exhibition.html` belong to the Museum look and need `theme_css: museum`.
 - All layouts include `html/html-head.html`, `nav/nav-top.html`, and `layout/footer.html`.
 
 ### JavaScript

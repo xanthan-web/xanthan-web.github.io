@@ -222,3 +222,10 @@ It matches by filename, so if a different PNG with the same name still exists el
    - PNG: Graphics, logos, images requiring transparency
    - SVG: Icons, simple graphics (scalable, tiny file size)
 4. **Run quarterly** — newly-added images will be processed; already-optimized ones are skipped
+
+## The collection import
+
+`scripts/import-collection.rb` is a different tool that lives in the same
+folder. It turns a spreadsheet of objects into pages, and it is shared in the
+same way as the image scripts, so do not customize your copy. Its guide is
+[Collections from a Spreadsheet](https://xanthan-web.github.io/docs/reference/collection-from-a-spreadsheet).

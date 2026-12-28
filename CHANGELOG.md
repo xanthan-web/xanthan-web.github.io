@@ -191,6 +191,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- Your First AI Edit begins in the browser, with one page and any AI chat.
+  An assistant that edits files is the second half, with steps for setting
+  one up.
+- Background Switching, Side-Scrolling Text and Background Scroll Boxes have
+  sample text that describes the effect as it happens, in place of filler.
+  The first two gain a table of settings.
+- The Component Library starts with the everyday components. The ones
+  Xanthan's own website uses to show its source come last.
+- The Documentation page lists Getting Started in reading order and includes
+  Create Your Site. Collections from a Spreadsheet is in the Reference menu.
 - The guides agree on which editor to use: GitHub's own page for a change to
   one file, the editor (the `.` key) for anything with folders, and the editor
   from the start on a class site. Make Your First Edit explains the choice.
@@ -434,6 +444,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- A background switch no longer prints a thin colored line across the text at
+  the point where the picture changes.
 - Tables in the guides no longer print a long first column over the one
   beside it.
 - A map placed in a page with `maps/figure-map.html` no longer slides over

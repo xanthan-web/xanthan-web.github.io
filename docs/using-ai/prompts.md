@@ -10,9 +10,9 @@ summary: Prompts for AI assistants in VS Code that you can use as they stand, or
 # Building with AI
 
 {: .lede}
-These are prompts you can use as they stand with an AI assistant in VS Code, arranged by what you are trying to do. Each one leans on the way Xanthan is organized: the AI knows how the framework is structured, so the changes it makes fit.
+These are prompts you can use as they stand with an AI assistant in VS Code, arranged by what you are trying to do. Each one leans on the way Xanthan is organized: the AI can read how the parts fit together, so the changes it makes fit too.
 
-For all of these, you should be working locally with VS Code and an AI assistant. If you haven't set that up, start with the [setup instructions](./).
+Most of these touch more than one file, so they need an assistant that can see your whole site and edit it. [Setting up an assistant](./#3-an-assistant-that-edits-your-files) has the steps. For a change to a single page, a chat in your browser will do, as in [Your First AI Edit](first-edit).
 
 ---
 
@@ -42,11 +42,11 @@ An AI can create a whole new page for your site, with its front matter, structur
 
 > *"Create a new page called 'Field Sites' at essays/field-sites.md. It should have a card grid showing six locations. Each card needs a title, a one-sentence description, and a placeholder for an image. Use the card-grid navigation include."*
 
-> *"I have a plain-text CV. Convert it into a well-formatted Xanthan page at about/cv.md with proper headings, a clean layout, and the right front matter. Here's the content: [paste your CV]"*
+> *"I have a plain-text CV. Convert it into a well-formatted Xanthan page at cv.md with proper headings, a clean layout, and the right front matter. Here's the content: [paste your CV]"*
 
-> *"Create a page that showcases five audio interviews. For each one, include an audio player using the audio-player include, the interviewee's name as a heading, a date, and a brief description paragraph."*
+> *"Create a page that showcases five audio interviews. For each one, include a recording using the media player include, the interviewee's name as a heading, a date, and a brief description paragraph."*
 
-> *"Set up a new essay page at essays/water-rights.md with a header image, a right-aligned figure after the introduction, and a before/after image slider halfway through. Use placeholder images for now---I'll swap them later."*
+> *"Set up a new essay page at essays/water-rights.md with a header image, a figure beside the first paragraph after the introduction, and a before/after image slider halfway through. Use placeholder images for now---I'll swap them later."*
 
 > *"Create a StoryMaps-style ScrollStory page at essays/river-crossings.md. Give it four sections with background images, short scrolling text panels, and quieter Markdown paragraphs between the visual sections. Use placeholder image paths and tell me where to replace them."*
 
@@ -54,7 +54,7 @@ An AI can create a whole new page for your site, with its front matter, structur
 
 ### Why these work
 
-Xanthan pages are Markdown files with YAML front matter and Liquid includes. The AI knows this structure, so when you ask for "a page with a card grid," it generates the right front matter fields, uses the correct include syntax, and follows the parameter format documented in the [Component Library](../reference/component-library).
+Xanthan pages are Markdown files with YAML front matter and Liquid includes. The AI can read this structure, so when you ask for "a page with a card grid," it generates the right front matter fields, uses the correct include syntax, and follows the parameter format documented in the [Component Library](../reference/component-library).
 
 ---
 
@@ -62,7 +62,7 @@ Xanthan pages are Markdown files with YAML front matter and Liquid includes. The
 
 Xanthan's components are reusable pieces you can put on any page, each with its own parameters. An AI is good at assembling them because the syntax is exact and documented.
 
-> *"Add a before/after image slider to my essay comparing the 1920 photograph at /images/main-hall-1920.jpg with the 2024 photo at /images/main-hall-2024.jpg. Caption it 'Main Hall: a century apart.'"*
+> *"Add a before/after image slider to my essay comparing the 1920 photograph at /assets/images/main-hall-1920.jpg with the 2024 photo at /assets/images/main-hall-2024.jpg. Caption it 'Main Hall: a century apart.'"*
 
 > *"Create an image carousel with these four images: [list your image paths]. Give the first one the title 'Construction begins' and a caption describing the groundbreaking. The others just need captions."*
 
@@ -70,7 +70,7 @@ Xanthan's components are reusable pieces you can put on any page, each with its 
 
 > *"Place a pull quote in the middle of this essay. The quote is 'The archive remembers what the institution prefers to forget.' Attribute it to 'Maria Torres, Interview, 2023.'"*
 
-> *"I want two images side by side after the introduction---left one is /images/before.jpg, right one is /images/after.jpg, each at 48% width with captions. Make sure text starts below both images."*
+> *"I want two images side by side after the introduction---left one is /assets/images/before.jpg, right one is /assets/images/after.jpg, each at 48% width with captions. Make sure text starts below both images."*
 
 ### Why these work
 
@@ -86,9 +86,9 @@ ScrollStories are Xanthan's StoryMaps-style pages: narratives where images, maps
 
 > *"Create a section where the background switches between three images as the reader scrolls. The first image is the building exterior, the second is the lobby, the third is the reading room. Each should have a text overlay describing what the reader is seeing."*
 
-> *"Build a side-scrolling narrative section. I have four panels of text that should scroll horizontally while a tall landscape image stays visible in the background. Use the auto-scroll include."*
+> *"Build a side-scrolling section. The photograph of the valley should hold still on the right while my first two paragraphs scroll past it, and the photograph of the river should replace it for the next two. Use the bg-ss includes."*
 
-> *"I want to start my essay with a peekaboo header---the page content should slide up over a fixed background image of the canyon. Set the height to 50vh and use /images/backgrounds/canyon.jpg."*
+> *"I want to start my essay with a peekaboo header---the page content should slide up over a fixed background image of the canyon. Set the height to 50vh and use /assets/images/canyon.jpg."*
 
 ### Why these work
 
@@ -183,7 +183,7 @@ are components, and the copy lives in your front matter.
 
 **A calmer front page,** as on the [Farming Oral Histories](https://amaranth.unm.edu/farming-oral-histories/) site:
 
-> *"Give my homepage a header image with a title and subtitle, a short centred
+> *"Give my homepage a header image with a title and subtitle, a short centered
 > lede under it, a row of three images linking to my main sections, and a
 > four-panel grid describing what the project holds."*
 
@@ -198,7 +198,7 @@ often the answer is that it already exists under a different name.
 
 When something doesn't look right, AI can diagnose and fix it.
 
-> *"My image isn't showing up on the page. The path is /images/field-site.jpg. Can you check if the include syntax is correct and whether the file path matches?"*
+> *"My image isn't showing up on the page. The path is /assets/images/field-site.jpg. Can you check if the include syntax is correct and whether the file path matches?"*
 
 > *"There's too much space between my heading and the first paragraph. What's causing it and how do I reduce it?"*
 

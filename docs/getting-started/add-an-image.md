@@ -18,7 +18,7 @@ The method is the one you will use for nearly everything in Xanthan: **find some
 
 ## Start with a working example
 
-Find a `figure.html` example in the guide, copy it, and paste it into your page. Then edit just these values:
+For images, the thing to copy is a short block that names a component called `figure.html`. There is one [further down this page](#add-it-to-a-page), and the sample pages in your site have others. Once it is in your page, you change only these values:
 
 - `image-path="/assets/images/..."`
 - `caption="..."`

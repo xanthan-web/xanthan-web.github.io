@@ -95,6 +95,22 @@ Before submitting a PR:
 4. **Verify examples work** by copying and pasting your own code
 5. **Review the diff** to ensure only intended changes are included
 
+## How this repository is published
+
+This part is for people maintaining Xanthan itself. A site made from a starter needs none of it.
+
+The Xanthan website is built by `.github/workflows/deploy-pages.yml` on every push to `main`. A second workflow, `sync-templates.yml`, carries the shared files to the five starters. [TEMPLATE_SYNC.md](.github/TEMPLATE_SYNC.md) describes it.
+
+### Google Analytics
+
+`analytics_id:` in `_config.yml` stays blank in Git, so that nobody who copies Xanthan sends their visitors to our account. The deploy workflow fills it in from a repository secret named `GA_MEASUREMENT_ID`, using a `_config.ci.yml` that it writes for the build and never commits. Without the secret, the site is published without analytics.
+
+To try it on your own computer, put the ID in `_config.local.yml`, which Git ignores, and build with both files:
+
+```bash
+JEKYLL_ENV=production bundle exec jekyll serve --config _config.yml,_config.local.yml
+```
+
 ## Questions?
 
 If you are unsure about something, or want to ask before you start:

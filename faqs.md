@@ -22,7 +22,7 @@ You don't need to know how to code. If you can edit a document and follow writte
 ---
 
 ### How long will it take to actually create my own site?
-Ten to fifteen minutes to read the directions and follow them. At the end you have a working website of your own.
+About fifteen minutes to read the directions and follow them. At the end you have a working website of your own.
 
 Making it look like yours takes longer, about an hour the first time, because you are finding out where the files are and deciding how to arrange your pages. Like most routines it is slow once and quick after that.
 
@@ -45,7 +45,7 @@ Most people don't choose these platforms so much as arrive at them. They are wel
 
 **It will still be there.** Platforms change their prices, retire features, and now and then vanish (GeoCities, Google Sites Classic). HTML, CSS, and Markdown have worked for decades. GitHub is a company too, and could change its terms. If it does, the same files publish from another host; nothing has to be rebuilt. [What if GitHub goes away?](#what-if-github-goes-away) says how to keep a copy and where a site can go.
 
-**What it costs you.** Time, at the start: ten or fifteen minutes to get a site online, then an hour or two finding your way around. There is also no drag-and-drop editor. You type, and then you look.
+**What it costs you.** Time, at the start: about fifteen minutes to get a site online, then an hour or two finding your way around. There is also no drag-and-drop editor. You type, and then you look.
 
 A commercial platform is the better choice if you need a site this week, won't be maintaining it for long, never expect to move it, and don't mind the monthly fee (or someone else is paying it). Xanthan is the better choice if you want to own what you make, expect to keep working on it, and can spare a few hours at the start.
 
@@ -165,7 +165,7 @@ You also decide how the work looks. A project can be shown as what it is, an ess
 
 And you will learn something about how the web works by keeping it, which is no bad thing to know.
 
-[Getting Started](docs/getting-started/) takes about ten minutes.
+[Getting Started](docs/getting-started/) takes about fifteen minutes.
 
 ---
 

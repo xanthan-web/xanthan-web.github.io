@@ -13,13 +13,11 @@ summary: Text boxes over a fixed background image, either revealed as the reader
 Background scroll boxes hold text over a fixed background image, so the picture stays put while the words move across it. This page covers both versions: an image revealed as the reader scrolls down to meet it, and one that stays behind a whole run of text.
 
 ## Revealed images
-Fixed images move along with scrolling, but sometimes it's fun to have a background image be revealed as the reader scrolls down the page.
+A photograph can lie still underneath the page and be uncovered as the reader scrolls. The text above it slides away, the picture comes into view, and then the story goes on over the top of it.
 
-Nunc id urna eget nunc hendrerit aliquam. Fusce maximus eleifend ipsum, nec aliquet ante vestibulum eget. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Aliquam erat volutpat. Nullam porta blandit tellus, vitae porta odio ultricies a. Integer iaculis euismod feugiat. Etiam ipsum ipsum, pulvinar id semper et, laoreet ac felis. Ut fermentum cursus augue ac feugiat. Nullam convallis vitae sapien in condimentum. Maecenas at vulputate turpis, tempor faucibus dui. Sed quis volutpat elit, commodo mollis ligula. Sed id velit lacus. Mauris et pellentesque justo.
+It suits a pause between two parts of a story, or a change of place. Nothing is said while the picture is alone on the screen, so choose one that can hold the reader's attention without help.
 
-In laoreet, risus ac porttitor congue, libero eros ullamcorper nisl, vel volutpat est nunc sed nisi. Integer dolor ipsum, aliquam ac fermentum dapibus, accumsan eu tortor. Etiam laoreet tellus a dignissim porta. Vivamus et sapien nec urna mollis placerat id nec neque. Phasellus mattis non arcu vitae ultrices. Etiam a posuere ipsum. Nam nunc ex, aliquet eu consequat et, scelerisque quis lorem. Suspendisse sapien tortor, rutrum vitae sollicitudin vel, gravida ut nunc. Fusce non egestas lacus. Maecenas dictum commodo ultricies.
-
-Keep scrolling. Once the whole image is visible, the regular story will continue scrolling up on top of the image. The code snippet below creates this effect. You can customize how large you want the background image to be. `100vh` means 100% viewport height. The viewport is the part of the browser that's showing your webpage. 
+Keep scrolling and you will meet one. The snippet below is what makes it. `height` sets how much of the window the picture takes up: `100vh` is the whole height of it, and `50vh` is half.
 
 ```{%raw%}
 {%

@@ -2,9 +2,16 @@
 
 A Jekyll and GitHub Pages framework for academic websites: portfolios, collections of essays or objects, exhibits, and scroll-driven narratives. Hosting is free, you can start without writing code, and a finished site needs no upkeep.
 
+## Who Is This For?
+
+- **Instructors** teaching digital humanities, web literacy, or public history
+- **Academics** building portfolios, project sites, or research publications
+- **Students** creating work that outlasts the semester and lives on the open web
+- **Anyone** who wants a website they own and can leave alone for years
+
 ## Quick Start
 
-Xanthan offers five starter sites. Pick the one closest to what you're building, then click the green "Use this template" button on GitHub to make it your own.
+Xanthan offers five starter sites. Pick the one closest to what you're building and follow [Create Your Site](https://xanthan-web.github.io/docs/getting-started/), which takes about fifteen minutes and happens entirely in your browser.
 
 | Starter site | Best for | Links |
 |---|---|---|
@@ -51,13 +58,6 @@ Full documentation lives on the Xanthan site and is also bundled in each templat
 - **[Using AI](https://xanthan-web.github.io/docs/using-ai/)** — Working with AI assistants to build your site
 - **[ScrollStories](https://xanthan-web.github.io/docs/scrollstories/)** — Building scroll-driven narratives
 
-## Who Is This For?
-
-- **Instructors** teaching digital humanities, web literacy, or public history
-- **Academics** building portfolios, project sites, or research publications
-- **Students** creating work that outlasts the semester and lives on the open web
-- **Anyone** who wants a website they own and can leave alone for years
-
 ## Philosophy
 
 Scholars shouldn't have to rent their place on the web from a platform, and it shouldn't take a computer science degree to avoid one. Digital humanists will recognize the approach as minimal computing.
@@ -86,43 +86,6 @@ Then open `http://localhost:4000`. The preview builds with the short `Gemfile` i
 
 If you already have Ruby 3.3 or newer, `bundle install` once and then `bundle exec jekyll serve` does the same without Docker. No `Gemfile.lock` is committed.
 
-## Google Analytics (clone-safe)
-
-Xanthan now supports Google Analytics without committing a tracking ID into the repo.
-
-1. Keep `_config.yml` in git with `analytics_id:` blank.
-2. Create a private config overlay (ignored by git), for example `_config.local.yml`:
-
-```yaml
-analytics_id: G-XXXXXXXXXX
-```
-
-3. Build/serve with merged config files:
-
-```bash
-JEKYLL_ENV=production bundle exec jekyll serve --config _config.yml,_config.local.yml
-```
-
-For CI deploys, generate `_config.analytics.yml` from a GitHub Secret and build with:
-
-```bash
-bundle exec jekyll build --config _config.yml,_config.analytics.yml
-```
-
-In this repo, GitHub Actions handles that automatically in `.github/workflows/deploy-pages.yml`.
-Set a repository secret named `GA_MEASUREMENT_ID` (for example `G-XXXXXXXXXX`) and the workflow will:
-
-- Create `_config.ci.yml` at build time (not committed)
-- Set `repository: owner/repo` for reliable GitHub Metadata resolution in CI
-- Optionally add `analytics_id` when `GA_MEASUREMENT_ID` is present
-- Merge `_config.ci.yml` with `_config.yml`
-- Build with `JEKYLL_ENV=production`
-- Deploy to GitHub Pages
-
-If the secret is missing, deploy still works — it just builds without analytics.
-
-Because `_config.local.yml` and `_config.analytics.yml` are gitignored, IDs do not propagate into downstream clones.
-
 ## About
 
 Xanthan was created by [Fred Gibbs](https://fredgibbs.net) at the University of New Mexico as part of research into sustainable digital infrastructure for humanities scholarship. The project continues to evolve under UNM's [Amaranth Digital Humanities Studio](https://amaranth.unm.edu) and is released as open source to encourage community contribution and adaptation.
@@ -133,6 +96,8 @@ Xanthan was created by [Fred Gibbs](https://fredgibbs.net) at the University of 
 - Add new components or layout options
 - Improve guides or examples
 - Report bugs via [GitHub Issues](https://github.com/xanthan-web/xanthan-web.github.io/issues)
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the details, including how this repository is built and published.
 
 ## License
 

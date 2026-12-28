@@ -8,35 +8,15 @@ summary: Change the background image as the reader scrolls, to mark a difference
 {% include nav/scrollspy-toc.html %}
 
 # Background Switching
+
 {: .lede}
-Sometimes it's fun to have the background change as a user is scrolling up some text boxes and moving through a story. It's an effective way of highlighting a difference that you're describing in text. 
+A photograph stays still behind a passage of text, and gives way to another when the text reaches a certain line. Use it when the words describe a difference the reader ought to see: the same street forty years apart, or a whole painting and then one corner of it.
 
-Here's some dummy text just to simulate a story page.
+The demonstration comes first. The code that makes it is [underneath](#how-to-make-one).
 
-blah
+## See it work
 
-blah
-
-blah
-
-This is just usual text in our story. As you scroll down, a background image will come into view. 
-
-blah
-
-blah
-
-blah
-
-blah
-
-blah
-
-
-
-## OK now to the real show...
-
-When the image gets to the top of the page, it will stop scrolling and a large text box will begin to scroll over the top of it. This is described in more detail on the [backgrounds-with-scrollyboxes page](bg-scrollbox). As the text is scrolled, the background image will change at certain points. We'll demo the effect first and explain the code snippet used to make it.
-
+Keep scrolling. A photograph of a coral reef in an aquarium will rise until it fills the window, and stop there. Then a box of text will travel up over it.
 
 <!-- this is an unclosed div that needs to be closed with bg-multi-long-close-->
 {% include scrollybox/bg-multi-long.html
@@ -45,15 +25,15 @@ When the image gets to the top of the page, it will stop scrolling and a large t
   above-box-space="0"
 %}
 
-Now we have a text box scrolling up over the image. At various points (clearly labeled in the following text) **the background image will switch.**
+### The whole tank
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec ante ligula. Nulla fringilla ligula sit amet nisl consectetur ultricies. Mauris ac tellus eu ante lobortis rhoncus non eu nisl. Curabitur consectetur placerat commodo. Maecenas sagittis facilisis turpis vel porta. Nulla facilisi. Nam viverra eget metus eget efficitur.
+The reef is holding still now, and only this box is moving. That gives you a while to talk about the picture with the picture in view.
 
-Phasellus rhoncus elit rutrum magna cursus viverra. Cras lobortis pulvinar mattis. Nullam mattis varius enim vel vestibulum. Ut non blandit elit. Mauris sagittis commodo sapien, a elementum ipsum dapibus at. Nullam sapien nisl, ultrices eu felis id, blandit sagittis turpis. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nulla facilisi. Ut at ullamcorper diam. Aenean nec metus orci. Fusce nunc est, interdum ut elit eget, placerat imperdiet sem. Maecenas facilisis dui risus, quis cursus leo auctor non. Praesent dolor nunc, tristique nec orci nec, mattis rhoncus est. Praesent viverra pharetra nulla quis commodo. Nullam dapibus elementum vehicula. Phasellus fermentum urna ut nisl porttitor, et aliquam odio consequat.
+Begin with what the reader can see for themselves. Here it is the general scene: blue water, a bank of coral, a few pale fish keeping to the edges. A wide view is a good place to start, because it tells the reader where they are before you ask them to look closely at anything.
 
+Give them time as well. A paragraph or two before the first change is usually enough. If the picture changes too soon, the reader is still looking at the last one.
 
-### IMAGE SWITCH HERE 
-When this text is roughly in the middle of the screen, the background image should change.
+The next heading marks the change. When it is a little above the middle of the window, the reef will be replaced.
 
 {% include scrollybox/bg-switch.html
   image-path="/assets/images/backgrounds/fish-2.jpg"
@@ -61,13 +41,13 @@ When this text is roughly in the middle of the screen, the background image shou
   bg-id="bg1"
 %}
 
-Duis ut dui dolor. Integer eu lectus at tellus accumsan euismod eget a ligula. Morbi venenatis, elit eu varius fermentum, ligula est dictum massa, sit amet ullamcorper augue nisl ut nunc. Integer placerat vitae metus vitae faucibus. Pellentesque consectetur augue ac volutpat dignissim. Sed laoreet congue ligula sit amet vestibulum. Duis vehicula erat et diam pharetra iaculis. Etiam rutrum scelerisque nunc, ut interdum justo pellentesque sit amet. Vivamus cursus massa mauris, a finibus felis laoreet quis. Integer vel molestie neque. Quisque in ipsum eget dui mattis efficitur sed in diam. In odio sem, tincidunt non venenatis a, consequat sed ligula.
+### One animal
 
-Phasellus rhoncus elit rutrum magna cursus viverra. Cras lobortis pulvinar mattis. Nullam mattis varius enim vel vestibulum. Ut non blandit elit. Mauris sagittis commodo sapien, a elementum ipsum dapibus at. Nullam sapien nisl, ultrices eu felis id, blandit sagittis turpis. Interdum et malesuada fames ac ante ipsum primis in faucibus. Nulla facilisi. Ut at ullamcorper diam. Aenean nec metus orci. Fusce nunc est, interdum ut elit eget, placerat imperdiet sem. Maecenas facilisis dui risus, quis cursus leo auctor non. Praesent dolor nunc, tristique nec orci nec, mattis rhoncus est. Praesent viverra pharetra nulla quis commodo. Nullam dapibus elementum vehicula. Phasellus fermentum urna ut nisl porttitor, et aliquam odio consequat.
+This is a lionfish. The text did not stop for it, and neither did you, but the subject has changed from a place to one of its residents.
 
+A change of picture works like a paragraph break. It tells the reader that something new has begun, so put it where the argument turns and not merely where the page has gone on for a while. If you can't say what the second picture shows that the first did not, one picture will do.
 
-### IMAGE SWITCH HERE
-Here's another image switch as we're scrolling along...
+Scroll back up if you like. The reef returns at the same line where it left.
 
 {% include scrollybox/bg-switch.html
   image-path="/assets/images/backgrounds/fish-4.jpg"
@@ -75,40 +55,34 @@ Here's another image switch as we're scrolling along...
   bg-id="bg1"
 %}
 
-Duis ut dui dolor. Integer eu lectus at tellus accumsan euismod eget a ligula. Morbi venenatis, elit eu varius fermentum, ligula est dictum massa, sit amet ullamcorper augue nisl ut nunc. Integer placerat vitae metus vitae faucibus. Pellentesque consectetur augue ac volutpat dignissim. Sed laoreet congue ligula sit amet vestibulum. Duis vehicula erat et diam pharetra iaculis. Etiam rutrum scelerisque nunc, ut interdum justo pellentesque sit amet. Vivamus cursus massa mauris, a finibus felis laoreet quis. Integer vel molestie neque. Quisque in ipsum eget dui mattis efficitur sed in diam. In odio sem, tincidunt non venenatis a, consequat sed ligula.
- 
-Phasellus rhoncus elit rutrum magna cursus viverra. Cras lobortis pulvinar mattis. Nullam mattis varius enim vel vestibulum. Ut non blandit elit. Mauris sagittis commodo sapien, a elementum ipsum dapibus at. Nullam sapien nisl, ultrices eu felis id, blandit sagittis turpis. 
+### A comparison
 
+The third picture is another fish, seen from the side, with a pattern like a honeycomb. Coming straight after the lionfish, it invites the reader to compare the two: stripes and spines, then cells and smooth curves. You could write a sentence pointing that out. The order of the pictures has already made a start on it.
 
-#### Almost done
-This is the end of the story, and you should see the text box scroll out of view followed by the background image.
+Three pictures are plenty for a passage of this length. Each one has to be read, much as a paragraph does.
 
+This is the end of the passage. The box will leave the top of the window, and the picture will follow it.
 
 {% include scrollybox/bg-multi-long-close.html %}
 
-### And here we go on our way.
-Now we're back in our regular text flow. 
+## Back to the page
 
-Duis ut dui dolor. Integer eu lectus at tellus accumsan euismod eget a ligula. Morbi venenatis, elit eu varius fermentum, ligula est dictum massa, sit amet ullamcorper augue nisl ut nunc. Integer placerat vitae metus vitae faucibus. Pellentesque consectetur augue ac volutpat dignissim. 
+The story carries on here in ordinary text, at its ordinary width.
 
-Phasellus rhoncus elit rutrum magna cursus viverra. Cras lobortis pulvinar mattis. Nullam mattis varius enim vel vestibulum. Ut non blandit elit. Mauris sagittis commodo sapien, a elementum ipsum dapibus at. Nullam sapien nisl, ultrices eu felis id, blandit sagittis turpis. Interdum et malesuada fames ac ante ipsum primis in faucibus. 
+## How to make one
 
-### So how do we do that?
-Here's a compressed example with less text so you can see the code snippets at a glance.
+Three kinds of include do the work. The first opens the section and names its opening picture. Each `bg-switch` marks a line where the picture changes. The last one closes the section.
 
-
-```{%raw%}
-{% include scrollybox/bg-multi-long.html
+```
+{% raw %}{% include scrollybox/bg-multi-long.html
   bg-id="bg1"
   image-path="/assets/images/backgrounds/fish-1.jpg"
   above-box-space="0"
 %}
 
+### The whole tank
 
-Some text that's in your scrolly box.
-
-### IMAGE SWITCH HERE 
-When this text is roughly in the middle of the screen, the background image should change.
+Text about the first picture.
 
 {% include scrollybox/bg-switch.html
   image-path="/assets/images/backgrounds/fish-2.jpg"
@@ -116,11 +90,25 @@ When this text is roughly in the middle of the screen, the background image shou
   bg-id="bg1"
 %}
 
-Here is the text that scrolls past after the image has switched.
+### One animal
 
-{% include scrollybox/bg-multi-long-close.html %}
+Text about the second picture.
 
-```{%endraw%}
+{% include scrollybox/bg-multi-long-close.html %}{% endraw %}
+```
 
+| Setting | What it does |
+|---------|--------------|
+| `image-path` | The picture to show, or to change to |
+| `bg-id` | A name for the whole section. Every switch in the section repeats it |
+| `switch-id` | A name for one change. Give each switch on the page a different one |
+| `above-box-space` | How much of the picture passes before the text arrives. `0` brings the text in at once; `50vh` waits for half a window |
+| `box-align` | `left`, `right`, or `center`. Set it on the first include, to keep the text off the subject of the picture |
 
-## The End
+Leave a blank line between each include and the text around it, and don't forget the closing one. Without it, the rest of your page stays inside the box.
+
+## Related techniques
+
+- [Background Scroll Boxes](bg-scrollbox) hold text over one picture that does not change.
+- [Side-Scrolling Text](side-scroll) puts the picture beside the text instead of behind it.
+- [Forest]({{ site.baseurl }}/scrollstories/forest/) uses all of these in one essay.

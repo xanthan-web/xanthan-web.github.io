@@ -76,7 +76,7 @@ Each explanation teaches you a word or two, and the right word makes the next re
 
 ## Getting started: three ways in
 
-There is no single right way to work with AI. Start wherever you are comfortable.
+The first two need nothing but a browser, and suit a change to one page. The third takes some setting up, and is the one to use when a change touches several files.
 
 ### 1. Browser-based chat
 
@@ -96,15 +96,18 @@ Because it can see your files, it can answer questions like *"why is my nav menu
 
 GitHub Copilot is free for students and educators through [GitHub Education](https://education.github.com/).
 
-### 3. Local editing with an AI-enabled editor
+### 3. An assistant that edits your files
 
-For more substantial work, a local editing environment with an integrated AI assistant is the most capable option. The AI can read and edit your files directly, and you can preview changes on your computer before publishing them.
+For more substantial work, an assistant inside a code editor is the most capable option. It can read and change your files directly, and you can preview the result on your own computer before publishing it.
 
-See [Working Locally](../reference/working-locally) for how to set up local editing, then add one of these AI tools:
+1. Follow [Editing on your own computer](../reference/working-locally#editing-on-your-own-computer), which installs GitHub Desktop and VS Code and copies your site to your computer. Both are free.
+2. Add an assistant. **GitHub Copilot** works inside VS Code: look for the chat icon and sign in with your GitHub account. **Continue** is a free and open source alternative, installed from VS Code's Extensions panel. **Cursor** is a separate editor, based on VS Code, with an assistant built in.
+3. Open your whole site folder in the editor, not a single file, so that the assistant can see how the parts fit together.
+4. If you like, set up a [preview](../reference/working-locally#previewing-on-your-own-computer), so that you can see a change before anyone else does.
 
-- **GitHub Copilot** in VS Code, free for students and educators through GitHub Education
-- **Continue**, a free and open source VS Code extension
-- **Cursor**, an AI-first editor based on VS Code
+### Tell the assistant about Xanthan
+
+The Portfolio starter comes with two files written for assistants. `AGENTS.md` explains how the site is put together and has a place for your own preferences; many assistants that work on your files read it without being asked. `ai.md` is a shorter version to paste into a chat that cannot see your files. With the other starters, point the assistant to the `docs` folder in your site, which describes every component and setting.
 
 ---
 
@@ -131,7 +134,7 @@ Good early requests include:
 - Change the color palette while preserving the theme file structure.
 - Add an image to a page and explain how image paths work.
 - Create a new page with the right front matter.
-- Add a card grid, figure, audio player, or alert using an existing include.
+- Add a card grid, figure, media player, or alert using an existing include.
 - Build a StoryMaps-style ScrollStory section from a short outline.
 - Explain why something on the page looks different than expected.
 

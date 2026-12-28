@@ -27,7 +27,7 @@ Four decisions shape everything that follows. Write the answers down, because th
 
 ## Set up the site
 
-1. **Make the site** from the Essay Collection, Object Collection, or Museum Exhibit starter. [Choose a Starter Site](../getting-started/templates) compares them, and [Create Your Site](../getting-started/) takes about ten minutes. Pick a repository name you can keep: every student's copy inherits it.
+1. **Make the site** from the Essay Collection, Object Collection, or Museum Exhibit starter. [Choose a Starter Site](../getting-started/templates) compares them, and [Create Your Site](../getting-started/) takes about fifteen minutes. Pick a repository name you can keep: every student's copy inherits it.
 2. **Make one entry for students to copy.** Turn a sample folder into a starter, with placeholder text that says what belongs in its place and notes that say what to change. In the block at the top of the file, a line that begins with `#` is a note the site ignores. Leave a finished example beside it, so students can see where the starter leads.
 3. **Fix the lists.** If students choose a category or tags, settle the choices now and print them on your class page exactly as they should be typed. A list that changes in week three means reopening every entry.
 4. **Decide how unfinished work stays hidden.** With the route described next, that is built in: nothing appears on the class site until you approve it. To hold back a page that is already there, add the line `published: false` to the block at the top of its file, and the site is built without it.

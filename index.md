@@ -145,7 +145,7 @@ You are still the editor. You judge the result, ask for revisions, and decide wh
 {% capture closing_text %}
 This is one of those things that takes longer to describe than to do. The guides run long because every step is written out---you shouldn't have to work anything out on your own, or guess what a page means by "commit."
 
-The doing is short. Make a site from one of the starting points, change a line of text, watch it go live. Ten minutes of that will teach you more about how this works than any paragraph here can.
+The doing is short. Make a site from one of the starting points, change a line of text, watch it go live. Fifteen minutes of that will teach you more about how this works than any paragraph here can.
 
 [Choose a starter site →](docs/getting-started/templates){: .btn-primary}
 {% endcapture %}

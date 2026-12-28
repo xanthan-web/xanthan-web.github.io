@@ -191,6 +191,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- The guides agree on which editor to use: GitHub's own page for a change to
+  one file, the editor (the `.` key) for anything with folders, and the editor
+  from the start on a class site. Make Your First Edit explains the choice.
+- The guides agree on where colors and fonts go: a theme file of your own,
+  never `base.css`. Colors & Fonts begins with making one.
+- The Museum look's scripts load for any theme with `museum` in its name, so
+  the theme can be copied and changed. Before, a renamed copy lost them.
 - Create Your Site no longer has a step for setting `baseurl`. GitHub Pages
   supplies the address when there is no such line, so the starters now leave
   it out and there is nothing to match to the repository's name. A site that
@@ -427,6 +434,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- Tables in the guides no longer print a long first column over the one
+  beside it.
 - A map placed in a page with `maps/figure-map.html` no longer slides over
   the menu bar as the page scrolls. The map's layers were numbered above the
   bar; the map now keeps them to itself.

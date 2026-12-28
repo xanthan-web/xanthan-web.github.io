@@ -28,13 +28,13 @@ That is the whole cycle: **ask, review, save, refresh.** Everything below is a v
 
 Open the AI chat panel in VS Code and type:
 
-> *"Change the main highlight color on my site to a deep teal."*
+> *"Change the main highlight color on my site to a deep teal. Put the change in my own theme file, and make one if I don't have one."*
 
-That is the whole request. You don't need to know which file controls colors, what the color is called in the code, or how colors work on websites. Finding that out is the AI's job.
+The second sentence is worth keeping. It has the AI leave Xanthan's own files alone, so your choices stay in one place that is easy to find and easy to undo. Beyond that, you don't need to know what the color is called in the code, or how colors work on websites. Finding that out is the AI's job.
 
-The AI will find the file that controls your site's visual design (`base.css`) and, in it, a variable called something like `--accent-primary`, which is the name your site uses for its highlight color. It will suggest changing that value to a teal, and it should adjust the related colors too (links when you hover over them, borders, button backgrounds) so that everything still goes together. You'll see a preview of the changes. Accept them, save the file, and refresh your browser.
+The AI will find the name your site uses for its highlight color, a variable called something like `--accent-primary`. It will set that name to a teal in a small file in `assets/css/themes`, and if the file is new it will add a line to `_config.yml` that switches it on. It should adjust the related colors too (links when you hover over them, borders, button backgrounds) so that everything still goes together. You'll see a preview of the changes. Accept them, save the file, and refresh your browser.
 
-**What you just learned, without studying anything:** your site's colors are named variables in a single file. Change one, and the new color appears on every page. You didn't need to know that going in. Now that you do, your next request can be more exact.
+**What you just learned, without studying anything:** your site's colors are named variables. Change one, and the new color appears on every page. You didn't need to know that going in. Now that you do, your next request can be more exact.
 
 **If it's not quite right,** say so: "That's too green---more blue-teal, like the ocean." It usually takes a few rounds. That is how choosing a color goes, with or without an AI.
 
@@ -46,7 +46,7 @@ The AI will find the file that controls your site's visual design (`base.css`) a
 
 You are describing a *feeling* here, which is a perfectly good way to ask. You don't need to know font names, how fonts get loaded onto websites, or which file controls typography. "Academic but not stuffy" is enough to go on.
 
-The AI does two things with that. It loads a new font (probably from Google Fonts, a free library of web typefaces) and updates the variable that controls heading fonts across your site. You may see it edit two different places, which is expected. Accept the changes, save, and refresh.
+The AI does two things with that. It loads a new font (probably from Google Fonts, a free library of web typefaces) and sets the variable that controls heading fonts across your site. Both belong in your theme file. Accept the changes, save, and refresh.
 
 **You may not like the first suggestion.** Treat it as a starting point. "That's too formal, something a little more modern" or "I like it but can we try one with a bit more personality?" is the kind of reply that gets you closer. The AI will offer alternatives, and you pick the one that fits.
 
@@ -54,7 +54,7 @@ The AI does two things with that. It loads a new font (probably from Google Font
 
 ## Try it: ask the AI to explain something
 
-Open the file the AI edited in the color exercise (`base.css`) and highlight a chunk that looks unfamiliar, such as the section with all the `--spacing` or `--radius` variables. Then ask:
+Open `assets/css/base.css`, where Xanthan keeps its defaults, and highlight a chunk that looks unfamiliar, such as the section with all the `--spacing` or `--radius` variables. Then ask:
 
 > *"What does this section do? Explain it like I've never seen CSS before."*
 
@@ -102,7 +102,7 @@ The AI doesn't get offended by feedback. Tell it what's wrong, and it'll adjust.
 
 After a few of these conversations you will start to notice things, because you have been working with the materials:
 
-- That colors and fonts live in `base.css` and use variables with names like `--accent-primary`
+- That colors and fonts are variables with names like `--accent-primary`: Xanthan's defaults in `base.css`, and your choices in a theme file
 - That spacing uses a consistent system (`--spacing-sm`, `--spacing-md`, `--spacing-lg`)
 - That components are included with `{% raw %}{% include ... %}{% endraw %}` tags and have parameters
 - That your site's navigation is a YAML file listing page titles and URLs

@@ -17,8 +17,10 @@ Not here: anything a reader's own site would use
   Reference table layout: pins column widths for the
   standard three-column pattern (Field | Example | What it does).
   Assumes most docs tables follow this pattern.
-  If a table on a docs page has a different structure,
-  add class="auto-table" and override table-layout: auto on it.
+  The first column wraps when it has to; without that a long entry runs
+  across the column beside it.
+  If a table on a docs page has a different structure, put {: .auto-table}
+  on the line under it and the columns size themselves to their contents.
 */
 .container table {
   table-layout: fixed;
@@ -27,12 +29,34 @@ Not here: anything a reader's own site would use
 .container table th:first-child,
 .container table td:first-child {
   width: 18%;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .container table th:nth-child(2),
 .container table td:nth-child(2) {
   width: 36%;
+}
+
+.container table.auto-table {
+  table-layout: auto;
+}
+
+.container table.auto-table th,
+.container table.auto-table td {
+  width: auto;
+}
+
+/* On a phone a wide table scrolls inside its own box, so the page does not. */
+@media (max-width: 600px) {
+  .container table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .container table th:nth-child(n),
+  .container table td:nth-child(n) {
+    width: auto;
+  }
 }
 
 /* Documentation index */

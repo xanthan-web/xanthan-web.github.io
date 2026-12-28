@@ -7,7 +7,7 @@ title: Themes
 
 # Themes
 
-To change a few colors or swap a font, [Colors & Fonts](colors-and-fonts) is enough. A theme is the next step: a whole look, kept in a file of its own.
+If you have changed a color by following [Colors & Fonts](colors-and-fonts), you have already made a small theme. This page is about larger ones: whole looks, the ones that come with Xanthan, and how to build your own.
 
 ## What a theme is (and isn't)
 
@@ -150,7 +150,7 @@ Activate any theme by setting `theme_css` in `_config.yml` to the theme file nam
 - **Use the two-tier color system** - named colors + semantic variables
 - **Add comments** - explain your design decisions for your future self
 - **Test thoroughly** - check all page types with your theme
-- **Keep base.css untouched** - preserve it as a fallback
+- **Leave Xanthan's own files alone** - that means `base.css` and the themes listed above. To change one of those themes, copy it, give the copy a name of its own such as `my-folio.css`, and point `theme_css` at the copy. For the Museum theme, keep `museum` in the name.
 - **Change link underlines with their two variables** - `--link-underline-width` and `--link-underline-style`. A rule written on `a` also lands on every card, button and menu item, because those are links too.
 - **Look at your accent on the dark parts** - a color that reads well on the page can disappear on the footer or over a header picture. Folio, Studio and Poster all handle this by pointing the variable at a color that reads there, inside those areas only.
 
@@ -185,5 +185,5 @@ The loading code lives in `_includes/html/html-head.html`, but most users do not
 
 ## Next Steps
 
-- See [Colors & Fonts](colors-and-fonts) for quick tweaks without a theme file
+- See [Colors & Fonts](colors-and-fonts) for the variables that matter most, and a tool for trying colors
 - Explore [Using AI](../using-ai/) to help build your theme

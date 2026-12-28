@@ -1566,7 +1566,8 @@ See [Forest]({{ site.baseurl }}/scrollstories/forest/) for the components in an 
 ## Museum exhibits
 
 The Museum Exhibit starter combines Markdown entries with exhibition rooms.
-Use `theme_css: museum` for the museum presentation. Object pages use
+Use `theme_css: museum` for the museum presentation, or a copy of that theme with
+`museum` in its name, such as `my-museum`. Object pages use
 `layout: object`, essays `layout: essay`, and rooms `layout: exhibition`.
 Each layout builds the opening from front matter and leaves the body for Markdown.
 

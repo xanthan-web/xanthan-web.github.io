@@ -111,14 +111,14 @@ A heading labels a group of links inside a dropdown. It appears as a small line 
 
 The top menu is controlled by one data file, `_data/nav-top.yml`.
 
-1. Press `.` on your repository page (or change `github.com` to `github.dev` in the address bar) to open the browser editor
-2. Open `_data/nav-top.yml`
+1. In your repository, open the `_data` folder and click `nav-top.yml`
+2. Click the pencil icon (✏️) to edit it
 3. Follow the pattern of the existing entries:
    ```yaml
    - title: "My New Page"
      url: "/my-new-page"
    ```
-4. Commit and push
+4. Click **Commit changes...**
 
 ### Common tasks
 

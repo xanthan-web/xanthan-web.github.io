@@ -43,8 +43,8 @@ Your image is now in your repository at `assets/images/your-image.jpg`.
 
 ## Add it to a page
 
-1. Press **`.`** on your repository page (or change `github.com` to `github.dev` in the address bar) to open the code editor
-2. Open the page where you want the image (e.g., `index.md`)
+1. In your repository, click the page where you want the image (e.g., `index.md`)
+2. Click the pencil icon (✏️) to edit it
 3. Paste this code where you want the image to appear:
 
 ```
@@ -58,7 +58,9 @@ Your image is now in your repository at `assets/images/your-image.jpg`.
 
 4. Replace `your-image.jpg` with your actual filename (capitalization matters)
 5. Update caption/alt text so they describe your image
-6. Commit and push, as in [Make Your First Edit](first-edit#save-and-publish)
+6. Click **Commit changes...**, as in [Make Your First Edit](first-edit#commit-it)
+
+If the page is a folder with its own `images` folder inside, as essays and objects are, [the editor](first-edit#when-to-use-the-editor) is easier: drag the picture onto the `images` folder, then change the page, and commit both together.
 
 ---
 

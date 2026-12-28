@@ -27,7 +27,7 @@ Four decisions shape everything that follows. Write the answers down, because th
 
 ## Set up the site
 
-1. **Make the site** from the Essay Collection or Object Collection starter. [Choose a Starter Site](../getting-started/templates) compares the two, and [Create Your Site](../getting-started/) takes about ten minutes. Pick a repository name you can keep: every student's copy inherits it.
+1. **Make the site** from the Essay Collection, Object Collection, or Museum Exhibit starter. [Choose a Starter Site](../getting-started/templates) compares them, and [Create Your Site](../getting-started/) takes about ten minutes. Pick a repository name you can keep: every student's copy inherits it.
 2. **Make one entry for students to copy.** Turn a sample folder into a starter, with placeholder text that says what belongs in its place and notes that say what to change. In the block at the top of the file, a line that begins with `#` is a note the site ignores. Leave a finished example beside it, so students can see where the starter leads.
 3. **Fix the lists.** If students choose a category or tags, settle the choices now and print them on your class page exactly as they should be typed. A list that changes in week three means reopening every entry.
 4. **Decide how unfinished work stays hidden.** With the route described next, that is built in: nothing appears on the class site until you approve it. To hold back a page that is already there, add the line `published: false` to the block at the top of its file, and the site is built without it.
@@ -43,6 +43,8 @@ Nearly every class site built on Xanthan so far has taken the same route. It has
 3. When the work is ready, they send it back as a **pull request**: a request that the class site take in their changes. You read it, and if it is right, you merge it.
 
 The reasons are practical. A student cannot break the class site or anyone else's work, because nothing they do touches either. And you see every change before it is published.
+
+They do all of it in GitHub's editor, which opens in the browser with nothing to install. GitHub's own pages can change a file but cannot copy a folder, and copying a folder is the first thing a student does. The student page starts them in the editor, and it is kinder to keep them there.
 
 The alternative is to add students as collaborators on the class repository itself (**Settings**, then **Collaborators**, then **Add people**), so that everyone edits the one site. That is fewer steps, and it suits a small group you trust to stay inside their own folders. But every commit is published at once, and there is no review.
 

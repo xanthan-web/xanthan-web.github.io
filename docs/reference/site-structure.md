@@ -43,7 +43,7 @@ You will not see this folder on GitHub. It appears only if you preview the site 
 **Styling, images, and resources**
 
 Everything visual is kept here:
-- `assets/css/` - Style files that control colors, fonts, spacing, and layout. You'll edit files here when you want to customize your site's appearance.
+- `assets/css/` - Style files that control colors, fonts, spacing, and layout. Your own colors and fonts go in a [theme file](colors-and-fonts), in the `themes` folder here.
 - `assets/images/` - Where you upload photos and graphics. Any images you want to use on your site should be stored here.
 - `assets/js/` - JavaScript files for interactive features (you rarely need to touch these).
 
@@ -63,11 +63,11 @@ This folder contains working ScrollStory examples: Xanthan pages where text, ima
 
 ## Moving files into folders
 
-To organize pages into folders (e.g. `projects/my-project.md`) from GitHub's browser editor:
+Anything to do with folders is a job for [the editor](../getting-started/first-edit#when-to-use-the-editor). To move a page into one (e.g. `projects/my-project.md`):
 
-1. Open the file in the editor
-2. Click the filename at the top of the editor tab
-3. Edit the path to include the folder --- GitHub creates the folder automatically
+1. Press **`.`** on your repository page, or change `github.com` to `github.dev` in the address bar
+2. If the folder does not exist yet, right-click in the file list, choose **New Folder...**, and name it
+3. Drag the page onto the folder
 4. Commit and push
 
 Remember that moving a page changes its URL, so update any links pointing at it.

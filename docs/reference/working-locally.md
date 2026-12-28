@@ -62,18 +62,20 @@ A quick checklist to prevent common errors:
 
 ---
 
-## Browser or local?
+## Three ways to edit
 
-| | GitHub editor | Local editing |
-|---|---|---|
-| **Setup** | None | Install 2 apps |
-| **Best for** | Quick edits, single pages | Frequent changes, multiple files |
-| **File management** | Limited | Full (drag, drop, rename, move) |
-| **Works offline** | No | Yes |
-| **AI assistance** | Limited | Full (Copilot, Cursor, etc.) |
-| **Instant preview** | No | Yes (see below) |
+| | GitHub's own page | GitHub's editor | Your own computer |
+|---|---|---|---|
+| **How you open it** | The pencil on any file | The `.` key | GitHub Desktop, then VS Code |
+| **Setup** | None | None | Install 2 apps |
+| **Best for** | Changing one page | Anything with folders, or several files | Working on the site most days |
+| **Copy, rename, and move folders** | No | Yes | Yes |
+| **Works offline** | No | No | Yes |
+| **AI assistants that edit your files** | No | Limited | Yes (Copilot, Cursor, etc.) |
+| **See a change before publishing** | No | No | Yes (see below) |
+{: .auto-table}
 
-Most people start in the browser and move to local editing as their site grows. Neither is the wrong choice; use whichever you find easier.
+The editor and VS Code are nearly the same program, so what you learn in one carries over to the other. [When to use the editor](../getting-started/first-edit#when-to-use-the-editor) introduces it.
 
 ---
 

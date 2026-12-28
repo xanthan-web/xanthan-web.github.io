@@ -1,11 +1,11 @@
 /* === Studio Theme === */
 /*
   The modern look for a personal site. The homepage opens on a field of
-  cobalt with the name set very large in a heavy grotesque, the portrait on a
-  tilted block of blush pink, and the role in a pill. Below, the lead item
-  sits on a rounded blush panel, and the cards become tiles of different
+  vermilion with the name set very large in a heavy grotesque, the portrait on a
+  tilted block of amber, and the role in a pill. Below, the lead item
+  sits on a rounded apricot panel, and the cards become tiles of different
   sizes with a round arrow button in the corner of each. Every other page
-  opens the same way: its title on the cobalt, and its picture as a rounded
+  opens the same way: its title on the vermilion, and its picture as a rounded
   card that hangs off the bottom of the band.
 
   Loads:    after the base Xanthan CSS. Set theme_css: studio in _config.yml.
@@ -18,8 +18,9 @@
             the includes and layouts stay as they are.
 
   Teaching purpose:
-  - Two colours used as surfaces, not as trim: whole areas are cobalt or
-    blush, and each carries text chosen to read on it
+  - A palette built from neighbours: every colour is a red or an orange, at a
+    different strength, so large areas of them sit together. The strongest,
+    amber, is kept for a few small things
   - Corners are three tokens, so the whole site goes round at once
   - A rule can ask how many cards there are: three get a large tile and two
     small ones, any other number gets an even grid
@@ -32,15 +33,18 @@ CSS VARIABLE OVERRIDES
 *****************************************************/
 :root {
   /* ===== Studio palette ===== */
-  --studio-cobalt: #2438d6;        /* The opening band and the menu bar; links on the page, 7.7:1 there */
-  --studio-cobalt-deep: #16259a;   /* The cobalt for hover, and behind header pictures; 11.4:1 on paper */
-  --studio-blush: #ffd6dd;         /* The second surface. Ink reads on it at 14.0:1, cobalt at 6.1:1 */
-  --studio-paper: #fbfaf7;         /* Page; 7.7:1 on cobalt as text */
-  --studio-mist: #eceef7;          /* A cool pale tint for tiles and panels on the page */
-  --studio-ink: #12131a;           /* Blue-black: text, the footer, solid buttons */
-  --studio-muted: #565a6b;         /* Summaries and captions; 6.5:1 on paper, 5.9:1 on mist, 5.2:1 on blush */
+  /* Warm neighbours on the colour wheel, red through orange, with plum for
+     the darks. To change the look's colour, move all of them together. */
+  --studio-vermilion: #cb3217;       /* The opening band, the menu bar, buttons; links on the page, 5.1:1 there */
+  --studio-vermilion-deep: #96200b;  /* The vermilion for hover, and for small text on apricot, 6.4:1 */
+  --studio-amber: #ffb53d;           /* The spark: behind the portrait, the role. Plum reads on it at 9.6:1 */
+  --studio-apricot: #ffdcb5;         /* The second surface: the lead item, a pulled quotation */
+  --studio-peach: #ffeedb;           /* The palest tint, for tiles and panels; 4.6:1 on vermilion as text */
+  --studio-paper: #fffbf5;           /* Page; 5.1:1 on vermilion as text */
+  --studio-ink: #35101d;             /* Dark plum: text and the footer */
+  --studio-muted: #74505a;           /* Summaries and captions; at least 5.3:1 on every pale surface */
   /* The arrow in the corner of a tile: a line and a head, pointing up and right. */
-  --studio-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312131a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M7 17 17 7M8 7h9v9'/%3e%3c/svg%3e");
+  --studio-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2335101d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M7 17 17 7M8 7h9v9'/%3e%3c/svg%3e");
 
   /* ===== Fonts ===== */
   --font-heading: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
@@ -55,43 +59,43 @@ CSS VARIABLE OVERRIDES
 
   /* ===== Backgrounds ===== */
   --bg-page: var(--studio-paper);
-  --bg-card: var(--studio-mist);
-  --bg-accent: var(--studio-blush);
-  --bg-code: var(--studio-mist);
+  --bg-card: var(--studio-peach);
+  --bg-accent: var(--studio-apricot);
+  --bg-code: var(--studio-peach);
   --bg-code-block: var(--studio-ink);
   --text-code-block: var(--studio-paper);
-  --bg-nav: var(--studio-cobalt);
+  --bg-nav: var(--studio-vermilion);
   --bg-footer: var(--studio-ink);
   --bg-footer-bottom: var(--studio-ink);
 
   /* Bands */
-  --bg-section-alt: var(--studio-mist);
-  --bg-section-alt-flat: var(--studio-mist);
+  --bg-section-alt: var(--studio-peach);
+  --bg-section-alt-flat: var(--studio-peach);
   --border-section-alt: transparent;
   --text-section-alt-heading: var(--studio-ink);
-  --bg-section-cool: var(--studio-blush);
+  --bg-section-cool: var(--studio-apricot);
   --border-section-cool: transparent;
   --text-section-cool-heading: var(--studio-ink);
-  --bg-section-warm: var(--studio-cobalt);
+  --bg-section-warm: var(--studio-vermilion);
   --text-section-warm: var(--studio-paper);
   --text-section-warm-heading: var(--studio-paper);
-  --text-section-warm-link: var(--studio-blush);
+  --text-section-warm-link: var(--studio-peach);
   --text-section-warm-link-hover: var(--studio-paper);
-  --border-section-warm: var(--studio-blush);
-  --border-section-accent: var(--studio-cobalt);
+  --border-section-warm: var(--studio-amber);
+  --border-section-accent: var(--studio-vermilion);
 
   --bg-feature-card: var(--studio-ink);
   --text-feature-card: var(--studio-paper);
   --text-feature-card-muted: color-mix(in srgb, var(--studio-paper) 78%, transparent);
   --border-feature-card: transparent;
-  --border-feature-card-hover: var(--studio-blush);
-  --bg-feature-band: var(--studio-cobalt);
+  --border-feature-card-hover: var(--studio-amber);
+  --bg-feature-band: var(--studio-vermilion);
   --text-feature-band: var(--studio-paper);
   --text-feature-band-muted: color-mix(in srgb, var(--studio-paper) 85%, transparent);
-  --text-feature-band-link: var(--studio-blush);
+  --text-feature-band-link: var(--studio-peach);
   --text-feature-band-link-hover: var(--studio-paper);
-  --bg-editorial-note: var(--studio-blush);
-  --border-editorial-note: var(--studio-cobalt);
+  --bg-editorial-note: var(--studio-apricot);
+  --border-editorial-note: var(--studio-vermilion);
   --bg-scrim: var(--studio-ink);
   --bg-tile: var(--studio-ink);
 
@@ -100,25 +104,25 @@ CSS VARIABLE OVERRIDES
   --text-on-dark: var(--studio-paper);
   --text-muted: var(--studio-muted);
   --text-lede: var(--studio-ink);
-  --text-kicker: var(--studio-cobalt);
+  --text-kicker: var(--studio-vermilion);
   --text-footer-link: var(--studio-paper);
   --text-footer-bottom: color-mix(in srgb, var(--studio-paper) 72%, transparent);
   --hero-tagline-color: var(--studio-muted);
   --metadata-border: color-mix(in srgb, var(--studio-ink) 18%, transparent);
 
   /* ===== Accent and interaction ===== */
-  --accent-primary: var(--studio-cobalt);
-  --accent-primary-dark: var(--studio-cobalt-deep);
-  --accent-border: var(--studio-cobalt);
-  --interactive-hover: var(--studio-cobalt-deep);
-  --interactive-hover-bg: var(--studio-cobalt);
-  --interactive-subtle: color-mix(in srgb, var(--studio-cobalt) 9%, transparent);
-  --interactive-subtle-hover: color-mix(in srgb, var(--studio-cobalt) 16%, transparent);
+  --accent-primary: var(--studio-vermilion);
+  --accent-primary-dark: var(--studio-vermilion-deep);
+  --accent-border: var(--studio-vermilion);
+  --interactive-hover: var(--studio-vermilion-deep);
+  --interactive-hover-bg: var(--studio-vermilion);
+  --interactive-subtle: color-mix(in srgb, var(--studio-vermilion) 9%, transparent);
+  --interactive-subtle-hover: color-mix(in srgb, var(--studio-vermilion) 16%, transparent);
   --link-underline-width: 2px;
   --link-underline-style: solid;
-  --button-bg: var(--studio-ink);
-  --button-hover-bg: var(--studio-cobalt);
-  --card-bg: var(--studio-mist);
+  --button-bg: var(--studio-vermilion);
+  --button-hover-bg: var(--studio-vermilion-deep);
+  --card-bg: var(--studio-peach);
   --card-border: transparent;
   --card-hover-border: transparent;
   --card-heading-color: var(--studio-ink);
@@ -141,38 +145,49 @@ CSS VARIABLE OVERRIDES
 
   /* ===== Page headers =====
      Only a full-height header still lays its picture over this colour. A
-     neutral dark keeps the picture's own colours; cobalt would stain it. */
+     neutral dark keeps the picture's own colours; vermilion would stain it. */
   --bg-page-header: var(--studio-ink);
   --page-header-subtitle: color-mix(in srgb, var(--studio-paper) 85%, transparent);
   --page-header-caption: color-mix(in srgb, var(--studio-paper) 85%, transparent);
   --page-header-caption-hover: var(--studio-paper);
 
   /* ===== Maps ===== */
-  --map-route: var(--studio-cobalt);
+  --map-route: var(--studio-vermilion);
   --map-marker-edge: var(--studio-ink);
 }
 
 
 /*****************************************************
-DARK SURFACES
+SURFACES
 
-The cobalt that reads on the page cannot be seen on itself, or on the footer.
-Wherever the background is cobalt or ink (the menu bar, the opening band, the
-footer, the search screen, a page header) the accent and the hover colour are
-re-pointed at the blush, and every rule inside that asks for them gets it.
+The vermilion that marks a link on the page cannot be seen on itself or on
+plum, and is a little too light for small text on apricot. Each of those
+surfaces re-points the accent and the hover colour at something that reads
+there, and every rule inside that asks for them gets it: peach on vermilion
+and over a picture, amber on plum, the deeper vermilion on apricot.
 *****************************************************/
 .top-nav,
-.home-profile,
-footer,
-.search-overlay {
-  --interactive-hover: var(--studio-blush);
+.home-profile {
+  --accent-primary: var(--studio-peach);
+  --interactive-hover: var(--studio-peach);
 }
 
-.home-profile,
-.page-header,
 footer,
 .search-overlay {
-  --accent-primary: var(--studio-blush);
+  --accent-primary: var(--studio-amber);
+  --interactive-hover: var(--studio-amber);
+}
+
+/* A full-height header sets its small label over a picture. */
+.page-header {
+  --accent-primary: var(--studio-peach);
+}
+
+.feature-block,
+.section-cool,
+.pullquote {
+  --accent-primary: var(--studio-vermilion-deep);
+  --text-kicker: var(--studio-vermilion-deep);
 }
 
 
@@ -216,13 +231,13 @@ h2 {
   line-height: 1.12;
 }
 
-/* A pulled quotation: a blush panel, with the words set large and upright. */
+/* A pulled quotation: an apricot panel, with the words set large and upright. */
 .pullquote {
   width: auto;
   margin-block: var(--spacing-xl);
   padding: clamp(1.5rem, 4vw, 2.75rem);
   border-radius: var(--radius-lg);
-  background: var(--studio-blush);
+  background: var(--studio-apricot);
 }
 
 .pullquote::before {
@@ -254,13 +269,13 @@ figcaption {
   text-align: left;
 }
 
-/* Tables: a mist panel with round corners, the headings in small capitals. */
+/* Tables: a peach panel with round corners, the headings in small capitals. */
 table {
   overflow: hidden;
   border-collapse: separate;
   border-spacing: 0;
   border-radius: var(--radius-md);
-  background: var(--studio-mist);
+  background: var(--studio-peach);
 }
 
 th,
@@ -308,12 +323,12 @@ td:first-child {
 /*****************************************************
 MENU BAR
 
-The same cobalt as the band under it, so the page opens on one field of
+The same vermilion as the band under it, so the page opens on one field of
 colour. On a wide screen the name and the links sit on the edges of the
 page's measure.
 *****************************************************/
 .top-nav {
-  background-color: var(--studio-cobalt);
+  background-color: var(--studio-vermilion);
 }
 
 .top-nav-brand {
@@ -339,7 +354,7 @@ page's measure.
 PAGE HEADER — the band, and a card hung off it
 
 Xanthan's page header lays its picture faintly behind the title, over a dark
-colour. Here the title is set very large on the cobalt, the same field the
+colour. Here the title is set very large on the vermilion, the same field the
 menu bar is on, and the picture is a rounded card in its own colours whose
 lower part hangs below the band onto the page.
 
@@ -359,7 +374,7 @@ well to outrank it.
   height: auto;
   padding: clamp(1.5rem, 4vw, 3rem) max(var(--spacing-sm), calc(50% - var(--home-measure, 64rem) / 2)) 0;
   overflow: visible;
-  background: linear-gradient(to bottom, var(--studio-cobalt) calc(100% - var(--studio-header-drop)), transparent 0);
+  background: linear-gradient(to bottom, var(--studio-vermilion) calc(100% - var(--studio-header-drop)), transparent 0);
 }
 
 .page-wrap .page-header--section .page-header-grid,
@@ -444,13 +459,13 @@ well to outrank it.
 /*****************************************************
 PROFILE INTRO — the opening band
 
-Cobalt, edge to edge. The name is the picture: very large, very heavy, set
-tight. The portrait sits on a block of blush that is turned a few degrees,
-so a corner of pink shows on each side of it.
+Vermilion, edge to edge. The name is the picture: very large, very heavy, set
+tight. The portrait sits on a block of amber that is turned a few degrees,
+so a corner of it shows on each side of it.
 *****************************************************/
 .home-profile {
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem);
-  background: var(--studio-cobalt);
+  background: var(--studio-vermilion);
   color: var(--studio-paper);
 }
 
@@ -459,7 +474,7 @@ so a corner of pink shows on each side of it.
   gap: var(--spacing-lg);
 }
 
-/* The blush block. It shares the portrait's cell of the grid and is the
+/* The amber block. It shares the portrait's cell of the grid and is the
    same size, so it needs no measurements of its own. */
 .home-profile .home-profile-inner::before {
   grid-area: 1 / 1;
@@ -467,7 +482,7 @@ so a corner of pink shows on each side of it.
   width: 9rem;
   aspect-ratio: 4 / 5;
   border-radius: var(--radius-lg);
-  background: var(--studio-blush);
+  background: var(--studio-amber);
   content: "";
   transform: rotate(-7deg);
 }
@@ -503,7 +518,7 @@ so a corner of pink shows on each side of it.
   margin-top: var(--spacing-md);
   padding: 0.4rem 0.95rem;
   border-radius: var(--radius-md);
-  background: var(--studio-blush);
+  background: var(--studio-amber);
   color: var(--studio-ink);
   font-size: 0.9rem;
   font-weight: 600;
@@ -527,7 +542,7 @@ so a corner of pink shows on each side of it.
 .home-profile-links a:focus-visible {
   border-color: var(--studio-paper);
   background: var(--studio-paper);
-  color: var(--studio-cobalt-deep);
+  color: var(--studio-vermilion-deep);
 }
 
 /* Side by side: the text on the left, the portrait large on the right. */
@@ -558,7 +573,7 @@ so a corner of pink shows on each side of it.
 /*****************************************************
 FEATURE BLOCK — the lead item
 
-A rounded panel of blush, drawn behind the block so that it reaches a little
+A rounded panel of apricot, drawn behind the block so that it reaches a little
 past the picture and the text on every side.
 *****************************************************/
 .feature-block {
@@ -574,7 +589,7 @@ past the picture and the text on every side.
   inset-inline: max(var(--spacing-xs), calc(50% - var(--home-measure, 64rem) / 2 - 2.25rem));
   z-index: -1;
   border-radius: calc(var(--radius-lg) + 0.75rem);
-  background: var(--studio-blush);
+  background: var(--studio-apricot);
   content: "";
 }
 
@@ -586,9 +601,9 @@ past the picture and the text on every side.
 .feature-block .home-section-label {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  border: 1.5px solid var(--studio-cobalt);
+  border: 1.5px solid var(--studio-vermilion-deep);
   border-radius: 999px;
-  color: var(--studio-cobalt);
+  color: var(--studio-vermilion-deep);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0;
@@ -610,16 +625,16 @@ past the picture and the text on every side.
 .feature-block-cta,
 .feature-block-cta:visited {
   padding: 0.75rem 1.4rem;
-  border-color: var(--studio-ink);
+  border-color: var(--studio-vermilion);
   border-radius: 999px;
-  background: var(--studio-ink);
+  background: var(--studio-vermilion);
   color: var(--studio-paper);
   font-weight: 600;
 }
 
 .feature-block-cta:hover {
-  border-color: var(--studio-cobalt);
-  background: var(--studio-cobalt);
+  border-color: var(--studio-vermilion-deep);
+  background: var(--studio-vermilion-deep);
   color: var(--studio-paper);
 }
 
@@ -679,7 +694,7 @@ tile is pointed at.
 }
 
 .v-card:hover a.card-link::after {
-  background-color: var(--studio-blush);
+  background-color: var(--studio-amber);
   transform: rotate(45deg);
 }
 
@@ -766,8 +781,8 @@ tile is pointed at.
 /*****************************************************
 FEATURE GRID AND PANELS
 
-Each point starts under a short cobalt bar, in place of the rule under its
-title. As panels they are mist tiles, or paper ones on a tinted band.
+Each point starts under a short vermilion bar, in place of the rule under its
+title. As panels they are peach tiles, or paper ones on a tinted band.
 *****************************************************/
 .feature-grid-item h3 {
   align-self: start;
@@ -784,14 +799,14 @@ title. As panels they are mist tiles, or paper ones on a tinted band.
   height: 0.3rem;
   margin-bottom: var(--spacing-sm);
   border-radius: 999px;
-  background: var(--studio-cobalt);
+  background: var(--studio-vermilion);
   content: "";
 }
 
 .feature-grid--panels .feature-grid-item {
   border: 0;
   border-radius: var(--radius-lg);
-  background: var(--studio-mist);
+  background: var(--studio-peach);
   box-shadow: none;
 }
 

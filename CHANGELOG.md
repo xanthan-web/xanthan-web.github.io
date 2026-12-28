@@ -48,12 +48,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   university press: the profile is a cover in oxblood cloth, made to stay at
   the left of every page with `profile_sidebar`, a page's title sits over
   its header picture, which becomes a mounted plate, and the cards are a
-  contents list. Studio is the modern one: an opening band of cobalt blue,
-  the name set very large, blush pink, round corners, cards as tiles of
-  different sizes, and each page's header picture as a rounded card hung
-  off the blue. Poster is the one for people who care about design: yellow
-  and black, the name in condensed capitals as wide as the window, pictures
-  printed in black on the yellow, and page titles on black labels. All
+  contents list. Studio is the modern one: an opening band of vermilion,
+  the name set very large, apricot and amber, round corners, cards as tiles
+  of different sizes, and each page's header picture as a rounded card hung
+  off the red. Poster is the one for people who care about design: black
+  on off-white, the name in condensed capitals as wide as the window, yellow
+  behind the portrait and the lead picture, and page titles on black labels. All
   three show a header picture in its own colors or a deliberate two, with
   no tint laid over it. They restyle the same includes and change no page,
   so one site can be switched from one to another with `theme_css`. Themes

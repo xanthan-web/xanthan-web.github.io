@@ -48,8 +48,8 @@ is the loud one." | split: '|'
 
 {% assign portfolio_look_alts =
 "The Alexandra Ruiz portfolio in the Folio look: a dark red panel down the left with a portrait and a name, beside a route map, a project title in italic, and a numbered list of pages|
-The same portfolio in the Studio look: the name very large on a band of cobalt blue, the current project on a pink card, and rounded tiles for the other pages|
-The same portfolio in the Poster look: the name in black capitals across a yellow band, the current project on black, and page names in heavy capitals" | split: '|'
+The same portfolio in the Studio look: the name very large on a band of vermilion red, the current project on an apricot card, and rounded tiles for the other pages|
+The same portfolio in the Poster look: the name in black capitals on off-white, the portrait and a map printed on yellow, the current project on black, and page names in heavy capitals" | split: '|'
 %}
 
 {% include images/figure-wrap.html

@@ -104,7 +104,26 @@ Some folders start with an underscore (`_data`, `_includes`, `_layouts`, `_site`
 
 **Folders with an underscore (`_`)** are special Jekyll system folders that control how your site works. You'll occasionally edit files in `_data` and rarely touch `_includes` or `_layouts`.
 
-**Folders without one** are for your content. Rename, move, or delete them as you need. Your pages, images, and projects go here.
+**Folders without one** are published with your site, and most of them are yours. Make as many as you like and call them what you like. Three came with Xanthan. Leave `assets` where it is and keep its name, because every page looks there for its styling; add to it freely. `docs` and `scrollstories` can be deleted when you have finished with them.
+
+---
+
+## Getting a newer version of Xanthan
+
+Your site is a copy, and it stays as it was on the day you made it. When Xanthan gains a component or fixes a bug, your site does not change. It has no need to: a site that works goes on working.
+
+If you do want something newer, you replace Xanthan's files with fresh ones and leave your own alone. This means moving folders, so do it on your own computer. [Working Locally](working-locally) explains how to get your site there, and how to preview it before anyone else sees the result.
+
+1. Commit everything first, so that you can go back.
+2. If you have made a theme file in `assets/css/themes`, or changed `base.css`, put a copy of it somewhere outside the site.
+3. Open the repository of the starter you began from, such as [portfolio-template](https://github.com/xanthan-web/portfolio-template). Click the green **Code** button, then **Download ZIP**, and unzip it.
+4. Replace these folders in your site with the ones from the download: `_includes`, `_layouts`, `assets/css`, `assets/js`, and `docs`. Replace the files `assets/search-index.json`, `Gemfile`, and `docker-compose.yaml` as well. The guides have pictures of their own, in the `gallery`, `maps`, and `site` folders of `assets/images`; copy over any you are missing. If your site has a `Gemfile.lock` or a `Dockerfile`, delete it.
+5. In `scrollstories`, replace the sample stories or delete them. Keep any story of your own.
+6. Put your theme file back, and preview the site.
+
+Your pages, your images, `_config.yml`, and everything in `_data` stay as they are.
+
+Now and then Xanthan renames a component, and a page that asks for it by the old name stops the site from building. The error says `Could not locate the included file` and gives the old name. Look for the component in the [Component Library](component-library) and correct the name on your page. In the Portfolio starter's early homepages, for instance, `nav/card-stack.html` is now `cards/card-stack.html`. Until it is fixed, readers go on seeing the last version that worked.
 
 ---
 

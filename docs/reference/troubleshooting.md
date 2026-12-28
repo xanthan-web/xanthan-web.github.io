@@ -163,7 +163,7 @@ date: 2024-12-02
 
 **Check the path.** If a page is at `essays/water-rights.md`, the URL is `/essays/water-rights`. Make sure your link matches the file's actual location in your repository.
 
-**Check baseurl.** If your site is a project site (like `username.github.io/my-project/` rather than just `username.github.io`), make sure `baseurl` in `_config.yml` is set to `/my-project`. This affects how all paths resolve.
+**Check baseurl.** Open `_config.yml` and look for a line that begins `baseurl:`. If every link is broken and the site has lost its styling, that line is the likely cause: it has to match the name of your repository, and a site that was renamed or copied often has the old one. Delete the line and commit. GitHub works out the address by itself.
 
 ---
 

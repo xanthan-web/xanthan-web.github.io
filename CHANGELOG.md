@@ -191,6 +191,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- Create Your Site no longer has a step for setting `baseurl`. GitHub Pages
+  supplies the address when there is no such line, so the starters now leave
+  it out and there is nothing to match to the repository's name. A site that
+  already has the line keeps working as it is.
+- Site Structure says which folders can be renamed or deleted (`assets`
+  cannot), and explains how to bring a newer version of Xanthan into a site
+  that was made from a starter.
 - What ScrollStories Are says at the top what they are for: the kind of story
   ArcGIS StoryMaps tells, made in an open and sustainable way. It also says
   what they leave out (layers of spatial data, analysis), that most stories do

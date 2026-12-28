@@ -1,10 +1,10 @@
 /* === Poster Theme === */
 /*
-  The design-led look for a personal site, drawn like a printed poster: one
-  loud yellow, black, and a condensed grotesque set as large as the window
-  allows. The homepage opens on the name, in capitals from edge to edge, over
-  a thick rule; under it the statement is set large in a serif, and the
-  portrait is printed onto the yellow in black. The lead item is a black
+  The design-led look for a personal site, drawn like a printed poster:
+  black on off-white paper, one loud yellow, and a condensed grotesque set as
+  large as the window allows. The homepage opens on the name, in capitals from
+  edge to edge, over a thick rule; under it the statement is set large in a
+  serif, and the portrait is printed in black on a block of yellow. The lead item is a black
   band, and the cards become an index of very large titles.
 
   Loads:    after the base Xanthan CSS. Set theme_css: poster in _config.yml.
@@ -20,6 +20,8 @@
     width gives the condensed capitals without loading a second family
   - A picture can be printed in two colours with a blend mode, so the same
     image file serves every theme
+  - A loud colour goes further in small amounts: the yellow marks the
+    portrait, the lead picture and the button, and the page stays paper
   - Scale is a design decision: the name is sized from the window's width
 */
 
@@ -35,7 +37,7 @@ CSS VARIABLE OVERRIDES
   --poster-paper: #fbfaf4;        /* Page; 18.1:1 on black as text */
   --poster-paper-deep: #efede3;   /* A band or a panel that is not yellow */
   --poster-grey: #55554f;         /* Summaries and captions; 7.2:1 on paper, 5.4:1 on yellow */
-  --poster-red: #c42a0f;          /* Links, on paper only: 5.5:1 there, 4.9:1 on the deeper paper */
+  --poster-red: #c42a0f;          /* Errors, and the route on a map. Not part of the look otherwise */
   --poster-rule: 3px;             /* Every rule on the site is this thick */
 
   /* ===== Fonts ===== */
@@ -55,13 +57,12 @@ CSS VARIABLE OVERRIDES
   --bg-code: color-mix(in srgb, var(--poster-black) 8%, var(--poster-paper));
   --bg-code-block: var(--poster-black);
   --text-code-block: var(--poster-paper);
-  --bg-nav: var(--poster-yellow);
+  --bg-nav: var(--poster-paper);
   --bg-footer: var(--poster-black);
   --bg-footer-bottom: var(--poster-black);
 
-  /* Bands. Yellow is kept for the places the theme draws itself, because a
-     red link cannot be read on it; the bands a page can ask for are paper
-     or black. */
+  /* Bands. Yellow is kept for the few places the theme draws itself; the
+     bands a page can ask for are paper or black. */
   --bg-section-alt: var(--poster-paper-deep);
   --bg-section-alt-flat: var(--poster-paper-deep);
   --border-section-alt: var(--poster-black);
@@ -97,24 +98,24 @@ CSS VARIABLE OVERRIDES
   --text-on-dark: var(--poster-paper);
   --text-muted: var(--poster-grey);
   --text-lede: var(--poster-black);
-  --text-kicker: var(--poster-red);
+  --text-kicker: var(--poster-black);
   --text-footer-link: var(--poster-paper);
   --text-footer-bottom: color-mix(in srgb, var(--poster-paper) 72%, transparent);
   --hero-tagline-color: var(--poster-grey);
   --metadata-border: var(--poster-black);
 
   /* ===== Accent and interaction ===== */
-  --accent-primary: var(--poster-red);
+  --accent-primary: var(--poster-black);
   --accent-primary-dark: var(--poster-black);
   --accent-border: var(--poster-black);
-  --interactive-hover: var(--poster-black);
-  --interactive-hover-bg: var(--poster-red);
+  --interactive-hover: var(--poster-grey);
+  --interactive-hover-bg: var(--poster-black);
   --interactive-subtle: color-mix(in srgb, var(--poster-black) 7%, transparent);
   --interactive-subtle-hover: color-mix(in srgb, var(--poster-black) 13%, transparent);
   --link-underline-width: 2px;
   --link-underline-style: solid;
   --button-bg: var(--poster-black);
-  --button-hover-bg: var(--poster-red);
+  --button-hover-bg: var(--poster-grey);
   --card-bg: transparent;
   --card-border: var(--poster-black);
   --card-hover-border: var(--poster-black);
@@ -151,20 +152,13 @@ CSS VARIABLE OVERRIDES
 /*****************************************************
 SURFACES
 
-The red that marks a link on paper cannot be read on yellow or on black, so
-each of those surfaces re-points the accent and the hover colour at something
-that can, and every rule inside that asks for them gets it. On yellow the
-answer is black; on black it is yellow.
+A link on paper is black and underlined, which cannot be seen on black. The
+black surfaces re-point the accent and the hover colour at yellow, and every
+rule inside that asks for them gets it.
 *****************************************************/
 .top-nav {
   --text-on-dark: var(--poster-black);
   --interactive-hover: var(--poster-black);
-}
-
-.home-profile,
-.feature-grid--panels .feature-grid-item {
-  --accent-primary: var(--poster-black);
-  --interactive-hover: var(--poster-grey);
 }
 
 .feature-block,
@@ -242,9 +236,8 @@ main .container > h2 {
 }
 
 /* The two shorter headers (section and banner). The picture is printed in
-   two colours, black on the yellow, like every other picture this look
-   handles, and the title is a black label in the bottom corner with the
-   yellow showing through as its letters. The label reads on any picture, so
+   black on the paper, and the title is a black label in the bottom corner
+   with yellow letters. The label reads on any picture, so
    the title needs no shadow. */
 .page-wrap .page-header--section,
 .page-wrap .page-header--banner {
@@ -252,7 +245,7 @@ main .container > h2 {
   align-items: flex-end;
   padding: 0;
   border-bottom: var(--poster-rule) solid var(--poster-black);
-  background: var(--poster-yellow);
+  background: var(--poster-paper);
   isolation: isolate;
 }
 
@@ -303,13 +296,12 @@ main .container > h2 {
 /*****************************************************
 MENU BAR
 
-Yellow, over a thick rule, with everything on it in black capitals. A link
-shows it is pointed at with a bar under it, since the colour has nowhere
-darker to go.
+Paper, over a thick rule, with everything on it in black capitals. A link
+shows it is pointed at with a bar under it.
 *****************************************************/
 .top-nav {
   border-bottom: var(--poster-rule) solid var(--poster-black);
-  background-color: var(--poster-yellow);
+  background-color: var(--poster-paper);
   font-stretch: 75%;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -346,7 +338,7 @@ darker to go.
 /*****************************************************
 PROFILE INTRO — the poster
 
-Yellow, edge to edge. The text block gives up its own box so that the name,
+Black on paper, edge to edge. The text block gives up its own box so that the name,
 the role, the statement, the links and the portrait can each be placed on
 one grid: the name across the top, and under its rule the small print on the
 left, the statement in the middle and the portrait on the right.
@@ -354,7 +346,7 @@ left, the statement in the middle and the portrait on the right.
 .home-profile {
   padding: clamp(1rem, 2.5vw, 2.25rem) clamp(1rem, 3vw, 3rem) clamp(2rem, 5vw, 4rem);
   border-bottom: var(--poster-rule) solid var(--poster-black);
-  background: var(--poster-yellow);
+  background: var(--poster-paper);
   color: var(--poster-black);
 }
 
@@ -401,9 +393,24 @@ left, the statement in the middle and the portrait on the right.
   text-transform: uppercase;
 }
 
-/* The portrait is printed on the yellow: grey first, then multiplied onto
+/* The block of yellow. It shares the portrait's cells of the grid and is
+   stretched to the same size, so it needs no measurements of its own. */
+.home-profile .home-profile-inner::before {
+  grid-column: 1 / span 4;
+  grid-row: 2;
+  align-self: stretch;
+  background: var(--poster-yellow);
+  content: "";
+}
+
+.home-profile--circle .home-profile-inner::before {
+  border-radius: 50%;
+}
+
+/* The portrait is printed on that block: grey first, then multiplied onto
    whatever is behind it, so white becomes yellow and black stays black. */
 .home-profile-photo {
+  position: relative;
   grid-column: 1 / span 4;
   grid-row: 2;
   max-width: none;
@@ -469,6 +476,7 @@ left, the statement in the middle and the portrait on the right.
 /* On a tablet the portrait stands on the left and the text runs down
    beside it. */
 @media (min-width: 600px) and (max-width: 991px) {
+  .home-profile .home-profile-inner::before,
   .home-profile-photo {
     grid-row: 2 / span 3;
   }
@@ -504,6 +512,7 @@ left, the statement in the middle and the portrait on the right.
     margin-top: 0;
   }
 
+  .home-profile .home-profile-inner::before,
   .home-profile-photo {
     grid-column: 10 / -1;
     grid-row: 2 / span 2;
@@ -529,6 +538,12 @@ portrait, and shows its own colours when it is pointed at.
   border-radius: 0;
   background: var(--poster-yellow);
   box-shadow: none;
+}
+
+/* In the index the small pictures are printed on the paper instead, so the
+   yellow stays with the lead item. */
+.v-card .card-img-top {
+  background: var(--poster-paper);
 }
 
 .feature-block-image img,
@@ -589,7 +604,7 @@ CARDS — the index
 
 No boxes and no columns. Each vertical card is a line of the index, between
 thick rules: its title very large on the left, its summary in the middle and
-its picture, printed in black on yellow, on the right. The line turns yellow
+its picture, printed in black on the paper, on the right. The line turns yellow
 when it is pointed at.
 *****************************************************/
 .card-grid {
@@ -719,7 +734,8 @@ when it is pointed at.
 FEATURE GRID AND PANELS
 
 A point's title sits under a thick rule, like every heading on the page. As
-panels the points are blocks of yellow.
+panels the points are sheets of paper under the same rule, a shade away from
+whatever band they stand on.
 *****************************************************/
 .feature-grid-item h3 {
   align-self: start;
@@ -735,9 +751,15 @@ panels the points are blocks of yellow.
 
 .feature-grid--panels .feature-grid-item {
   border: 0;
+  border-top: var(--poster-rule) solid var(--poster-black);
   border-radius: 0;
-  background: var(--poster-yellow);
+  background: var(--poster-paper-deep);
   box-shadow: none;
+}
+
+.section-alt .feature-grid--panels .feature-grid-item,
+.section-cool .feature-grid--panels .feature-grid-item {
+  background: var(--poster-paper);
 }
 
 .feature-grid--panels .feature-grid-item h3 {

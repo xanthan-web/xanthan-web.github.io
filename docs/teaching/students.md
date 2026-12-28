@@ -29,7 +29,7 @@ A fork is your own complete copy of the class site's files, kept under your acco
 3. Keep the default settings, including the name, and click **Create fork**.
 4. Check the address bar. It should now show your username: `github.com/YOUR-USERNAME/CLASS-SITE`.
 
-Do not rename the fork, now or later. The site's settings expect the original name, and a renamed copy loses its styling and images.
+Do not rename the fork, now or later. On some class sites the settings include the original name, and a renamed copy loses its styling and images.
 
 ### Turn on your preview site
 

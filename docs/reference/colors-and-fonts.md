@@ -9,19 +9,51 @@ title: Colors & Fonts
 
 Color and type are part of how readers take in your work. A cool palette with a spare layout carries different weight than something warm and textured, and a serif heading sounds more like a monograph than a sans-serif does. These are rhetorical choices as much as aesthetic ones, and they are yours to make.
 
-Xanthan keeps all visual decisions (colors, fonts, spacing) in a single file: `assets/css/base.css`. You only need to know a little about how that file works to change it.
+Xanthan gives every color and font a name, and lists the defaults in one file, `assets/css/base.css`. You don't change that file. You make a short file of your own, called a theme file, which holds only the colors and fonts you want to be different. Yours is read last, so yours wins. Delete a line from it and the default comes back.
 
-If you're only changing your own site, editing `base.css` is fine. If you want a reusable visual identity you can turn on, turn off, or share with someone else, make a separate file in `assets/css/themes/` instead. The [Themes](themes) guide walks through that pattern.
+Keeping your choices apart has a second advantage: if you ever bring in [a newer version of Xanthan](site-structure#getting-a-newer-version-of-xanthan), `base.css` is replaced and your file is not.
 
-Check one thing first. If `_config.yml` has a `theme_css:` line with a name after it, your site is already using a theme, and the theme's file in `assets/css/themes/` overrides `base.css`. A color you change in `base.css` will not show if the theme sets the same variable, so make the change in the theme's file instead. The Object Collection and Museum Exhibit starters both come with a theme switched on.
+---
+
+## Make your theme file
+
+You do this once. It touches two files, so use [the editor](../getting-started/first-edit#when-to-use-the-editor).
+
+**If your site has no theme yet,** which is the case for the Portfolio, Essay Collection, and ScrollStory starters:
+
+1. In `assets/css/themes`, make a new file called `my-theme.css`
+2. Put this in it:
+
+   ```css
+   :root {
+     --accent-primary: #5b7fa6;
+   }
+   ```
+
+3. In `_config.yml`, add this line, or fill it in if it is already there:
+
+   ```yaml
+   theme_css: my-theme
+   ```
+
+4. Commit. When the site has rebuilt, links and buttons are blue.
+
+**If `_config.yml` already names a theme,** as it does in the Object Collection and Museum Exhibit starters, begin from that one:
+
+1. In `assets/css/themes`, copy the file it names, such as `canyon-wall.css`, and paste it into the same folder
+2. Rename the copy with `my-` at the front: `my-canyon-wall.css`
+3. In `_config.yml`, change the line to match: `theme_css: my-canyon-wall`
+4. Commit. The site looks the same as before, and the file is now yours to change.
+
+For Museum Exhibit, keep the word `museum` in the name. The starter looks for it.
 
 ---
 
 ## How the variable system works
 
-Rather than styling each element individually, `base.css` uses named variables. Think of it like a publisher's house style: you define a small palette of colors with human-readable names, then assign those names to roles — background, body text, accent, card surface. Change a color in the palette and it updates everywhere that color appears. Swap which color plays which role, and you shift the whole composition without touching the underlying palette.
+Rather than styling each element individually, Xanthan uses named variables. Think of it like a publisher's house style: you define a small palette of colors with human-readable names, then assign those names to roles — background, body text, accent, card surface. Change a color in the palette and it updates everywhere that color appears. Swap which color plays which role, and you shift the whole composition without touching the underlying palette.
 
-In the file it looks like this:
+In `base.css` it looks like this:
 
 ```css
 /* Named colors — your raw palette */
@@ -50,7 +82,7 @@ The four variables that make the biggest visual difference:
 
 ## Try it
 
-Use the color pickers below to explore how these four variables interact. The preview updates live. When you find something you like, the CSS snippet at the bottom shows exactly what to paste into `base.css`.
+Use the color pickers below to explore how these four variables interact. The preview updates live. When you find something you like, the CSS snippet at the bottom shows exactly what to paste into your theme file.
 
 <div class="color-lab">
   <div class="color-lab-controls">
@@ -82,7 +114,7 @@ Use the color pickers below to explore how these four variables interact. The pr
   </div>
 
   <div class="color-lab-output">
-    <div class="lab-output-label">Paste into base.css ↓</div>
+    <div class="lab-output-label">Paste into your theme file ↓</div>
     <pre id="lab-code"></pre>
   </div>
 </div>
@@ -118,10 +150,12 @@ Use the color pickers below to explore how these four variables interact. The pr
 
     code.style.color = text;
     code.textContent =
-      '--bg-page: '       + bg     + ';\n' +
-      '--text-body: '     + text   + ';\n' +
-      '--accent-primary: '+ accent + ';\n' +
-      '--bg-card: '       + cardBg + ';';
+      ':root {\n' +
+      '  --bg-page: '       + bg     + ';\n' +
+      '  --text-body: '     + text   + ';\n' +
+      '  --accent-primary: '+ accent + ';\n' +
+      '  --bg-card: '       + cardBg + ';\n' +
+      '}';
   }
 
   Object.keys(inputs).forEach(function(k) {
@@ -136,9 +170,9 @@ Use the color pickers below to explore how these four variables interact. The pr
 
 ## Applying your changes
 
-Open `assets/css/base.css` in your editor. Use Cmd-F / Ctrl-F to search for the variable name you want to change — for example, `--accent-primary`. You'll find it in the `:root { }` block near the top of the file.
+Open your theme file. If the variable you want, such as `--accent-primary`, is already in the `:root { }` block, change its value there. If it isn't, add a line for it. The full list of names is in the `:root` block of `base.css`, which is worth opening to read even though you won't be editing it.
 
-You can paste a hex color directly:
+You can use a hex color directly:
 
 ```css
 --accent-primary: #5b7fa6;
@@ -151,7 +185,7 @@ Or define a named color first and reference it — useful if you plan to use the
 --accent-primary: var(--slate-blue);
 ```
 
-Both work the same way. Save the file. If you're [previewing on your own computer](working-locally#previewing-on-your-own-computer), refresh the browser to see the change. If you're working through GitHub, push your change and wait a minute for the site to rebuild.
+Both work the same way. Commit the change and wait a minute for the site to rebuild. If you're [previewing on your own computer](working-locally#previewing-on-your-own-computer), save the file and refresh the browser.
 
 ---
 
@@ -167,14 +201,15 @@ Fonts work the same way. Three variables control almost everything you see:
 
 To use a different font, you need two things: an import that fetches it from the web, and the variable that tells the site to use it.
 
-[Google Fonts](https://fonts.google.com/) is the easiest source. Find a font you like, click "Get font," then "Get embed code," and copy the `@import` line. Paste it at the very top of `base.css`, before anything else, then update the corresponding variable in `:root`:
+[Google Fonts](https://fonts.google.com/) is the easiest source. Find a font you like, click "Get font," then "Get embed code," and copy the `@import` line. Paste it at the very top of your theme file, before anything else, then set the corresponding variable in `:root`:
 
 ```css
-/* At the very top of base.css */
+/* At the very top of your theme file */
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&display=swap');
 
-/* In the :root block */
---font-body: 'EB Garamond', serif;
+:root {
+  --font-body: 'EB Garamond', serif;
+}
 ```
 
 The font name in the `@import` URL and in the variable value must match exactly, including capitalization.
@@ -205,10 +240,10 @@ Contrast is worth checking before you commit to a color scheme. A soft sage on w
 ## Troubleshooting
 
 **Colors didn't change after saving:**
-Clear your browser cache (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). If you're on GitHub Pages, confirm your change was pushed and that the build completed successfully.
+Check that `theme_css` in `_config.yml` matches your file's name exactly, without the `.css`. Clear your browser cache (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). If you're on GitHub Pages, confirm your change was pushed and that the build completed successfully.
 
 **Only some elements changed:**
 Not every element uses the four main semantic variables. Navigation, page headers, and some components have their own rules in `nav.css`, `page-header.css`, and elsewhere. Use your browser's Inspect tool (right-click any element → Inspect) to see exactly which CSS rule is controlling a given color.
 
 **A font isn't loading:**
-Check that the `@import` line is the very first thing in `base.css` — before even the comment block. Confirm the font name in the URL matches the variable value exactly, including spaces and capitalization.
+Check that the `@import` line is at the very top of your theme file, above the `:root` block. Confirm the font name in the URL matches the variable value exactly, including spaces and capitalization.

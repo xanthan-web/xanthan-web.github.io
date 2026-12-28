@@ -55,7 +55,7 @@ Bookmark two addresses.
 Every contribution is a folder with a page inside it. Yours begins as a copy of a starter folder, and your instructor's page says which one.
 
 1. Open your fork, and check that the address shows your username.
-2. Press the **`.`** key. If the key does nothing, replace `.com` with `.dev` in the address bar and press Enter. An editor opens, with the site's files listed down the left.
+2. Press the **`.`** key. If the key does nothing, replace `.com` with `.dev` in the address bar and press Enter. An editor opens, with the site's files listed down the left. This is where you will do all your work. GitHub's ordinary pages also have a pencil for editing, but they cannot copy a folder.
 3. Right-click the starter folder and choose **Copy**. Nothing visible happens.
 4. Right-click the name of the folder that contains it, not anything inside it, and choose **Paste**. A new folder appears with `copy` in its name.
 5. Right-click that copy, choose **Rename**, type your folder name, and press Enter.

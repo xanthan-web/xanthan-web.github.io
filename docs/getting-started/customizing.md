@@ -32,15 +32,15 @@ None of it is required. Every change on this page can be made by hand, and the [
 
 ## What to do next
 
-**Start by replacing the words yourself.** Open the about page, select the sample text, type yours over it, save. That is the entire operation, with no prompt, no assistant, and no syntax. Do two or three pages this way before anything else, because it is the fastest way to see that these really are text files and that you are not locked out of your own site.
+**Start by replacing the words yourself.** Open a page, select the sample text, type yours over it, commit. That is the entire operation, with no prompt, no assistant, and no syntax. Do two or three pages this way before anything else, because it is the fastest way to see that these really are text files and that you are not locked out of your own site.
 
 That division is worth learning early. You do the writing. The machinery around it is the part you can hand off, and it is where an assistant saves you something.
 
-**Change how it looks.** Color and type do more than anything else to make a site feel yours, and they are set in variables spread across a stylesheet. You can find them by hand; keeping them consistent by hand is tedious.
+**Change how it looks.** Color and type do more than anything else to make a site feel yours. Your choices go in a short file of their own, a theme file, and [Colors & Fonts](../reference/colors-and-fonts) shows how to make it by hand. Keeping a whole palette consistent by hand is tedious, so this is a good job to give away.
 
-> *"Give the site a warmer feel---a cream background, dark brown text, and a muted terracotta accent. Keep the hover and border colors in step with it."*
+> *"Give the site a warmer feel---a cream background, dark brown text, and a muted terracotta accent. Keep the hover and border colors in step with it, and put the changes in my own theme file."*
 
-Xanthan also comes with a handful of finished [themes](../reference/themes), each a whole look you can switch on with one line. Treat a theme the way you treat the starter, as something to change.
+Xanthan also comes with a handful of finished [themes](../reference/themes), each a whole look you can switch on with one line. Treat a theme the way you treat the starter, as something to copy and change.
 
 **Add a component.** Galleries, side-by-side images, scrolling sections and maps all take named parameters. You can copy them out of the Component Library yourself; asking is faster than looking up which parameter does what.
 

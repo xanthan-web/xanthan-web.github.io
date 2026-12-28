@@ -32,7 +32,7 @@ These prompts change how your site looks and feels without touching its content 
 
 ### Why these work
 
-Each prompt describes a *feeling* and leaves the CSS to the AI, which turns it into changes across `base.css` and sometimes `typography.css`: colors, fonts, spacing, borders, and shadows, adjusted as a set. You judge the result by whether it *feels* right. Nobody will ask you about the hex codes.
+Each prompt describes a *feeling* and leaves the CSS to the AI, which turns it into colors, fonts, spacing, borders, and shadows, adjusted as a set. Ask for the changes to go in your own [theme file](../reference/colors-and-fonts#make-your-theme-file), so that they stay together and Xanthan's own files stay as they were. You judge the result by whether it *feels* right. Nobody will ask you about the hex codes.
 
 ---
 

@@ -14,9 +14,9 @@ Every page on your site is a plain text file with an `.md` extension. The file h
 
 ## Adding a new page
 
-In GitHub's browser editor (press `.` on your repository page, or change `github.com` to `github.dev` in the address bar):
+On your repository page on GitHub:
 
-1. Right-click in the file tree and choose **"New File"**
+1. Click **Add file**, then **Create new file**
 2. Name it ending in `.md` (e.g. `my-new-page.md`)
 3. Add front matter at the top:
    ```yaml
@@ -26,9 +26,11 @@ In GitHub's browser editor (press `.` on your repository page, or change `github
    ---
    ```
 4. Write your content below the front matter
-5. Commit and push
+5. Click **Commit changes...**
 
 The page is live at `/my-new-page` once GitHub rebuilds. To put it in a menu, see [Navigation](navigation).
+
+If the page needs a folder of its own, as an essay with its own pictures does, use [the editor](../getting-started/first-edit#when-to-use-the-editor). The quickest way is to copy the folder of a page you already have and rename the copy.
 
 ## The front matter block
 

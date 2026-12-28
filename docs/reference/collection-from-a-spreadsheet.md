@@ -112,6 +112,7 @@ An object can have one recording, video or PDF as well as its picture. Put it in
 | A file name, such as `interview.mp3` | The file is one you have uploaded: to `assets/media/objects/`, or to the object's own folder at `objects/the-objects-name/media/` |
 | The web address of a sound file, a video file or a PDF | It is downloaded into the object's folder the first time the import meets it, as pictures are. After that the site plays its own copy |
 | A link to a video on YouTube or Vimeo | The page shows it in that service's player. The video stays where it is |
+{: .auto-table}
 
 Sound can be MP3, M4A, WAV or OGG. Video can be MP4 or WebM. A document is a PDF, which the page offers as a button to open. A `.mov` file from a phone or a Mac needs exporting as MP4 first, because most browsers will not play it.
 

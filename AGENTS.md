@@ -561,7 +561,7 @@ why gets a comment saying why — see the `overflow` note on `.home-pick img` in
 
 ### Layouts
 - The default layout is `default.html`. Other layouts extend or parallel it: `scrollstory.html`, `nav-left.html`, `nav-profile.html`.
-- `record.html` is the page for one object in a collection, in any look. `object.html`, `essay.html` and `exhibition.html` belong to the Museum look and need `theme_css: museum`.
+- `record.html` is the page for one object in a collection, in any look. `object.html`, `essay.html` and `exhibition.html` belong to the Museum look and need `theme_css: museum`, or a copy of that theme whose name contains `museum`.
 - All layouts include `html/html-head.html`, `nav/nav-top.html`, and `layout/footer.html`.
 
 ### JavaScript

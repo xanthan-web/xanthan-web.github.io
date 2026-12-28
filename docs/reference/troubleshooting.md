@@ -190,7 +190,7 @@ Your AI assistant is often the fastest way to solve problems you can't diagnose 
 
 > *"My site won't build. Here's the error from GitHub Actions: [paste the error]. What do I need to fix?"*
 
-> *"I changed the heading color in base.css but nothing changed on my site. Can you check if I made a syntax error?"*
+> *"I changed the heading color in my theme file but nothing changed on my site. Can you check if I made a syntax error?"*
 
 > *"This page looks different from my other pages---the layout seems wrong. Can you compare the front matter to a working page and tell me what's different?"*
 

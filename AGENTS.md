@@ -6,7 +6,7 @@ Internal development reference for AI assistants and contributors working on the
 
 ## What Xanthan is
 
-Xanthan is a Jekyll + Bootstrap framework for building academic websites. It's designed for people who have intellectual and editorial ambitions for their web presence but no interest in becoming web developers. The primary audience is academics, students, and digital humanities practitioners.
+Xanthan is a Jekyll framework for building academic websites, with its own CSS and no outside CSS framework. It's designed for people who have intellectual and editorial ambitions for their web presence but no interest in becoming web developers. The primary audience is academics, students, and digital humanities practitioners.
 
 The framework has five templates (Portfolio, Essay Collection, Object Collection, Museum Exhibit, ScrollStory) and a modular design system built on CSS custom properties, Liquid includes with documented parameters, and YAML configuration.
 
@@ -165,7 +165,7 @@ A pull request compares one branch to `main`. Once the PR is merged, GitHub cons
 
 Many users are completely new to AI-assisted technical work. They need to see it work on something small (change a color, swap a font) before they'll trust it with something ambitious (build a ScrollStory, generate a CV page from a Word file). Documentation should honor this gradient:
 
-1. **On-ramp**: Simple, concrete, immediately rewarding (Your First AI Edit)
+1. **On-ramp**: Simple, concrete, immediately rewarding, and possible with nothing installed (Your First AI Edit)
 2. **Building confidence**: More substantial tasks organized by intent (Building with AI)
 3. **Reference**: Look things up when you know what you need (Component Library, Pages & Front Matter)
 
@@ -175,33 +175,39 @@ The key insight: asking the AI to explain things builds vocabulary, and vocabula
 
 ## Documentation structure
 
-Docs are organized by **user intent**, not by technology:
+Docs are organized by **user intent**, not by technology. `docs/index.md` and `_data/nav-top.yml` hold the current list of pages; this section says what each group is for and who reads it.
 
-```
-Getting Started    → "I just want to get going" (4 pages)
-Editing            → "I want to customize my site" (11 pages)
-Reference          → "I need to look something up" (5 pages)
-Using AI           → "I want to use AI to help" (3 pages)
-Class Projects     → "A whole class is adding work to one site" (2 pages; not in the portfolio or scrollstory starters)
-ScrollStories      → "I want to build a scroll narrative" (5 pages + 3 examples)
-FAQs               → Common questions
-```
+| Group | The reader is thinking | Who that is |
+|---|---|---|
+| Getting Started | "I just want to get going" | Someone with no site yet, in a browser, with nothing installed |
+| Class Projects | "A whole class is adding work to one site" | One page for the instructor, one for students |
+| ScrollStories | "I want to build a scroll narrative" | A site owner with a story in mind |
+| Reference | "I need to look something up" | A site owner who knows what they want to change |
+| Using AI | "I want to use AI to help" | A site owner, from first try to confident |
+| FAQs | "Is this for me?" | Someone still deciding |
 
-### Getting Started (live in 15 minutes)
-- Choose a Template → Create Your Site → Make Your First Edit → Add an Image
+The root `README.md` is also for someone still deciding. Anything about maintaining this repository belongs in `CONTRIBUTING.md`, here, or in `.github/TEMPLATE_SYNC.md`. A starter's README and `instructions.md` are for the person who has just made a copy of it, except in the class starters, where `instructions.md` is for students.
+
+### Three answers every page gives the same way
+
+- **Which editor.** GitHub's own page and the pencil for a change to one file; GitHub's editor (the `.` key) for anything with folders or several files; the editor from the start on a class site. VS Code on one's own computer is the optional step after that. Make Your First Edit explains the choice, and other pages link to it.
+- **Where colors and fonts go.** In a theme file of the owner's own, never in `base.css`, and never in a theme that ships with Xanthan. Colors & Fonts explains how to make one.
+- **How a class works.** Each student forks the site and sends a pull request. Adding students as collaborators is the option for a small, trusted group.
+
+Two smaller ones: creating a site takes "about fifteen minutes", and `baseurl` is never something a reader is asked to set.
+
+### Getting Started
+- Choose a Starter Site → Create Your Site → Make Your First Edit → Add an Image → Customizing Your Site
 - Each page is self-contained and short. No conceptual detours.
 
-### Editing (make it mine)
-- Editing Workflows, Pages & Front Matter, Typography, Images, Media, Colors & Fonts, Themes, Navigation, Tags, Previewing Locally
-- The split between Colors & Fonts (quick CSS variable tweaks) and Themes (creating/applying whole theme files) is deliberate: different cognitive tasks.
-
 ### Reference (look things up)
-- Site Structure, Pages & Front Matter, Component Library, Troubleshooting, Color Palettes
-- Component Library is a single long page with scrollspy-toc. Reference pages should be long and Ctrl-F friendly.
+- Colors & Fonts (making a theme file and changing a few variables) and Themes (whole looks) are separate on purpose: different cognitive tasks.
+- Component Library is a single long page with scrollspy-toc, everyday components first and the ones only Xanthan's own site uses last. Reference pages should be long and Ctrl-F friendly.
+- The technique pages in `docs/scrollstories/` show an effect first and its code second. Their sample text describes what the reader is seeing. No lorem ipsum.
 
-### Using AI (3 pages)
+### Using AI
 - Overview (architectural argument + editorial model + setup)
-- Your First AI Edit (on-ramp: change a color, swap a font, ask for explanations)
+- Your First AI Edit (on-ramp: one page in a browser chat, then a color, a font and an explanation with an assistant that edits files)
 - Building with AI (ambitious examples organized by intent, with scrollspy-toc)
 
 ### Class Projects (one site, many contributors)
@@ -409,7 +415,7 @@ When adding or revising documentation:
 
 1. **Check the tone.** Read the section above. If a draft sounds like a SaaS onboarding flow or a technical manual, revise.
 2. **Lead with the user's goal.** "You want to change how your site looks" not "CSS custom properties allow you to..."
-3. **Use plain-language prompts in examples.** Don't write `"In assets/css/base.css, change the --accent-primary variable"`. Write `"Change my main highlight color to a deep teal"`. Explain the technical details *after* showing what happened.
+3. **Use plain-language prompts in examples.** Don't write `"In assets/css/base.css, change the --accent-primary variable"`. Write `"Change my main highlight color to a deep teal"`. When the request changes how a site looks, have the prompt ask for the change to go in the owner's own theme file. Explain the technical details *after* showing what happened.
 4. **Include the "why this works" payoff.** After showing a task, briefly explain what the user just learned and why it matters for their next task.
 5. **Keep reference pages long and scannable.** Use scrollspy-toc for pages with many sections. Reference users want Ctrl-F, not click-through.
 6. **Don't add features to documentation pages.** Card layouts for hero content feel dated. Prefer large sections with images. Single-color dividers, not multi-color borders.

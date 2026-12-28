@@ -2,7 +2,7 @@
 layout: default
 title: Create Your Site
 date: 2025-10-07
-summary: Create your Xanthan site in 10 minutes with this step-by-step guide.
+summary: Create your Xanthan site in about fifteen minutes with this step-by-step guide.
 ---
 
 {% include nav/scrollspy-toc.html %}
@@ -10,9 +10,9 @@ summary: Create your Xanthan site in 10 minutes with this step-by-step guide.
 # Create Your Site
 
 {: .lede}
-**A live website in 10 minutes.** Everything happens in your browser: nothing to install, and no coding or web experience needed. The one thing you'll need is a free GitHub account, and Step 2 walks you through making one. By the end you'll have a site on the open web and enough of a feel for how it works to start making it your own.
+**A live website in about fifteen minutes.** Everything happens in your browser: nothing to install, and no coding or web experience needed. The one thing you'll need is a free GitHub account, and Step 2 walks you through making one. By the end you'll have a site on the open web and enough of a feel for how it works to start making it your own.
 
-Nothing in these steps can do any damage. The worst outcome is starting again, which takes another ten minutes.
+Nothing in these steps can do any damage. The worst outcome is starting again, which goes faster the second time.
 
 Worth having nearby: five or six images from your own work---photographs, scans, a headshot. You won't need them to create the site, but they are what turn the sample into yours once you start editing.
 
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
     {
       id: 'portfolio',
       name: 'Portfolio',
-      description: 'A site for one person\'s work. Comes with an About page, a CV, and sample project pages.',
+      description: 'A site for one person\'s work. Comes with a profile, a CV, and pages for research, teaching, and creative work.',
       repoName: 'xanthan-web/portfolio-template',
       repoUrl: 'https://github.com/xanthan-web/portfolio-template',
       webUrl: 'https://xanthan-web.github.io/portfolio-template',
@@ -362,8 +362,10 @@ GitHub is now building your site, which takes a minute or two.
 class="info"
 title="Two Important URLs to Bookmark in your browser"
 text="
-- **Repository** (where you edit): `http://github.com/YOUR-USERNAME/YOUR-USERNAME.github.io`
-- **Website** (what the world sees): `https://YOUR-USERNAME.github.io/`
+- **Repository** (where you edit): `https://github.com/YOUR-USERNAME/YOUR-REPO`
+- **Website** (what the world sees): `https://YOUR-USERNAME.github.io/YOUR-REPO/`
+
+If you named the repository `YOUR-USERNAME.github.io`, the website is at `https://YOUR-USERNAME.github.io/`, with nothing after it.
 "
 %}
 

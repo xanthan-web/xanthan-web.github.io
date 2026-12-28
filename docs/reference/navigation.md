@@ -577,7 +577,7 @@ hardcoded centre goes wrong the moment the content moves.
 
 A collection site usually wants its objects on the map and not its essays.
 `folder` limits the markers to one part of the site, and `fields` says which
-of the catalogue facts already in the front matter each popup should carry:
+of the catalog facts already in the front matter each popup should carry:
 
 ```
 {% raw %}{% include nav/map.html

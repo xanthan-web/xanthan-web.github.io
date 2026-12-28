@@ -19,7 +19,7 @@ Each one below has a starter, which is the nearly empty version you would begin 
 ## Portfolio
 
 {% capture portfolio_text %}
-A site for one person's work. It comes with an About page, a CV, and sample project pages, joined by a menu across the top. Most people working alone start here. It also gives you an answer to "do you have a website?" that doesn't involve LinkedIn.
+A site for one person's work. It comes with a profile, a CV, and pages for research, teaching, and creative work, joined by a menu across the top. Most people working alone start here. It also gives you an answer to "do you have a website?" that doesn't involve LinkedIn.
 
 The pictures show one portfolio in three looks: Folio, Studio and Poster. The text files underneath are the same in all three, and moving from one look to another takes a line or two in a settings file. They are here for inspiration. We expect you to change the colors, the type and the layout until the site looks like yours, whether you do that by hand or tell an AI assistant what you want. [Customizing Your Site](customizing) explains both.
 
@@ -95,9 +95,9 @@ A site that gathers writing by many people around a shared theme: student essays
 ## Object Collection {#object-collection}
 
 {% capture object_collection_text %}
-The same collaborative shape, built around things instead of prose: artefacts, sites, specimens, images, places. Each object gets a page holding what you would put in a catalogue entry: an image, a date, a medium, tags, and `geo` coordinates if it has a place. You write that once, on the page or as a row in a spreadsheet: the starter can [build its pages from a Google Sheet]({{ site.baseurl }}/docs/reference/collection-from-a-spreadsheet). The site then makes a grid of all the objects, a table that sorts and filters, a gallery that hangs each at its own proportions, and a map of the ones with coordinates, with no second list to keep in step. Essays have a folder of their own, for arguments that run *through* several objects. Each essay names the objects it draws on, and their pictures and links appear in it.
+The same collaborative shape, built around things instead of prose: artifacts, sites, specimens, images, places. Each object gets a page holding what you would put in a catalog entry: an image, a date, a medium, tags, and `geo` coordinates if it has a place. You write that once, on the page or as a row in a spreadsheet: the starter can [build its pages from a Google Sheet]({{ site.baseurl }}/docs/reference/collection-from-a-spreadsheet). The site then makes a grid of all the objects, a table that sorts and filters, a gallery that hangs each at its own proportions, and a map of the ones with coordinates, with no second list to keep in step. Essays have a folder of their own, for arguments that run *through* several objects. Each essay names the objects it draws on, and their pictures and links appear in it.
 
-Choose this over Essay Collection when the object *is* the entry and the writing supports it: a digital exhibit, a material-culture course, a site survey, a collection catalogue.
+Choose this over Essay Collection when the object *is* the entry and the writing supports it: a digital exhibit, a material-culture course, a site survey, a collection catalog.
 
 <div class="template-buttons">
   <div class="template-btn-row">
@@ -125,7 +125,7 @@ Choose this over Essay Collection when the object *is* the entry and the writing
 {% capture museum_exhibit_text %}
 Objects tell different stories when you put them beside one another. This starter builds a museum around those connections: themed exhibition rooms lead visitors through selected objects, essays develop the arguments, and guided routes offer a way into the collection. A timeline, gallery, and map let readers explore on their own.
 
-Choose this when the order in which a visitor meets things is part of the argument. Object Collection begins with a catalogue; Museum Exhibit begins with the rooms and the interpretation. Both keep entries in Markdown with catalogue facts written once in the front matter.
+Choose this when the order in which a visitor meets things is part of the argument. Object Collection begins with a catalog; Museum Exhibit begins with the rooms and the interpretation. Both keep entries in Markdown with catalog facts written once in the front matter.
 
 <div class="template-buttons">
   <div class="template-btn-row">

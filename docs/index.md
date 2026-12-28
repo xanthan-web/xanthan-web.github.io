@@ -17,11 +17,13 @@ This documentation is bundled with your site and matches the version of Xanthan 
 
 A live site in about fifteen minutes: choose a starter, create your repository, make your first edit.
 
-{% assign gs = site.pages | where_exp: "pg", "pg.path contains 'docs/getting-started/'" | sort: "title" %}
-{% for pg in gs %}{% unless pg.path contains 'index' %}
-- [{{ pg.title }}]({{ pg.url | prepend: site.baseurl }})
-{% endunless %}{% endfor %}
-
+- [Choose a Starter Site]({{ site.baseurl }}/docs/getting-started/templates)
+- [Create Your Site]({{ site.baseurl }}/docs/getting-started/)
+- [Make Your First Edit]({{ site.baseurl }}/docs/getting-started/first-edit)
+- [Add an Image]({{ site.baseurl }}/docs/getting-started/add-an-image)
+- [Customizing Your Site]({{ site.baseurl }}/docs/getting-started/customizing)
+{% assign gallery_page = site.pages | where: "path", "docs/getting-started/gallery.md" | first %}{% if gallery_page %}- [{{ gallery_page.title }}]({{ gallery_page.url | prepend: site.baseurl }})
+{% endif %}
 ---
 
 {% assign class_pages = site.pages | where_exp: "pg", "pg.path contains 'docs/teaching/'" | sort: "path" %}
@@ -73,10 +75,9 @@ Examples, code, and settings for particular effects. The [Component Library]({{ 
 
 Work with an AI assistant, and still be able to read your own site afterwards.
 
-{% assign ai = site.pages | where_exp: "pg", "pg.path contains 'docs/using-ai/'" | sort: "title" %}
-{% for pg in ai %}{% unless pg.path contains 'index' %}
-- [{{ pg.title }}]({{ pg.url | prepend: site.baseurl }})
-{% endunless %}{% endfor %}
+- [AI-Ready Website Building]({{ site.baseurl }}/docs/using-ai/)
+- [Your First AI Edit]({{ site.baseurl }}/docs/using-ai/first-edit)
+- [Building with AI]({{ site.baseurl }}/docs/using-ai/prompts)
 
 ---
 

@@ -21,12 +21,13 @@
 
 {%- comment -%}
   A one-pixel marker gives the image change a stable position in the text
-  without adding a visible block.
+  without adding a visible block. It carries the next image, so it is hidden;
+  otherwise a one-pixel strip of that image shows as a line across the text.
 {%- endcomment -%}
 <div class="bg-switch" id="{{ include.switch-id }}"
     data-bg-id="{{ include.bg-id }}"
     aria-hidden="true"
-    style="height: 1px; background-image: url('{{image-path}}')">
+    style="height: 1px; visibility: hidden; background-image: url('{{image-path}}')">
 </div>
 
 <script>

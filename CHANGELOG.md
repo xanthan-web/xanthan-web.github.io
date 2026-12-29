@@ -195,6 +195,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- The homepage no longer has a button in its opening that skips down to the
+  demonstration, past the reasons for using Xanthan.
 - Create Your Site and the student guide for class sites have pictures of each
   place to click. Both name GitHub's buttons as they now read, and the student
   guide explains the second step of sending a pull request.
@@ -453,6 +455,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- The opening of The Old Spanish Trail is darker, so its title and subtitle can
+  be read over the map. The small line above the title is gone.
 - A background switch no longer prints a thin colored line across the text at
   the point where the picture changes.
 - Tables in the guides no longer print a long first column over the one

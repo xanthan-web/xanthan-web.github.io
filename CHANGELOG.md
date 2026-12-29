@@ -191,6 +191,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- Make Your First Edit has a picture for each place to click, and mentions the
+  sign-in box that GitHub's editor shows the first time.
 - Your First AI Edit begins in the browser, with one page and any AI chat.
   An assistant that edits files is the second half, with steps for setting
   one up.

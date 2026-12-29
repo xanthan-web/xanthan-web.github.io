@@ -1,0 +1,105 @@
+/*****************************************************
+AREA FINDER
+
+The page where readers draw boxes on a picture to plan a pan-and-zoom tour.
+
+Loads:    only on the page that asks for it, with css: area-finder.css
+Used by:  docs/scrollstories/area-finder.md, with assets/js/area-finder.js
+Needs:    base.css tokens and container grid; buttons.css
+Not here: the tour itself, which the preview borrows (pan-zoom.css)
+*****************************************************/
+.container > .finder { grid-column: full; }
+/* Everything keeps to the text column except the desk and the preview. */
+.finder > *, .finder__work > *, .finder label { --column: min(48rem, 100% - 2 * var(--spacing-sm)); }
+.finder > :not(#finder-work), .finder__work > :not(.finder__desk, #finder-preview) { width: var(--column); margin-inline: auto; }
+.finder__desk { width: var(--column); margin-inline: auto; }
+.finder pre { margin: 0; }
+.finder { margin: 2rem 0 3rem; }
+.finder [hidden] { display: none !important; }
+.finder label { display: block; margin: 1rem 0 .3rem; }
+.finder label small { color: var(--text-muted); }
+.finder__open { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.finder__open label { margin: 0; }
+.finder .finder__open .form-control { width: auto; max-width: 100%; }
+.finder__open + .finder__open { margin-top: 1rem; }
+.finder__open .finder__address { flex: 1 1 16rem; }
+.finder__paste { margin-top: 1rem; }
+.finder__paste summary { cursor: pointer; }
+.finder__paste .btn { margin-top: .75rem; }
+.finder__stops:empty { display: none; }
+.finder__note { margin: 1rem 0 0; padding-left: .8rem; border-left: 2px solid var(--border-medium); font-size: .95rem; overflow-wrap: anywhere; }
+.finder__message { min-height: 1.6em; margin: .75rem 0; color: var(--accent-primary); }
+
+.finder__stops { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.finder__stops button, .finder__modes button {
+  padding: .4rem .9rem;
+  color: var(--text-body);
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  font: 500 .9rem/1.4 var(--font-heading);
+}
+.finder__stops button:hover, .finder__modes button:hover { background: var(--bg-accent); }
+.finder__stops button[aria-pressed="true"], .finder__modes button[aria-pressed="true"] { color: var(--text-body); background: var(--bg-field); }
+/* The same marks tie each button to its box on the picture and its numbers. */
+.finder__modes button::before, .finder__key::before {
+  content: '';
+  display: inline-block;
+  width: 1.1em;
+  height: .8em;
+  margin-right: .5em;
+  vertical-align: -.05em;
+  background: var(--bg-field);
+  border: 3px solid var(--accent-primary);
+}
+.finder__modes #finder-mode-lit::before, .finder__key--lit::before {
+  background: var(--bg-field);
+  border: 2px dashed var(--text-body);
+  outline: 1px solid var(--warning);
+}
+.finder .finder__drawing { box-shadow: 0 0 0 2px var(--accent-primary); }
+.finder__stops .finder__add { border-style: dashed; }
+.finder button:focus-visible, .finder input:focus-visible, .finder textarea:focus-visible, .finder pre:focus-visible {
+  outline: 3px solid var(--warning);
+  outline-offset: 2px;
+}
+
+.finder__desk { display: grid; gap: 1.5rem 2rem; }
+.finder__picture, .finder__form { min-width: 0; }
+.finder__modes { display: flex; gap: .5rem; }
+.finder__hint { margin: .6rem 0; font-size: .95rem; color: var(--text-muted); }
+.finder__form > label:first-child { margin-top: 0; }
+.finder__form .finder__check { display: flex; align-items: center; gap: .5rem; }
+.finder__buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.finder .form-control { display: block; width: 100%; padding: .5rem .65rem; font: 400 1rem/1.5 var(--font-body); border-radius: var(--radius-sm); color: var(--text-body); background: var(--bg-field); border: 1px solid var(--border-medium); }
+.finder .form-control[aria-invalid="true"] { outline: 2px solid var(--warning); }
+
+.finder__frame {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none; /* a finger draws here; scroll beside the picture */
+  user-select: none;
+}
+.finder__frame img { display: block; max-width: 100%; max-height: 75vh; margin: 0; border-radius: 0; }
+.finder__box { position: absolute; pointer-events: none; }
+/* Two-tone edges show up on light and dark pictures alike. */
+.finder__box--area { border: 3px solid var(--accent-primary); outline: 1px solid var(--bg-field); box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--bg-page-header) 50%, transparent); }
+.finder__box--lit { border: 2px dashed var(--text-body); outline: 2px solid var(--warning); background: color-mix(in srgb, var(--warning) 15%, transparent); }
+
+.finder__try { margin: 1.75rem 0; }
+.finder__code { position: relative; margin: .5rem 0 1.75rem; }
+.finder__code pre { max-height: 24rem; margin: 0; padding-top: 3.25rem; overflow: auto; }
+.finder__code .btn { position: absolute; top: .5rem; right: .75rem; z-index: 1; background: var(--bg-page); }
+
+@media (min-width: 992px) {
+  /* Wider than the text, for a picture big enough to draw on. */
+  .finder__desk {
+    --wide: min(1240px, 94vw);
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    width: var(--wide);
+    margin-inline: calc(50% - var(--wide) / 2);
+  }
+}

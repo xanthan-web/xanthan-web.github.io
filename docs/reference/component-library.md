@@ -1368,6 +1368,30 @@ Keep the sequence short enough to serve the argument around it.
 
 ---
 
+## Pan and Zoom
+
+**File:** `scrollybox/pan-zoom.html`
+
+Hold one picture in place and move the view around it, going in close as each text box scrolls past. Use it for a map, a painting, or a manuscript page that has several places worth stopping. [Pan and Zoom](../scrollstories/pan-zoom) shows one and explains the list of stops. The [Area Finder](../scrollstories/area-finder) writes that list from boxes you draw on the picture.
+
+```liquid
+{% raw %}{% include scrollybox/pan-zoom.html
+  image-path="images/my-map.jpg"
+  alt-text="Describe the whole picture."
+  steps=page.tour
+%}{% endraw %}
+```
+
+| Parameter | Required | Default | Notes |
+|-----------|----------|---------|-------|
+| `image-path` | yes | --- | The picture; up to 4000px wide if you mean to go in close |
+| `alt-text` | no | empty | What the whole picture shows; include one |
+| `steps` | yes | --- | List of stops from front matter; each can set `area`, `text`, `label`, `highlight`, `side`, and `image` |
+
+For a history of a neighborhood, tour an insurance map block by block. For an art history essay, move from the whole painting to a hand, a letter, and a signature.
+
+---
+
 ## ScrollStory components
 
 The `scrollybox/` directory contains additional includes for building ScrollStory narratives. Use the technique guides below when you want the code and settings for a particular effect.
@@ -1381,10 +1405,11 @@ All scrollybox includes that display a text box support the `box-align` paramete
 | `scrollybox/bg-multi-long.html` | Multiple background sections in sequence |
 | `scrollybox/bg-switch.html` | Switch background images as the reader scrolls |
 | `scrollybox/bg-ss.html` | Text scrolls beside an image held in place |
+| `scrollybox/pan-zoom.html` | One picture held in place while the view moves around it |
 | `scrollybox/auto-scroll.html` | Optional, pausable automatic scrolling for demos |
 | `maps/story-map.html` | A historic map pinned in place while text scrolls over it |
 
-Technique guides: [Background Scroll Boxes](../scrollstories/bg-scrollbox), [Background Switching](../scrollstories/bg-switch), [Side-Scrolling Text](../scrollstories/side-scroll), and [Peekaboo Images](../scrollstories/peekaboo). For map settings, see [Story Map](#story-map).
+Technique guides: [Background Scroll Boxes](../scrollstories/bg-scrollbox), [Background Switching](../scrollstories/bg-switch), [Side-Scrolling Text](../scrollstories/side-scroll), [Pan and Zoom](../scrollstories/pan-zoom), and [Peekaboo Images](../scrollstories/peekaboo). For map settings, see [Story Map](#story-map).
 
 See [Forest]({{ site.baseurl }}/scrollstories/forest/) for the components in an essay and [Trail]({{ site.baseurl }}/scrollstories/trail/) for a story map. [Start Your Own Story](../scrollstories/start-your-story) walks through adapting an example.
 

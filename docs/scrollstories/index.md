@@ -107,6 +107,8 @@ Open **See how this is made** beneath an example to inspect the words and instru
 
 Use the form where looking closely matters: a painting, an archive, a field report, or a changing landscape. Ask what the reader should see while reading each passage. Keep movement that helps the argument, and let a still image linger when it needs time.
 
+To take a reader around a single picture, use [Pan and Zoom]({{ site.baseurl }}/docs/scrollstories/pan-zoom). The [Area Finder]({{ site.baseurl }}/docs/scrollstories/area-finder) lets you plan the tour by drawing on the picture.
+
 A ScrollStory can also stay simple, with generous images, captions, and footnotes.
 
 ---

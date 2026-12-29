@@ -1,0 +1,75 @@
+/*****************************************************
+PAN AND ZOOM
+
+One picture whose view moves as text boxes scroll past it. Until its script
+runs, the picture comes first and the text follows.
+
+Loads:    every page
+Used by:  scrollybox/pan-zoom.html, and the Area Finder's preview
+Needs:    base.css tokens and container grid; backgrounds.css .bg-text-box
+Not here: the Area Finder's own controls (area-finder.css)
+*****************************************************/
+
+.pan-zoom {
+  --pan-zoom-top: 0px;
+  width: 100%;
+  margin-block: var(--spacing-lg);
+  background: var(--bg-page-header); /* neutral, so it leaves the picture's colors alone */
+}
+.container > .pan-zoom { grid-column: full; }
+
+/* The menu stays at the top of the window except on hero pages, where it
+   scrolls away with the header. Start the picture below it. */
+.page-wrap:has(.top-nav):not(:has(.page-header--hero)) .pan-zoom { --pan-zoom-top: 3.75rem; }
+
+.pan-zoom__stage img { display: block; width: 100%; height: auto; margin: 0; }
+.pan-zoom__stage canvas { display: none; }
+
+.pan-zoom .bg-text-box { width: min(40rem, 90%); max-width: none; margin: var(--spacing-sm) auto; }
+.pan-zoom .bg-text-box p { margin: 0 0 .75em; }
+.pan-zoom .bg-text-box p:last-child { margin-bottom: 0; }
+.pan-zoom .bg-text-box .pan-zoom__label {
+  margin-bottom: .4em;
+  font: 700 .85rem/1.4 var(--font-heading);
+  color: var(--text-kicker);
+}
+
+@media screen {
+  .pan-zoom--moving { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+  .pan-zoom--moving .pan-zoom__stage {
+    grid-area: 1 / 1;
+    align-self: start;
+    position: sticky;
+    top: var(--pan-zoom-top);
+    height: calc(100svh - var(--pan-zoom-top));
+    overflow: hidden;
+  }
+
+  /* The picture stays in the page for screen readers; the canvas shows it. */
+  .pan-zoom--moving .pan-zoom__stage img { position: absolute; inset: 0; height: 100%; object-fit: contain; opacity: 0; }
+  .pan-zoom--moving .pan-zoom__stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+  .pan-zoom--moving .pan-zoom__steps { grid-area: 1 / 1; position: relative; pointer-events: none; }
+  .pan-zoom--moving .pan-zoom__step { display: grid; align-items: center; min-height: 125svh; }
+  .pan-zoom--moving .pan-zoom__step[data-highlight] { min-height: 155svh; } /* more time to look */
+
+  .pan-zoom--moving .bg-text-box { pointer-events: auto; justify-self: end; width: min(25rem, 34%); margin: 0 4vw 0 0; }
+  .pan-zoom--moving [data-side="left"] .bg-text-box { justify-self: start; margin-left: 4vw; }
+
+  /* Beside the picture there is no room for the text, so it goes underneath. */
+  @media (max-width: 768px) {
+    .pan-zoom--moving .pan-zoom__stage {
+      z-index: 2;
+      height: 44svh;
+      background: var(--bg-page-header);
+      border-bottom: 1px solid var(--border-on-dark);
+      box-shadow: 0 calc(-1 * var(--pan-zoom-top)) var(--bg-page-header); /* hides boxes passing under the menu */
+    }
+    .pan-zoom--moving .pan-zoom__steps { grid-area: auto; }
+    .pan-zoom--moving .pan-zoom__step { min-height: 85svh; }
+    .pan-zoom--moving .pan-zoom__step[data-highlight] { min-height: 105svh; }
+    .pan-zoom--moving .pan-zoom__step .bg-text-box { justify-self: center; width: 90%; margin: 0; padding: var(--spacing-sm); }
+    .pan-zoom--moving .bg-text-box p { line-height: 1.5; }
+  }
+}

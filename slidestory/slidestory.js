@@ -24,7 +24,7 @@
   let pictures = new Map(); // file path in the story's folder -> { url, blob }
   let nameChosen = false;
   let here = -1;            // the scene last worked on
-  let unsaved = false;
+  let unsaved = false;      // changed since the last download
 
   const say = words => { $('b-message').textContent = words; };
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -99,7 +99,7 @@
   const fields = [...builder.querySelectorAll('[data-field]')];
 
   function show() {
-    $('b-desk').hidden = !story.scenes.length;
+    $('b-desk').hidden = $('b-new').hidden = !story.scenes.length;
     fields.forEach(field => { if (field.id !== 'b-header') field.value = story[field.dataset.field]; });
     showName();
     showScenes();
@@ -173,7 +173,128 @@
     card.scrollIntoView({ block: 'nearest' });
   }
 
-  const changed = () => { unsaved = true; };
+  /* ---------- Drafts ---------- */
+
+  // Drafts stay in this browser, in a small database: one entry for each story,
+  // and one for each of its pictures, so that typing never rewrites a photograph.
+  const newDraft = () => ({ id: crypto.randomUUID(), saved: 0, kept: new Set() });
+  let draft = newDraft();
+  let pending = false; // changed since the last save
+  let timer, saving = Promise.resolve(), opened;
+
+  const answer = request => new Promise((yes, no) => {
+    request.onsuccess = () => yes(request.result);
+    request.onerror = () => no(request.error);
+  });
+  const database = () => opened = opened || new Promise((yes, no) => {
+    const request = indexedDB.open('slidestory', 1);
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore('stories', { keyPath: 'id' });
+      request.result.createObjectStore('pictures'); // key: [story id, path]
+    };
+    request.onsuccess = () => yes(request.result);
+    request.onerror = () => no(request.error);
+  });
+  async function records(mode, does) {
+    const work = (await database()).transaction(['stories', 'pictures'], mode);
+    const done = new Promise((yes, no) => { work.oncomplete = yes; work.onabort = () => no(work.error); });
+    done.catch(() => {});
+    const result = await does(work.objectStore('stories'), work.objectStore('pictures'));
+    await done;
+    return result;
+  }
+
+  async function store(mine) {
+    const used = [...new Set([story.header, ...story.scenes.map(scene => scene.image)].filter(Boolean))];
+    const kept = await records('readwrite', async (stories, images) => {
+      const there = await answer(stories.get(mine.id));
+      // Changed or deleted in another tab: keep this one as a story of its own.
+      if ((there ? there.saved : 0) !== mine.saved) Object.assign(mine, newDraft());
+      const held = used.filter(path => pictures.get(path).blob);
+      held.forEach(path => { if (!mine.kept.has(path)) images.put(pictures.get(path).blob, [mine.id, path]); });
+      mine.kept.forEach(path => { if (!held.includes(path)) images.delete([mine.id, path]); });
+      const saved = Date.now();
+      stories.put({
+        id: mine.id, saved, story, name: nameChosen ? $('b-name').value : '',
+        addresses: used.filter(path => !held.includes(path)).map(path => [path, pictures.get(path).url])
+      });
+      return { saved, kept: new Set(held) };
+    });
+    Object.assign(mine, kept);
+  }
+
+  function save() {
+    clearTimeout(timer);
+    return saving = saving.then(async () => {
+      if (!pending || !story.scenes.length) return;
+      pending = false;
+      try {
+        await store(draft);
+        $('b-saved').textContent = 'Saved in this browser.';
+      } catch {
+        pending = true;
+        $('b-saved').textContent = 'This browser couldn’t save a draft. Download the folder before you close the page.';
+      }
+    });
+  }
+
+  const changed = () => {
+    unsaved = pending = true;
+    clearTimeout(timer);
+    timer = setTimeout(save, 600);
+  };
+
+  async function showDrafts() {
+    let list = [];
+    try { list = await records('readonly', stories => answer(stories.getAll())); } catch { /* no drafts, then */ }
+    list = list.filter(({ id }) => id !== draft.id).sort((a, b) => b.saved - a.saved);
+    $('b-drafts').hidden = !list.length;
+    $('b-drafts-list').replaceChildren(...list.map(({ id, saved, story }) => {
+      const title = story.title.trim() || 'Untitled';
+      const open = make('button', { type: 'button', className: 'btn-secondary btn-sm', textContent: 'Open' });
+      const drop = make('button', { type: 'button', className: 'builder-small', textContent: 'Delete' });
+      open.setAttribute('aria-label', `Open ${title}`);
+      drop.setAttribute('aria-label', `Delete ${title}`);
+      open.addEventListener('click', () => openDraft(id));
+      drop.addEventListener('click', async () => {
+        if (!confirm(`Delete “${title}” from this browser? This can’t be undone. Anything you downloaded is safe.`)) return;
+        try {
+          await records('readwrite', (stories, images) => {
+            stories.delete(id);
+            images.delete(IDBKeyRange.bound([id], [id, []]));
+          });
+        } catch { say('That draft couldn’t be deleted.'); }
+        await showDrafts();
+        $('b-drafts').hidden ? $('b-pictures').focus() : $('b-drafts-list').querySelector('button').focus();
+      });
+      const when = new Date(saved).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+      return make('li', {}, make('span', {}, make('strong', { textContent: title }),
+        make('small', { textContent: ` ${plural(story.scenes.length + 1, 'slide', 'slides')}, ${when}` })), open, drop);
+    }));
+  }
+
+  async function openDraft(id) {
+    if (!await mayReplace()) return;
+    try {
+      const [found, paths, blobs] = await records('readonly', (stories, images) => {
+        const its = IDBKeyRange.bound([id], [id, []]);
+        return Promise.all([answer(stories.get(id)), answer(images.getAllKeys(its)), answer(images.getAll(its))]);
+      });
+      if (!found) throw new Error('missing');
+      const held = new Map(found.addresses.map(([path, url]) => [path, { blob: null, url }]));
+      paths.forEach(([, path], i) => held.set(path, { blob: blobs[i], url: URL.createObjectURL(blobs[i]) }));
+      use(found.story, held, found.name, { id, saved: found.saved, kept: new Set(paths.map(([, path]) => path)) });
+      unsaved = true; // saved here, but not known to be downloaded
+      say('');
+      $('b-saved').textContent = 'Saved in this browser.';
+      fields[0].focus();
+    } catch {
+      say('That draft couldn’t be opened.');
+      showDrafts();
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
   fields.forEach(field => field.addEventListener('input', () => {
     story[field.dataset.field] = field.value;
@@ -255,7 +376,7 @@
     zoomed();
   });
 
-  $('b-name').addEventListener('input', () => { nameChosen = true; });
+  $('b-name').addEventListener('input', () => { nameChosen = true; changed(); });
   $('b-name').addEventListener('change', event => {
     event.target.value = slug(event.target.value);
     if (!event.target.value) { nameChosen = false; showName(); }
@@ -497,9 +618,17 @@
 
   /* ---------- Going back to a story ---------- */
 
-  const mayReplace = () => !unsaved || confirm('Replace the story you’re working on?');
+  // Nothing is lost if the story is saved here, or downloaded.
+  async function mayReplace() {
+    await save();
+    return !pending || !unsaved || !story.scenes.length || confirm('Replace the story you’re working on? It isn’t saved.');
+  }
 
-  function use(newStory, newPictures, folder) {
+  function use(newStory, newPictures, folder, itsDraft) {
+    clearTimeout(timer);
+    draft = itsDraft || newDraft();
+    pending = false;
+    $('b-saved').textContent = '';
     story = newStory;
     pictures = newPictures;
     here = -1;
@@ -507,6 +636,7 @@
     nameChosen = Boolean(folder);
     if (folder) $('b-name').value = folder;
     show();
+    showDrafts();
   }
 
   // Reads the YAML these pages use. Anything else stops with the line quoted,
@@ -625,7 +755,7 @@
   $('b-folder').addEventListener('change', async event => {
     const files = [...event.target.files];
     event.target.value = '';
-    if (!files.length || !mayReplace()) return;
+    if (!files.length || !await mayReplace()) return;
     try {
       const pages = files.filter(file => file.name === 'index.md')
         .sort((a, b) => a.webkitRelativePath.split('/').length - b.webkitRelativePath.split('/').length);
@@ -716,12 +846,19 @@
       + (at > 0 ? '\nThere’s also writing before the slides, which this builder leaves out. Copy only the parts you changed.' : ''));
   }
 
-  $('b-page-form').addEventListener('submit', event => {
+  $('b-page-form').addEventListener('submit', async event => {
     event.preventDefault();
     const address = $('b-page').value.trim();
-    if (address && mayReplace()) openPage(address, false);
+    if (address && await mayReplace()) openPage(address, false);
   });
-  $('b-sample').addEventListener('click', event => { if (mayReplace()) openPage(event.currentTarget.dataset.page, true); });
+  $('b-sample').addEventListener('click', async () => { if (await mayReplace()) openPage($('b-sample').dataset.page, true); });
+  $('b-new').addEventListener('click', async () => {
+    if (!await mayReplace()) return;
+    use(blank(), new Map());
+    say('');
+    $('b-pictures').focus();
+  });
 
-  addEventListener('beforeunload', event => { if (unsaved) event.preventDefault(); });
+  addEventListener('beforeunload', event => { if (pending && unsaved && story.scenes.length) event.preventDefault(); });
+  showDrafts();
 })();

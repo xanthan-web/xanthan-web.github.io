@@ -1,0 +1,155 @@
+# The pictures of GitHub in the step-by-step guides, and how to tell when one
+# is out of date. Read by scripts/check-github-pictures.rb.
+#
+# After comparing the pictures with GitHub by eye, change this date to today's.
+reviewed: 2026-12-29
+
+# Ask for a look at the start of these months, before each semester.
+review_months: [1, 8]
+
+# Each picture has:
+#   file    where it is, under assets/images/site/
+#   guide   the page it is on, or the first of them
+#   screen  how to get to that screen, signed in to GitHub
+#   docs    (optional) the page of GitHub's own help that names the same buttons
+#   words   (optional) the wording on that help page. If any of it goes, the
+#           button may have been renamed. This is the help page's wording, which
+#           is not always what the screen says. An icon counts as its name, so
+#           "click gear Settings" is a gear and then the word.
+pictures:
+  - file: create-site/use-template.png
+    guide: docs/getting-started/
+    screen: A starter's repository, then the green "Use this template" button
+    docs: /en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template
+    words: ["Use this template", "Create a new repository"]
+
+  - file: create-site/repository-name.png
+    guide: docs/getting-started/
+    screen: The form after "Create a new repository" (leave without creating one)
+    docs: /en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template
+    words: ["name for your repository"]
+
+  - file: create-site/create-repository.png
+    guide: docs/getting-started/
+    screen: The bottom of the same form
+    # The screen says "Create repository"; the help page had not caught up.
+    docs: /en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template
+    words: ["Create repository from template"]
+
+  - file: create-site/settings-tab.png
+    guide: docs/getting-started/
+    screen: Any repository of your own, at the end of the row of tabs
+    docs: /en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+    words: ["click gear Settings"]
+
+  - file: create-site/pages-item.png
+    guide: docs/getting-started/
+    screen: Settings, in the menu on the left
+    docs: /en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+    words: ["Code, planning, and automation", "click browser Pages"]
+
+  - file: create-site/branch.png
+    guide: docs/getting-started/
+    screen: Settings, then Pages, in a repository that has no website yet
+    docs: /en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+    words: ["Build and deployment", "Deploy from a branch", "Save"]
+
+  - file: create-site/site-address.png
+    guide: docs/getting-started/
+    screen: Settings, then Pages, in a repository that has a website
+    docs: /en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+    words: ["Visit site"]
+
+  - file: first-edit/file-list.png
+    guide: docs/getting-started/first-edit
+    screen: The front page of a repository, scrolled down past the folders
+
+  - file: first-edit/pencil.png
+    guide: docs/getting-started/first-edit
+    screen: Click index.md in the list of files
+    docs: /en/repositories/working-with-files/managing-files/editing-files
+    words: ["click Edit file"]
+
+  - file: first-edit/title-line.png
+    guide: docs/getting-started/first-edit
+    screen: The same file, after clicking the pencil
+
+  - file: first-edit/commit-button.png
+    guide: docs/getting-started/first-edit
+    screen: The same page, after changing something (then "Cancel changes")
+    docs: /en/repositories/working-with-files/managing-files/editing-files
+    words: ["Commit changes..."]
+
+  - file: first-edit/commit-box.png
+    guide: docs/getting-started/first-edit
+    screen: The box that "Commit changes..." opens (then "Cancel")
+    docs: /en/repositories/working-with-files/managing-files/editing-files
+    words: ["Commit message", "Commit changes"]
+
+  - file: first-edit/actions-tab.png
+    guide: docs/getting-started/first-edit
+    screen: Any repository, in the row of tabs
+    docs: /en/actions/how-tos/monitor-workflows/view-workflow-run-history
+    words: ["click play Actions"]
+
+  - file: first-edit/build-done.png
+    guide: docs/getting-started/first-edit
+    screen: The Actions tab, the top line of the list
+
+  - file: first-edit/editor-sign-in.png
+    guide: docs/getting-started/first-edit
+    screen: The editor, the first time an account opens it; you may not see this one again
+
+  - file: first-edit/editor-screen.png
+    guide: docs/getting-started/first-edit
+    screen: A repository's address with github.dev in place of github.com
+    docs: /en/codespaces/the-githubdev-web-based-editor
+    words: ["github.dev"]
+
+  - file: first-edit/editor-menu.png
+    guide: docs/getting-started/first-edit
+    screen: The editor, right-clicking a folder
+
+  - file: first-edit/editor-commit.png
+    guide: docs/getting-started/first-edit
+    screen: The editor's Source Control panel, after changing something (then undo it)
+    docs: /en/codespaces/the-githubdev-web-based-editor
+    words: ["Source Control", "Commit & Push"]
+
+  - file: class-site/fork-button.png
+    guide: docs/teaching/students
+    screen: A starter's repository, near the top right
+    docs: /en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo
+    words: ["click Fork"]
+
+  - file: class-site/create-fork.png
+    guide: docs/teaching/students
+    screen: The form that Fork opens (leave without creating one)
+    docs: /en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo
+    words: ["Create fork"]
+
+  - file: class-site/contribute.png
+    guide: docs/teaching/students
+    screen: A fork that has a change of its own, then Contribute
+
+  - file: class-site/base-and-head.png
+    guide: docs/teaching/students
+    screen: The page that "Open pull request" leads to
+    docs: /en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork
+    words: ["base repository", "head repository"]
+
+  - file: class-site/changed-files.png
+    guide: docs/teaching/students
+    screen: The same page, further down
+
+  - file: class-site/pull-request-form.png
+    guide: docs/teaching/students
+    screen: The same page, with ?expand=1 added to its address (leave without sending)
+    docs: /en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork
+    words: ["Create Pull Request"]
+
+  - file: class-site/sync-fork.png
+    guide: docs/teaching/students
+    screen: A fork that is behind the original, then "Sync fork" (do not click further)
+    docs: /en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork
+    words: ["Sync fork", "Update branch"]

@@ -17,3 +17,10 @@
 - Forest: the opening of `scrollstories/forest/`; photograph by Sebastian Unrau on Unsplash, credited in the capture and the essay.
 - Trail: Armijo's crossing in `scrollstories/trail/`; Whipple's 1854 survey map and National Park Service route data over OpenStreetMap. The map attribution remains visible in the capture.
 - Changes: none. These are browser screenshots of the sample pages, displayed at the text-column width in the ScrollStories introduction.
+
+## GitHub screenshots for Make Your First Edit
+
+- Files: everything in `first-edit/`.
+- Captured on 2026-12-29 from the Portfolio starter's repository on GitHub, and from GitHub's editor, at twice the size they are shown.
+- Changes: cropped; rings drawn around the parts to look for; the account name in `build-done.png` replaced with YOUR-USERNAME.
+- When GitHub moves a button, retake the picture and keep the filename.

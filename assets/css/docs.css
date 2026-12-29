@@ -8,7 +8,8 @@ This is documentation furniture, not framework. A site built with Xanthan never
 loads it unless it keeps the docs.
 
 Loads:    only on pages whose URL contains /docs/ (see html/html-head.html)
-Used by:  docs/getting-started/templates.md, docs/reference/colors-and-fonts.md
+Used by:  docs/getting-started/templates.md, docs/getting-started/first-edit.md,
+          docs/reference/colors-and-fonts.md
 Needs:    base.css tokens
 Not here: anything a reader's own site would use
 *****************************************************/
@@ -391,4 +392,25 @@ Not here: anything a reader's own site would use
   .setup-selector {
     grid-template-columns: 1fr;
   }
+}
+
+/*
+  Screenshots in the step-by-step guides. The files are twice the size they
+  are shown at, so they stay sharp; the width goes on the image itself.
+  The border keeps a white screenshot from dissolving into a pale page.
+*/
+.container img.screenshot {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--spacing-sm) 0 var(--spacing-md);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+}
+
+/* On a phone, paragraphs carry their own side padding. A step that holds a
+   picture is a paragraph inside a list, and would be indented twice. */
+.container li > p {
+  padding-left: 0;
+  padding-right: 0;
 }

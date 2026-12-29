@@ -345,6 +345,13 @@ page's `media` field names. The guide is
 - `footer_text` in `_config.yml` (Markdown) replaces the footer's Xanthan credit with the site's own line, followed by a small "Made with Xanthan". Without it the footer is unchanged
 - Nav demos live as unlisted pages in `docs/navigation/`
 
+### SlideStory (in testing)
+
+`slidestory/` is a page that builds a picture story: add pictures, write a passage for each, preview, and download a folder holding `index.md` and its images. The page it writes uses `scrollstory/sequence.html` and nothing else, so no finished story depends on the builder. It is off the menus, the search index and the sitemap, and it sits at the root with its own script and stylesheet so that the sync does not carry it to the starters. When it is ready to ship, move it under `docs/` and `assets/`.
+
+- The preview fetches `slidestory/template/`, a real page, and swaps in the words and pictures. It never writes the component's markup itself. If `scrollstory/sequence.html` changes its class names, check the preview and the "Go back to a story" reader in `slidestory.js`
+- It may read and write one page. It does not save, sign in, publish, or edit menus and settings. That line is what keeps it a helper and not an admin tool
+
 ### Workshop mode
 
 Workshop mode is a live-presentation feature that highlights bullet points one at a time using keyboard shortcuts. Not documented in public-facing docs — it's an internal feature for instructors and grad students doing presentations. Styles live in `assets/css/workshop.css`; the JS is inline in `_includes/html/html-js.html`.

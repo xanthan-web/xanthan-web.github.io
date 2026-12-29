@@ -1,0 +1,59 @@
+{% comment %}
+  Pan and Zoom — one picture that stays put while the view moves around it.
+  As each text box scrolls past, the picture moves to the part it describes.
+
+  Parameters:
+    - image-path: the picture (required). Use a large one, up to 4000px wide,
+      if you mean to go in close.
+    - alt-text: what the whole picture shows, for readers who can't see it
+    - steps: array, required — the stops, from front matter: steps=page.tour
+
+  Each stop:
+    - area: the part to show, as four percentages: how far in from the left,
+      how far down from the top, how wide, how tall. "0 0 100 100" (default)
+      is the whole picture. "50 50 50 50" is the lower right quarter.
+    - text: what the box says; Markdown supported
+    - label: optional short line above the text
+    - highlight: optional — grays out the rest of the view. true lights the
+      whole area; four percentages light a smaller spot. Separate two or more
+      spots with commas.
+    - side: set to left to put the box on the left, for a detail near the
+      right edge. Boxes sit on the right otherwise.
+    - image: optional second picture to fade to at this stop. Make it the same
+      size and shape as the first, so the two line up.
+
+  Nobody has to guess at the numbers: the Area Finder, docs/scrollstories/
+  area-finder.md, writes them from boxes drawn on the picture. It also reads
+  the data- attributes below to reopen a published tour, so change the two
+  together.
+
+  On phones the picture sits above the text. With reduced motion the view
+  changes without travelling. With no script, or in print, the whole picture
+  comes first and the text follows.
+  Styles: assets/css/pan-zoom.css. Movement: assets/js/pan-zoom.js.
+{% endcomment %}
+{% if include.image-path and include.steps.size > 0 %}
+{% capture tour_url %}{% include helpers/image-path.html image-path=include.image-path %}{% endcapture %}
+{::nomarkdown}
+<div class="pan-zoom">
+  <div class="pan-zoom__stage">
+    <img src="{{ tour_url | strip | escape }}" data-path="{{ include.image-path | escape }}" alt="{{ include.alt-text | escape }}" decoding="async">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="pan-zoom__steps">
+    {% for step in include.steps %}
+    {% capture step_url %}{% if step.image %}{% include helpers/image-path.html image-path=step.image %}{% endif %}{% endcapture %}
+    <div class="pan-zoom__step" data-area="{{ step.area | default: '0 0 100 100' | escape }}" data-image="{{ step_url | strip | escape }}"{% if step.image %} data-path="{{ step.image | escape }}"{% endif %}{% if step.side == 'left' %} data-side="left"{% endif %}{% if step.highlight %} data-highlight="{% if step.highlight == true %}{{ step.area | default: '0 0 100 100' | escape }}{% else %}{{ step.highlight | escape }}{% endif %}"{% endif %}>
+      <div class="bg-text-box">
+        {% if step.label %}<p class="pan-zoom__label">{{ step.label | escape }}</p>{% endif %}
+        {{ step.text | markdownify | strip }}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<script src="{{ '/assets/js/pan-zoom.js' | relative_url }}" defer></script>
+{:/nomarkdown}
+{% else %}
+<div class="xanthan-warning">pan-zoom include needs an image-path and at least one stop: steps=page.tour, with a list called tour in the settings at the top of the page.</div>
+{% endif %}

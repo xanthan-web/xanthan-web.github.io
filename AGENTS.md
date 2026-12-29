@@ -260,6 +260,7 @@ guess the file, the answer is in the header block at the top of each one.
 | `nav-left.css`, `nav-profile.css` | the two sidebar navigations |
 | `page-header.css` | the front-matter header studio |
 | `backgrounds.css`, `scrollstory.css` | scrollybox backgrounds and scrollstory type |
+| `pan-zoom.css`, `area-finder.css` | pan-and-zoom tours (`scrollybox/pan-zoom.html`), and the page that plans them |
 | `story-map.css` | historic map overlays, pinned or as a figure (`maps/`) |
 | `map.css` | the collection map and its popups (`nav/map.html`) |
 | `search.css`, `docs.css`, `workshop.css` | conditionally loaded, page-type scoped |

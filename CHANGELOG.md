@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Pan and zoom, `scrollybox/pan-zoom.html`: one picture stays in place while
+  the view moves around it, going in close on whatever the text is describing.
+  A stop can gray out everything but a highlight, or fade to a second picture.
+  The stops are a list at the top of the page. Pan and Zoom is the guide, and
+  the Component Library has the entry.
+- The Area Finder, a page that writes that list. Draw boxes on a picture,
+  preview the tour, and copy the lines. It can reopen a published tour from its
+  web address, or stops pasted from a text file. The picture stays on the
+  reader's computer, and no page depends on the finder to work.
 - A monthly check on the pictures of GitHub in the guides. It watches the
   wording on GitHub's help pages, asks for a look by eye before each semester,
   and opens an issue when either needs attention. For maintainers; it is not

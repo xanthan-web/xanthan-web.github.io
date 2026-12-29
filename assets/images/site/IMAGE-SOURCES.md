@@ -24,3 +24,10 @@
 - Captured on 2026-12-29 from the Portfolio starter's repository on GitHub, and from GitHub's editor, at twice the size they are shown.
 - Changes: cropped; rings drawn around the parts to look for; the account name in `build-done.png` replaced with YOUR-USERNAME.
 - When GitHub moves a button, retake the picture and keep the filename.
+
+## GitHub screenshots for Create Your Site and the student guide
+
+- Files: everything in `create-site/` and `class-site/`. Both guides also use some of the pictures in `first-edit/`.
+- Captured on 2026-12-29 from GitHub, at twice the size they are shown.
+- Changes: cropped; rings drawn around the parts to look for; profile pictures hidden; account, repository and folder names replaced with YOUR-USERNAME, CLASS-ACCOUNT, CLASS-SITE, YOUR-REPO and a sample folder; the description box in `pull-request-form.png` made shorter.
+- When GitHub moves a button, retake the picture and keep the filename.

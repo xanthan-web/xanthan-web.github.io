@@ -40,29 +40,23 @@ Your work stays on this computer until you download it, so download before you c
 <div class="builder-story">
 
 <section aria-labelledby="b-opening-heading">
-<h2 id="b-opening-heading">The opening</h2>
+<h2 id="b-opening-heading">Slide 1: the opening</h2>
 <div class="builder-fields">
 <label>Title<input type="text" data-field="title"></label>
 <label>Author<input type="text" data-field="author"></label>
-<label>Subtitle <small>(optional)</small><input type="text" data-field="subtitle"></label>
-<label>Opening picture<select data-field="header" id="b-header"></select></label>
-<label class="builder-wide">Heading before the first scene<input type="text" data-field="heading"></label>
-<label class="builder-wide">A sentence or two to begin <small>(optional)</small><textarea data-field="intro" rows="3"></textarea></label>
+<label class="builder-wide">Opening picture<select data-field="header" id="b-header"></select></label>
+<label class="builder-wide">A sentence or two under the title <small>(optional)</small><textarea data-field="intro" rows="3"></textarea></label>
 </div>
 </section>
 
 <section aria-labelledby="b-scenes-heading">
-<h2 id="b-scenes-heading">The scenes</h2>
-<fieldset class="builder-choice"><legend>Between scenes, the pictures</legend>
-<label><input type="radio" name="b-move" value="scroll" checked> scroll away</label>
-<label><input type="radio" name="b-move" value="fade"> fade into each other</label>
-</fieldset>
+<h2 id="b-scenes-heading">The rest of the slides</h2>
 <ol class="builder-scenes" id="b-scenes"></ol>
 </section>
 
 <section aria-labelledby="b-closing-heading">
-<h2 id="b-closing-heading">The ending</h2>
-<label>Sources, credits, or last words <small>(optional)</small><textarea data-field="closing" rows="5"></textarea></label>
+<h2 id="b-closing-heading">After the slides</h2>
+<label>Sources, notes, or further reading <small>(optional)</small><textarea data-field="closing" rows="5"></textarea></label>
 </section>
 
 </div>
@@ -87,6 +81,22 @@ Your work stays on this computer until you download it, so download before you c
 <button type="button" id="b-close">Close preview</button>
 </div>
 <div class="builder-stage"><iframe id="b-frame" title="Your story"></iframe></div>
+</dialog>
+
+<dialog class="builder-zoom" id="b-zoom" aria-labelledby="b-zoom-title">
+<h2 id="b-zoom-title">Where should readers look?</h2>
+<div class="builder-tools" role="group" aria-label="What dragging on the picture does">
+<button type="button" id="b-zoom-area" aria-pressed="true">Draw the view</button>
+<button type="button" id="b-zoom-lit" aria-pressed="false">Draw a highlight</button>
+</div>
+<p id="b-zoom-hint"></p>
+<div class="builder-frame" id="b-zoom-frame"><img id="b-zoom-image" alt="" draggable="false"><div id="b-zoom-boxes"></div></div>
+<label class="builder-check"><input type="checkbox" id="b-zoom-left"> Put the words on the left</label>
+<div class="builder-tools">
+<button type="button" id="b-zoom-whole">Show the whole picture</button>
+<button type="button" id="b-zoom-clear">Clear highlights</button>
+<button type="button" class="btn-primary btn-sm" id="b-zoom-done">Done</button>
+</div>
 </dialog>
 </div>
 

@@ -1,0 +1,118 @@
+/*****************************************************
+SCROLLSTORY SLIDES
+
+A picture story read one slide at a time. Until its script runs, and in print,
+each picture comes with its words below it.
+
+Loads:    every page
+Used by:  scrollstory/slides.html
+Needs:    base.css tokens and container grid
+Not here: pan-and-zoom tours, which move by scrolling (pan-zoom.css)
+*****************************************************/
+
+.slides {
+  --slides-top: 0px;
+  position: relative;
+  margin-bottom: var(--spacing-xl);
+  color: var(--text-on-dark);
+  background: var(--bg-page-header); /* neutral, so it leaves the picture's colors alone */
+}
+.container > .slides { grid-column: full; }
+/* Leave room for the menu, which stays at the top of the window. */
+.page-wrap:has(.top-nav):not(:has(.page-header--hero)) .slides { --slides-top: 3.75rem; }
+
+.slides__stage { display: none; }
+.slides__slide { padding: var(--spacing-md); }
+.slides__slide img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto var(--spacing-sm); }
+.slides__card {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--spacing-md);
+  font-family: var(--font-serif);
+  line-height: 1.6;
+  color: var(--text-body);
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+}
+.slides .slides__card :is(.slides__title, .slides__heading) { padding-inline: 0; }
+.slides .slides__title { margin: 0; font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; color: inherit; }
+.slides .slides__heading { margin: 0 0 .5em; font-size: 1.5rem; line-height: 1.25; color: inherit; }
+.slides__title + .slides__text:not(:empty) { margin-top: var(--spacing-sm); font-size: 1.15rem; }
+.slides .slides__card .slides__text > * { margin: 0 0 .75em; padding-inline: 0; }
+.slides .slides__card .slides__text > :is(ul, ol) { padding-left: 1.25em; }
+.slides .slides__card .slides__text > :last-child { margin-bottom: 0; }
+.slides__credit { margin-top: var(--spacing-sm); font: .8rem/1.45 var(--font-body); color: var(--text-muted); }
+.slides .slides__card .slides__credit p { margin: 0; padding: 0; }
+
+@media screen {
+  .slides--moving {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    height: calc(100svh - var(--slides-top));
+    scroll-margin-top: var(--slides-top);
+    margin-top: 0;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom; /* sideways swipes turn the slide */
+  }
+  .slides--moving:fullscreen { height: 100%; }
+
+  .slides--moving .slides__stage { grid-area: 1 / 1; display: block; position: relative; min-height: 0; }
+  .slides--moving .slides__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .slides--moving .slides__list { grid-area: 1 / 1; position: relative; display: grid; min-height: 0; }
+  .slides--moving .slides__slide {
+    grid-area: 1 / 1;
+    display: grid;
+    align-items: center;
+    justify-items: end;
+    min-height: 0;
+    padding: var(--spacing-md) 4vw;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .slides--moving .slides__slide--here { visibility: visible; opacity: 1; transition: opacity .45s ease var(--slides-wait, 0s); }
+  .slides--moving [data-side="left"], .slides--moving .slides__slide--title { justify-items: start; }
+  /* The canvas shows the picture. This one stays for screen readers. */
+  .slides--moving .slides__slide img { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .slides--moving .slides__slide:not(.slides__slide--here) img { display: none; }
+
+  .slides--moving .slides__card { width: min(25rem, 34vw); max-height: 100%; margin: 0; overflow-y: auto; box-shadow: var(--shadow-md); }
+  .slides--moving .slides__slide--title .slides__card { width: min(38rem, 55vw); padding: var(--spacing-lg); }
+
+  .slides__bar { display: flex; align-items: center; gap: var(--spacing-sm); padding: .6rem 4vw; font: .95rem/1.4 var(--font-body); }
+  .slides__bar[hidden] { display: none; }
+  .slides__bar button {
+    min-height: 2.75rem;
+    padding: .4rem 1.1rem;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--border-on-dark);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .slides__bar button:hover { border-color: currentColor; }
+  .slides__bar button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  .slides__bar button[aria-disabled="true"] { opacity: .4; cursor: default; }
+  .slides__bar [data-slides="next"]:not([aria-disabled="true"]) { color: var(--text-body); background: var(--bg-card); }
+  .slides__count { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+  .slides__bar [data-slides="full"] { margin-left: auto; }
+
+  /* Beside the picture there is no room for the words, so they go underneath. */
+  @media (max-width: 768px) {
+    .slides--moving { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; }
+    .slides--moving .slides__list { grid-area: 2 / 1; }
+    .slides--wordless .slides__stage { grid-row: 1 / 3; }
+    .slides--moving .slides__slide { align-items: start; justify-items: stretch; padding: var(--spacing-sm); }
+    .slides--moving .slides__card, .slides--moving .slides__slide--title .slides__card { width: auto; max-width: none; padding: var(--spacing-sm); }
+    .slides__bar { grid-row: 3; padding: .5rem var(--spacing-sm); }
+    .slides__bar [data-slides="full"] { display: none; }
+    .slides__bar [data-slides="next"] { margin-left: auto; }
+    .slides__bar .slides__count { margin-left: auto; }
+  }
+}
+
+@media print {
+  .slides { color: inherit; background: none; }
+  .slides__slide { break-inside: avoid; }
+}

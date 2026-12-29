@@ -1,0 +1,83 @@
+{% comment %}
+  ScrollStory Slides — a picture story read one slide at a time.
+
+  Content:
+    - slides: array, required — the slides, from front matter: slides=page.slides
+    - title: string, required — the title, on an opening slide of its own
+    - intro: string, optional — a sentence or two under the title; Markdown
+    - title-image: string, optional — the opening picture. Defaults to the
+      first slide's
+
+  Structure:
+    - id: string, default "slides" — unique ID; slide 4 has the address #slides-4
+    - heading-level: integer 1–6, default 1 — the title's level. Slides use
+      the next level down
+
+  Each slide:
+    - image-path: the picture (required)
+    - alt-text: what the picture shows, for readers who can't see it
+    - heading, text: what the slide says; both optional, Markdown in text
+    - credit: where the picture comes from; Markdown
+    - area: the part of the picture to show, as four percentages: how far in
+      from the left, how far down, how wide, how tall. Defaults to all of it
+    - highlight: grays out the rest. true, or four percentages like area;
+      separate two or more spots with commas
+    - side: left puts the words on the left. They sit on the right otherwise
+
+  Slides in a row that use the same picture move around it. A new picture
+  fades in. Readers use the buttons, the arrow keys, or a swipe; the page
+  itself scrolls as usual, and goes on to whatever follows the slides.
+
+  With no script, or in print, each picture comes with its words below it.
+  With reduced motion the view changes without travelling.
+  Styles: assets/css/slides.css. Behavior: assets/js/slides.js, which borrows
+  the drawing in pan-zoom.js.
+{% endcomment %}
+{% assign slides_ok = true %}
+{% for slide in include.slides %}{% unless slide.image-path %}{% assign slides_ok = false %}{% endunless %}{% endfor %}
+{% if include.slides.size > 0 and include.title and slides_ok %}
+{% assign slides_id = include.id | default: 'slides' %}
+{% assign title_level = include.heading-level | default: 1 | plus: 0 | at_least: 1 | at_most: 6 %}
+{% assign slide_level = title_level | plus: 1 | at_most: 6 %}
+{% assign title_image = include.title-image | default: include.slides[0].image-path %}
+{% assign slides_total = include.slides.size | plus: 1 %}
+{% capture title_url %}{% include helpers/image-path.html image-path=title_image %}{% endcapture %}
+{::nomarkdown}
+<section class="slides" id="{{ slides_id | escape }}" aria-roledescription="slideshow" aria-labelledby="{{ slides_id | escape }}-title">
+  <div class="slides__stage"><canvas aria-hidden="true"></canvas></div>
+  <div class="slides__list" aria-live="polite">
+    <div class="slides__slide slides__slide--title" id="{{ slides_id | escape }}-1" role="group" aria-roledescription="slide" aria-label="1 of {{ slides_total }}" data-fill data-path="{{ include.title-image | escape }}">
+      <img src="{{ title_url | strip | escape }}" alt="" decoding="async">
+      <div class="slides__card">
+        <h{{ title_level }} class="slides__title" id="{{ slides_id | escape }}-title">{{ include.title | escape }}</h{{ title_level }}>
+        <div class="slides__text">{{ include.intro | markdownify | strip }}</div>
+      </div>
+    </div>
+    {% for slide in include.slides %}
+    {% assign slide_number = forloop.index | plus: 1 %}
+    {% capture slide_url %}{% include helpers/image-path.html image-path=slide.image-path %}{% endcapture %}
+    <div class="slides__slide" id="{{ slides_id | escape }}-{{ slide_number }}" role="group" aria-roledescription="slide" aria-label="{{ slide_number }} of {{ slides_total }}" data-path="{{ slide.image-path | escape }}"{% if slide.area %} data-area="{{ slide.area | escape }}"{% endif %}{% if slide.side == 'left' %} data-side="left"{% endif %}{% if slide.highlight %} data-highlight="{% if slide.highlight == true %}{{ slide.area | default: '0 0 100 100' | escape }}{% else %}{{ slide.highlight | escape }}{% endif %}"{% endif %}>
+      <img src="{{ slide_url | strip | escape }}" alt="{{ slide.alt-text | escape }}" loading="lazy" decoding="async">
+      {% if slide.heading or slide.text or slide.credit %}
+      <div class="slides__card">
+        {% if slide.heading %}<h{{ slide_level }} class="slides__heading">{{ slide.heading | escape }}</h{{ slide_level }}>{% endif %}
+        <div class="slides__text">{{ slide.text | markdownify | strip }}</div>
+        {% if slide.credit %}<div class="slides__credit">{{ slide.credit | markdownify | strip }}</div>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="slides__bar" hidden>
+    <button type="button" data-slides="back" aria-controls="{{ slides_id | escape }}">Back</button>
+    <span class="slides__count"></span>
+    <button type="button" data-slides="next" aria-controls="{{ slides_id | escape }}">Next</button>
+    <button type="button" data-slides="full" aria-pressed="false">Full screen</button>
+  </div>
+</section>
+<script src="{{ '/assets/js/pan-zoom.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/slides.js' | relative_url }}" defer></script>
+{:/nomarkdown}
+{% else %}
+<div class="xanthan-warning">slides include needs a title and at least one slide, and every slide needs an image-path: slides=page.slides, with a list called slides in the settings at the top of the page.</div>
+{% endif %}

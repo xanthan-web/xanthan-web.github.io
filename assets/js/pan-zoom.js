@@ -1,5 +1,6 @@
 /* Moves the view around a picture as text boxes scroll past it.
-   Used by _includes/scrollybox/pan-zoom.html, which explains the options. */
+   Used by _includes/scrollybox/pan-zoom.html, which explains the options.
+   slides.js borrows the drawing. */
 (() => {
   if (window.panZoomReady) return; // the include may appear twice on a page
   window.panZoomReady = true;
@@ -26,110 +27,102 @@
     return [x0 + u * dx, y0 + u * dy, w0 * Math.cosh(r0) / Math.cosh(s + r0)];
   }
 
-  function start(tour) {
-    const stage = tour.querySelector('.pan-zoom__stage');
-    const first = stage.querySelector('img');
-    const canvas = stage.querySelector('canvas');
-    const pen = canvas.getContext('2d');
-    const steps = [...tour.querySelectorAll('.pan-zoom__step')].map(el => ({
-      box: el.querySelector('.bg-text-box'),
-      area: el.dataset.area.trim().split(/\s+/).map(Number),
-      left: el.dataset.side === 'left',
-      lit: (el.dataset.highlight || '').split(',').filter(spot => spot.trim())
-        .map(spot => spot.trim().split(/\s+/).map(Number)),
-      src: el.dataset.image
-    }));
-    if (!pen || !steps.length) return;
+  const numbers = words => words.trim().split(/\s+/).map(Number);
+  const spots = words => (words || '').split(',').filter(spot => spot.trim()).map(numbers);
 
+  // Draws a picture, or the way from one view to the next, on a canvas.
+  // Scrolling moves it here; buttons move it in slides.js.
+  // A view is { src, area, lit, fill }: fill covers the canvas edge to edge.
+  function painter(canvas, queue) {
+    const pen = canvas.getContext('2d');
     // A see-through gray sheet with soft-edged holes, laid over the picture.
     const sheet = document.createElement('canvas');
     const cut = sheet.getContext('2d');
     let sheetFor = '';
-    const pictures = { '': first };
-    let queued = false;
-    const queue = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => { queued = false; draw(); });
-    };
-    steps.forEach(({ src }) => {
+    const pictures = {};
+
+    function load(src) {
       if (src in pictures) return;
       const picture = new Image();
       picture.onload = queue;
       picture.src = src;
       pictures[src] = picture;
-    });
-    const ready = src => pictures[src].complete && pictures[src].naturalWidth ? pictures[src] : first;
+    }
+    const ready = src => {
+      load(src);
+      return pictures[src].complete && pictures[src].naturalWidth ? pictures[src] : null;
+    };
 
-    function draw() {
-      if (!tour.isConnected) return; // the area finder replaces its preview
-      const view = stage.getBoundingClientRect();
-      if (view.bottom < 0 || view.top > innerHeight || !first.naturalWidth) return;
-      const wide = view.width, high = view.height;
+    // Where to stand: the point of the picture at the center of the canvas, and
+    // how much of the picture the canvas shows across. The room is the part of
+    // the canvas the text leaves open, from start to end.
+    function aim(view, picture, { start, end }, wide, high) {
+      const W = picture.naturalWidth, H = picture.naturalHeight;
+      const [left, top, width, height] = view.area;
+      const margin = Math.min(wide, high) * .04;
+      if (view.fill) {
+        const scale = Math.max(wide / W, high / H);
+        return [W / 2, H / 2, wide / scale];
+      }
+      const scale = Math.min((end - start - margin * 2) / (width / 100 * W), (high - margin * 2) / (height / 100 * H));
+      let x = (left + width / 2) / 100 * W + (wide - start - end) / 2 / scale;
+      let y = (top + height / 2) / 100 * H;
+      // In a close-up, let the picture run to the edges instead of leaving a gap.
+      const halfWide = wide / scale / 2, halfHigh = high / scale / 2;
+      if (halfHigh * 2 <= H) y = Math.min(H - halfHigh, Math.max(halfHigh, y));
+      if (halfWide * 2 <= W) {
+        if (start === 0) x = Math.max(halfWide, x);
+        if (end === wide) x = Math.min(W - halfWide, x);
+      }
+      return [x, y, wide / scale];
+    }
+
+    // along runs from 0, at the first view, to 1, at the second.
+    function draw(from, to, along, fromRoom, toRoom) {
+      const wide = canvas.clientWidth, high = canvas.clientHeight;
+      if (!wide || !high) return; // hidden, or a preview that has closed
       const dots = Math.min(devicePixelRatio || 1, 2);
       if (canvas.width !== Math.round(wide * dots) || canvas.height !== Math.round(high * dots)) {
         canvas.width = Math.round(wide * dots);
         canvas.height = Math.round(high * dots);
       }
-
-      // On a wide screen the text box sits beside the open part of the stage.
-      // On a phone the picture has the whole stage and the boxes pass below it.
-      const boxes = steps.map(step => step.box.getBoundingClientRect());
-      const beside = boxes[0].width < wide * .5;
-      const margin = Math.min(wide, high) * .04;
-
-      // Hold still while a box is in the middle; travel while it leaves.
-      const middle = beside ? view.top + high / 2 : (view.bottom + innerHeight) / 2;
-      const centers = boxes.map(box => box.top + box.height / 2);
-      let i = 0;
-      while (i < steps.length - 1 && centers[i + 1] <= middle) i++;
-      const from = steps[i], to = steps[Math.min(i + 1, steps.length - 1)];
-      let t = 0, along = 0;
-      if (to !== from) {
-        t = (middle - centers[i]) / (centers[i + 1] - centers[i]);
-        along = Math.min(1, Math.max(0, t));
-        t = Math.min(1, Math.max(0, (t - HOLD) / (1 - 2 * HOLD)));
-        t = lessMotion.matches ? Math.round(t) : t * t * (3 - 2 * t);
-      }
-
-      // Each view: the point of the picture at the center of the stage, and how
-      // much of the picture the stage shows across.
-      const W = first.naturalWidth, H = first.naturalHeight;
-      const aim = ({ area: [left, top, width, height], left: boxOnLeft, box }) => {
-        const room = box.getBoundingClientRect();
-        const start = beside && boxOnLeft ? room.right - view.left : 0;
-        const end = beside && !boxOnLeft ? room.left - view.left : wide;
-        const scale = Math.min((end - start - margin * 2) / (width / 100 * W), (high - margin * 2) / (height / 100 * H));
-        let x = (left + width / 2) / 100 * W + (wide - start - end) / 2 / scale;
-        let y = (top + height / 2) / 100 * H;
-        // In a close-up, let the picture run to the edges instead of leaving a gap.
-        const halfWide = wide / scale / 2, halfHigh = high / scale / 2;
-        if (halfHigh * 2 <= H) y = Math.min(H - halfHigh, Math.max(halfHigh, y));
-        if (halfWide * 2 <= W) {
-          if (!beside || !boxOnLeft) x = Math.max(halfWide, x);
-          if (!beside || boxOnLeft) x = Math.min(W - halfWide, x);
-        }
-        return [x, y, wide / scale];
-      };
-      const [x, y, across] = travel(aim(from), aim(to), t);
-      const scale = wide / across;
-
+      const one = ready(from.src), two = ready(to.src);
       pen.setTransform(dots, 0, 0, dots, 0, 0);
       pen.clearRect(0, 0, wide, high);
+      if (!one && !two) return;
       pen.imageSmoothingQuality = 'high';
-      const place = [wide / 2 - x * scale, high / 2 - y * scale, W * scale, H * scale];
-      pen.globalAlpha = 1;
-      pen.drawImage(ready(from.src), ...place);
-      if (to.src !== from.src && t > 0) {
-        pen.globalAlpha = t;
-        pen.drawImage(ready(to.src), ...place);
+
+      let t = Math.min(1, Math.max(0, (along - HOLD) / (1 - 2 * HOLD)));
+      t = lessMotion.matches ? Math.round(t) : t * t * (3 - 2 * t);
+      const place = ([x, y, across], picture) => {
+        const scale = wide / across;
+        return [wide / 2 - x * scale, high / 2 - y * scale, picture.naturalWidth * scale, picture.naturalHeight * scale];
+      };
+      const show = (picture, at, strength) => {
+        pen.globalAlpha = strength;
+        pen.drawImage(picture, ...at);
         pen.globalAlpha = 1;
+      };
+
+      const near = along < .5 ? from : to;
+      let at;
+      if (one && two && one.naturalWidth === two.naturalWidth && one.naturalHeight === two.naturalHeight && (from.src === to.src || !from.fill && !to.fill)) {
+        // One picture, or two that line up: travel, fading between them if need be.
+        at = place(travel(aim(from, one, fromRoom, wide, high), aim(to, two, toRoom, wide, high), t), one);
+        show(one, at, 1);
+        if (two !== one && t > 0) show(two, at, t);
+      } else {
+        // Different pictures: each keeps its own view while one gives way.
+        const first = one && place(aim(from, one, fromRoom, wide, high), one);
+        const second = two && place(aim(to, two, toRoom, wide, high), two);
+        if (first && t < 1) show(one, first, 1 - t);
+        if (second && t > 0) show(two, second, t);
+        at = near === from ? first || second : second;
       }
 
       // Gray out the rest once the view has arrived; clear it before moving on.
-      const near = along < .5 ? from : to;
       const fade = Math.min(1, Math.max(0, (HOLD - Math.min(along, 1 - along)) / FADE));
-      if (near.lit.length && fade > 0) highlight(near.lit, place, fade, dots);
+      if (at && near.lit.length && fade > 0) highlight(near.lit, at, fade, dots);
     }
 
     function highlight(spots, [x, y, w, h], fade, dots) {
@@ -168,8 +161,55 @@
       ));
     }
 
+    return { draw, load };
+  }
+
+  function start(tour) {
+    const stage = tour.querySelector('.pan-zoom__stage');
+    const first = stage.querySelector('img');
+    const steps = [...tour.querySelectorAll('.pan-zoom__step')].map(el => ({
+      box: el.querySelector('.bg-text-box'),
+      area: numbers(el.dataset.area),
+      left: el.dataset.side === 'left',
+      lit: spots(el.dataset.highlight),
+      src: el.dataset.image || first.src
+    }));
+    if (!steps.length) return;
+
+    let queued = false;
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; draw(); });
+    };
+    const paint = painter(stage.querySelector('canvas'), queue);
+    steps.forEach(step => paint.load(step.src));
+
+    function draw() {
+      if (!tour.isConnected) return; // the area finder replaces its preview
+      const view = stage.getBoundingClientRect();
+      if (view.bottom < 0 || view.top > innerHeight) return;
+
+      // On a wide screen the text box sits beside the open part of the stage.
+      // On a phone the picture has the whole stage and the boxes pass below it.
+      const boxes = steps.map(step => step.box.getBoundingClientRect());
+      const beside = boxes[0].width < view.width * .5;
+      const room = i => ({
+        start: beside && steps[i].left ? boxes[i].right - view.left : 0,
+        end: beside && !steps[i].left ? boxes[i].left - view.left : view.width
+      });
+
+      // Hold still while a box is in the middle; travel while it leaves.
+      const middle = beside ? view.top + view.height / 2 : (view.bottom + innerHeight) / 2;
+      const centers = boxes.map(box => box.top + box.height / 2);
+      let i = 0;
+      while (i < steps.length - 1 && centers[i + 1] <= middle) i++;
+      const next = Math.min(i + 1, steps.length - 1);
+      const along = next === i ? 0 : Math.min(1, Math.max(0, (middle - centers[i]) / (centers[next] - centers[i])));
+      paint.draw(steps[i], steps[next], along, room(i), room(next));
+    }
+
     tour.classList.add('pan-zoom--moving');
-    first.addEventListener('load', queue);
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
     lessMotion.addEventListener('change', queue);
@@ -177,6 +217,6 @@
     queue();
   }
 
-  window.startPanZoom = start; // for the area finder's preview
+  window.panZoom = { start, painter, numbers, spots, lessMotion }; // for the area finder's preview, and slides.js
   document.querySelectorAll('.pan-zoom').forEach(start);
 })();

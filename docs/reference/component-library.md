@@ -1368,6 +1368,52 @@ Keep the sequence short enough to serve the argument around it.
 
 ---
 
+## ScrollStory Slides
+
+**File:** `scrollstory/slides.html`
+
+Tell a story one picture at a time. Readers press **Next**, use the arrow keys, or swipe. Slides in a row that use the same picture move around it, so a single painting can carry a whole argument; a new picture fades in. Without JavaScript, and in print, each picture appears with its words below it.
+
+List the slides at the top of the page:
+
+```yaml
+slides:
+  - image-path: images/map.jpg
+    alt-text: "Describe the picture."
+    heading: "The whole map"
+    text: "What you want to say. *Markdown* works here."
+    credit: "Maker, *Title*, date. Collection."
+  - image-path: images/map.jpg
+    alt-text: "Describe the detail."
+    area: "72 73 24 26"
+    highlight: "78 85 12 4"
+    side: left
+    text: "Now look at the corner."
+```
+
+Then place them:
+
+```liquid
+{% raw %}{% include scrollstory/slides.html
+  slides=page.slides
+  title=page.title
+  intro="A sentence or two under the title."
+%}{% endraw %}
+```
+
+| Parameter | Required | Default | Notes |
+|-----------|----------|---------|-------|
+| `slides` | yes | --- | List of slides from front matter; each needs an `image-path` |
+| `title` | yes | --- | Goes on an opening slide of its own |
+| `intro` | no | empty | A sentence or two under the title; Markdown works |
+| `title-image` | no | first slide's picture | Picture behind the title |
+| `id` | no | `slides` | Unique ID; slide 4 can be linked to as `#slides-4` |
+| `heading-level` | no | `1` | Level of the title, 1–6; slides use the next level down |
+
+`area` and `highlight` take the same four numbers as a [Pan and Zoom](../scrollstories/pan-zoom) stop.
+
+---
+
 ## Pan and Zoom
 
 **File:** `scrollybox/pan-zoom.html`

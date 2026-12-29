@@ -4,31 +4,30 @@ author: AUTHOR
 layout: scrollstory
 searchable: false
 sitemap: false
-header-image: /assets/images/site/default.jpg
-header-title: TITLE
-header-subtitle: SUBTITLE
-story_heading: HEADING
-story_intro: INTRO
-story_scenes:
+opening_image: /assets/images/site/default.jpg
+opening_text: INTRO
+slides:
   - image-path: /assets/images/site/default.jpg
     alt-text: ALT
+    area: "0 0 100 100"
+    highlight: "0 0 100 100"
+    side: left
     heading: SCENE
     text: TEXT
+    credit: CREDIT
 ---
 
-{% include scrollstory/sequence.html
-  id="scroll"
-  scenes=page.story_scenes
-  heading=page.story_heading
-  intro=page.story_intro
-%}
+{% comment %}
+  Not a page to read. SlideStory fetches it for its preview and swaps in the
+  words and pictures, so the preview always uses the real component. The words
+  in capitals are what it looks for.
+{% endcomment %}
 
-{% include scrollstory/sequence.html
-  id="fade"
-  scenes=page.story_scenes
-  heading=page.story_heading
-  intro=page.story_intro
-  transition="fade"
+{% include scrollstory/slides.html
+  slides=page.slides
+  title=page.title
+  intro=page.opening_text
+  title-image=page.opening_image
 %}
 
 CLOSING

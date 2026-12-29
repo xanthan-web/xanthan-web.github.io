@@ -1,4 +1,4 @@
-/* SlideStory, slidestory/index.md. Writes a page for scrollstory/sequence.html.
+/* SlideStory, slidestory/index.md. Writes a page for scrollstory/slides.html.
 
    Nothing here is needed by a finished story: it hands over an ordinary
    index.md and a folder of images. The preview is a real page of this site
@@ -13,11 +13,13 @@
 
   const LARGEST = 2400; // pixels on the longer edge
   const blank = () => ({
-    title: '', headerTitle: '', author: '', subtitle: '', header: '', layout: 'scrollstory',
-    heading: '', intro: '', fade: false, closing: '',
+    title: '', pageTitle: '', author: '', header: '', layout: 'scrollstory',
+    intro: '', closing: '',
     before: '', settings: [], options: [], // kept as found, not shown in the form
     scenes: []
   });
+  // area: the part of the picture to show, or null for all of it. lit: highlights.
+  const blankScene = () => ({ image: '', alt: '', heading: '', text: '', credit: '', area: null, lit: [], left: false, sideChosen: false, rest: {} });
   let story = blank();
   let pictures = new Map(); // file path in the story's folder -> { url, blob }
   let nameChosen = false;
@@ -87,7 +89,7 @@
     const paths = await addPictures([...event.target.files]);
     event.target.value = '';
     if (!paths.length) return;
-    paths.forEach(image => story.scenes.push({ image, alt: '', heading: '', text: '', rest: {} }));
+    paths.forEach(image => story.scenes.push({ ...blankScene(), image }));
     changed();
     show();
   });
@@ -99,7 +101,6 @@
   function show() {
     $('b-desk').hidden = !story.scenes.length;
     fields.forEach(field => { if (field.id !== 'b-header') field.value = story[field.dataset.field]; });
-    builder.querySelector(`[name="b-move"][value="${story.fade ? 'fade' : 'scroll'}"]`).checked = true;
     showName();
     showScenes();
     showSource();
@@ -117,7 +118,7 @@
   function showScenes() {
     const used = [...new Set([...story.scenes.map(scene => scene.image), story.header].filter(Boolean))];
     $('b-header').replaceChildren(
-      make('option', { value: '', textContent: 'The first scene’s picture' }),
+      make('option', { value: '', textContent: 'The same as slide 2' }),
       ...used.map(path => make('option', { value: path, textContent: path.replace(/^images\//, '') })));
     $('b-header').value = story.header;
 
@@ -139,20 +140,24 @@
         const [path] = await addPictures([...swap.files].slice(0, 1));
         if (path) { scene.image = path; changed(); show(); }
       });
+      const zoom = make('button', { type: 'button', className: 'builder-small', textContent: scene.area ? 'Change the view' : 'Zoom in' });
+      zoom.addEventListener('click', () => { here = i; openZoom(); });
       const card = make('li', { className: 'builder-scene' },
         make('div', {},
-          make('p', { className: 'builder-number', textContent: `Scene ${i + 1}` }),
-          make('img', { src: pictures.get(scene.image).url, alt: '' }),
+          make('p', { className: 'builder-number', textContent: `Slide ${i + 2}` }),
+          make('div', { className: 'builder-frame builder-frame--small' }, make('img', { src: pictures.get(scene.image).url, alt: '' }), ...boxes(scene)),
+          zoom, ' ',
           make('label', { className: 'builder-small builder-file' }, 'Change picture', swap)),
         make('div', {},
-          field('input', 'heading', 'Heading', '', { type: 'text' }),
-          field('textarea', 'text', 'What you want to say', '', { rows: 4 }),
+          field('input', 'heading', 'Heading', '(optional)', { type: 'text' }),
+          field('textarea', 'text', 'What you want to say', '(optional)', { rows: 4 }),
           field('input', 'alt', 'What the picture shows', '(for readers who can’t see it)', { type: 'text' }),
+          field('input', 'credit', 'Where the picture comes from', '(maker, title, date, collection)', { type: 'text' }),
           make('div', { className: 'builder-tools' },
             act('Move up', i === 0, move(-1)),
             act('Move down', i === story.scenes.length - 1, move(1)),
-            act('Say more about this picture', false, () => {
-              story.scenes.splice(i + 1, 0, { ...scene, heading: '', text: '', rest: {} });
+            act('Another look at this picture', false, () => {
+              story.scenes.splice(i + 1, 0, { ...blankScene(), image: scene.image });
               here = i + 1;
             }),
             act('Remove', false, () => { story.scenes.splice(i, 1); here = Math.min(i, story.scenes.length - 1); }))));
@@ -172,15 +177,84 @@
 
   fields.forEach(field => field.addEventListener('input', () => {
     story[field.dataset.field] = field.value;
-    if (field.dataset.field === 'title') { story.headerTitle = ''; showName(); }
+    if (field.dataset.field === 'title') { story.pageTitle = ''; showName(); }
     changed();
     showSource();
   }));
-  builder.querySelectorAll('[name="b-move"]').forEach(choice => choice.addEventListener('change', () => {
-    story.fade = choice.value === 'fade';
-    changed();
-    showSource();
-  }));
+
+  /* ---------- Zooming in on a picture ---------- */
+
+  const tidy = n => Math.round(n * 10) / 10;
+  const writeBox = box => box.map(tidy).join(' ');
+  function readBox(words) {
+    const box = words.trim().split(/\s+/).map(Number);
+    const [left, top, width, height] = box;
+    if (box.length === 4 && box.every(n => n >= 0) && width > 0 && height > 0 && left + width <= 100.05 && top + height <= 100.05) return box;
+    throw new Error(`These numbers don’t make a box inside the picture: “${words.trim().slice(0, 40)}”`);
+  }
+  const readBoxes = words => words.split(',').filter(spot => spot.trim()).map(readBox);
+
+  function boxes(scene, draft, kind) {
+    const place = (box, name) => {
+      const el = make('div', { className: 'builder-box builder-box--' + name });
+      ['left', 'top', 'width', 'height'].forEach((side, i) => { el.style[side] = box[i] + '%'; });
+      return el;
+    };
+    const area = kind === 'area' ? draft : scene.area;
+    return [...(area ? [place(area, 'area')] : []), ...[...scene.lit, ...(kind === 'lit' ? [draft] : [])].map(box => place(box, 'lit'))];
+  }
+
+  let drawing = 'area', from = null;
+  function showZoom(draft) {
+    const scene = story.scenes[here];
+    ['area', 'lit'].forEach(kind => $('b-zoom-' + kind).setAttribute('aria-pressed', drawing === kind));
+    $('b-zoom-hint').textContent = drawing === 'area'
+      ? 'The view is how far the slide zooms in. Drag a box to set it. Drag again to replace it.'
+      : 'A highlight stays bright while the rest goes gray. Drag a box to add one.';
+    $('b-zoom-boxes').replaceChildren(...boxes(scene, draft, draft && drawing));
+    $('b-zoom-left').checked = scene.left;
+  }
+  function openZoom() {
+    drawing = 'area';
+    $('b-zoom-image').src = pictures.get(story.scenes[here].image).url;
+    showZoom();
+    $('b-zoom').showModal();
+  }
+  const zoomed = () => { changed(); showZoom(); showSource(); };
+  ['area', 'lit'].forEach(kind => $('b-zoom-' + kind).addEventListener('click', () => { drawing = kind; showZoom(); }));
+  $('b-zoom-left').addEventListener('change', event => { Object.assign(story.scenes[here], { left: event.target.checked, sideChosen: true }); zoomed(); });
+  $('b-zoom-whole').addEventListener('click', () => { story.scenes[here].area = null; zoomed(); });
+  $('b-zoom-clear').addEventListener('click', () => { story.scenes[here].lit = []; zoomed(); });
+  $('b-zoom-done').addEventListener('click', () => $('b-zoom').close());
+  $('b-zoom').addEventListener('close', () => { showScenes(); $('b-scenes').children[here].querySelector('.builder-small').focus(); });
+
+  const spot = event => {
+    const edge = $('b-zoom-frame').getBoundingClientRect();
+    return [(event.clientX - edge.left) / edge.width, (event.clientY - edge.top) / edge.height].map(n => Math.min(100, Math.max(0, n * 100)));
+  };
+  const between = ([x0, y0], [x1, y1]) => [Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)].map(tidy);
+  $('b-zoom-frame').addEventListener('pointerdown', event => {
+    if (event.button || !event.isPrimary) return;
+    event.preventDefault();
+    $('b-zoom-frame').setPointerCapture(event.pointerId);
+    from = spot(event);
+  });
+  $('b-zoom-frame').addEventListener('pointermove', event => { if (from && event.isPrimary) showZoom(between(from, spot(event))); });
+  $('b-zoom-frame').addEventListener('pointercancel', () => { from = null; showZoom(); });
+  $('b-zoom-frame').addEventListener('pointerup', event => {
+    if (!from || !event.isPrimary) return;
+    const box = between(from, spot(event)), scene = story.scenes[here];
+    from = null;
+    if (box[2] < 1 || box[3] < 1) return showZoom(); // a stray click
+    if (drawing === 'lit') scene.lit.push(box);
+    else {
+      scene.area = box;
+      // A detail near the right edge reads better with the words on the left.
+      if (!scene.sideChosen) scene.left = box[2] < 90 && box[0] + box[2] / 2 > 60;
+    }
+    zoomed();
+  });
+
   $('b-name').addEventListener('input', () => { nameChosen = true; });
   $('b-name').addEventListener('change', event => {
     event.target.value = slug(event.target.value);
@@ -196,37 +270,42 @@
     return '|\n' + clean.split('\n').map(line => line.trim() && indent + line.trimEnd()).join('\n');
   }
 
-  // The file in pieces: the start, one piece for each scene, and the end.
+  // The file in pieces: the start, one piece for each slide, and the end.
   function pieces() {
     const line = (key, value, always) => (value || always) && `${key}: ${yaml(value, '  ')}`;
     const start = [
       '---',
-      line('title', story.title, true),
+      line('title', story.pageTitle || story.title, true),
       line('author', story.author),
       `layout: ${story.layout}`,
-      line('header-image', headerPath()),
-      line('header-title', story.headerTitle || story.title, true),
-      line('header-subtitle', story.subtitle),
       ...story.settings,
-      line('story_heading', story.heading, true),
-      line('story_intro', story.intro),
-      'story_scenes:'
+      story.pageTitle && line('opening_title', story.title, true),
+      line('opening_image', story.header),
+      line('opening_text', story.intro),
+      'slides:'
     ].filter(Boolean).join('\n');
-    const scenes = story.scenes.map(scene => [
-      `  - image-path: ${JSON.stringify(scene.image)}`,
-      `    alt-text: ${yaml(scene.alt, '      ')}`,
-      `    heading: ${yaml(scene.heading, '      ')}`,
-      `    text: ${yaml(scene.text, '      ')}`,
-      ...Object.entries(scene.rest).map(([key, value]) => `    ${key}: ${yaml(value, '      ')}`)
-    ].join('\n'));
+    const scenes = story.scenes.map(scene => {
+      const inner = (key, value, always) => (value.trim() || always) && `    ${key}: ${yaml(value, '      ')}`;
+      return [
+        `  - image-path: ${JSON.stringify(scene.image)}`,
+        inner('alt-text', scene.alt, true),
+        scene.area && `    area: "${writeBox(scene.area)}"`,
+        scene.lit.length && `    highlight: "${scene.lit.map(writeBox).join(', ')}"`,
+        scene.left && '    side: left',
+        inner('heading', scene.heading),
+        inner('text', scene.text),
+        inner('credit', scene.credit),
+        ...Object.entries(scene.rest).map(([key, value]) => inner(key, value, true))
+      ].filter(Boolean).join('\n');
+    });
     const end = [
       '---\n',
       story.before && story.before + '\n',
-      ['{% include scrollstory/sequence.html',
-        '  scenes=page.story_scenes',
-        '  heading=page.story_heading',
-        story.intro.trim() && '  intro=page.story_intro',
-        `  transition="${story.fade ? 'fade' : 'scroll'}"`,
+      ['{% include scrollstory/slides.html',
+        '  slides=page.slides',
+        `  title=page.${story.pageTitle ? 'opening_title' : 'title'}`,
+        story.intro.trim() && '  intro=page.opening_text',
+        story.header && '  title-image=page.opening_image',
         ...story.options.map(option => '  ' + option),
         '%}'].filter(Boolean).join('\n'),
       story.closing.trim() && '\n' + story.closing.trim()
@@ -253,11 +332,8 @@
     const field = name => () => builder.querySelector(`[data-field="${name}"]`).focus();
     const list = [];
     if (!story.title.trim()) list.push(['The story needs a title', field('title')]);
-    if (!story.heading.trim()) list.push(['Write a heading before the first scene', field('heading')]);
     story.scenes.forEach((scene, i) => {
-      [['heading', 'a heading'], ['text', 'some words'], ['alt', 'a description of its picture']].forEach(([key, name]) => {
-        if (!scene[key].trim()) list.push([`Scene ${i + 1} needs ${name}`, () => focusScene(i, key)]);
-      });
+      if (!scene.alt.trim()) list.push([`Slide ${i + 2} needs a description of its picture`, () => focusScene(i, 'alt')]);
     });
     return list;
   }
@@ -372,49 +448,39 @@
     const picture = path => new URL(pictures.get(path).url, location.href).href;
 
     doc.title = story.title;
-    doc.querySelector('.page-header h1').textContent = story.headerTitle || story.title || 'Untitled';
-    const subtitle = doc.querySelector('.page-header-content p');
-    if (story.subtitle) subtitle.textContent = story.subtitle; else subtitle.remove();
-    doc.querySelector('.page-header-bg').style.backgroundImage = `url("${picture(headerPath())}")`;
+    const show = doc.querySelector('.slides'), total = story.scenes.length + 1;
+    const opening = show.querySelector('.slides__slide--title');
+    opening.setAttribute('aria-label', `1 of ${total}`);
+    opening.dataset.path = story.header;
+    opening.querySelector('img').src = picture(headerPath());
+    opening.querySelector('.slides__title').textContent = story.title || 'Untitled';
+    opening.querySelector('.slides__text').replaceChildren(...blocks(doc, story.intro));
 
-    const section = doc.getElementById(story.fade ? 'fade' : 'scroll');
-    doc.getElementById(story.fade ? 'scroll' : 'fade').remove();
-    section.querySelector('.story-sequence-heading').textContent = story.heading || 'Untitled';
-    const intro = section.querySelector('.story-sequence-intro');
-    intro.querySelector('p').remove();
-    intro.append(...blocks(doc, story.intro));
-
-    const repeat = (el, fill) => {
-      story.scenes.forEach((scene, i) => {
-        const copy = el.cloneNode(true);
-        fill(copy, scene, i);
-        el.before(copy);
-      });
-      el.remove();
-    };
-    const layer = section.querySelector('.story-sequence-layer');
-    if (layer) repeat(layer, (copy, scene, i) => {
-      copy.src = picture(scene.image);
-      copy.classList.toggle('story-sequence-layer--active', i === 0);
+    const model = opening.nextElementSibling;
+    story.scenes.forEach((scene, i) => {
+      const slide = model.cloneNode(true), card = slide.querySelector('.slides__card');
+      slide.id = `${show.id}-${i + 2}`;
+      slide.setAttribute('aria-label', `${i + 2} of ${total}`);
+      const settings = { path: scene.image, area: scene.area && writeBox(scene.area), highlight: scene.lit.map(writeBox).join(', '), side: scene.left && 'left' };
+      Object.entries(settings).forEach(([key, value]) => { if (value) slide.dataset[key] = value; else delete slide.dataset[key]; });
+      Object.assign(slide.querySelector('img'), { src: picture(scene.image), alt: scene.alt });
+      const [heading, text, credit] = ['heading', 'text', 'credit'].map(name => card.querySelector('.slides__' + name));
+      heading.textContent = scene.heading;
+      text.replaceChildren(...blocks(doc, scene.text));
+      credit.replaceChildren(...blocks(doc, scene.credit));
+      if (!scene.heading.trim()) heading.remove();
+      if (!scene.credit.trim()) credit.remove();
+      if (![scene.heading, scene.text, scene.credit].some(words => words.trim())) card.remove();
+      model.before(slide);
     });
-    repeat(section.querySelector('.story-sequence-scene'), (copy, scene, i) => {
-      const heading = copy.querySelector('.story-sequence-card > :first-child');
-      heading.textContent = scene.heading || 'Untitled scene';
-      heading.id = `scene-${i + 1}`;
-      copy.setAttribute('aria-labelledby', heading.id);
-      const image = copy.querySelector('img');
-      image.src = picture(scene.image);
-      image.alt = scene.alt;
-      const card = copy.querySelector('.story-sequence-card');
-      card.replaceChildren(heading, ...blocks(doc, scene.text));
-    });
+    model.remove();
     const last = [...doc.querySelectorAll('main .container > p')].find(p => p.textContent === 'CLOSING');
     last.replaceWith(...blocks(doc, story.closing));
 
     const frame = $('b-frame');
-    frame.onload = () => { // start from the scene being worked on
-      const card = frame.contentDocument.querySelectorAll('.story-sequence-card')[here];
-      if (card) card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    frame.onload = () => { // start from the slide being worked on
+      const next = frame.contentDocument.querySelector('[data-slides="next"]');
+      for (let i = 0; next && i <= here; i++) next.click();
     };
     frame.srcdoc = '<!DOCTYPE html>' + doc.documentElement.outerHTML;
     $('b-dialog').showModal();
@@ -497,8 +563,8 @@
     const parts = /^\uFEFF?---[ \t]*\n([^]*?)\n---[ \t]*(?:\n([^]*))?$/.exec(words.replace(/\r/g, ''));
     if (!parts) throw new Error('That index.md doesn’t start with settings between two lines of dashes.');
     const body = parts[2] || '';
-    const tag = /\{%-?\s*include\s+scrollstory\/sequence\.html\s([^]*?)-?%\}/.exec(body);
-    if (!tag) throw new Error('That page doesn’t have a list of scenes. This builder only opens stories made with the sequence component.');
+    const tag = /\{%-?\s*include\s+scrollstory\/slides\.html\s([^]*?)-?%\}/.exec(body);
+    if (!tag) throw new Error('That page doesn’t have slides. SlideStory only opens stories made with the slides component.');
 
     const settings = new Map(), loose = [];
     const lines = parts[1].replace(/\t/g, '  ').split('\n');
@@ -528,30 +594,31 @@
       return value.startsWith('page.') ? take(value.slice(5)) : refuse(value);
     };
 
-    const listName = (/^page\.([\w-]+)$/.exec(given.scenes || '') || [])[1];
-    delete given.scenes;
-    if (!settings.has(listName)) throw new Error('That page keeps its list of scenes somewhere this builder can’t follow.');
+    const listName = (/^page\.([\w-]+)$/.exec(given.slides || '') || [])[1];
+    delete given.slides;
+    if (!settings.has(listName)) throw new Error('That page keeps its list of slides somewhere this builder can’t follow.');
     const list = readList(settings.get(listName).more);
     settings.delete(listName);
 
     const found = blank();
-    found.fade = option('transition') === 'fade';
-    found.heading = option('heading') || 'A short walk';
+    found.title = option('title');
+    found.pageTitle = take('title');
+    if (found.pageTitle === found.title) found.pageTitle = '';
+    found.header = option('title-image');
     found.intro = option('intro');
-    found.title = take('title');
-    const big = take('header-title');
-    found.headerTitle = big === found.title ? '' : big;
     found.author = take('author');
-    found.subtitle = take('header-subtitle');
     found.layout = take('layout', 'scrollstory');
-    found.header = take('header-image');
     found.settings = [...loose, ...[...settings.values()].map(setting => setting.raw)];
     found.options = Object.entries(given).map(([key, value]) => `${key}=${value}`);
     found.before = body.slice(0, tag.index).trim();
     found.closing = body.slice(tag.index + tag[0].length).trim();
-    found.scenes = list.map(({ 'image-path': image = '', 'alt-text': alt = '', heading = '', text = '', ...others }) =>
-      ({ image, alt, heading, text, rest: others }));
-    if (!found.scenes.length) throw new Error('That page’s list of scenes is empty.');
+    found.scenes = list.map(({ 'image-path': image = '', 'alt-text': alt = '', heading = '', text = '', credit = '', area = '', highlight = '', side = '', ...rest }) => ({
+      image, alt, heading, text, credit, rest,
+      area: area ? readBox(area) : null,
+      lit: highlight === 'true' ? [area ? readBox(area) : [0, 0, 100, 100]] : highlight === 'false' ? [] : readBoxes(highlight),
+      left: side === 'left', sideChosen: true
+    }));
+    if (!found.scenes.length) throw new Error('That page’s list of slides is empty.');
     return found;
   }
 
@@ -571,7 +638,6 @@
         if (!file && !/^(\/|https?:)/.test(path)) lost.push(path);
         held.set(path, { blob: file || null, url: file ? URL.createObjectURL(file) : path });
       });
-      if (found.header === found.scenes[0].image) found.header = '';
       use(found, held, base.split('/').slice(-2)[0]);
       say(lost.length ? `Opened. These pictures weren’t in the folder: ${lost.join(', ')}` : 'Opened. Settings this page doesn’t show are kept as they were.');
     } catch (problem) { say(problem.message); }
@@ -608,47 +674,38 @@
       page = new DOMParser().parseFromString(await reply.text(), 'text/html'); // its scripts don't run
     } catch { return say('That site won’t let this page read it, or the address is wrong. Open the story’s folder instead.'); }
     if (!reply.ok) return say(`There’s no page at that address (error ${reply.status}).`);
-    const all = page.querySelectorAll('.story-sequence');
+    const all = page.querySelectorAll('.slides');
     if (all.length !== 1) return say(all.length
-      ? 'That page has more than one set of scenes. This builder makes stories with one, so edit that page’s text file directly.'
-      : 'That page doesn’t have a list of scenes.');
+      ? 'That page has more than one set of slides. SlideStory makes pages with one, so edit that page’s text file directly.'
+      : 'That page doesn’t have slides.');
 
     const section = all[0], base = reply.url;
-    const folder = new URL('.', base).href;
-    const held = new Map(), places = new Map();
-    async function fetchPicture(src) {
-      const from = new URL(src, base).href;
-      if (places.has(from)) return places.get(from);
-      const inside = from.startsWith(folder);
-      let path = inside ? decodeURIComponent(from.slice(folder.length)) : 'images/' + decodeURIComponent(from.split(/[?#]/)[0].split('/').pop());
-      for (let n = 2; held.has(path); n++) path = path.replace(/(-\d+)?(\.\w+)$/, `-${n}$2`);
+    const held = new Map();
+    // Pictures in the story's own folder come along. Others stay where they are.
+    async function hold(img, path) {
+      const from = new URL(img.getAttribute('src'), base).href;
+      if (held.has(path)) return path;
       let blob = null;
-      try { const got = await fetch(from); if (got.ok) blob = await got.blob(); } catch { /* used from where it is */ }
-      if (!blob) path = from;
+      if (!/^(\/|https?:)/.test(path)) try { const got = await fetch(from); if (got.ok) blob = await got.blob(); } catch { /* shown from where it is */ }
       held.set(path, { blob, url: blob ? URL.createObjectURL(blob) : from });
-      places.set(from, path);
       return path;
     }
 
     const found = blank();
-    found.fade = section.dataset.storySequence === 'fade';
-    const heading = section.querySelector('.story-sequence-heading');
-    found.heading = heading.textContent.trim();
-    found.intro = written([...heading.parentNode.childNodes].filter(node => node !== heading));
-    for (const scene of section.querySelectorAll('.story-sequence-scene')) {
-      const card = scene.querySelector('.story-sequence-card');
-      const [name, ...words] = card.children;
-      const image = scene.querySelector('.story-sequence-image img');
-      found.scenes.push({ image: await fetchPicture(image.getAttribute('src')), alt: image.alt, heading: name.textContent.trim(), text: written(words), rest: {} });
+    const [opening, ...slides] = section.querySelectorAll('.slides__slide');
+    const words = (el, name) => written([...(el.querySelector('.slides__' + name) || el.cloneNode()).childNodes]);
+    found.title = opening.querySelector('.slides__title').textContent.trim();
+    found.intro = words(opening, 'text');
+    if (opening.dataset.path) found.header = await hold(opening.querySelector('img'), opening.dataset.path);
+    for (const slide of slides) {
+      const img = slide.querySelector('img'), heading = slide.querySelector('.slides__heading');
+      const { area, highlight, side, path } = slide.dataset;
+      found.scenes.push({
+        image: await hold(img, path), alt: img.alt, heading: heading ? heading.textContent.trim() : '',
+        text: words(slide, 'text'), credit: words(slide, 'credit'), rest: {},
+        area: area ? readBox(area) : null, lit: readBoxes(highlight || ''), left: side === 'left', sideChosen: true
+      });
     }
-    const title = page.querySelector('.page-header h1');
-    found.title = (title || page.querySelector('title')).textContent.trim();
-    const subtitle = page.querySelector('.page-header-content h1 ~ p');
-    found.subtitle = subtitle ? subtitle.textContent.trim() : '';
-    const back = page.querySelector('.page-header-bg');
-    const src = back && /url\(["']?(.*?)["']?\)/.exec(back.getAttribute('style') || '');
-    if (src) found.header = await fetchPicture(src[1]);
-    if (found.header === found.scenes[0].image) found.header = '';
     const around = [...section.parentNode.children].filter(el => el.localName !== 'script');
     const at = around.indexOf(section);
     found.closing = written(around.slice(at + 1).map(el => { el.removeAttribute('id'); return el; }));
@@ -656,7 +713,7 @@
     const name = new URL(base).pathname.split('/').filter(Boolean).pop();
     use(found, held, isSample ? '' : slug(name || ''));
     say(isSample ? '' : 'This is the published version. The author and any extra settings aren’t written on the page, so check them before you replace your file.'
-      + (at > 0 ? '\nThere’s also writing before the scenes, which this builder leaves out. Copy only the parts you changed.' : ''));
+      + (at > 0 ? '\nThere’s also writing before the slides, which this builder leaves out. Copy only the parts you changed.' : ''));
   }
 
   $('b-page-form').addEventListener('submit', event => {

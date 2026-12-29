@@ -508,7 +508,7 @@
     back.type = 'button';
     back.addEventListener('click', () => { $('work').scrollIntoView(); $('try').focus({ preventScroll: true }); });
     $('preview').replaceChildren(tour, back);
-    window.startPanZoom(tour);
+    window.panZoom.start(tour);
     tour.scrollIntoView();
   });
 })();

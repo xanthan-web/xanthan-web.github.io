@@ -8,7 +8,7 @@ copied to the starter sites.
 Loads:    only on slidestory/index.md, which links to it
 Used by:  slidestory/index.md, with slidestory/slidestory.js
 Needs:    base.css tokens and container grid; buttons.css
-Not here: the finished story (story-sequence.css)
+Not here: the finished story (slides.css)
 *****************************************************/
 
 .container > .builder { grid-column: full; width: min(82rem, 100% - 2rem); margin-inline: auto; }
@@ -47,10 +47,6 @@ Not here: the finished story (story-sequence.css)
 .builder textarea { resize: vertical; }
 .builder-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--spacing-sm); }
 .builder-wide { grid-column: 1 / -1; }
-.builder-choice { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0 0 var(--spacing-md); padding: 0; border: 0; }
-.builder-choice legend { float: left; margin-right: 1rem; padding: 0; }
-.builder-choice label { font-weight: 400; }
-
 .builder ol.builder-scenes { list-style: none; margin: 0; padding: 0; }
 .builder .builder-scenes > .builder-scene {
   display: grid;
@@ -62,8 +58,22 @@ Not here: the finished story (story-sequence.css)
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
 }
-.builder-scene img { display: block; width: 100%; height: auto; max-height: 16rem; object-fit: contain; margin: 0 0 .75rem; background: var(--border-light); }
 .builder-scene label + label { display: block; margin-top: .75rem; }
+.builder-frame { position: relative; width: fit-content; max-width: 100%; margin: 0 auto .75rem; overflow: hidden; }
+.builder .builder-frame img { display: block; width: auto; max-width: 100%; height: auto; max-height: 16rem; margin: 0; border-radius: 0; }
+.builder-box { position: absolute; pointer-events: none; }
+.builder-box--area { border: 3px solid var(--accent-primary); outline: 1px solid var(--bg-page); box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--bg-page-header) 50%, transparent); }
+.builder-box--lit { border: 2px dashed var(--text-body); outline: 2px solid var(--warning); background: color-mix(in srgb, var(--warning) 15%, transparent); }
+.builder-frame--small .builder-box--area { border-width: 2px; }
+.builder-frame--small .builder-box--lit { border-width: 1px; outline-width: 1px; }
+.builder-zoom { width: min(70rem, 96vw); max-height: 96dvh; margin: auto; padding: var(--spacing-md); overflow: auto; color: var(--text-body); background: var(--bg-page); border: 0; border-radius: var(--radius-md); }
+.builder-zoom h2 { margin: 0; }
+.builder-zoom #b-zoom-hint { margin: .6rem 0; }
+.builder-zoom .builder-frame { cursor: crosshair; touch-action: none; user-select: none; }
+.builder .builder-zoom .builder-frame img { max-height: 62dvh; }
+.builder .builder-check { display: flex; align-items: center; gap: .5rem; font-weight: 400; }
+.builder-tools button[aria-pressed="true"] { color: var(--text-on-dark); background: var(--accent-primary-dark); }
+.builder-tools button.btn-primary { color: var(--text-on-dark); background: var(--accent-primary); margin-left: auto; }
 .builder-number { margin: 0 0 .4rem; font: 600 .95rem var(--font-heading); }
 .builder-scene code { overflow-wrap: anywhere; }
 .builder-tools { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }

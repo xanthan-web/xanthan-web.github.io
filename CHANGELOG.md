@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Slides, `scrollstory/slides.html`: a picture story read one slide at a time,
+  with buttons, the arrow keys, or a swipe. Slides that share a picture move
+  around it, and each can carry its own highlight and credit. The Component
+  Library has the entry.
 - Pan and zoom, `scrollybox/pan-zoom.html`: one picture stays in place while
   the view moves around it, going in close on whatever the text is describing.
   A stop can gray out everything but a highlight, or fade to a second picture.

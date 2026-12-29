@@ -260,6 +260,7 @@ guess the file, the answer is in the header block at the top of each one.
 | `nav-left.css`, `nav-profile.css` | the two sidebar navigations |
 | `page-header.css` | the front-matter header studio |
 | `backgrounds.css`, `scrollstory.css` | scrollybox backgrounds and scrollstory type |
+| `slides.css` | picture stories read a slide at a time (`scrollstory/slides.html`) |
 | `pan-zoom.css`, `area-finder.css` | pan-and-zoom tours (`scrollybox/pan-zoom.html`), and the page that plans them |
 | `story-map.css` | historic map overlays, pinned or as a figure (`maps/`) |
 | `map.css` | the collection map and its popups (`nav/map.html`) |
@@ -348,9 +349,9 @@ page's `media` field names. The guide is
 
 ### SlideStory (in testing)
 
-`slidestory/` is a page that builds a picture story: add pictures, write a passage for each, preview, and download a folder holding `index.md` and its images. The page it writes uses `scrollstory/sequence.html` and nothing else, so no finished story depends on the builder. It is off the menus, the search index and the sitemap, and it sits at the root with its own script and stylesheet so that the sync does not carry it to the starters. When it is ready to ship, move it under `docs/` and `assets/`.
+`slidestory/` is a page that builds a picture story: add pictures, zoom in on them, write a few words for each, preview, and download a folder holding `index.md` and its images. The page it writes uses `scrollstory/slides.html` and nothing else, so no finished story depends on the builder. It is off the menus, the search index and the sitemap, and it sits at the root with its own script and stylesheet so that the sync does not carry it to the starters. When it is ready to ship, move it under `docs/` and `assets/`.
 
-- The preview fetches `slidestory/template/`, a real page, and swaps in the words and pictures. It never writes the component's markup itself. If `scrollstory/sequence.html` changes its class names, check the preview and the "Go back to a story" reader in `slidestory.js`
+- The preview fetches `slidestory/template/`, a real page, and swaps in the words and pictures. It never writes the component's markup itself. If `scrollstory/slides.html` changes its class names, check the preview and the "Go back to a story" reader in `slidestory.js`
 - It may read and write one page. It does not save, sign in, publish, or edit menus and settings. That line is what keeps it a helper and not an admin tool
 
 ### Workshop mode

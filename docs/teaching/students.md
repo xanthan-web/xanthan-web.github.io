@@ -14,6 +14,8 @@ By the end you will have a page of your own on your class's website, on the open
 
 These are the website steps only. What to write, when it is due, and how it is graded are in your syllabus and on your class's own instructions page.
 
+The pictures show GitHub on a computer screen, with a ring around the part to look for. If yours has a dark background, that is only a setting, and everything is in the same place.
+
 ---
 
 ## Step 1: Get your own copy
@@ -26,7 +28,13 @@ A fork is your own complete copy of the class site's files, kept under your acco
 
 1. Sign in to GitHub and open the class repository, at the address on your instructor's page. You should see a list of files and folders, not the website.
 2. Click **Fork**, near the top right.
-3. Keep the default settings, including the name, and click **Create fork**.
+
+   ![The buttons at the top right of a repository, with Fork circled.]({{ site.baseurl }}/assets/images/site/class-site/fork-button.png){: .screenshot width="520"}
+
+3. Keep the default settings, including the name, and click **Create fork**. Your form will show your class site's name.
+
+   ![The form for a new fork, with the name already filled in and the green Create fork button circled at the bottom right.]({{ site.baseurl }}/assets/images/site/class-site/create-fork.png){: .screenshot width="720"}
+
 4. Check the address bar. It should now show your username: `github.com/YOUR-USERNAME/CLASS-SITE`.
 
 Do not rename the fork, now or later. On some class sites the settings include the original name, and a renamed copy loses its styling and images.
@@ -35,11 +43,22 @@ Do not rename the fork, now or later. On some class sites the settings include t
 
 Your fork holds the files. GitHub Pages turns them into a website of your own, where you can see your page as readers will.
 
-1. In your fork, click **Settings**.
-2. Click **Pages** in the left sidebar.
+1. In your fork, click **Settings**, the last tab in the row across the top.
+
+   ![The right-hand end of the row of tabs across the top of a repository. Settings, the last one, is circled.]({{ site.baseurl }}/assets/images/site/create-site/settings-tab.png){: .screenshot width="570"}
+
+2. Click **Pages** in the left sidebar. It is a long way down the list.
+
+   ![Part of the menu on the left of the Settings page. Pages is circled, below Environments and Codespaces.]({{ site.baseurl }}/assets/images/site/create-site/pages-item.png){: .screenshot width="280"}
+
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 4. Under **Branch**, change **None** to **main**, leave the folder as **/ (root)**, and click **Save**. If the list offers `master` and no `main`, choose `master`.
+
+   ![The Build and deployment settings. Source reads Deploy from a branch. Below it, the Branch menu, which reads None, and the Save button are circled.]({{ site.baseurl }}/assets/images/site/create-site/branch.png){: .screenshot width="740"}
+
 5. Wait a minute or two, then go back to **Settings**, then **Pages**. Your preview address appears near the top.
+
+   ![A box at the top of the Pages settings reading: Your site is live at, followed by the address, which is circled.]({{ site.baseurl }}/assets/images/site/create-site/site-address.png){: .screenshot width="740"}
 
 Bookmark two addresses.
 
@@ -56,7 +75,15 @@ Every contribution is a folder with a page inside it. Yours begins as a copy of 
 
 1. Open your fork, and check that the address shows your username.
 2. Press the **`.`** key. If the key does nothing, replace `.com` with `.dev` in the address bar and press Enter. An editor opens, with the site's files listed down the left. This is where you will do all your work. GitHub's ordinary pages also have a pencil for editing, but they cannot copy a folder.
+
+   The first time, a box may ask whether "GitHub Repositories" can sign in using GitHub. That is the editor asking to open your files. Click **Allow**.
+
+   ![A box reading: The extension GitHub Repositories wants to sign in using GitHub. Its buttons are Cancel and Allow.]({{ site.baseurl }}/assets/images/site/first-edit/editor-sign-in.png){: .screenshot width="450"}
+
 3. Right-click the starter folder and choose **Copy**. Nothing visible happens.
+
+   ![The menu that opens when you right-click a folder. Copy and Rename are circled.]({{ site.baseurl }}/assets/images/site/first-edit/editor-menu.png){: .screenshot width="380"}
+
 4. Right-click the name of the folder that contains it, not anything inside it, and choose **Paste**. A new folder appears with `copy` in its name.
 5. Right-click that copy, choose **Rename**, type your folder name, and press Enter.
 
@@ -74,8 +101,18 @@ One rule matters more than any other: **nothing you change reaches your copy on 
 
 1. Click the **Source Control** icon in the bar on the far left, the one with a number on it.
 2. Read the list of changes. Every file should be inside your own folder. If one is not, stop and ask your instructor.
-3. Type a short message saying what you did, and click **Commit & Push**. [Save and publish](../getting-started/first-edit#save-and-publish) has more detail.
-4. On GitHub, open your fork and click the **Actions** tab. The top line is your change. A yellow dot means the site is rebuilding, a green checkmark means it is done, and a red X means the build failed. If the tab says workflows are off for your fork, click the green button to turn them on.
+3. Type a short message saying what you did, and click **Commit & Push**. If a blue-green note is covering the button, close it with its **×**, or click an empty part of the panel.
+
+   ![The Source Control panel. Its icon, showing the number 1, and the blue Commit and Push button are circled. A typed message sits above the button and the changed file is listed below it.]({{ site.baseurl }}/assets/images/site/first-edit/editor-commit.png){: .screenshot width="312"}
+
+4. On GitHub, open your fork and click the **Actions** tab. If the tab says workflows are off for your fork, click the green button to turn them on.
+
+   ![The row of tabs across the top of a repository, with Actions circled.]({{ site.baseurl }}/assets/images/site/first-edit/actions-tab.png){: .screenshot width="600"}
+
+   The top line of the list is your change. A yellow dot means the site is rebuilding, a green check mark means it is done, and a red X means the build failed.
+
+   ![One line from the Actions page: a green check mark beside the words pages build and deployment.]({{ site.baseurl }}/assets/images/site/first-edit/build-done.png){: .screenshot width="640"}
+
 5. Once it is green, open your preview address, followed by the path to your folder, such as `essays/your-folder-name/`, and reload.
 
 Do this after every round of work, not once at the end.
@@ -110,9 +147,21 @@ A pull request asks the class site to take in your work. Your instructor reviews
 
 1. Go to your fork on GitHub.
 2. Click **Contribute**, just above the list of files, then **Open pull request**. If there is no **Contribute** button, click the **Pull requests** tab, then **New pull request**.
+
+   ![The box above the list of files in a fork. Contribute is circled, and so is the green Open pull request button in the panel below it.]({{ site.baseurl }}/assets/images/site/class-site/contribute.png){: .screenshot width="720"}
+
 3. Check where it is going. At the top, the left side (the base) should be the class repository, and the right side (the head) your own copy.
+
+   ![The top of the Comparing changes page. The base repository, with the class account, is circled on the left. The head repository, with your username, is circled on the right.]({{ site.baseurl }}/assets/images/site/class-site/base-and-head.png){: .screenshot width="740"}
+
 4. Check what it contains. Scroll down to the list of changed files. Every one should be inside your folder. If any is not, stop and ask your instructor.
-5. Add a title and a short note (your instructor's page says what to include), and click **Create pull request**.
+
+   ![The list of changed files. It has one entry, essays/water-rights-1907/index.md, which is circled.]({{ site.baseurl }}/assets/images/site/class-site/changed-files.png){: .screenshot width="640"}
+
+5. Scroll back up and click the green **Create pull request** button. This opens a form; nothing has been sent yet.
+6. Add a title and a short note (your instructor's page says what to include), and click **Create pull request** again, below the note. That sends it.
+
+   ![The pull request form. The title box at the top and the green Create pull request button at the bottom are circled.]({{ site.baseurl }}/assets/images/site/class-site/pull-request-form.png){: .screenshot width="650"}
 
 Then hand in the address of your page wherever your instructor asks for it.
 
@@ -120,7 +169,11 @@ Then hand in the address of your page wherever your instructor asks for it.
 
 If your instructor asks for changes, do not open a second pull request. Edit and commit in your copy as before, and the open pull request updates by itself. Leave a comment on it to say what you changed.
 
-Once the pull request is merged, your page is on the class site. Before you change anything else, open your fork and click **Sync fork**, then **Update branch**. That brings your copy up to date with the class site, so your next pull request carries only new work.
+Once the pull request is merged, your page is on the class site. Before you change anything else, open your fork and click **Sync fork**, then the green **Update branch**. If there is a red **Discard** button beside it, leave that one alone: it throws away work in your copy.
+
+![The Sync fork button, circled, with its panel open. The green Update branch button is circled. Beside it is a red Discard commits button, which is not.]({{ site.baseurl }}/assets/images/site/class-site/sync-fork.png){: .screenshot width="740"}
+
+Updating brings your copy up to date with the class site, so your next pull request carries only new work.
 
 Fork, commit, pull request: this is how most open projects on the web take in contributions, and you have now done all three.
 

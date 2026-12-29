@@ -279,13 +279,21 @@ It was built for programmers and it looks it: the screen has far more tabs and b
 
 Rather than start from scratch, you'll copy a complete working site with example content. GitHub calls this using a template, so that's the wording on the button.
 
+The pictures show GitHub on a computer screen, with a ring around the part to look for. If yours has a dark background, that is only a setting, and everything is in the same place.
+
 1. Go to the <a href="https://github.com/xanthan-web/xanthan-web.github.io" class="template-repo-link" target="_blank" rel="noopener">template repository</a>
 2. Click the green **"Use this template"** button (upper right)
 3. Select **"Create a new repository"** from the dropdown
 
+   ![The buttons at the top right of a repository. Use this template is circled, and so is Create a new repository in the menu below it.]({{ site.baseurl }}/assets/images/site/create-site/use-template.png){: .screenshot width="520"}
+
 ---
 
 ## Step 4: Name Your Repository
+
+GitHub shows you a form. The name is the one thing you have to fill in.
+
+![The form for a new repository. The empty Repository name box is circled, to the right of your username.]({{ site.baseurl }}/assets/images/site/create-site/repository-name.png){: .screenshot width="720"}
 
 {::nomarkdown}
 <div class="template-guidance portfolio" style="display: none;">
@@ -335,7 +343,9 @@ None of this is permanent. You can rename the repository later, or delete it and
 </div>
 {:/nomarkdown}
 
-When ready, click the green **"Create repository from template"** button.
+Further down the form, leave **Choose visibility** on **Public**. With a free account, GitHub only publishes websites from public repositories. Leave the other settings as they are, and click the green **"Create repository"** button.
+
+![The bottom of the same form. Public is circled beside Choose visibility, and so is the green Create repository button.]({{ site.baseurl }}/assets/images/site/create-site/create-repository.png){: .screenshot width="720"}
 
 ---
 
@@ -343,19 +353,35 @@ When ready, click the green **"Create repository from template"** button.
 
 Now tell GitHub to turn your files into a live website.
 
-1. Click the **"Settings"** tab (top right)
-2. Click **"Pages"** in the left sidebar
+1. Click the **"Settings"** tab, the last one in the row across the top
+
+   ![The right-hand end of the row of tabs across the top of a repository. Settings, the last one, is circled.]({{ site.baseurl }}/assets/images/site/create-site/settings-tab.png){: .screenshot width="570"}
+
+2. Click **"Pages"** in the left sidebar. It is a long way down the list.
+
+   ![Part of the menu on the left of the Settings page. Pages is circled, below Environments and Codespaces.]({{ site.baseurl }}/assets/images/site/create-site/pages-item.png){: .screenshot width="280"}
+
 3. Under "Build and deployment":
    - **Source:** Make sure "Deploy from a branch" is selected
    - **Branch:** Change from "None" to **"main"**
 4. Click **"Save"**
 
+   ![The Build and deployment settings. Source reads Deploy from a branch. Below it, the Branch menu, which reads None, and the Save button are circled.]({{ site.baseurl }}/assets/images/site/create-site/branch.png){: .screenshot width="740"}
+
 GitHub is now building your site, which takes a minute or two.
 
 **To see your live site:**
 1. Click the **"Actions"** tab (top of page) to watch the build
-2. When the yellow dot turns green, your site is live
-3. Go back to **Settings → Pages** and you'll see your website URL
+
+   ![The row of tabs across the top of a repository, with Actions circled.]({{ site.baseurl }}/assets/images/site/first-edit/actions-tab.png){: .screenshot width="600"}
+
+2. Look at the top line of the list. When the yellow dot becomes a green check mark, your site is live.
+
+   ![One line from the Actions page: a green check mark beside the words pages build and deployment.]({{ site.baseurl }}/assets/images/site/first-edit/build-done.png){: .screenshot width="640"}
+
+3. Go back to **Settings → Pages** and you'll see your website address
+
+   ![A box at the top of the Pages settings reading: Your site is live at, followed by the address, which is circled.]({{ site.baseurl }}/assets/images/site/create-site/site-address.png){: .screenshot width="740"}
 
 
 {% include typography/alert.html

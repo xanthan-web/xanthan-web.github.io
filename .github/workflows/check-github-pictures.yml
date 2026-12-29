@@ -1,0 +1,65 @@
+name: Check GitHub Pictures
+
+# Once a month, asks whether the pictures of GitHub in the guides may be out of
+# date. If so, it opens an issue saying which ones, or comments on the one
+# already open. If not, it does nothing. See scripts/check-github-pictures.rb.
+on:
+  schedule:
+    # 15:17 UTC on the 2nd, which is morning in New Mexico
+    - cron: '17 15 2 * *'
+  # The Run workflow button in the Actions tab, for a check at any other time
+  workflow_dispatch:
+    inputs:
+      checklist:
+        description: 'Open an issue with the full checklist, even if nothing looks wrong'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-github-pictures
+
+jobs:
+  check:
+    # Copies of this repository have no use for it
+    if: github.repository == 'xanthan-web/xanthan-web.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the pictures
+        id: check
+        env:
+          CHECKLIST: ${{ inputs.checklist }}
+        run: |
+          code=0
+          option=""
+          if [ "$CHECKLIST" = "true" ]; then option="--all"; fi
+          ruby scripts/check-github-pictures.rb $option > report.md || code=$?
+          cat report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          # 0 is all well and 3 is something to look at. Anything else means the
+          # check itself did not work, and the run should show as failed.
+          if [ "$code" != 0 ] && [ "$code" != 3 ]; then exit "$code"; fi
+          if [ "$CHECKLIST" = "true" ]; then code=3; fi
+          echo "look=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue, or comment on the open one
+        if: steps.check.outputs.look == '3'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The pictures of GitHub in the guides need a look
+        run: |
+          number=$(gh issue list --state open --limit 200 --json number,title \
+            --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            # A comment, because rewriting the issue would clear any ticked boxes
+            gh issue comment "$number" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md
+          fi

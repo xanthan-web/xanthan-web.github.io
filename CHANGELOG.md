@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- A monthly check on the pictures of GitHub in the guides. It watches the
+  wording on GitHub's help pages, asks for a look by eye before each semester,
+  and opens an issue when either needs attention. For maintainers; it is not
+  copied to the starters.
 - A collection can be built from a spreadsheet. The new **Import Collection**
   job in the Actions tab reads a Google Sheet, or a CSV file, and writes one
   page for each row into `objects/`. The facts at the top of each page come

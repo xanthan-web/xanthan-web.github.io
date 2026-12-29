@@ -111,6 +111,18 @@ To try it on your own computer, put the ID in `_config.local.yml`, which Git ign
 JEKYLL_ENV=production bundle exec jekyll serve --config _config.yml,_config.local.yml
 ```
 
+### The pictures of GitHub
+
+The step-by-step guides show close-ups of GitHub's own screens, and GitHub changes its screens without telling us. `.github/workflows/check-github-pictures.yml` runs on the 2nd of each month and asks two things: whether GitHub's help pages still use the wording they used when the pictures were taken, and whether a semester is starting and nobody has compared the pictures by eye. If either needs attention, it opens an issue with a list. Otherwise it does nothing.
+
+It cannot look at the screens themselves, because most of them need someone to be signed in.
+
+All of this happens on GitHub, and nothing has to be installed or run by hand. To check at another time, open the **Actions** tab, choose **Check GitHub Pictures**, and click **Run workflow**. Tick the box there to get an issue with the full checklist. The report appears on the page for that run, and in the issue if there is one. The script also runs on a laptop: `ruby scripts/check-github-pictures.rb`, with `--all` for the checklist.
+
+Every picture is listed in `.github/github-pictures.yml`, with how to reach its screen. Add new ones there. To replace one, save it under the same name, at twice the size it is shown, with account names and profile pictures hidden. After a look by eye, change the `reviewed:` date in that file.
+
+GitHub switches off scheduled jobs in a repository that has had no activity for 60 days. The **Actions** tab has a button to turn the job back on.
+
 ## Questions?
 
 If you are unsure about something, or want to ask before you start:

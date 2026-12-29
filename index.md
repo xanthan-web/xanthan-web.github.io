@@ -53,8 +53,6 @@ audiences:
   intro-image-path=page.opening.intro-image-path
   intro-alt-text=page.opening.intro-alt-text
   intro-caption=page.opening.intro-caption
-  intro-link-url="#editorial-demo"
-  intro-link-label="See a page and the text behind it ↓"
 %}
 
 {% include layout/section.html style="cool" width="wide" %}

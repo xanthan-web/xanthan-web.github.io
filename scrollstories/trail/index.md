@@ -5,8 +5,8 @@ layout: scrollstory
 date: 2026-08-20
 summary: "A story map demo: a pack-mule route from Santa Fe to Los Angeles, drawn over the government survey that helped replace it."
 header-image: /assets/images/maps/whipple-1854.webp
+header-opacity: 0.3
 header-title: The Old Spanish Trail
-header-eyebrow: Story Map Demo
 header-subtitle: a mule road from Santa Fe to Los Angeles
 header-divider: ✦ ✦ ✦
 header-caption: Lt. A. W. Whipple, <em>Route Near the 35th Parallel, Map No. 2</em>, 1854. Pacific Railroad Survey, War Department.

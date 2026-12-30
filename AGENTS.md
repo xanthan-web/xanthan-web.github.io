@@ -559,6 +559,9 @@ why gets a comment saying why — see the `overflow` note on `.home-pick img` in
 - **Every include has a `{% raw %}{% comment %}{% endraw %}` block** at the top listing all parameters with types, defaults, and a one-line description.
 - **Every include is documented in the Component Library** before it ships.
 - Components must fail visibly, not silently. If a required parameter is missing, emit a visible warning (e.g., a placeholder div with a descriptive message).
+- **Run `ruby scripts/check-includes.rb` after changing an include or a page that uses one.** It also runs on every pull request. If it is wrong about something, fix the script rather than working around it.
+- Test a captured path with `!= ''`. In Liquid an empty string counts as true, so `{% raw %}{% if img_url %}{% endraw %}` never reaches its warning.
+- End every `alt` with `| escape` or `| escape_once`.
 - Parameters should be thematically grouped in the comment block: image params together, layout params together.
 
 ### Page content

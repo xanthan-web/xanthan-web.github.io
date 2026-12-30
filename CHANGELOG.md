@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   preview the tour, and copy the lines. It can reopen a published tour from its
   web address, or stops pasted from a text file. The picture stays on the
   reader's computer, and no page depends on the finder to work.
+- `images/jumbotron.html` takes `alt-text`, and `scrollybox/bg.html` takes
+  `background-position`, which its guide already described.
+- A check on the components, for maintainers. It runs on every pull request and
+  once a month, and finds settings that do nothing, settings with no
+  explanation, and starters that no longer match. See CONTRIBUTING.
 - A monthly check on the pictures of GitHub in the guides. It watches the
   wording on GitHub's help pages, asks for a look by eye before each semester,
   and opens an issue when either needs attention. For maintainers; it is not

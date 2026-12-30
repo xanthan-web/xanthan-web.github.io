@@ -114,6 +114,7 @@ Full-browser-width image that breaks out of the page content margins. Use it as 
 | Parameter | Required | Default | Notes |
 |-----------|----------|---------|-------|
 | `image-path` | yes | --- | Path to image |
+| `alt-text` | no | --- | What the picture shows, for readers who cannot see it. Leave it out when the picture is only a backdrop for the words |
 | `height` | no | --- | CSS height; e.g. `50vh` |
 | `box-align` | no | `left` | `left`, `right`, or `center` — positions text and sets gradient direction |
 | `width` | no | `callout` | `wide` lines the text up with a wide [Section Band](#section-band) above or below it. By default it sits further out toward the edge than the page's text |
@@ -1299,6 +1300,7 @@ A fixed background image that is revealed as page content scrolls over it, creat
 | `above-box-space` | no | --- | Space above the text box (e.g. `50vh`) |
 | `below-box-space` | no | --- | Space below the text box |
 | `box-align` | no | `center` | `left`, `right`, or `center` — horizontal position of text box |
+| `background-position` | no | `center` | Which part of the picture to keep in view |
 
 ---
 

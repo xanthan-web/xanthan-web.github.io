@@ -1,3 +1,17 @@
+{% comment %}
+  Sticky Background — a picture that arrives with the page, stops at the top of
+  the window, and stays there while a text box scrolls over it
+
+  Parameters:
+    - image-path:      path to the picture (required)
+    - height:          height of the picture as a CSS length (default: 100vh)
+    - box-content:     text that scrolls over the picture (optional; markdown
+                       supported)
+    - box-align:       left | center | right (default: center)
+    - above-box-space: empty space before the text box, as a CSS length (optional)
+    - below-box-space: empty space after it, as a CSS length (optional)
+{% endcomment %}
+
 {% capture image-path %}
 {% include helpers/image-path.html image-path=include.image-path %}
 {% endcapture %}

@@ -1,3 +1,22 @@
+{% comment %}
+  Peekaboo Background — a picture that holds still while the page slides over it
+
+  Parameters:
+    - image-path:          path to the picture (required)
+    - height:              how tall the opening is, as a CSS length such as 80vh.
+                           Set it whenever there is no box-content
+    - background-position: which part of the picture to keep in view
+                           (default: center)
+    - box-content:         text that scrolls past the picture (optional; markdown
+                           supported)
+    - box-align:           left | center | right (default: center)
+    - above-box-space:     empty space before the text box, as a CSS length (optional)
+    - below-box-space:     empty space after it, as a CSS length (optional)
+    - title:               a page title printed on the picture (optional). It is
+                           an h1, so use it once, at the top of a page
+    - text:                a subtitle under the title (optional)
+{% endcomment %}
+
 {% capture image-path %}
 {% include helpers/image-path.html image-path=include.image-path %}
 {% endcapture %}
@@ -9,9 +28,9 @@
 </div>
 {:/nomarkdown}
 
-<div class="bg-image" style="background-image: url('{{ image-path }}'); height: {{ include.height }}">
-  <h1 id="page-title">{{ include.title}}</h1>
-  <h2 id="page-subtitle">{{ include.text }}</h2>
+<div class="bg-image" style="background-image: url('{{ image-path }}'); height: {{ include.height }}{% if include.background-position %}; background-position: {{ include.background-position }}{% endif %}">
+  {% if include.title %}<h1 id="page-title">{{ include.title }}</h1>{% endif %}
+  {% if include.text %}<h2 id="page-subtitle">{{ include.text }}</h2>{% endif %}
 
   {% if include.box-content %}
 

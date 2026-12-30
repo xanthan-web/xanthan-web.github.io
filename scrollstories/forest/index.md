@@ -122,15 +122,14 @@ Use `bg-sticky` when:
 %}
 
 
-## Center-Aligned Pull Quote
+## A Wider Pull Quote
 
 {% include typography/pullquote.html
-  box-align="center"
-  width="70%"
-  text="A center-aligned pull quote at 70% width creates a visual pause that spans nearly the full text column. Use this for the single most important statement in your essay."
+  width="90%"
+  text="A pull quote at 90% width creates a visual pause that spans nearly the full text column. Use this for the single most important statement in your essay."
 %}
 
-The pull quote above uses `box-align="center"` and `width="70%"` — wider and more prominent than a left- or right-aligned one. Reserve center-aligned quotes for your most important ideas.
+The pull quote above uses `width="90%"`, which makes it wider and more prominent than the usual 70%. Reserve wide quotes for your most important ideas.
 
 
 ## Jumbotron, Two Ways
@@ -355,7 +354,7 @@ One walker on the rocks above the hills." | split: '|'
   - Sticky backgrounds (bg-sticky)
   - Background switching with multiple images (bg-multi-long + bg-switch)
   - Side-scroll sections (bg-ss + bg-ss-image + bg-ss-close)
-  - Center-aligned pull quotes and Markdown blockquotes styled with CSS
+  - Pull quotes and Markdown blockquotes styled with CSS
   - Header eyebrow, divider, and subtitle fields
   - Auto-scroll for demos
 

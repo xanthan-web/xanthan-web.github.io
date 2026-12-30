@@ -8,6 +8,11 @@
   Coordinates are passed through as split strings rather than numbers on
   purpose: Liquid has no way to tell 35.7 from a typo, so the JavaScript coerces
   them and reports what it could not read.
+
+  Parameters, passed on from maps/figure-map.html and maps/story-map.html, which
+  explain them: overlay-image, overlay-bounds, overlay-alt, overlay-opacity,
+  geojson, center, zoom, basemap, basemap-opacity, basemap-attribution,
+  interactive, attribution
 {% endcomment %}
 
 {% capture overlay_url %}{% if include.overlay-image %}{% include helpers/image-path.html image-path=include.overlay-image %}{% endif %}{% endcapture %}

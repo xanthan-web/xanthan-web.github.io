@@ -1,0 +1,77 @@
+name: Check Components
+
+# Asks whether the components and the pages that use them still agree. On a pull
+# request, a problem fails the check. Once a month it also looks at the five
+# starters, and opens an issue if anything needs attention, or comments on the
+# one already open. See scripts/check-includes.rb.
+on:
+  pull_request:
+  schedule:
+    # 15:17 UTC on the 3rd, the day after the pictures of GitHub are checked
+    - cron: '17 15 3 * *'
+  # The Run workflow button in the Actions tab, for a full check at any other time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the components
+        run: |
+          code=0
+          ruby scripts/check-includes.rb > report.md || code=$?
+          cat report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+  monthly:
+    # Copies of this repository have no use for it
+    if: github.event_name != 'pull_request' && github.repository == 'xanthan-web/xanthan-web.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: check-includes
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the five starters
+        run: |
+          for name in portfolio scrollstory class-project object-collection museum-exhibit; do
+            git clone --quiet --depth 1 "https://github.com/xanthan-web/$name-template" "$RUNNER_TEMP/starters/$name"
+          done
+
+      - name: Check the components
+        id: check
+        run: |
+          code=0
+          ruby scripts/check-includes.rb --starters "$RUNNER_TEMP/starters" > report.md || code=$?
+          cat report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          # 0 is all well and 3 is something to look at. Anything else means the
+          # check itself did not work, and the run should show as failed.
+          if [ "$code" != 0 ] && [ "$code" != 3 ]; then exit "$code"; fi
+          echo "look=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue, or comment on the open one
+        if: steps.check.outputs.look == '3'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The components need a look
+        run: |
+          number=$(gh issue list --state open --limit 200 --json number,title \
+            --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md
+          fi

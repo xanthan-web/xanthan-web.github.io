@@ -13,11 +13,13 @@
 {% endcapture %}
 
 {% assign img_url = img_url | strip %}
+{%- comment -%}With no alt-text the caption stands in, as plain words: no links, no quotation marks that would end the attribute early{%- endcomment -%}
+{% assign caption_words = include.caption | markdownify | strip_html | strip %}
 
-{% if img_url %}
+{% if img_url != '' %}
   <figure class="center" style="width: {{ include.image-width | default: '40%' }}">
 
-    <a class="image" href="{{ img_url }}"><img src="{{ img_url }}" alt="{{ include.alt-text | default: include.caption | default: '' }}" width="100%"></a>
+    <a class="image" href="{{ img_url }}"><img src="{{ img_url }}" alt="{{ include.alt-text | default: caption_words | escape_once }}" width="100%"></a>
 
     {% if include.caption %}
       <figcaption>

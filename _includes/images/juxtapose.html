@@ -9,6 +9,9 @@
     - alt-text-left:     accessibility description for the left image (optional)
     - alt-text-right:    accessibility description for the right image (optional)
     - class:             CSS class for the caption (optional)
+    - data-label:        passed to the Juxtapose library; labels are switched off,
+                         so it shows nothing at present (optional)
+    - data-credit:       the same, for credits (optional)
 {% endcomment %}
 
 {% capture img1_url %}
@@ -19,14 +22,16 @@
 {% endcapture %}
 {% assign img1_url = img1_url | strip %}
 {% assign img2_url = img2_url | strip %}
+{%- comment -%}With no alt-text the caption stands in, as plain words: no links, no quotation marks that would end the attribute early{%- endcomment -%}
+{% assign caption_words = include.caption | markdownify | strip_html | strip %}
 
-{% if img1_url and img2_url %}
+{% if img1_url != '' and img2_url != '' %}
   <figure>
     <div id="juxtapose-wrapper" class="juxtapose" data-startingposition="{{ include.starting-position | default: '50%' }}"
       data-label="{{ include.data-label }}" data-credit="{{ include.data-credit }}" data-showlabels="false"
       data-showcredits="false" data-animate="false">
-      <img src="{{ img1_url }}" alt="{{ include.alt-text-left | default: include.caption | default: '' }}" />
-      <img src="{{ img2_url }}" alt="{{ include.alt-text-right | default: include.caption | default: '' }}" />
+      <img src="{{ img1_url }}" alt="{{ include.alt-text-left | default: caption_words | escape_once }}" />
+      <img src="{{ img2_url }}" alt="{{ include.alt-text-right | default: caption_words | escape_once }}" />
     </div>
     {% if include.caption %}
       <figcaption class="{{ include.class }}">

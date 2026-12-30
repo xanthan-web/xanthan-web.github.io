@@ -111,6 +111,26 @@ To try it on your own computer, put the ID in `_config.local.yml`, which Git ign
 JEKYLL_ENV=production bundle exec jekyll serve --config _config.yml,_config.local.yml
 ```
 
+### The components
+
+`scripts/check-includes.rb` reads every component and every page that uses one. It looks for:
+
+- a page or a guide that passes a setting the component ignores, or names a component that does not exist
+- a setting missing from the comment block at the top of its component, or listed there and never read
+- a component that no guide mentions
+- a picture description that a quotation mark could cut short
+- a "missing picture" warning that can never appear
+
+`.github/workflows/check-includes.yml` runs it on every pull request, where a problem fails the check. On the 3rd of each month it also looks at the five starters: whether their own pages use the components correctly, and whether their shared files still match these. If anything needs attention it opens an issue. It changes nothing.
+
+It needs only Ruby, so run it before you push:
+
+```bash
+ruby scripts/check-includes.rb
+```
+
+It cannot tell whether two components overlap, or whether an explanation is clear. Those need a person.
+
 ### The pictures of GitHub
 
 The step-by-step guides show close-ups of GitHub's own screens, and GitHub changes its screens without telling us. `.github/workflows/check-github-pictures.yml` runs on the 2nd of each month and asks two things: whether GitHub's help pages still use the wording they used when the pictures were taken, and whether a semester is starting and nobody has compared the pictures by eye. If either needs attention, it opens an issue with a list. Otherwise it does nothing.

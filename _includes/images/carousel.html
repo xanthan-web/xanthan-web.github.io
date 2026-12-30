@@ -32,8 +32,8 @@
           {% assign alt_text = include.alt-texts[idx] | default: has_caption | default: has_header | default: '' %}
           <li class="splide__slide">
             <figure class="xanthan-carousel-slide">
-              {% if img_url %}
-                <img src="{{ img_url }}" alt="{{ alt_text | strip }}">
+              {% if img_url != '' %}
+                <img src="{{ img_url }}" alt="{{ alt_text | strip_html | strip | escape_once }}">
               {% else %}
                 <div class="xanthan-warning">
                   carousel image path missing for slide {{ forloop.index }}.

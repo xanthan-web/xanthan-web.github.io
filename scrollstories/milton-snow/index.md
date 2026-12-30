@@ -136,16 +136,6 @@ In 1934, Snow was hired to work on the Civil Works Administration Project at Wup
 
 # Portraits of a Community: K'é (Kinship)
 
-
-{% include images/jumbotron.html
-  height="50vh"
-  image-path=""
-  alt-text="Photograph of a tug of war game with audience cheering on. Tug-o-War, at the fourth of July celebration. Steamboat Canyon, AZ, 1935."
-  title="Portraits of a Community: K'é (Kinship)"
-%}
-
-
-
 Milton Snow's photographs are unique for the era in which they were made because they suggest that he had positive relationships with his subjects. While we don't know much about what Snow thought of his Diné subjects, it's often remarked that he appeared to be accepted by Diné and that he took photographs in an ethical and responsible manner. 
 
 
@@ -198,7 +188,6 @@ Bikeyah, the land between the four sacred mountains, is the foundation of Diné 
   image-path="images/for-switch-back-drying-2-raphael-begay.jpg"
   switch-id="switch1"
   bg-id="bg1"
-  below-box-space="800"
 %}
 
 Hung to Dry (Hunter's Point, AZ), 2017
@@ -212,7 +201,7 @@ Courtesy of the artist
 This image is one of many fond memories I have of my family's homestead in Tse Nashchii'(Hunter's Point, Arizona). Upon showing up late to the sheep butchering, I ventured out the backdoor of my grandmother's home and came across this scene of hanging ak'ah (sheep fat) on the clothesline. In this moment I was transported back to my youth when I was tasked with holding it up to the sun to dry. Now, I often wonder who will be there to hold the ak'ah as we grow older and as our ways of life continue to develop, change, and evolve.
 
 
-{% include scrollybox/bg-multi-long-close.html after-space="300" %}
+{% include scrollybox/bg-multi-long-close.html %}
 
 
 >The people moved with their sheep whenever and wherever they wished with the seasons. A homesite is not good when a family lives in the same place for too long. The vegetation is tramped on too much, and it never gets a chance to grow away. Long ago, moving with the stock from one place to another was much better than what we do now. It gave the vegetation time to grow again. - Frank Goldtooth (Diné)

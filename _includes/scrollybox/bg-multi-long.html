@@ -1,3 +1,17 @@
+{% comment %}
+  Long Background — a picture that stays behind a long passage of text, and can
+  change partway through with scrollybox/bg-switch.html
+
+  Leaves a div open, so the text stays ordinary Markdown in the page. Close it
+  with scrollybox/bg-multi-long-close.html.
+
+  Parameters:
+    - image-path:      path to the first picture (required)
+    - bg-id:           a name for this section, repeated by its switches (required)
+    - box-align:       left | center | right (default: center)
+    - above-box-space: empty space before the text, as a CSS length (optional)
+{% endcomment %}
+
 {% capture image-path %}
 {% include helpers/image-path.html image-path=include.image-path %}
 {% endcapture %}

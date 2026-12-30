@@ -2,6 +2,9 @@
   Jumbotron Component — full-width image with optional text
   Parameters:
     - image-path:          path to image (required)
+    - alt-text:            what the picture shows, for readers who cannot see it
+                           (optional; leave it out when the picture is only a
+                           backdrop for the words)
     - height:              CSS height (e.g. "50vh"; optional)
     - background-position: CSS background-position (default: "center")
     - zoom:                CSS background-size (default: "cover")
@@ -67,14 +70,17 @@
   {%- endcomment -%}
   {% assign text_color = include.text-color %}
 {% endif %}
-{% assign has_content = include.text | default: include.title %}
+{%- comment -%}An empty title or text counts as none, so it draws no fade and no empty heading{%- endcomment -%}
+{% assign jumbo_title = include.title | default: false %}
+{% assign jumbo_text = include.text | default: false %}
+{% assign has_content = jumbo_text | default: jumbo_title %}
 {% if box_align == 'right' %}
   {% assign gradient_dir = 'to left' %}
 {% else %}
   {% assign gradient_dir = 'to right' %}
 {% endif %}
 
-{% if img_url %}
+{% if img_url != '' %}
   <div class="jumbotron jumbotron--{{ box_align }} jumbotron--{{ overlay }}{% if include.width == 'wide' %} jumbotron--wide{% endif %}{% unless include.text-shadow == false %} jumbotron--text-shadow{% endunless %}" style="
         {% if text_color %}--jumbotron-text: {{ text_color }};{% endif %}
         {% if include.height %}height: {{ include.height }};{% endif %}
@@ -96,10 +102,11 @@
         background-image: url('{{ img_url }}');
         {% endif %}">
 
+    {% if include.alt-text %}<span class="visually-hidden" role="img" aria-label="{{ include.alt-text | escape_once }}"></span>{% endif %}
     {% if has_content %}
       <div class="jumbotron-content">
-        {% if include.title %}<h2>{{ include.title }}</h2>{% endif %}
-        {% if include.text %}
+        {% if jumbo_title %}<h2>{{ include.title }}</h2>{% endif %}
+        {% if jumbo_text %}
           <div class="jumbotron-text">{{ include.text | markdownify }}</div>
         {% endif %}
       </div>

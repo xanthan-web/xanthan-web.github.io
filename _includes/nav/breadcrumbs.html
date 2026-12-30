@@ -1,4 +1,7 @@
-<ol class="breadcrumb-nav-list" aria-label="Breadcrumb">
+{%- comment -%}
+  Breadcrumbs — the path from the homepage to this page, read from the page's
+  address. No parameters.
+{%- endcomment -%}<ol class="breadcrumb-nav-list" aria-label="Breadcrumb">
   <li class="breadcrumb-nav-list-item"><a href="{{ site.baseurl }}/">Home</a></li>
   {% assign segments = page.url | split: '/' %}
   {% assign path = site.baseurl %}

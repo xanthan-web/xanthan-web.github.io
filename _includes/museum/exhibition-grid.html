@@ -5,7 +5,7 @@
     - heading-level: integer, default 2; level for card titles.
     - collection: folder name (optional); discovers entries automatically.
       Use collection or items. Collection index pages are excluded.
-    - items: the exhibition pages to show (required)
+    - items: the exhibition pages to show (required without a collection)
     - limit: show only the first N rooms (optional)
 
   Rooms are ordered by `position:` in each exhibition's front matter.
@@ -33,7 +33,7 @@
         <img src="{{ item_img | strip }}" alt="" loading="lazy">
         <span class="m-room-text">
           <span class="m-room-number">Room {{ forloop.index }}</span>
-          <span class="m-room-title">{{ item.title }}</span>
+          <span class="m-room-title" role="heading" aria-level="{{ include.heading-level | default: 2 }}">{{ item.title }}</span>
           <span class="m-room-summary">{{ item.summary }}</span>
           <span class="m-room-count">{{ item.objects.size | default: 0 }} objects</span>
         </span>

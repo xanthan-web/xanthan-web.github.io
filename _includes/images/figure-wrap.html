@@ -24,6 +24,8 @@
 
 {% capture img_url %}{% include helpers/image-path.html image-path=include.image-path %}{% endcapture %}
 {% assign img_url = img_url | strip %}
+{%- comment -%}With no alt-text the caption stands in, as plain words: no links, no quotation marks that would end the attribute early{%- endcomment -%}
+{% assign caption_words = include.caption | markdownify | strip_html | strip %}
 {% assign img_pos = include.image-position | default: 'left' %}
 
 {% assign wrap_has_images = false %}
@@ -48,7 +50,7 @@
       </div>
     {% else %}
       <figure class="figure-wrap-image">
-        <img src="{{ img_url }}" alt="{{ include.alt-text | default: include.caption | default: '' }}">
+        <img src="{{ img_url }}" alt="{{ include.alt-text | default: caption_words | escape_once }}">
         {% if include.caption %}
           <figcaption>{{ include.caption | markdownify }}</figcaption>
         {% endif %}

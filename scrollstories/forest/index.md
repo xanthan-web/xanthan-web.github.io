@@ -221,7 +221,7 @@ This is the most cinematic of the components. In the next section the background
   above-box-space="0"
 %}
 
-The first image — a foggy forest scene. This multi-section scrollybox opens with `bg-multi-long.html`, which sets the initial background. Content between here and the `bg-multi-long-close.html` tag appears in a text box that scrolls over the changing backgrounds.
+The first image — a foggy forest scene. This multi-section scrollybox opens with `bg-multi-long.html`, which sets the initial background. Content between here and the `bg-multi-long-end.html` tag appears in a text box that scrolls over the changing backgrounds.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec ante ligula. Nulla fringilla ligula sit amet nisl consectetur ultricies. Mauris ac tellus eu ante lobortis rhoncus non eu nisl.
 
@@ -258,7 +258,7 @@ Now the canopy — three layers of the forest shown through three background swi
 
 Duis eros odio, fringilla et pulvinar vitae, eleifend quis elit. Sed eleifend lectus in bibendum elementum. Watch as the text box scrolls out of view, followed by the background fading away.
 
-{% include scrollybox/bg-multi-long-close.html %}
+{% include scrollybox/bg-multi-long-end.html %}
 
 
 ## Back to Normal Flow
@@ -271,7 +271,7 @@ The **side-scroll** component creates a different reading pattern: images appear
 
 {% include scrollybox/bg-ss.html
   ss-id="forest-walk"
-  pre-box-space="10"
+  above-box-space="10vh"
 %}
 
 {% include scrollybox/bg-ss-image.html
@@ -312,7 +312,7 @@ Look along the top of a nurse log and you will often find a row of saplings grow
 
 The side-scroll pattern suits this kind of sequential observation: walk, look closely, reflect, walk again. It works because each stop gets the same amount of attention — which, in layout terms, means each image gets a comparable block of text beside it.
 
-{% include scrollybox/bg-ss-close.html %}
+{% include scrollybox/bg-ss-end.html %}
 
 
 ## Image Carousel With Full Options
@@ -353,7 +353,7 @@ One walker on the rocks above the hills." | split: '|'
   - Juxtapose interactive comparisons with custom starting position
   - Sticky backgrounds (bg-sticky)
   - Background switching with multiple images (bg-multi-long + bg-switch)
-  - Side-scroll sections (bg-ss + bg-ss-image + bg-ss-close)
+  - Side-scroll sections (bg-ss + bg-ss-image + bg-ss-end)
   - Pull quotes and Markdown blockquotes styled with CSS
   - Header eyebrow, divider, and subtitle fields
   - Auto-scroll for demos

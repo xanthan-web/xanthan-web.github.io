@@ -18,7 +18,7 @@ The demonstration comes first. The code that makes it is [underneath](#how-to-ma
 
 Keep scrolling. A photograph of a coral reef in an aquarium will rise until it fills the window, and stop there. Then a box of text will travel up over it.
 
-<!-- this is an unclosed div that needs to be closed with bg-multi-long-close-->
+<!-- this is an unclosed div that needs to be closed with bg-multi-long-end-->
 {% include scrollybox/bg-multi-long.html
   bg-id="bg1"
   image-path="/assets/images/backgrounds/fish-1.jpg"
@@ -63,7 +63,7 @@ Three pictures are plenty for a passage of this length. Each one has to be read,
 
 This is the end of the passage. The box will leave the top of the window, and the picture will follow it.
 
-{% include scrollybox/bg-multi-long-close.html %}
+{% include scrollybox/bg-multi-long-end.html %}
 
 ## Back to the page
 
@@ -94,7 +94,7 @@ Text about the first picture.
 
 Text about the second picture.
 
-{% include scrollybox/bg-multi-long-close.html %}{% endraw %}
+{% include scrollybox/bg-multi-long-end.html %}{% endraw %}
 ```
 
 | Setting | What it does |

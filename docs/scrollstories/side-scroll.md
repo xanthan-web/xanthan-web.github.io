@@ -18,10 +18,10 @@ The demonstration comes first. The code that makes it is [underneath](#how-to-ma
 
 Keep scrolling. When the photograph on the right reaches the top of the window it will stop, and these words will go on without it.
 
-<!-- this is an unclosed div that needs to be closed with ss-close-->
+<!-- this is an unclosed div that needs to be closed with bg-ss-end-->
 {% include scrollybox/bg-ss.html
   ss-id="ss1"
-  pre-box-space="0"
+  above-box-space="0"
 %}
 
 {% include scrollybox/bg-ss-image.html
@@ -60,7 +60,7 @@ You can add as many pictures as the passage needs. Two or three are usually enou
 
 This is the last paragraph of the passage. As it leaves the window, the picture will leave with it.
 
-{% include scrollybox/bg-ss-close.html %}
+{% include scrollybox/bg-ss-end.html %}
 
 ## Back to the page
 
@@ -73,7 +73,7 @@ Three kinds of include do the work. The first opens the section. Each `bg-ss-ima
 ```
 {% raw %}{% include scrollybox/bg-ss.html
   ss-id="ss1"
-  pre-box-space="0"
+  above-box-space="0"
 %}
 
 {% include scrollybox/bg-ss-image.html
@@ -96,7 +96,7 @@ Text about the first picture.
 
 Text about the second picture.
 
-{% include scrollybox/bg-ss-close.html %}{% endraw %}
+{% include scrollybox/bg-ss-end.html %}{% endraw %}
 ```
 
 | Setting | What it does |
@@ -104,7 +104,7 @@ Text about the second picture.
 | `image-path` | The picture to show beside the text |
 | `ss-id` | A name for the whole section. Every picture in the section repeats it |
 | `alt-text` | What the picture shows, for readers who cannot see it |
-| `pre-box-space` | Empty space before the text begins, as a plain number: `0` for none, `50` for half a window |
+| `above-box-space` | Empty space before the text begins: `0` for none, `50vh` for half a window |
 
 Leave a blank line between each include and the text around it, and don't forget the closing one. Without it, the rest of your page stays inside the section.
 

@@ -69,9 +69,9 @@ COMPONENTS = Dir.glob("#{ROOT}/_includes/**/*.html").sort.to_h do |file|
   [file.sub("#{ROOT}/_includes/", ""),
    { body: body,
      notes: (text.scan(COMMENT).flatten << text[/\A\s*<!--(.*?)-->/m].to_s).join("\n"),
-     reads: body.scan(/\binclude\.([\w-]+)/).flatten.to_set,
+     reads: body.scan(/\binclude(?:\.|\[["'])([\w-]+)/).flatten.to_set,
      # Settings, and the fields of any list it is given (item.title, step.area)
-     fields: body.scan(/\.([a-z][\w-]*)|\b(?:sort|map|where):\s*"([\w-]+)"/).flatten.compact.to_set }]
+     fields: body.scan(/(?:\.|\[["'])([a-z][\w-]*)|\b(?:sort|map|where):\s*"([\w-]+)"/).flatten.compact.to_set }]
 end
 
 def check_calls(root, files)
@@ -106,7 +106,7 @@ def guides
 end
 
 def check_mentions
-  COMPONENTS.keys.reject { |n| n =~ INTERNAL || guides.values.any? { |t| t.include?(n) } }
+  COMPONENTS.keys.reject { |n| n =~ INTERNAL || COMPONENTS[n][:notes] =~ /\A\s*Old name for/ || guides.values.any? { |t| t.include?(n) } }
             .map { |n| "No guide mentions `#{n}`" }
 end
 

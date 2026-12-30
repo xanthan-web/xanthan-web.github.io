@@ -1295,7 +1295,7 @@ A fixed background image that is revealed as page content scrolls over it, creat
 | Parameter | Required | Default | Notes |
 |-----------|----------|---------|-------|
 | `image-path` | yes | --- | Path to image |
-| `height` | no | `40vh` | CSS height of the background section |
+| `height` | no | `100vh` | CSS height of the background section. With a text box and no height, it is as tall as the text and its spacing |
 | `box-content` | no | --- | Text to scroll past the image; supports Markdown |
 | `above-box-space` | no | --- | Space above the text box (e.g. `50vh`) |
 | `below-box-space` | no | --- | Space below the text box |
@@ -1511,16 +1511,16 @@ require maintaining a second list for the timeline.
 ### Pictures and interpretation within essays
 
 ```liquid
-{% raw %}{% include essay/figure.html image="images/detail.jpg" alt="Incised marks on the base" caption="Marks of ownership." size="wide" %}
+{% raw %}{% include essay/figure.html image-path="images/detail.jpg" alt-text="Incised marks on the base" caption="Marks of ownership." size="wide" %}
 {% include essay/object.html slug="bowl-with-dragons" note="Compare the decoration with the marks on the base." %}
 {% include essay/look-closer.html title="Look closer: ownership" text="What evidence would distinguish an owner's mark from a maker's mark?" %}{% endraw %}
 ```
 
 | Include | Parameters and defaults | Use |
 |---|---|---|
-| `essay/figure.html` | `image`, `alt` required; `caption` optional; `size`: normal (small, normal, wide, full) | Captioned, expandable image |
+| `essay/figure.html` | `image-path`, `alt-text` required; `caption` optional; `size`: normal (small, normal, wide, full) | Captioned, expandable image |
 | `essay/object.html` | `slug` required; `note`: object's summary | Link an argument back to its catalog entry |
-| `essay/look-closer.html` | `title`, `text` required; `image`, `alt` optional (supply alt with image) | A native expandable panel with Markdown text |
+| `essay/look-closer.html` | `title`, `text` required; `image-path`, `alt-text` optional (supply both together) | A native expandable panel with Markdown text |
 
 In an essay about ownership, show a detail photograph, ask readers to inspect
 its marks in a look-closer panel, and link back to the full object entry.
@@ -1697,6 +1697,6 @@ Then place the example in the page:
 
 Each scene takes `image-path`, `heading`, and `text`. Give it an `alt-text` description too; the heading is the fallback. Text can contain Markdown headings and paragraphs. Use images already in the site.
 
-The copyable fragment uses `scrollybox/bg-multi-long.html`, `bg-switch.html`, and `bg-multi-long-close.html`. The contained preview models those includes in its own scroll region; a real story fills the page. It recognizes only that pattern, two to four images, basic headings and paragraphs, and local image paths. It never evaluates visitor Liquid or HTML. Invalid source preserves the last working preview. Without JavaScript, all the scenes, images, and complete source are visible. The editor toggle is a keyboard-operable button with an expanded state; on phones the editor opens below the story. Scrolling works with touch, a pointer, or the keyboard; the preview introduces no automatic movement.
+The copyable fragment uses `scrollybox/bg-multi-long.html`, `bg-switch.html`, and `bg-multi-long-end.html`. The contained preview models those includes in its own scroll region; a real story fills the page. It recognizes only that pattern, two to four images, basic headings and paragraphs, and local image paths. It never evaluates visitor Liquid or HTML. Invalid source preserves the last working preview. Without JavaScript, all the scenes, images, and complete source are visible. The editor toggle is a keyboard-operable button with an expanded state; on phones the editor opens below the story. Scrolling works with touch, a pointer, or the keyboard; the preview introduces no automatic movement.
 
 The include, stylesheet (`story-demo.css`), and script (`story-demo.js`) sync to all starters. `demo-source.js` also supplies the restricted source reader for the homepage's editorial example. Supply your own scenes or use `demo-scenes` from Forest's front matter. The full Forest essay keeps its prose in the page body, and its photographs travel with the synced directory. The source preview's `data-toc-ignore` attribute keeps editable headings out of the host page's table of contents.

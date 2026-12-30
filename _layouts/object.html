@@ -17,7 +17,7 @@ layout: base
     <figure class="object-hero-media">
       {% if hero_image %}
       <a href="{{ hero_url | strip }}" class="m-zoom" aria-label="View a larger image of {{ page.title | escape }}">
-        <img src="{{ hero_url | strip }}" alt="{{ page.image-alt | default: page.title | escape }}">
+        <img src="{{ hero_url | strip }}" alt="{{ page.alt-text | default: page.image-alt | default: page.title | escape }}">
       </a>
       {% if page.image-credit %}<figcaption>{{ page.image-credit | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption>{% endif %}
       {% endif %}

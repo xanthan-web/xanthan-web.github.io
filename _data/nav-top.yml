@@ -36,6 +36,8 @@
       url: "/scrollstories/forest"
     - title: "Trail: A Story Map"
       url: "/scrollstories/trail"
+    - title: "Milton Snow: A Museum Exhibit"
+      url: "/scrollstories/milton-snow"
 
 - title: "Reference"
   items:

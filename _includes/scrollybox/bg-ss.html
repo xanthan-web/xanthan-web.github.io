@@ -3,13 +3,19 @@
 
   Leaves a div open, so the text stays ordinary Markdown in the page. Place
   pictures inside it with scrollybox/bg-ss-image.html, and close it with
-  scrollybox/bg-ss-close.html.
+  scrollybox/bg-ss-end.html.
 
   Parameters:
-    - ss-id:         a name for this section, repeated by its pictures (required)
-    - pre-box-space: empty space before the text, as a plain number of
-                     hundredths of the window's height, such as 50 (optional)
+    - ss-id:           a name for this section, repeated by its pictures (required)
+    - above-box-space: empty space before the text, as a CSS length such as 50vh
+                       (optional)
+
+  Older pages use pre-box-space, a plain number such as 50. It still works.
 {% endcomment %}
+
+{% assign ss_space = include.above-box-space %}
+{% if include.pre-box-space and ss_space == nil %}{% assign ss_space = include.pre-box-space | append: 'vh' %}{% endif %}
+{% unless include.ss-id %}<div class="xanthan-warning">bg-ss include needs an ss-id, a short name such as my-walk.</div>{% endunless %}
 
 {::nomarkdown}
 </div> <!-- close container for bg work-->
@@ -19,7 +25,7 @@
       style = ""
       id = "{{ include.ss-id }}-container">
 
-    <div style="height: {{ include.pre-box-space }}vh">
+    <div style="height: {{ ss_space | default: '0' }}">
       &nbsp;
     </div>
 

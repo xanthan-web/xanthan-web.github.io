@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Every starter has an `AGENTS.md` that tells an AI assistant how that site is
+  put together, with a section at the top for the owner's own preferences.
 - Slides, `scrollstory/slides.html`: a picture story read one slide at a time,
   with buttons, the arrow keys, or a swipe. Slides that share a picture move
   around it, and each can carry its own highlight and credit. The Component
@@ -213,6 +215,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class that breaks the map out of the text column.
 
 ### Changed
+- Some settings now share a name with the same setting elsewhere. In
+  `essay/figure.html` and `essay/look-closer.html`, `image` and `alt` are
+  `image-path` and `alt-text`. In `scrollybox/bg-ss.html`, `pre-box-space="50"`
+  is `above-box-space="50vh"`. `bg-ss-close.html` and `bg-multi-long-close.html`
+  are `bg-ss-end.html` and `bg-multi-long-end.html`. The old names still work.
+- The scrollybox components show a warning when a required setting is missing.
+- Pictures of museum objects are described by `alt-text`, as on every other page.
+  `image-alt` still works, and the shared grids and the map now read it too.
+- The title over a full-screen header is a little smaller on phones, so a long
+  word stays clear of the screen's edge.
+- An `essay/figure.html` with no `size` is the normal size again. It was picking
+  up a number by mistake.
 - The homepage no longer has a button in its opening that skips down to the
   demonstration, past the reasons for using Xanthan.
 - Create Your Site and the student guide for class sites have pictures of each

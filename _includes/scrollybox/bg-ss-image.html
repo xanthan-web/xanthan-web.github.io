@@ -12,6 +12,7 @@
 {% endcapture %}
 
 {% assign image-path = image-path | strip %}
+{% if image-path == '' %}<div class="xanthan-warning">bg-ss-image include needs an image-path.</div>{% endif %}
 
 </div>
 

@@ -69,7 +69,8 @@ fi
 # because assets/ itself is not ours to sync wholesale.
 cp "$SRC/assets/search-index.json" "$DEST/assets/search-index.json"
 
-# milton-snow is a private demo and stays out of the templates. Excluding it
+# milton-snow is a demo for the Xanthan site alone (an adapted museum exhibit,
+# with its photographs) and stays out of the templates. Excluding it
 # from the copy is not enough: rsync also protects excluded paths from
 # --delete, so a copy that predates the exclusion would sit in the template
 # forever, never updated. Two templates had exactly that, and the stale copy

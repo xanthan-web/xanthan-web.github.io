@@ -94,7 +94,7 @@
         {% capture item_image_url %}{% include helpers/image-path.html image-path=item_image page-dir=item.dir %}{% endcapture %}
         <article class="gallery-grid-item">
           <a href="{{ item_href_resolved | strip }}" class="gallery-grid-link">
-            <img src="{{ item_image_url | strip }}" alt="{{ item.alt-text | default: item.title | escape }}">
+            <img src="{{ item_image_url | strip }}" alt="{{ item.alt-text | default: item.image-alt | default: item.title | escape }}">
             {% if show_title or show_summary %}
               <div class="gallery-grid-caption">
                 {% if show_title %}

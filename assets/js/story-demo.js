@@ -6,7 +6,8 @@ import { sourceTokens, parameters, markdownNodes, localImage, fitEditor } from '
 (function () {
   const opening = 'scrollybox/bg-multi-long.html';
   const switching = 'scrollybox/bg-switch.html';
-  const closing = 'scrollybox/bg-multi-long-close.html';
+  const closing = 'scrollybox/bg-multi-long-end.html';
+  const oldClosing = 'scrollybox/bg-multi-long-close.html';
   const openKeys = ['bg-id', 'image-path', 'box-align'];
   const switchKeys = ['bg-id', 'switch-id', 'image-path'];
 
@@ -33,8 +34,8 @@ import { sourceTokens, parameters, markdownNodes, localImage, fitEditor } from '
         scene = { image: localImage(values['image-path'], baseurl), text: '', token };
         scenes.push(scene);
         state = 'open';
-      } else if (state === 'open' && token.source.includes(closing)) {
-        parameters(token.source, closing, []);
+      } else if (state === 'open' && (token.source.includes(closing) || token.source.includes(oldClosing))) {
+        parameters(token.source, token.source.includes(closing) ? closing : oldClosing, []);
         state = 'closed';
       } else if (state === 'open') {
         const values = parameters(token.source, switching, switchKeys);
@@ -48,7 +49,7 @@ import { sourceTokens, parameters, markdownNodes, localImage, fitEditor } from '
         throw new Error('Keep one scrolling story in this example.');
       }
     });
-    if (state !== 'closed') throw new Error('Finish the story with scrollybox/bg-multi-long-close.html.');
+    if (state !== 'closed') throw new Error('Finish the story with scrollybox/bg-multi-long-end.html.');
     if (scenes.length < 2 || scenes.length > 4) throw new Error('Use two to four image passages in this example.');
     scenes.forEach(item => { if (!item.text.trim()) throw new Error('Give each image a heading or passage of text.'); });
     return { scenes, align, tokens };

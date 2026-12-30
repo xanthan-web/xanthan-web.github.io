@@ -63,7 +63,7 @@ drying:
     text: "For Diné people, knowledge of self and community is rooted in a distinctive sense of place."
   - area: "0 0 100 100"
     side: left
-    text: "Place-making is an active cultural and political activity-landscapes both hold and generate identities, memories, stories, histories, and knowledge systems. Diné Bikeyah, the land between the four sacred mountains, is the foundation of Diné life and teachings."
+    text: "Place-making is an active cultural and political activity—landscapes both hold and generate identities, memories, stories, histories, and knowledge systems. Diné Bikeyah, the land between the four sacred mountains, is the foundation of Diné life and teachings."
   - area: "0 0 100 100"
     image: images/for-switch-back-drying-2-raphael-begay.jpg
     side: left
@@ -85,12 +85,12 @@ homes:
   - image-path: images/white-horse-hogan-2.jpg
     alt-text: "A long, low hogan of upright logs, with a dark open doorway, on bare ground."
     heading: Home
-    text: "'White Horse's' summer hogon on Douglas Mesa, Steamboat Canyon, AZ, 1936."
+    text: "'White Horse's' summer hogan on Douglas Mesa, Steamboat Canyon, AZ, 1936."
   - image-path: images/plute-farms-hogan-az.jpg
     alt-text: "A hogan of leaning poles covered with earth and brush, open at the front, in a wide valley with mesas behind."
     heading: Hooghan
     text: |
-      The word "hogan" is English for, "hooghan," the Diné word for "home." Hooghan is a microcosm of the world; the world begins in the home. Across time and seasons, there are various types of hooghan that suit the climate. There also gender-specific hooghans; a female hooghan is made of earth and rounded, while a fork stick hooghan is male.
+      The word "hogan" is English for, "hooghan," the Diné word for "home." Hooghan is a microcosm of the world; the world begins in the home. Across time and seasons, there are various types of hooghan that suit the climate. There are also gender-specific hooghans; a female hooghan is made of earth and rounded, while a fork stick hooghan is male.
 
       *Hogan near Plute Farms, Kayenta, AZ, 1936. [Source: Maxwell Museum of Anthropology Archives, 87.45.135.](https://maxwellmuseum.unm.edu/)*
 
@@ -163,7 +163,7 @@ Despite their origins as instruments of assimilationist propaganda, today the im
 
 {% include typography/pullquote.html
   width="90%"
-  text="In one photograph, Snow sits next to an elder, with his proximity suggesting that he knew the family of the elder and had taken their photographs several times."
+  text="In one photograph from the exhibit, Snow sits next to an elder, with his proximity suggesting that he knew the family of the elder and had taken their photographs several times."
 %}
 
 {% include scrollybox/pan-zoom.html
@@ -222,8 +222,8 @@ Navajo sheep have seasonal migration patterns. In the summer, sheep live in gras
   image-path="images/winter-sheep-corral.jpg"
   image-position="right"
   image-width="60%"
-  alt-text="A winter sheep corral in Marsh Pass, 1935."
-  caption="A winter sheep corral in Marsh Pass. Steamboat Canyon, AZ, 1935. [Source: Maxwell Museum of Anthropology Archives, 87.45.294.](https://maxwellmuseum.unm.edu/)"
+  alt-text="A raised platform of poles piled with cornstalks and other fodder, with a ladder against it and a person standing in its shade."
+  caption="Near Newcomb [New Mexico]. Ramada being used as storage place for fodder and squash vines, 1935. [Source: Maxwell Museum of Anthropology Archives, 87.45.95.](https://maxwellmuseum.unm.edu/)"
   text=sheep_corral_text
 %}
 
@@ -241,3 +241,7 @@ Livestock organized life. Extended kin networks followed sheep to grazing pastur
   alt-text="Weathered junipers and fallen branches on open ground, with a long mesa behind them."
   steps=page.return
 %}
+
+## About this story
+
+This page adapts [“Nothing Left for Me”: Federal Policy and the Photography of Milton Snow in Diné Bikéyah](https://maxwellmuseum.unm.edu/news-events/press-kits/nothing-left-me), an exhibit at the Maxwell Museum of Anthropology that opened in May 2024. Its curators were Jennifer Denetdale (Diné) and Lillia McEnaney.

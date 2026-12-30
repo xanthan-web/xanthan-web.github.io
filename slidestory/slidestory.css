@@ -76,6 +76,13 @@ Not here: the finished story (slides.css)
 .builder-tools button.btn-primary { color: var(--text-on-dark); background: var(--accent-primary); margin-left: auto; }
 .builder-number { margin: 0 0 .4rem; font: 600 .95rem var(--font-heading); }
 .builder-scene code { overflow-wrap: anywhere; }
+.builder-drafts h2 { margin: var(--spacing-md) 0 .5rem; font-size: 1.15rem; }
+.builder .builder-drafts ul { max-width: 44rem; margin: 0; padding: 0; list-style: none; }
+.builder .builder-drafts li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; padding: .5rem 0; border-top: 1px solid var(--border-light); }
+.builder-drafts li span { flex: 1 1 12rem; }
+.builder-drafts li small { display: block; }
+.builder .builder-saved { margin: .5rem 0 0; padding: 0; font-size: .9rem; color: var(--text-muted); }
+.builder-saved:empty { display: none; }
 .builder-tools { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
 .builder-tools button, .builder-bar button, .builder-small {
   position: relative;

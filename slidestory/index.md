@@ -14,7 +14,7 @@ Put your pictures in order, say something about each one, and leave with a finis
   text="**This one is still being tested.** It isn’t on the menus yet, and it will change. The pages it makes are ordinary Xanthan pages, so anything you download will go on working."
 %}
 
-Your work stays on this computer until you download it, so download before you close the page.
+Your story saves itself in this browser as you work, and nothing is uploaded. Browsers do clear things out now and then, and a draft on a lab computer stays on that computer. Download the folder when you stop for the day.
 
 <noscript><p>SlideStory needs JavaScript. You can write the same file by hand: see <a href="{{ '/docs/scrollstories/start-your-story' | relative_url }}">Start Your Own Story</a>.</p></noscript>
 
@@ -33,7 +33,12 @@ Your work stays on this computer until you download it, so download before you c
 <div class="builder-row"><input type="text" id="b-page" inputmode="url" autocomplete="off" spellcheck="false"><button type="submit" class="btn-secondary">Open</button></div>
 </form>
 </details>
+<button type="button" class="btn-secondary" id="b-new" hidden>Start another story</button>
 </div>
+<section class="builder-drafts" id="b-drafts" aria-labelledby="b-drafts-heading" hidden>
+<h2 id="b-drafts-heading">Saved in this browser</h2>
+<ul id="b-drafts-list"></ul>
+</section>
 <p class="builder-message" id="b-message" role="status"></p>
 
 <div class="builder-desk" id="b-desk" hidden>
@@ -65,6 +70,7 @@ Your work stays on this computer until you download it, so download before you c
 <button type="button" class="btn-primary" id="b-preview">Preview</button>
 <button type="button" class="btn-secondary" id="b-download">Download the folder</button>
 </div>
+<p class="builder-saved" id="b-saved"></p>
 <div id="b-todo" role="status"></div>
 <label>Folder name<input type="text" id="b-name" spellcheck="false" autocomplete="off"></label>
 <details class="builder-source" open>

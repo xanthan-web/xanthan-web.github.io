@@ -131,6 +131,16 @@ ruby scripts/check-includes.rb
 
 It cannot tell whether two components overlap, or whether an explanation is clear. Those need a person.
 
+### Releasing a version
+
+Every change adds a line to **Unreleased** in `CHANGELOG.md`, in the same pull request. When enough has gathered to be worth telling people about:
+
+1. Choose the number. A new feature raises the second one (2.0 to 2.1). A change that people have to act on when they bring a new version into their site raises the first.
+2. In `CHANGELOG.md`, move the Unreleased entries under a heading with the version and the date, and add its comparison link at the end of the file.
+3. In `_data/releases.yml`, add the version with three to five highlights, written for someone who uses Xanthan rather than someone who maintains it. The What's New page prints them.
+4. In `_data/xanthan.yml`, change `version`. Every starter receives it.
+5. Once that is merged, create a release on GitHub with a tag such as `v2.1.0`.
+
 ### The pictures of GitHub
 
 The step-by-step guides show close-ups of GitHub's own screens, and GitHub changes its screens without telling us. `.github/workflows/check-github-pictures.yml` runs on the 2nd of each month and asks two things: whether GitHub's help pages still use the wording they used when the pictures were taken, and whether a semester is starting and nobody has compared the pictures by eye. If either needs attention, it opens an issue with a list. Otherwise it does nothing.

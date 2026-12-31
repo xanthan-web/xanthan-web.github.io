@@ -100,6 +100,10 @@ cp "$SRC/tags.md" "$DEST/tags.md"
 
 mkdir -p "$DEST/_data" "$DEST/assets/images" "$DEST/scripts"
 
+# Which version of Xanthan these files came from. The Documentation page prints
+# it, and it is how someone can tell, years on, what their site began as.
+cp "$SRC/_data/xanthan.yml" "$DEST/_data/xanthan.yml"
+
 # The gallery page — "Sites Built with Xanthan" — is core's own. It is an
 # argument for choosing the framework, aimed at someone deciding; a person
 # reading it inside the site they already made from a template is past that

@@ -76,6 +76,8 @@
       url: "/docs/reference/working-locally"
     - title: "Troubleshooting"
       url: "/docs/reference/troubleshooting"
+    - title: "What's New"
+      url: "/whats-new"
 
 - title: "Using AI"
   items:

@@ -1,0 +1,76 @@
+# What each version of Xanthan added, in a reader's words. The What's New page
+# prints this list, newest first. CHANGELOG.md is the full record; this is the
+# short account, so keep a version to three to five highlights.
+#
+# Fields: version, date, title, summary, highlights (title and text; Markdown
+# works in the text, and a link is written from the root without a slash, such
+# as docs/scrollstories/pan-zoom)
+
+- version: "2.0"
+  date:   # the day it is released, such as 2027-01-01
+  title: "A closer look, and a site built from a spreadsheet"
+  summary: "Pictures you can move around in, collections made from a sheet you already keep, and the same names for the same settings everywhere."
+  highlights:
+    - title: "Move around a picture"
+      text: "One picture stays in place while the view goes in close on whatever the text is describing. [Pan and Zoom](docs/scrollstories/pan-zoom) explains it, and the [Area Finder](docs/scrollstories/area-finder) writes the settings for you: draw boxes on your picture and copy the lines. [Milton Snow](scrollstories/milton-snow/), a museum exhibit made into a ScrollStory, shows it at work."
+    - title: "Build a collection from a spreadsheet"
+      text: "Give the site a Google Sheet and it makes a page for every row, with the pictures, recordings and PDFs saved in the site. The sheet can disappear afterward and the collection stays. [How it works](docs/reference/collection-from-a-spreadsheet)."
+    - title: "Teach with it"
+      text: "Two new guides, [one for the instructor](docs/teaching/) and [one for students](docs/teaching/students), cover a class site from the first decision to handing in a page. The Getting Started steps now have a picture of each place to click."
+    - title: "Give your AI assistant directions"
+      text: "Every starter comes with `AGENTS.md`, a file that tells an assistant how the site is put together, with room at the top for your own preferences."
+    - title: "One name for each setting"
+      text: "A picture is always `image-path` and its description always `alt-text`. The old names still work, so nothing you have written needs to change."
+
+- version: "1.5"
+  date: 2026-11-06
+  title: "A museum, and stories that show their making"
+  summary: "A fifth starter site, and demonstrations you can edit on the page."
+  highlights:
+    - title: "The Museum Exhibit starter"
+      text: "Objects gathered into rooms, with essays, a timeline, a map, and guided routes through them. [Choose a starter site](docs/getting-started/templates)."
+    - title: "Photographs in sequence"
+      text: "Full-width pictures that hold still while a passage goes by, then leave or fade into the next. [What ScrollStories Are](docs/scrollstories/) opens with one."
+    - title: "See how it is made"
+      text: "The homepage sets a page beside the text behind it. Change a few words and watch the page follow."
+
+- version: "1.4"
+  date: 2026-08-23
+  title: "Maps that tell a story"
+  summary: "Historic maps that move with the text, a starter for collections, and the parts for a fuller homepage."
+  highlights:
+    - title: "Story maps"
+      text: "Lay a historic map over a modern one, draw a route across it, and let both move as the reader scrolls. [The Old Spanish Trail](scrollstories/trail/) is the example."
+    - title: "The Object Collection starter"
+      text: "A page for each object, and a grid, a gallery and a map that assemble themselves from those pages."
+    - title: "Shrink pictures without a command line"
+      text: "**Optimize Images**, in the Actions tab of every starter, reduces large photographs and shows you what it would change first."
+    - title: "Easier for everyone to use"
+      text: "Keyboard users can skip to the content, screen readers can find the main part of each page, and the project's rules now ask for both."
+
+- version: "1.3"
+  date: 2026-07-25
+  title: "Search and themes"
+  summary: "A way to find things, and a way to make a site look like yours."
+  highlights:
+    - title: "Site search"
+      text: "One line in the settings adds a search box that looks through every page, with no service to sign up for. [Search](docs/reference/search)."
+    - title: "Themes"
+      text: "Change the colors and fonts of a whole site by naming a theme, or copy one and make it your own. [Themes](docs/reference/themes)."
+    - title: "Picture galleries"
+      text: "A grid of images that each lead to a page, for when the picture is how readers choose."
+
+- version: "1.2"
+  date: 2026-03-04
+  title: "A new foundation"
+  summary: "The layout was rebuilt without Bootstrap, the guides for working with AI were expanded, and galleries and optional analytics arrived."
+
+- version: "1.1"
+  date: 2026-01-04
+  title: "Documentation in every site"
+  summary: "The guides began to travel with each starter, so they match the version you have."
+
+- version: "1.0"
+  date: 2026-01-01
+  title: "The first release"
+  summary: "Starter sites and step-by-step documentation for academic websites made of plain text files."

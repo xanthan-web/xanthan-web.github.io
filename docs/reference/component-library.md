@@ -174,7 +174,7 @@ unreadable, and it is the mistake worth guarding against.
 | `right` | Right side | Right opaque → left transparent |
 | `center` | Centered over image | No gradient; text shadow used for legibility |
 
-With no `text` or `title`, the gradient is omitted and the include renders as a plain full-width image.
+With no `text` or `title`, the gradient is omitted and the include renders as a plain full-width image, `40vh` tall unless you give a `height`.
 
 ---
 
@@ -298,7 +298,7 @@ A centered callout that highlights a key passage from your text. Good for drawin
 | `text` | yes | --- | Quote content; supports Markdown |
 | `width` | no | `70%` | CSS width override |
 
-For quoted source material, use Markdown blockquotes with `>` and style the resulting `blockquote` element in `assets/css/typography.css`.
+For quoted source material, use Markdown blockquotes with `>`. To change how they look, put a `blockquote` rule in your own [theme file](themes).
 
 ---
 
@@ -316,7 +316,7 @@ HTML5 audio player. See [Images & Media](images#embedding-media) for details on 
 
 | Parameter | Required | Default | Notes |
 |-----------|----------|---------|-------|
-| `src` | yes | --- | Path to audio file (MP3, WAV, OGG) |
+| `src` | yes | --- | The audio file (MP3, WAV, OGG): a path from the root of the site, a file beside the page, or a full address |
 
 For a caption under the player, or for video and PDFs, use the [Media Player](#media-player).
 
@@ -414,7 +414,7 @@ Renders a list of compact, text-focused cards from a set of pages.
 |-----------|----------|-------|
 | `rows` | yes | A Liquid-assigned collection of pages |
 
-Pages should have `title`, `author`, and `summary` in their front matter for best results. Add `position: 1`, `position: 2`, etc. to control sort order.
+Pages should have `title` and `summary` in their front matter for best results. Add `position: 1`, `position: 2`, etc. to control sort order.
 
 ---
 
@@ -454,6 +454,7 @@ Wide horizontal cards with larger images, stacked vertically.
 |-----------|----------|-------|
 | `cards` | yes | A Liquid-assigned collection of pages, or a list written in front matter |
 | `show-tags` | no | Set to `false` to leave out tag pills |
+| `heading-level` | no | Heading level of the card titles (default: 3) |
 | `card-class` | no | Additional CSS class added to each card. `h-card--inset` shows the whole image instead of cropping it |
 
 
@@ -659,7 +660,7 @@ Leaflet-based map that auto-generates markers from pages with `geo` front matter
 | `width` | no | `100%` | CSS width |
 | `class` | no | --- | Extra classes on the wrapper; `map-wrap--wide` breaks out of the text column |
 | `start-coords` | no | fits the markers | Opening center `"[lat, lng]"` |
-| `zoom` | no | `8` | Opening zoom with `start-coords`; otherwise the closest the fit may go |
+| `zoom` | no | `4` with `start-coords`, `8` without | Opening zoom with `start-coords`; otherwise the closest the fit may go |
 | `id` | no | `map` | Unique ID for multiple maps |
 
 Pages appear as markers when they have `geo: [lat, lng]` in their front matter. Optional fields: `placename`, `summary`, `thumbnail` or `header-image`, `alt-text`, and anything named in `fields`. With nothing to draw, the component prints a note saying so rather than an empty box.
@@ -754,7 +755,7 @@ The named route stays bold; everything else dims.
 {% include maps/story-map-end.html %}{% endraw %}
 ```
 
-`maps/story-map.html` takes every parameter the historic map takes, plus:
+`maps/story-map.html` takes every parameter the historic map takes except `caption`, plus:
 
 | Parameter | Required | Default | Notes |
 |-----------|----------|---------|-------|
@@ -824,7 +825,8 @@ A horizontal row with text and a button link. Useful for landing pages or featur
 | `text` | yes | --- | Description text |
 | `link` | yes | --- | Button destination URL |
 | `button` | no | uses `title` | Button label |
-| `text-width` | no | `50` | Percentage width of text area |
+| `text-width` | no | `50` | Percentage width of text area. On a phone the text takes the full width, with the button under it |
+| `heading-level` | no | `3` | The title's heading level. Choose the one that follows the heading above it |
 
 ---
 
@@ -1444,7 +1446,7 @@ For a history of a neighborhood, tour an insurance map block by block. For an ar
 
 The `scrollybox/` directory contains additional includes for building ScrollStory narratives. Use the technique guides below when you want the code and settings for a particular effect.
 
-All scrollybox includes that display a text box support the `box-align` parameter (`left`, `right`, `center`):
+`bg`, `bg-sticky`, and `bg-multi-long` place their text box with `box-align` (`left`, `right`, `center`). In `pan-zoom`, each stop has a `side` instead.
 
 | Include | Purpose |
 |---------|---------|
@@ -1494,7 +1496,7 @@ These objects place everyday practices beside larger claims about the world.
 | `museum/home-opening.html` | None; reads page front matter | Homepage spotlight and collection counts |
 | `museum/section.html` | `tone`: plain (default), tint, dark | Open a band for Markdown content |
 | `museum/section-end.html` | None | Close the matching section |
-| `museum/object-grid.html` | `collection` or `items` required; `heading-level`: 2 | Browse objects with region and period filters |
+| `museum/object-grid.html` | `collection` or `items` required; `filters`: true; `limit`: all; `heading-level`: 2 | Browse objects with region and period filters |
 | `museum/exhibition-grid.html` | `collection` or `items` required; `limit`: all; `heading-level`: 2 | List themed rooms |
 | `museum/essay-grid.html` | `collection` or `items` required; `limit`: all; `feature`: true; `heading-level`: 2 | Present interpretive essays |
 | `museum/ribbon.html` | `collection` or `items` required | A compact chronological preview |

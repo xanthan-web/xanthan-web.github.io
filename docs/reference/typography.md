@@ -173,7 +173,7 @@ Here is some regular text in the flow of the page.
 
 And back to the regular text.
 
-To change how blockquotes look across the site, edit the `blockquote` rule in `assets/css/typography.css`. That CSS applies to every Markdown blockquote:
+To change how blockquotes look across the site, put a `blockquote` rule in your own [theme file](themes). It applies to every Markdown blockquote:
 
 ```css
 blockquote {

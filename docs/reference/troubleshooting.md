@@ -153,13 +153,15 @@ date: 2024-12-02
 
 **Symptom:** Clicking a link gives a 404 error.
 
-**Check the file extension.** Link to `/about`, not `/about.md`. Jekyll converts Markdown files to HTML automatically, so the URL drops the `.md` extension.
+**Check the file extension.** Link to `about`, without the `.md`. Jekyll converts Markdown files to HTML automatically, so the URL drops the `.md` extension.
 
 ```markdown
-❌ [About me](about.md)
 ✅ [About me](about)
-✅ [About me](/about)
+✅ [About me]({% raw %}{{ site.baseurl }}{% endraw %}/about)
+❌ [About me](/about)
 ```
+
+The first works from a page in the same folder. The second works from anywhere. The third leaves out the name of your repository, so on an address like `username.github.io/my-site` it goes to the wrong place.
 
 **Check the path.** If a page is at `essays/water-rights.md`, the URL is `/essays/water-rights`. Make sure your link matches the file's actual location in your repository.
 

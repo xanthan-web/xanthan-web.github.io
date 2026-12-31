@@ -27,14 +27,16 @@
                     {% assign in_group = true %}
                     <li class="top-nav-dropdown-heading">{{ subitem.heading }}</li>
                   {% else %}
-                    <li><a class="top-nav-dropdown-item{% if in_group %} top-nav-dropdown-item--grouped{% endif %}" href="{{site.baseurl}}{{ subitem.url }}">{{ subitem.title }}</a></li>
+                    {% capture nav_href %}{% include helpers/link-path.html link=subitem.url %}{% endcapture %}
+                    <li><a class="top-nav-dropdown-item{% if in_group %} top-nav-dropdown-item--grouped{% endif %}" href="{{ nav_href | strip }}">{{ subitem.title }}</a></li>
                   {% endif %}
                 {% endfor %}
               </ul>
             </li>
           {% else %}
+            {% capture nav_href %}{% include helpers/link-path.html link=item.url %}{% endcapture %}
             <li class="top-nav-item">
-              <a class="top-nav-link" href="{{site.baseurl}}{{ item.url }}">{{ item.title }}</a>
+              <a class="top-nav-link" href="{{ nav_href | strip }}">{{ item.title }}</a>
             </li>
           {% endif %}
         {% endfor %}

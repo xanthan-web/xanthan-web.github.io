@@ -9,7 +9,7 @@ summary: Documentation for your Xanthan site, matched to the code in this reposi
 
 # Documentation
 
-This documentation is bundled with your site and matches the version of Xanthan code you're running. For the latest updates, visit [xanthan-web.github.io](https://xanthan-web.github.io/).
+This documentation is bundled with your site and matches the version of Xanthan code you're running{% if site.data.xanthan.version %}, which is **{{ site.data.xanthan.version }}**{% endif %}. [What's New](https://xanthan-web.github.io/whats-new) says what each version added.
 
 ---
 

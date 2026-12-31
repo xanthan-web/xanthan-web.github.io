@@ -320,7 +320,7 @@ Vertical cards in a grid, image on top. Works well for galleries or when the ima
 
 #### Gallery grid
 
-Use the gallery grid when the image is the main way readers choose where to go. It is still navigation: each tile links to a page or external item. Use `variant="uniform"` when every item should have the same visual weight; use `variant="mosaic"` only when varied tile sizes are part of the editorial design. Titles stay visible over the image, while summaries reveal on hover or keyboard focus.
+Use the gallery grid when the image is the main way readers choose where to go. It is still navigation: each tile links to a page or external item. Use `variant="uniform"` when every item should have the same visual weight; use `variant="mosaic"` only when varied tile sizes are part of the editorial design. Titles stay visible over the image, and with `show-summary=true` the summaries appear on hover or keyboard focus.
 
 {% assign gallery_cards = site.pages | where: "layout", "scrollstory" | where_exp: "p", "p.path contains 'scrollstories/'" %}
 {% include nav/gallery-grid.html items = gallery_cards %}
@@ -431,7 +431,7 @@ Pages are automatically grouped by `toc-section` and sorted by `order`.
 
 ### Customization
 
-Edit `assets/css/nav-left.css` to change sidebar width (default: 25vw), colors, fonts, or spacing.
+To change the sidebar's width (25vw), colors, fonts, or spacing, copy the rule from `assets/css/nav-left.css` into your own [theme file](themes) and change it there.
 
 ### File structure
 
@@ -491,7 +491,7 @@ The profile lives in `_data/nav-profile.yml`:
 settings:
   links_font_weight: normal
 
-image_url: /assets/images/profile/profile-sample.jpg
+image_url: /assets/images/profile/headshot_sketch.png
 alt_text: "Description of your photo"
 name: Your Name
 role: Your title, your department
@@ -571,7 +571,7 @@ hardcoded centre goes wrong the moment the content moves.
 | `width` | `100%` | CSS width |
 | `class` | --- | Extra classes on the map's wrapper. `map-wrap--wide` breaks out of the text column |
 | `start-coords` | fits the markers | Opening center point as `"[lat, lng]"` |
-| `zoom` | `8` | With `start-coords`, the opening zoom; without it, the closest the automatic fit may go (1--18, higher = closer) |
+| `zoom` | `4` with `start-coords`, `8` without | With `start-coords`, the opening zoom; without it, the closest the automatic fit may go (1--18, higher = closer) |
 
 ### Mapping one part of a site
 
@@ -641,7 +641,7 @@ Every page ends with a line or two of small print. Out of the box it credits Xan
 footer_text: "© 2026 Your Name. Photographs are mine unless a caption says otherwise."
 ```
 
-Markdown works, so the line can carry a link. A small "Made with Xanthan" stays underneath it.
+Markdown works, so the line can carry a link. A small "Made with Xanthan" stays underneath it. A Museum Exhibit site has a footer of its own, and uses `museum.credit` and `museum.course` in the same file instead.
 
 ---
 
@@ -655,13 +655,3 @@ These systems work together. A typical class project might combine:
 - **Map** to show geographic distribution of topics
 
 The top nav is site-wide (controlled by `nav-top.yml`). Everything else is page-level, so you can add it to or remove it from individual pages as needed.
-
----
-
-## Workshop mode
-
-Workshop mode is a presentation feature built for instructors and students who want to walk through a page's content one bullet point at a time. When active, list items are revealed one at a time with keyboard shortcuts, which helps in a class discussion where revealing everything at once kills the conversation.
-
-Toggle it by pressing **W** or clicking the workshop checkbox in the top navigation bar. Once active, pressing the **right arrow** or **space bar** advances to the next bullet; **left arrow** steps back. The feature works on any page and needs no configuration.
-
-Workshop mode is not intended for end users of your site. It's a live-presentation convenience for the person running the session. The toggle does not appear in print or in exported PDFs.

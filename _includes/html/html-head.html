@@ -16,7 +16,9 @@
   {% if page.redirect-to %}
   <meta http-equiv="refresh" content="0; url={{ page.redirect-to | relative_url | escape }}">
   {% endif %}
-  <link rel="icon" href="{{site.baseurl}}/favicon.ico">
+  {%- comment -%}The small picture on the browser tab: put a favicon.ico at the top of the site to have one{%- endcomment -%}
+  {% assign favicon = site.static_files | where: "path", "/favicon.ico" | first %}
+  {% if favicon %}<link rel="icon" href="{{ site.baseurl }}/favicon.ico">{% endif %}
   {%- comment -%}
     site.url is the host only; the project path lives in site.baseurl. Omitting
     it produced canonicals like https://user.github.io/docs/ for a page that

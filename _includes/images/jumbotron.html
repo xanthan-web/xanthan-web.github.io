@@ -5,7 +5,8 @@
     - alt-text:            what the picture shows, for readers who cannot see it
                            (optional; leave it out when the picture is only a
                            backdrop for the words)
-    - height:              CSS height (e.g. "50vh"; optional)
+    - height:              CSS height, e.g. "50vh" (default: as tall as the
+                           words; "40vh" for a picture with none)
     - background-position: CSS background-position (default: "center")
     - zoom:                CSS background-size (default: "cover")
     - box-align:           left | right | center — text position + gradient direction (default: "left")
@@ -15,8 +16,8 @@
                            wide — the text starts on the landing-page measure,
                              level with a wide band (layout/section.html
                              width="wide") above or below it
-    - fade-start:          where gradient starts (default: "0%")
-    - fade-end:            where gradient becomes transparent (default: "60%")
+    - fade-start:          where gradient starts (default: "35%")
+    - fade-end:            where gradient becomes transparent (default: "85%")
     - overlay:             panel | image (default: panel)
                            panel — the text sits on a band of solid colour that
                              fades sideways to reveal the photograph
@@ -83,7 +84,7 @@
 {% if img_url != '' %}
   <div class="jumbotron jumbotron--{{ box_align }} jumbotron--{{ overlay }}{% if include.width == 'wide' %} jumbotron--wide{% endif %}{% unless include.text-shadow == false %} jumbotron--text-shadow{% endunless %}" style="
         {% if text_color %}--jumbotron-text: {{ text_color }};{% endif %}
-        {% if include.height %}height: {{ include.height }};{% endif %}
+        {% if include.height %}height: {{ include.height }};{% elsif has_content %}{% else %}height: 40vh;{% endif %}
         background-size: {{ include.zoom | default: 'cover' }};
         background-position: {{ include.background-position | default: 'center' }};
         background-repeat: no-repeat;

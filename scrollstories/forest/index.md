@@ -4,12 +4,12 @@ author: Fred Gibbs
 layout: scrollstory
 date: 2025-07-21
 thumbnail: images/forest.jpg
-summary: The kitchen sink of demos. This essay uses every ScrollStory component at least once, from background switching and sticky backgrounds to side-scroll sections and juxtapose comparisons.
+summary: The kitchen sink of demos. This essay uses most of the scrolling effects at least once, from background switching and sticky backgrounds to side-scroll sections and juxtapose comparisons.
 header-image: images/sebastian-unrau-sp-p7uuT0tw-unsplash.jpg
 header-title: The Forest
 header-eyebrow: ScrollStory Demo
 header-divider: ✦ ✦ ✦
-header-subtitle: every component, one essay
+header-subtitle: many effects, one essay
 header-caption: Photo by <a href="https://unsplash.com/@sebastian_unrau">Sebastian Unrau</a> on <a href="https://unsplash.com">Unsplash</a>
 header-position: 0px
 toc-section: piano
@@ -46,14 +46,14 @@ demo-scenes:
       that helps the story; let a still image linger when it needs time.
 ---
 
-This essay uses every ScrollStory component at least once: simple figures and footnotes, scrollyboxes and jumbotrons, background image switching, sticky backgrounds, side-scroll sections, juxtapose comparisons, and the full header system. Read it as a demonstration, or copy any piece of it straight into your own essay.
+This essay uses most of Xanthan's scrolling effects at least once: simple figures and footnotes, scrollyboxes and jumbotrons, background image switching, sticky backgrounds, side-scroll sections, juxtapose comparisons, and the full header system. Read it as a demonstration, or copy any piece of it straight into your own essay.
 
 Notice the header above: it includes an **eyebrow** ("ScrollStory Demo"), a **divider** (the decorative line of symbols), and a **subtitle** below the title. These hero-only fields are set in the front matter:
 
 ```yaml
 header-eyebrow: ScrollStory Demo
 header-divider: ✦ ✦ ✦
-header-subtitle: every component, one essay
+header-subtitle: many effects, one essay
 ```
 
 

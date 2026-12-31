@@ -1,0 +1,5 @@
+# The version of Xanthan these files came from. The Documentation page prints it.
+# It is copied into every starter, so leave it alone in your own site: it says
+# which Xanthan you began with. What each version changed is at
+# https://xanthan-web.github.io/whats-new
+version: "2.0"

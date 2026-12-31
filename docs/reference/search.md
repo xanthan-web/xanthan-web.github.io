@@ -96,7 +96,7 @@ The overlay works the same way on every page because it's part of the site's lay
 
 Search styles live in `assets/css/search.css`. The overlay uses the same CSS custom properties as the rest of your site (`--bg-nav`, `--text-on-dark`, `--interactive-hover`, etc.), so it automatically matches your theme. If you've customized your site's colors, search will already look right.
 
-To change how the overlay looks, edit `search.css`. Its classes are named for what they style:
+To change how the overlay looks, copy the rule from `search.css` into your own [theme file](themes) and change it there. Its classes are named for what they style:
 
 | Class | What it styles |
 |-------|---------------|

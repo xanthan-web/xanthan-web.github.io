@@ -1,16 +1,16 @@
 /*****************************************************
-FEATURE GRID
+FEATURE GRID AND FEATURE ROW
 
 Short titled points laid out side by side instead of stacked, for the
 "here's what this gives you" passages that otherwise become a long column of
 small headings.
 
 Loads:    every page
-Used by:  layout/feature-grid.html
+Used by:  layout/feature-grid.html, layout/feature-row.html
 Needs:    base.css tokens (--accent-border, --bg-page, --border-light,
           --shadow-md, --radius-md, --spacing-*)
 Not here: the feature block, which gives one item the full width with an image
-          (home.css), and the feature row, a text-plus-button line (buttons.css)
+          (home.css)
 *****************************************************/
 
 @media screen {
@@ -84,7 +84,45 @@ Not here: the feature block, which gives one item the full width with an image
   margin-bottom: 0;
 }
 
+/* Feature row: a title and a sentence with a button beside them. */
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.feature-row-text {
+  flex: 1;
+  max-width: var(--feature-row-text-width, 50%);
+}
+
+/* The look of an h5, whichever level the page needs the title to be */
+.feature-row-title {
+  margin: 0 0 var(--spacing-xs);
+  color: var(--text-h5);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.feature-row-text p { margin-bottom: 0; }
+
+.feature-row-action { flex: 0 0 auto; }
+
 @media (max-width: 768px) {
+  .feature-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+  }
+
+  .feature-row-text { max-width: none; }
+
+  /* Text is inset from the screen's edge at this width, so the button is too */
+  .feature-row-action { padding-inline: var(--spacing-md); }
+
   .feature-grid--2,
   .feature-grid--3 {
     grid-template-columns: 1fr;

@@ -5,9 +5,22 @@ All notable changes to Xanthan will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+For a short account of each version, see [What's New](https://xanthan-web.github.io/whats-new).
+Versions 1.3 to 1.5 were sorted out of this file and the commit history at the end
+of 2026, and are dated by the last change in each.
+
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-31
+
+Pan and zoom, collections from a spreadsheet, and one name for each setting.
+
 ### Added
+- What's New, a page with a few highlights from each version. The Documentation
+  page of every site says which version it came from.
+- Milton Snow, a museum exhibit made into a ScrollStory, is among the demos on the
+  Xanthan site. It uses pan and zoom, a fading sequence, and Peekaboo Images.
+- `layout/feature-row.html` takes `heading-level`.
 - Every starter has an `AGENTS.md` that tells an AI assistant how that site is
   put together, with a section at the top for the owner's own preferences.
 - Slides, `scrollstory/slides.html`: a picture story read one slide at a time,
@@ -140,19 +153,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   what is true now: hosting is free, and the same files publish from another
   host. Getting Started suggests having a few of your own images to hand, and
   the README lists all five starter sites under the names the site uses.
-- Screenshots illustrate Amaranth's naming story and the Forest and Trail examples on the
-  ScrollStories introduction, using the existing figure component.
-- Three short reading patterns on the ScrollStories introduction: a photograph
-  that leaves after its text, a shared frame that fades as its first passage reaches the top,
-  and two stops on the Old Spanish Trail map. Each has a “See how this is made” reveal.
 - Headings inside top-menu dropdowns. `- heading: "Demos"` in
   `_data/nav-top.yml` prints a small line of capitals above a group of links,
   and the links under it step in until the next divider or heading. The
   ScrollStories menu uses one for its three demonstration stories.
-- `layout/source-example.html`, a keyboard-operable disclosure for escaped,
-  copyable source that wraps and grows with the page.
-- Story maps accept an optional heading and introduction. `interactive=false`
-  also disables route tooltips and marker interactions for passive reading.
 - `layout/editorial-demo.html` takes `part="opening"` or `part="demo"`, so the
   introduction and the demonstration band can sit apart with other sections
   between them. Without `part` it renders both, as before. `intro-link-url`
@@ -161,24 +165,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `layout/section.html` takes `width="wide"`. Headings and grids in the band
   run out to the landing-page width and line up with a wide opening or
   gallery beside it; paragraphs keep the text column's width.
-- `scrollstory/sequence.html` presents photographs and text as part of ordinary
-  page scrolling. Images stay in view for their passages; reduced-motion and
-  print views show each photograph above its text.
-- `scrollstory/source-demo.html`, an optional editor for teaching pages, with
-  editable prose, image order, and text position. It reveals copyable source
-  beside a scrolling preview and keeps a static fallback without JavaScript.
 - Stack and grid cards read an optional `alt-text` for their image, the field
   the gallery grid already uses; without it the title is used, as before.
   `card-class="h-card--inset"` on `cards/card-stack.html` shows the whole
   image instead of cropping it, for screenshots and diagrams.
-- Callout type and heading-level selectors in the homepage editor, synchronized
-  with its text file. All six heading levels now have visibly different sizes.
-- `layout/profile-intro.html`, a photograph beside a name, a bio, and a row of
-  links, as the opening block of a personal homepage. It is the successor to
-  the profile sidebar and reads the same `_data/nav-profile.yml`, so a site can
-  switch without moving any content. Takes an optional `role:` line, a `circle`
-  shape for anyone who wants the sidebar's crop, and `level=2` for a page that
-  already has an `h1`. Styles live with the other landing bands in `home.css`.
 - Two pages for class projects, in `docs/teaching/`. **Run a Class Project**
   is for the instructor: what to decide before the first class, how to set the
   site up, how students work (each forks the site and sends a pull request),
@@ -188,33 +178,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   for themselves, so a class now writes only a short page about its own
   assignment. The documentation index lists both under "Class Projects", and
   core's Getting Started menu links to them.
-- `nav/gallery-grid.html` takes `variant="masonry"`, which lays tiles out in
-  columns and lets each image keep its own proportions instead of cropping
-  everything to a square — the difference between a wall of screenshots and a
-  wall of photographs of things. A `gallery-grid--bleed` class runs the wall
-  the full width of the page, for a page that is the gallery rather than a page
-  with one on it.
-- **Landing page sections**: five components for a homepage that introduces a
-  whole project rather than opening a single argument — `layout/home-hero.html`,
-  `layout/split-intro.html`, `layout/feature-block.html`, `layout/picks.html`,
-  and `layout/link-index.html`, with styles in the new `assets/css/home.css`.
-  Each is a full-width band that takes its content from front matter. Documented
-  under Landing Page Sections in the component library.
-- `layout/picks.html` selects named items from a collection by slug, in the
-  order given, in three variants (`strip`, `tiles`, `feature`). Items resolve
-  against a declared Jekyll collection, a folder page, or a flat file, so it
-  works whatever shape a site's content already has.
-- `helpers/find-item.html`, an internal helper for resolving a collection name
-  and slug to a page.
-- Homepage prompts in the AI documentation, covering both the composed
-  magazine-style front page and the plainer header-image-and-grids kind.
-- `nav/map.html` takes `folder`, to map one part of a site rather than every
-  page that has coordinates, and `fields`, which prints named front matter
-  fields in each popup — so a collection's catalogue facts reach the map
-  without being retyped. It also takes `image-field`, and a `map-wrap--wide`
-  class that breaks the map out of the text column.
 
 ### Changed
+- `scripts/sync-core-files.sh` runs on a computer that has no `rsync`.
+- The title in `layout/feature-row.html` is an `h3`, where it was an `h5` that
+  skipped levels. It looks the same.
 - Some settings now share a name with the same setting elsewhere. In
   `essay/figure.html` and `essay/look-closer.html`, `image` and `alt` are
   `image-path` and `alt-text`. In `scrollybox/bg-ss.html`, `pre-box-space="50"`
@@ -225,8 +193,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `image-alt` still works, and the shared grids and the map now read it too.
 - The title over a full-screen header is a little smaller on phones, so a long
   word stays clear of the screen's edge.
-- An `essay/figure.html` with no `size` is the normal size again. It was picking
-  up a number by mistake.
 - The homepage no longer has a button in its opening that skips down to the
   demonstration, past the reasons for using Xanthan.
 - Create Your Site and the student guide for class sites have pictures of each
@@ -364,20 +330,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Working Locally now teaches that one route, with a short note for people
   who already have Ruby; it had been recommending a Jekyll 4 image, which is
   not what GitHub builds with.
-- The ScrollStories introduction keeps the demonstrations and source reveals
-  together, with shorter supporting prose. The separate Try page leaves the
-  navigation; its old address forwards to the introduction.
 - The three examples on the ScrollStories introduction are cards: the
   screenshot at left, the title and description beside it, and the whole card
   a link. They replace a heading, a full-width figure and two paragraphs each.
-- ScrollStory demonstration passages explain how holding an image, changing
-  a view, and arranging a sequence shape the reading. The homepage introduces
-  its editable examples before the tabs; its Why Xanthan and AI sections use
-  distinct pale-green and page-colored backgrounds.
-- ScrollStory sequence cards travel from below the screen all the way past the
-  top before a scrolling photograph moves away. Optional fade mode changes
-  to the following image when the current card reaches the top of the reading area; reduced
-  motion keeps an ordinary stacked layout.
 - The homepage gives its reasons before its demonstration. "Why Xanthan?"
   now follows the opening, "Built for AI collaboration" follows that, and the
   page-and-text comparison comes after both: the overview first, then the
@@ -386,15 +341,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   it. The opening's two paragraphs run closer to the headline's width, so
   the gap between the text and the illustration narrows from 240px to 161px
   on a 1200px screen.
-- The homepage opens with "Academic websites, shaped by you," a serif headline,
-  a distinct lead paragraph, and shorter supporting text. A CC0 photograph of
-  xanthan gum sits alongside it, using the existing figure component.
-- The ScrollStories overview puts a short Forest sequence in the page's own
-  flow, so readers can scroll directly through the story into the rest of the
-  introduction, without a contents sidebar. The separate editing exercise uses
-  the same passages and photographs, kept together in Forest's front matter. Both pages
-  link to Amaranth's naming story and Hadas Segal's Arkham Asylum essay.
-- The homepage example band uses the same green as the later warm section.
 - The "On this page" list becomes a sidebar at 992px, the width at which the
   top menu stops being a button, instead of 1100px. Between the two widths a
   page used to show the full menu above a boxed list that belonged to the
@@ -406,39 +352,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (a component folds) and 600px (phones). Strays at 640, 850, 960 and 1024px
   moved to the nearest of these. The opening's illustration now folds at
   768px with other figures beside text. The Museum theme keeps its own scale.
-- Callouts have explicit type labels, stronger tints, and distinct blue, amber,
-  red, and green accents. Their heading-level parameter supports levels 1–6.
-  Shared scrolling text panels use the theme's readable card surface.
-- Both visual source editors share a restricted source reader; visitor Liquid
-  and HTML are never executed.
-
 - Make Your First Edit gives the `github.dev` fallback inside the step that
   asks for the `.` key, which is where a reader is when the key does nothing.
   It used to come after the steps had ended.
   Its commit steps name the button the browser editor shows, **Commit &
   Push**, in place of a checkmark and a "Sync Changes" prompt that the editor
   does not have.
-- The Portfolio screenshot on the starter chooser is a fresh capture of the
-  live example, which now opens with the profile block rather than the
-  sidebar. Its alt text describes the live site rather than calling it the
-  starter site, which it never was. Resized to the 1600px the project's own
-  `optimize-images.sh` uses, taking it from 2.1MB to 237KB — a saving every
-  template inherits, since the sync copies the gallery images the docs name.
-- The homepage connects its named, documented parts to AI collaboration in
-  one band. A plain-language request shows how those parts support focused
-  changes that the author can inspect and revise.
-- "Others can build on it" is now "Built for collaboration", and makes the
-  argument through plain documents rather than through a platform. Naming
-  GitHub there explained collaboration as a mechanism the reader has no model
-  for; the tile now says what changes for the people involved.
-- "Who is Xanthan for?" moves below the AI section, which is where the new
-  band needed to sit. It still lands before the closing pair, so the gum
-  section and the call to action stay together.
-- The Portfolio starter site opens with `layout/profile-intro.html` rather than
-  the `nav-profile` sidebar. The sidebar's only page was the homepage, so it
-  was paying for a permanent column it never used, and on a phone it stacked
-  above the content and pushed the homepage text below the fold. The sidebar,
-  its layout, and its demo page all remain for sites that want them.
 - The sync sends class documentation only where there is a class. `portfolio`
   and `scrollstory` are sites with one author and no longer receive
   `docs/teaching/`; every other starter does. The documentation index shows
@@ -453,27 +372,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   to say that many websites are "assembled afresh for each visitor", which
   named nothing a reader could picture, and it promised "nothing to patch"
   where the honest claim is far less to look after.
-- The Object Collection starter site is selectable on both chooser pages. It
-  was listed but disabled while its repository was empty; the repository is
-  filled, published, and syncing, so the "coming soon" label, the disabled
-  button, and the `comingSoon` flag are gone. Its description now names the
-  gallery and the essays folder alongside the grid and the map.
-- The collection map opens on the view that fits its markers unless
-  `start-coords` says otherwise, rather than defaulting to a point in South
-  Dakota. `start-coords` replaces `start_coords`, which is still read.
-- Popups are built from `thumbnail` before `header-image`, and their text is
-  escaped rather than written into markup as-is.
 - The starter that is one scrolling narrative is called **ScrollStory** on the
   chooser pages and in the docs, where it was "Single Story". The repository,
   its address and the starter's own Instructions page already used that name,
   so the label was one more thing to match up. Where it sits beside the
   format's name, the sentence says "the ScrollStory starter".
-- `map.css` is linked from `html/html-head.html` with every other component
-  stylesheet, and holds the popup styles that `nav/map.html` had been
-  duplicating in an inline `<style>` block. The map layout no longer links it,
-  and a map now looks the same on any layout.
 
 ### Removed
+- Workshop mode is no longer in the Navigation guide, which described controls
+  that do not exist.
 - `nav/nav-footer.html`, a grid of footer links that no page or starter used, and
   its styles. To change the line at the foot of a site, set `footer_text` in
   `_config.yml`.
@@ -482,14 +389,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   computer. A shared copy went stale against the gems people had installed,
   which stopped `bundle exec` from starting. The sync deletes both files from
   the starter sites.
-- The **Sapling** sample ScrollStory. The examples now come in two tiers —
-  Seedling for a plain typographic essay, Forest for the whole scrollybox
-  toolkit — with the story map (Trail) alongside them rather than as a step in
-  a sequence. A middle rung asked readers to place themselves on a ladder
-  before they knew what the rungs did, and demonstrated nothing the other two
-  did not. Seedling's closing links now point at Forest.
 
 ### Fixed
+- Links in `layout/feature-row.html` and files in `media/audio.html` work on a site
+  with a `baseurl`, which is any site at an address like
+  `username.github.io/my-site`.
+- The last photograph in a fading ScrollStory sequence leaves with its text. It
+  stayed for one more window and covered whatever came next.
+- A feature row stacks on a phone, with the button under the text.
+- A full web address works in the top menu. On a site with a `baseurl` it was
+  joined to the end of the site's own address.
+- `show-tags=false` hides the tags on `cards/card-grid.html` and
+  `cards/card-stack.html`. It had no effect.
+- A jumbotron with neither words nor a height is `40vh` tall. On a wide screen it
+  was invisible.
+- The photo on a `nav-profile` page can be a web address, or a path without a
+  slash at the front.
+- Pages ask for a `favicon.ico` only if the site has one.
+- The guides give the real defaults for jumbotrons, page headers and map zoom,
+  say where the name in the menu bar is kept, list the front matter fields they
+  had left out, and send changes in style to a theme file, where a newer
+  version of Xanthan leaves them alone.
+- An `essay/figure.html` with no `size` is the normal size again. It was picking
+  up a number by mistake.
 - The opening of The Old Spanish Trail is darker, so its title and subtitle can
   be read over the map. The small line above the title is gone.
 - A background switch no longer prints a thin colored line across the text at
@@ -557,15 +479,194 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   up unprompted, by turning Markdown files without front matter into pages.
   The index was invalid on core and on all five starter sites. The comma now
   goes before each entry after the first.
-- Story maps follow the last passage reached during fast scrolling and page
-  jumps. Going back restores earlier overlay images and opacity as well as
-  the map's position and scale.
 - The before/after slider and the carousel on the Images reference page
   pointed at four photographs that are no longer in the repository, so both
   demonstrations showed broken images. They use Forest's photographs now.
+- Links to Xanthan's repository and documentation go to their current
+  addresses. The repository moved from `xanthan-web/xanthan` to
+  `xanthan-web/xanthan-web.github.io`, which moved the site from
+  `xanthan-web.github.io/xanthan/` to `xanthan-web.github.io/`, and the old
+  addresses return 404. That broke the footer links on every Xanthan site, the
+  README's documentation links, and the repository icon in core's top menu.
+  Getting Started used core's old address to show how a repository name
+  becomes a web address; it now uses the Portfolio starter's.
+
+## [1.5.0] - 2026-11-06
+
+The Museum Exhibit starter, and ScrollStories that show how they are made.
+
+### Added
+- The **Museum Exhibit** starter: objects gathered into rooms, with essays, a
+  timeline, a map, and guided routes. Its components are in `museum/` and
+  `essay/`, with the `object`, `essay` and `exhibition` layouts and the Museum
+  theme.
+- `docs/scrollstories/start-your-story.md`, a guide to a first ScrollStory.
+- Screenshots illustrate Amaranth's naming story and the Forest and Trail examples on the
+  ScrollStories introduction, using the existing figure component.
+- Three short reading patterns on the ScrollStories introduction: a photograph
+  that leaves after its text, a shared frame that fades as its first passage reaches the top,
+  and two stops on the Old Spanish Trail map. Each has a “See how this is made” reveal.
+- `layout/source-example.html`, a keyboard-operable disclosure for escaped,
+  copyable source that wraps and grows with the page.
+- Story maps accept an optional heading and introduction. `interactive=false`
+  also disables route tooltips and marker interactions for passive reading.
+- `scrollstory/sequence.html` presents photographs and text as part of ordinary
+  page scrolling. Images stay in view for their passages; reduced-motion and
+  print views show each photograph above its text.
+- `scrollstory/source-demo.html`, an optional editor for teaching pages, with
+  editable prose, image order, and text position. It reveals copyable source
+  beside a scrolling preview and keeps a static fallback without JavaScript.
+- Callout type and heading-level selectors in the homepage editor, synchronized
+  with its text file. All six heading levels now have visibly different sizes.
+
+### Changed
+- The homepage opens with an editable page beside the text behind it.
+- The image scripts are safer on a site whose owner never opens a terminal: they
+  refuse a bad size, keep each picture's color profile, and update every
+  reference to a picture whose name changed.
+- The `etching` header filter prints dark ink on paper.
+- The guides give `github.dev` for when the `.` key does nothing.
+- The ScrollStories introduction keeps the demonstrations and source reveals
+  together, with shorter supporting prose. The separate Try page leaves the
+  navigation; its old address forwards to the introduction.
+- ScrollStory demonstration passages explain how holding an image, changing
+  a view, and arranging a sequence shape the reading. The homepage introduces
+  its editable examples before the tabs; its Why Xanthan and AI sections use
+  distinct pale-green and page-colored backgrounds.
+- ScrollStory sequence cards travel from below the screen all the way past the
+  top before a scrolling photograph moves away. Optional fade mode changes
+  to the following image when the current card reaches the top of the reading area; reduced
+  motion keeps an ordinary stacked layout.
+- The homepage opens with "Academic websites, shaped by you," a serif headline,
+  a distinct lead paragraph, and shorter supporting text. A CC0 photograph of
+  xanthan gum sits alongside it, using the existing figure component.
+- The ScrollStories overview puts a short Forest sequence in the page's own
+  flow, so readers can scroll directly through the story into the rest of the
+  introduction, without a contents sidebar. The separate editing exercise uses
+  the same passages and photographs, kept together in Forest's front matter. Both pages
+  link to Amaranth's naming story and Hadas Segal's Arkham Asylum essay.
+- The homepage example band uses the same green as the later warm section.
+- Callouts have explicit type labels, stronger tints, and distinct blue, amber,
+  red, and green accents. Their heading-level parameter supports levels 1–6.
+  Shared scrolling text panels use the theme's readable card surface.
+- Both visual source editors share a restricted source reader; visitor Liquid
+  and HTML are never executed.
+- The homepage connects its named, documented parts to AI collaboration in
+  one band. A plain-language request shows how those parts support focused
+  changes that the author can inspect and revise.
+
+### Fixed
+- The GitHub link in the top menu goes to the site's repository.
+- Story maps follow the last passage reached during fast scrolling and page
+  jumps. Going back restores earlier overlay images and opacity as well as
+  the map's position and scale.
 - Background image changes follow the last marker passed, including during
   fast scrolling, keyboard navigation, and jumps to an anchor. A one-pixel
   marker could previously skip the observer's narrow trigger band.
+
+## [1.4.0] - 2026-08-23
+
+Story maps, the Object Collection starter, and a homepage kit.
+
+### Added
+- **Story maps**, `maps/story-map.html` and `maps/figure-map.html`: a historic map
+  laid over a modern one, with routes, that moves as the reader scrolls. The Old
+  Spanish Trail shows them at work.
+- The **Object Collection** starter.
+- **Optimize Images**, a job in the Actions tab that shrinks pictures without a
+  command line. Every starter has it.
+- `layout/section.html`, for bands of color across the page, and
+  `layout/feature-grid.html`, for short points side by side.
+- A skip link, a main landmark on every page, and accessibility rules in the
+  project's standards.
+- Colored code in the guides' examples.
+- Customizing Your Site, a guide for after the first edit.
+- `headings` on the "On this page" list, for pages whose sections are `h3`.
+- Cards can say who wrote the page.
+- `layout/profile-intro.html`, a photograph beside a name, a bio, and a row of
+  links, as the opening block of a personal homepage. It is the successor to
+  the profile sidebar and reads the same `_data/nav-profile.yml`, so a site can
+  switch without moving any content. Takes an optional `role:` line, a `circle`
+  shape for anyone who wants the sidebar's crop, and `level=2` for a page that
+  already has an `h1`. Styles live with the other landing bands in `home.css`.
+- `nav/gallery-grid.html` takes `variant="masonry"`, which lays tiles out in
+  columns and lets each image keep its own proportions instead of cropping
+  everything to a square — the difference between a wall of screenshots and a
+  wall of photographs of things. A `gallery-grid--bleed` class runs the wall
+  the full width of the page, for a page that is the gallery rather than a page
+  with one on it.
+- **Landing page sections**: five components for a homepage that introduces a
+  whole project rather than opening a single argument — `layout/home-hero.html`,
+  `layout/split-intro.html`, `layout/feature-block.html`, `layout/picks.html`,
+  and `layout/link-index.html`, with styles in the new `assets/css/home.css`.
+  Each is a full-width band that takes its content from front matter. Documented
+  under Landing Page Sections in the component library.
+- `layout/picks.html` selects named items from a collection by slug, in the
+  order given, in three variants (`strip`, `tiles`, `feature`). Items resolve
+  against a declared Jekyll collection, a folder page, or a flat file, so it
+  works whatever shape a site's content already has.
+- `helpers/find-item.html`, an internal helper for resolving a collection name
+  and slug to a page.
+- Homepage prompts in the AI documentation, covering both the composed
+  magazine-style front page and the plainer header-image-and-grids kind.
+- `nav/map.html` takes `folder`, to map one part of a site rather than every
+  page that has coordinates, and `fields`, which prints named front matter
+  fields in each popup — so a collection's catalogue facts reach the map
+  without being retyped. It also takes `image-field`, and a `map-wrap--wide`
+  class that breaks the map out of the text column.
+
+### Changed
+- The homepage, the FAQ and the Getting Started pages are rewritten, and the
+  gallery of sites built with Xanthan is on the homepage.
+- The stylesheets are split by component, each with a header saying what it holds.
+- The jumbotron has two modes and takes a text color.
+- The ScrollStory starter opens on the story itself.
+- The sync to the starters is one script, `scripts/sync-core-files.sh`.
+- The Portfolio screenshot on the starter chooser is a fresh capture of the
+  live example, which now opens with the profile block rather than the
+  sidebar. Its alt text describes the live site rather than calling it the
+  starter site, which it never was. Resized to the 1600px the project's own
+  `optimize-images.sh` uses, taking it from 2.1MB to 237KB — a saving every
+  template inherits, since the sync copies the gallery images the docs name.
+- "Others can build on it" is now "Built for collaboration", and makes the
+  argument through plain documents rather than through a platform. Naming
+  GitHub there explained collaboration as a mechanism the reader has no model
+  for; the tile now says what changes for the people involved.
+- "Who is Xanthan for?" moves below the AI section, which is where the new
+  band needed to sit. It still lands before the closing pair, so the gum
+  section and the call to action stay together.
+- The Portfolio starter site opens with `layout/profile-intro.html` rather than
+  the `nav-profile` sidebar. The sidebar's only page was the homepage, so it
+  was paying for a permanent column it never used, and on a phone it stacked
+  above the content and pushed the homepage text below the fold. The sidebar,
+  its layout, and its demo page all remain for sites that want them.
+- The Object Collection starter site is selectable on both chooser pages. It
+  was listed but disabled while its repository was empty; the repository is
+  filled, published, and syncing, so the "coming soon" label, the disabled
+  button, and the `comingSoon` flag are gone. Its description now names the
+  gallery and the essays folder alongside the grid and the map.
+- The collection map opens on the view that fits its markers unless
+  `start-coords` says otherwise, rather than defaulting to a point in South
+  Dakota. `start-coords` replaces `start_coords`, which is still read.
+- Popups are built from `thumbnail` before `header-image`, and their text is
+  escaped rather than written into markup as-is.
+- `map.css` is linked from `html/html-head.html` with every other component
+  stylesheet, and holds the popup styles that `nav/map.html` had been
+  duplicating in an inline `<style>` block. The map layout no longer links it,
+  and a map now looks the same on any layout.
+
+### Removed
+- The **Sapling** sample ScrollStory. The examples now come in two tiers —
+  Seedling for a plain typographic essay, Forest for the whole scrollybox
+  toolkit — with the story map (Trail) alongside them rather than as a step in
+  a sequence. A middle rung asked readers to place themselves on a ladder
+  before they knew what the rungs did, and demonstrated nothing the other two
+  did not. Seedling's closing links now point at Forest.
+
+### Fixed
+- Canonical addresses, social previews and the sitemap include the `baseurl`.
+- Side-scroll sections keep their pictures inside the section.
+- A summary written by hand is no longer cut short on a card.
 - A doubled phrase in the homepage's AI section ("That's impressive, but
   impressive but opaque").
 - The `nav-profile` layout no longer reserves a column for a sidebar that is
@@ -590,14 +691,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and both now work.
 - `helpers/image-path.html` no longer treats an internal path as an external URL
   just because the filename contains the letters `http`.
-- Links to Xanthan's repository and documentation go to their current
-  addresses. The repository moved from `xanthan-web/xanthan` to
-  `xanthan-web/xanthan-web.github.io`, which moved the site from
-  `xanthan-web.github.io/xanthan/` to `xanthan-web.github.io/`, and the old
-  addresses return 404. That broke the footer links on every Xanthan site, the
-  README's documentation links, and the repository icon in core's top menu.
-  Getting Started used core's old address to show how a repository name
-  becomes a web address; it now uses the Portfolio starter's.
+
+## [1.3.0] - 2026-07-25
+
+Search, themes, and picture galleries.
+
+### Added
+- **Site search**, in the browser, with `search: true` in `_config.yml`.
+- **Themes**: `theme_css` in `_config.yml` names a stylesheet that restyles the
+  site. Canyon Wall is the first made for it.
+- `nav/gallery-grid.html`, a grid of pictures that link to pages.
+- Captions and credits on page headers.
+- Automatic scrolling for ScrollStories, off unless a page asks for it.
+- `thumbnail-position` and `thumbnail-zoom`, to choose which part of a picture a
+  card shows.
+- `text-shadow` on the jumbotron.
+- Utility classes for longer editorial pages.
+
+### Changed
+- The `xanthan` layout is called `default`. The old name still works.
+- Colors and type sizes are named variables, and headings scale with the screen.
+- `images/figure.html` takes `image-width` and is always centered.
+- Includes check their required settings and show a warning on the page when one
+  is missing.
+- Includes are grouped in folders by what they do.
+
+### Removed
+- `typography/blockquote.html`. Markdown's own `>` does the same.
+
+### Fixed
+- Cards no longer come out as blocks of code.
+- Carousels start properly in ScrollStories.
 
 ## [1.2.0] - 2026-03-04
 
@@ -644,16 +768,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Start here: https://xanthan-web.github.io/
 
 
-## Future Releases
-
-Starting with 1.1.0, this changelog will document:
-- **Added** for new features
-- **Changed** for changes in existing functionality
-- **Deprecated** for soon-to-be removed features
-- **Removed** for now removed features
-- **Fixed** for any bug fixes
-- **Security** for vulnerability patches
-
+[Unreleased]: https://github.com/xanthan-web/xanthan-web.github.io/compare/v2.0.0...main
+[2.0.0]: https://github.com/xanthan-web/xanthan-web.github.io/compare/v1.5.0...v2.0.0
+[1.5.0]: https://github.com/xanthan-web/xanthan-web.github.io/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/xanthan-web/xanthan-web.github.io/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/xanthan-web/xanthan-web.github.io/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/xanthan-web/xanthan-web.github.io/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/xanthan-web/xanthan-web.github.io/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/xanthan-web/xanthan-web.github.io/releases/tag/v1.0.0

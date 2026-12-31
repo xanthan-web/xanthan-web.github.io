@@ -174,7 +174,7 @@ A jumbotron breaks out of the page's content column to fill the full width of th
 
 ### No text or fade
 
-If you omit `text` and `title`, the gradient is skipped and the jumbotron is a plain full-width image, which makes a good divider between sections on a long page.
+If you omit `text` and `title`, the gradient is skipped and the jumbotron is a plain full-width image, `40vh` tall unless you say otherwise, which makes a good divider between sections on a long page.
 
 {% include images/jumbotron.html
   image-path="/assets/images/backgrounds/pano-1.jpg"
@@ -220,17 +220,19 @@ Use `zoom` to enlarge the image and `fade-start`/`fade-end` to control how quick
 
 ### Parameters
 
+These are the ones you are likely to need. The [Component Library](component-library#jumbotron) has the rest, including `overlay`, `text-color`, and `alt-text`.
+
 | Parameter | Default | What it does |
 |-----------|---------|--------------|
 | `image-path` | (required) | Path to image |
-| `height` | `40vh` | CSS height, e.g. `50vh` or `400px` |
+| `height` | as tall as the words; `40vh` with none | CSS height, e.g. `50vh` or `400px` |
 | `box-align` | `left` | `left`, `right`, or `center` — text position and gradient direction |
 | `title` | (none) | Heading above the text |
 | `text` | (none) | Body text; supports Markdown. Gradient applied automatically when present |
 | `zoom` | `cover` | CSS `background-size`; e.g. `150%` to zoom in |
 | `background-position` | `center` | CSS `background-position`; aim the subject away from the text side |
-| `fade-start` | `0%` | Where the opaque gradient begins |
-| `fade-end` | `60%` | Where the gradient becomes fully transparent |
+| `fade-start` | `35%` | Where the opaque gradient begins |
+| `fade-end` | `85%` | Where the gradient becomes fully transparent |
 | `bg-color` | `var(--bg-page)` | Color of the opaque side; matches page background by default |
 | `caption` | (none) | Caption below the image; supports Markdown |
 
@@ -270,8 +272,8 @@ header-position: center
 
 | Field | Default | What it does |
 |-------|---------|--------------|
-| `header-height` | `40vh` | Height of the header (e.g. `50vh`, `300px`) |
-| `header-position` | (browser default) | Which part of the image to show (`center`, `top`, `200px`, `50% 80%`) |
+| `header-height` | set by `header-tier`: `100vh` for `hero` (the default), `60vh` for `section`, `22vh` for `banner` | Height of the header (e.g. `50vh`, `300px`) |
+| `header-position` | `center right` | Which part of the image to show (`center`, `top`, `200px`, `50% 80%`) |
 
 `header-position` helps when you have a large image and want only one part of it, the sky or the bottom half, to show in the header crop.
 
@@ -369,6 +371,8 @@ captions = captions
 |-----------|--------------|
 | `width` | Width of the carousel (default: 100%) |
 | `class` | Alignment: `left`, `center`, `right` |
+| `height` | Height of every slide, e.g. `400px`, or `auto` to let each picture set its own |
+| `alt-texts` | A list of picture descriptions, made the way the captions list is. Without it the caption or header stands in |
 | `id` | Unique ID if you have multiple carousels on one page |
 | `images` | List of image paths |
 | `headers` | List of slide titles (use empty values for no title) |

@@ -76,7 +76,15 @@ Not here: the contained source editor (story-demo.css), or the older background
   position: sticky;
   top: 0;
   height: var(--story-sequence-view-height);
-  margin-bottom: calc(-1 * var(--story-sequence-view-height));
+}
+/* The first passage is pulled up over the backdrop. A negative margin on the
+   backdrop itself would overlap them too, but would hold the last photograph on
+   the screen for one more window, over whatever follows the sequence. Screen
+   only, and only while the backdrop shows: print and reduced motion have none. */
+@media screen {
+  .story-sequence-backdrop:not([hidden]) + .story-sequence-scene {
+    margin-top: calc(-1 * var(--story-sequence-view-height));
+  }
 }
 .story-sequence-backdrop[hidden] { display: none; }
 .story-sequence-layer {

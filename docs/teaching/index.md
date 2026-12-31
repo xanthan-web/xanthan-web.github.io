@@ -99,7 +99,7 @@ When something needs fixing, say so in a comment on the pull request and leave i
 
 - **Take the instructions page out of the menu.** [Navigation](../reference/navigation) shows how. The page itself can stay.
 - **Tidy the entries.** Remove the starter and the samples, or hide them with `published: false` if another class will need them. Then even out titles, categories, and captions.
-- **Run the image job, if your site has it.** Look under **Actions** for **Optimize Images**. [Making your images smaller](../reference/images#making-your-images-smaller) walks through it.
+- **Run the image job, if your site has it.** Look under **Actions** for **Optimize Images**. [Making your images smaller](../reference/images#making-your-images-smaller) walks through it. Set **Folder** to where the pictures are, such as `essays` or `objects`.
 - **Leave the forks alone.** Each one belongs to the student who made it. They can keep it as a record of the work or delete it, and neither affects the class site.
 
 ---

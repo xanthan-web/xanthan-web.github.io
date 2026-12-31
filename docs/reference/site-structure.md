@@ -117,11 +117,11 @@ If you do want something newer, you replace Xanthan's files with fresh ones and 
 1. Commit everything first, so that you can go back.
 2. If you have made a theme file in `assets/css/themes`, or changed `base.css`, put a copy of it somewhere outside the site.
 3. Open the repository of the starter you began from, such as [portfolio-template](https://github.com/xanthan-web/portfolio-template). Click the green **Code** button, then **Download ZIP**, and unzip it.
-4. Replace these folders in your site with the ones from the download: `_includes`, `_layouts`, `assets/css`, `assets/js`, and `docs`. Replace the files `assets/search-index.json`, `Gemfile`, and `docker-compose.yaml` as well. The guides have pictures of their own, in the `gallery`, `maps`, and `site` folders of `assets/images`; copy over any you are missing. If your site has a `Gemfile.lock` or a `Dockerfile`, delete it.
+4. Replace these folders in your site with the ones from the download: `_includes`, `_layouts`, `assets/css`, `assets/js`, `assets/data`, `docs`, `scripts`, and `.github/workflows`. Replace the files `assets/search-index.json`, `_data/xanthan.yml`, `tags.md`, `Gemfile`, and `docker-compose.yaml` as well. A name that begins with a dot is hidden on a Mac until you press **Command-Shift-period**. The guides have pictures of their own, in the `gallery`, `maps`, and `site` folders of `assets/images`; copy over any you are missing. If your site has a `Gemfile.lock` or a `Dockerfile`, delete it.
 5. In `scrollstories`, replace the sample stories or delete them. Keep any story of your own.
 6. Put your theme file back, and preview the site.
 
-Your pages, your images, `_config.yml`, and everything in `_data` stay as they are.
+Your pages, your images, `_config.yml`, and everything in `_data` except `xanthan.yml`, which holds the version number, stay as they are.
 
 Now and then Xanthan renames a component, and a page that asks for it by the old name stops the site from building. The error says `Could not locate the included file` and gives the old name. Look for the component in the [Component Library](component-library) and correct the name on your page. In the Portfolio starter's early homepages, for instance, `nav/card-stack.html` is now `cards/card-stack.html`. Until it is fixed, readers go on seeing the last version that worked.
 

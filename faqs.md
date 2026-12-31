@@ -95,7 +95,7 @@ StoryMaps is easier, and Xanthan gives you more say. Which matters more depends 
 
 **About the learning curve.** Xanthan asks more of you at the start, and there's no pretending otherwise. What you learn isn't particular to Xanthan, though. Time spent on StoryMaps teaches you StoryMaps. Time spent here teaches you how web pages are put together, which is useful well beyond this one site.
 
-The [ScrollStory examples](../scrollstories/) show what is possible today: text that appears and fades as you scroll, images that hold still while the words move past, side-scrolling sequences, and before-and-after comparisons.
+The [ScrollStory examples](scrollstories/) show what is possible today: text that appears and fades as you scroll, images that hold still while the words move past, side-scrolling sequences, and before-and-after comparisons.
 
 ---
 

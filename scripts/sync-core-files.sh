@@ -23,6 +23,17 @@ NAME="${3:?usage: sync-core-files.sh <source-dir> <template-dir> <template-name>
 RSYNC=(rsync -a --delete)
 [ "${VERBOSE:-1}" = "1" ] && RSYNC=(rsync -av --delete)
 
+# A machine without rsync, such as the one the monthly review runs on, copies
+# with cp. Each folder is replaced whole, which is what --delete comes to. The
+# options are ignored: the one exclusion below is also removed after its copy.
+mirror() {
+    local from="${@: -2:1}" to="${@: -1}"
+    rm -rf "${to%/}"
+    mkdir -p "$to"
+    cp -Rp "${from%/}/." "$to"
+}
+command -v rsync >/dev/null 2>&1 || RSYNC=(mirror)
+
 echo "── syncing core → ${NAME}"
 
 # --- Who the starter is for ---------------------------------------------------

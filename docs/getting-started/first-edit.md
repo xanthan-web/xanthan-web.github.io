@@ -47,7 +47,9 @@ And below the closing `---`, add something like:
 I study medieval cartography at UNM and I'm interested in how maps shape political imagination.
 ```
 
-The title shows on the browser's tab. The sentence shows on the page.
+The title shows on the browser's tab. The sentence shows on the page. If your title has a colon in it, put quotation marks around the whole of it: `title: "Maps: A History"`.
+
+The name in the menu bar is kept somewhere else, in a file called `_config.yml`. Open it the same way when you are ready, and change the words after `title:`.
 
 ---
 

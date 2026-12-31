@@ -3,7 +3,8 @@
   the nav-profile layout. No parameters.
 {%- endcomment -%}{% if site.data.nav-profile %}
 <div class="profile">
-  <img src="{{ site.baseurl }}{{ site.data.nav-profile.image_url }}" alt="{{ site.data.nav-profile.alt_text | escape_once }}">
+  {% capture profile_image %}{% include helpers/image-path.html image-path=site.data.nav-profile.image_url %}{% endcapture %}
+  <img src="{{ profile_image | strip }}" alt="{{ site.data.nav-profile.alt_text | escape_once }}">
   {% if site.data.nav-profile.name %}
     <h2>{{ site.data.nav-profile.name }}</h2>
   {% endif %}

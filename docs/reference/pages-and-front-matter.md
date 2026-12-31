@@ -64,7 +64,7 @@ Every page should have these:
 | Field | Example | What it does |
 |-------|---------|--------------|
 | `date` | `date: 2026-01-15` | Publication date, used for sorting |
-| `author` | `author: Jane Smith` | Displayed on the page and in navigation cards |
+| `author` | `author: Jane Smith` | Shown on essay, object, and record pages. To name an author on a card, use `byline` |
 | `summary` | `summary: A brief overview...` | Short description used in cards and map popups |
 
 ### Header image fields
@@ -84,6 +84,7 @@ Add a full-width header image to any page. The `header-tier` controls visual wei
 | `header-opacity` | `header-opacity: 0.4` | Override image opacity (0–1) |
 | `header-zoom` | `header-zoom: 150%` | Zoom in; shows less of the image but larger |
 | `header-height` | `header-height: 60vh` | Override the tier's default height |
+| `header-caption` | `header-caption: Photo by Ana Ruiz` | A caption or credit for the picture |
 
 ### Navigation and organization fields
 
@@ -92,6 +93,13 @@ Add a full-width header image to any page. The `header-tier` controls visual wei
 | `toc-section` | `toc-section: essays` | Groups the page under a section in nav-left layouts |
 | `order` | `order: 3` | Controls sort order within a section |
 | `thumbnail` | `thumbnail: images/thumb.jpg` | Image used in navigation cards |
+| `alt-text` | `alt-text: A stone bridge` | Describes the thumbnail for readers who cannot see it |
+| `thumbnail-position` | `thumbnail-position: center top` | Which part of the thumbnail a card shows |
+| `thumbnail-zoom` | `thumbnail-zoom: 150%` | Enlarges the thumbnail inside its card |
+| `position` | `position: 2` | Order among cards; lower numbers come first |
+| `kicker` | `kicker: Oral history` | Small line above the title on a card |
+| `byline` | `byline: Ana Ruiz` | Line under the title on a card |
+| `published` | `published: false` | Keeps the page off the site until you delete the line |
 | `tags` | `tags: [mapping, history]` | Categorizes pages; see [Tags](tags) |
 | `autoscroll` | `autoscroll: true` | Enables hands-free auto-scroll (press P to start/pause); ScrollStory pages only; off by default |
 | `redirect-to` | `redirect-to: /docs/scrollstories/` | Forwards an old page URL to another path on this site, including the site's base path |
@@ -138,7 +146,7 @@ The `layout` field determines how the page renders. Xanthan includes several:
 |--------|----------|
 | `default` | Standard page with top navbar---what most pages use |
 | `scrollstory` | Full-screen scrolling narrative with background images |
-| `nav-left` | Page with a left sidebar listing pages in the same folder |
+| `nav-left` | Page with a left sidebar listing pages by their `toc-section` |
 | `nav-profile` | Page with a profile sidebar (image, bio, links) |
 | `record` | One object in a collection: its picture, title and facts, built from the front matter, with your writing underneath |
 

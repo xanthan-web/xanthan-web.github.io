@@ -36,6 +36,8 @@ None of it is required. Every change on this page can be made by hand, and the [
 
 That division is worth learning early. You do the writing. The machinery around it is the part you can hand off, and it is where an assistant saves you something.
 
+**Give the site its name.** The name in the menu bar, on every page, is the `title:` line in `_config.yml`. Change the words after the colon and commit.
+
 **Change how it looks.** Color and type do more than anything else to make a site feel yours. Your choices go in a short file of their own, a theme file, and [Colors & Fonts](../reference/colors-and-fonts) shows how to make it by hand. Keeping a whole palette consistent by hand is tedious, so this is a good job to give away.
 
 > *"Give the site a warmer feel---a cream background, dark brown text, and a muted terracotta accent. Keep the hover and border colors in step with it, and put the changes in my own theme file."*

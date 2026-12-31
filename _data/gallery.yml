@@ -96,10 +96,10 @@
 
 - title: "Xanthan"
   featured: false
-  summary: "An introductory class doing local research, showing that beginners can produce work worth publishing."
+  summary: "This site, made from the same files it gives away."
   thumbnail: "/assets/images/gallery/xanthan.jpg"
   link: "https://xanthan-web.github.io/"
-  tags: ["research project", "publishing"]
+  tags: ["documentation", "open source"]
 
 - title: "Food Stories"
   featured: true

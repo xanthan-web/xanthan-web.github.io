@@ -23,7 +23,7 @@ Edit `_data/nav-profile.yml` to customize:
 settings:
   links_font_weight: normal  # or 'bold'
 
-image_url: /assets/images/profile/profile-sample.jpg
+image_url: /assets/images/profile/headshot_sketch.png
 alt_text: "Description of your photo"
 name: Your Name
 description: A brief bio or tagline

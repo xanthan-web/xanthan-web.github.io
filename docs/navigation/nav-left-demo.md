@@ -52,7 +52,7 @@ The layout suits any set of related pages that a reader moves between:
 
 ## Customization
 
-Edit `assets/css/nav-left.css` to change:
+Copy a rule from `assets/css/nav-left.css` into your own [theme file](../reference/themes) to change:
 - Sidebar width (currently `25vw`)
 - Colors and styling
 - Font sizes and spacing

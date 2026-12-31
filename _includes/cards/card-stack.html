@@ -14,7 +14,9 @@
   Per-card image control: see helpers/card-image.html for thumbnail, thumbnail-position, thumbnail-zoom
 {% endcomment %}
 
-{% assign show_tags = include.show-tags | default: true %}
+{%- comment -%}`default` would turn false back into true, so false is looked for by name{%- endcomment -%}
+{% assign show_tags = true %}
+{% if include.show-tags == false or include.show-tags == "false" %}{% assign show_tags = false %}{% endif %}
 {% assign heading_level = include.heading-level | default: 3 %}
 {% assign tag_data = include.tag-data | default: false %}
 {% assign card_class = include.card-class | default: "" %}

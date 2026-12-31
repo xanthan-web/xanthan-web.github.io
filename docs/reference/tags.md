@@ -128,7 +128,7 @@ Tag styles are defined in `assets/css/tags.css`:
 - `.tag-badge.active` - Currently selected filter
 - `.tag-list` - Container for filter badges
 
-Customize colors, sizes, and hover effects by editing these classes.
+Customize colors, sizes, and hover effects by writing rules for these classes in your own [theme file](themes).
 
 ## Tag Display Components
 

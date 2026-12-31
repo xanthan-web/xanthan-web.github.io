@@ -7,7 +7,7 @@
 # as docs/scrollstories/pan-zoom)
 
 - version: "2.0"
-  date:   # the day it is released, such as 2027-01-01
+  date: 2026-12-31
   title: "A closer look, and a site built from a spreadsheet"
   summary: "Pictures you can move around in, collections made from a sheet you already keep, and the same names for the same settings everywhere."
   highlights:
@@ -20,7 +20,7 @@
     - title: "Give your AI assistant directions"
       text: "Every starter comes with `AGENTS.md`, a file that tells an assistant how the site is put together, with room at the top for your own preferences."
     - title: "One name for each setting"
-      text: "A picture is always `image-path` and its description always `alt-text`. The old names still work, so nothing you have written needs to change."
+      text: "Components that place a picture take `image-path` for the file and `alt-text` for its description. The old names still work, so nothing you have written needs to change."
 
 - version: "1.5"
   date: 2026-11-06

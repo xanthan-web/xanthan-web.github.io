@@ -11,7 +11,7 @@ of 2026, and are dated by the last change in each.
 
 ## [Unreleased]
 
-## [2.0.0] - UNRELEASED
+## [2.0.0] - 2026-12-31
 
 Pan and zoom, collections from a spreadsheet, and one name for each setting.
 
@@ -180,6 +180,7 @@ Pan and zoom, collections from a spreadsheet, and one name for each setting.
   core's Getting Started menu links to them.
 
 ### Changed
+- `scripts/sync-core-files.sh` runs on a computer that has no `rsync`.
 - The title in `layout/feature-row.html` is an `h3`, where it was an `h5` that
   skipped levels. It looks the same.
 - Some settings now share a name with the same setting elsewhere. In
@@ -378,6 +379,8 @@ Pan and zoom, collections from a spreadsheet, and one name for each setting.
   format's name, the sentence says "the ScrollStory starter".
 
 ### Removed
+- Workshop mode is no longer in the Navigation guide, which described controls
+  that do not exist.
 - `nav/nav-footer.html`, a grid of footer links that no page or starter used, and
   its styles. To change the line at the foot of a site, set `footer_text` in
   `_config.yml`.
@@ -394,6 +397,19 @@ Pan and zoom, collections from a spreadsheet, and one name for each setting.
 - The last photograph in a fading ScrollStory sequence leaves with its text. It
   stayed for one more window and covered whatever came next.
 - A feature row stacks on a phone, with the button under the text.
+- A full web address works in the top menu. On a site with a `baseurl` it was
+  joined to the end of the site's own address.
+- `show-tags=false` hides the tags on `cards/card-grid.html` and
+  `cards/card-stack.html`. It had no effect.
+- A jumbotron with neither words nor a height is `40vh` tall. On a wide screen it
+  was invisible.
+- The photo on a `nav-profile` page can be a web address, or a path without a
+  slash at the front.
+- Pages ask for a `favicon.ico` only if the site has one.
+- The guides give the real defaults for jumbotrons, page headers and map zoom,
+  say where the name in the menu bar is kept, list the front matter fields they
+  had left out, and send changes in style to a theme file, where a newer
+  version of Xanthan leaves them alone.
 - An `essay/figure.html` with no `size` is the normal size again. It was picking
   up a number by mistake.
 - The opening of The Old Spanish Trail is darker, so its title and subtitle can

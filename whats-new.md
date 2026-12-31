@@ -1,7 +1,7 @@
 ---
 title: What's New
 layout: default
-date: 2027-01-01
+date: 2026-12-31
 summary: What each version of Xanthan added, newest first.
 ---
 

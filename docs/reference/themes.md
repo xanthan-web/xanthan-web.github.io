@@ -91,7 +91,7 @@ The important design choice is that the visual reference does not take over the 
 
   /* Semantic roles */
   --bg-page: var(--granite-white);
-  --accent-primary: var(--ponderosa-green);
+  --accent-primary: var(--canyon-red);
   --accent-border: var(--canyon-red);
 }
 ```

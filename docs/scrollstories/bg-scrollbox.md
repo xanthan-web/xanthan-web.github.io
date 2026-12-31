@@ -65,7 +65,7 @@ Here is a new paragraph."
 
 Notice in the code snippet a few additional parameters to create the scrolly box effect. `above-box-space` and `below-box-space` indicate how much space above and below the scrolly text box should appear between it and the "main" part of your story. As we saw in the last example, using `100vh` means a background image will be completely revealed before the scrolly box starts scrolling up.
 
-In this case, as you can see above, we demonstrate `50vh` to have the scrolly box and main story appear sooner. Adjust this to whatever feels right for your story.
+In this case, as you can see below, we demonstrate `50vh` to have the scrolly box and main story appear sooner. Adjust this to whatever feels right for your story.
 
 The `box-content` parameter is the text you want to appear. You can use markdown to create headers, italics, bold, etc. The content has to be in double quotes. If you want to use quotes **in your text**, put a backslash (`\`) before each quote like \\"quote in a quote\\".
 
@@ -83,7 +83,9 @@ Use `box-align` to position the text box relative to the background image. This 
 include scrollybox/bg.html
 above-box-space="50vh"
 below-box-space="50vh"
-image-path="/assets/images/backgrounds/hike-3.jpg"  
+height="100vh"
+image-path="/assets/images/backgrounds/hike-3.jpg"
+box-align="right"
 box-content=" 
 See, there is a text box scrolling by, visible after about 50% of  background came into view (because we used `50vh`). 
 

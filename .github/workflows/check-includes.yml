@@ -1,14 +1,12 @@
 name: Check Components
 
 # Asks whether the components and the pages that use them still agree. On a pull
-# request, a problem fails the check. Once a month it also looks at the five
-# starters, and opens an issue if anything needs attention, or comments on the
-# one already open. See scripts/check-includes.rb.
+# request, a problem fails the check. The Run workflow button also looks at the
+# five starters, and opens an issue if anything needs attention, or comments on
+# the one already open. The monthly review, which runs outside GitHub, uses the
+# same script. See scripts/check-includes.rb.
 on:
   pull_request:
-  schedule:
-    # 15:17 UTC on the 3rd, the day after the pictures of GitHub are checked
-    - cron: '17 15 3 * *'
   # The Run workflow button in the Actions tab, for a full check at any other time
   workflow_dispatch:
 
@@ -30,7 +28,7 @@ jobs:
           cat report.md >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
-  monthly:
+  full-check:
     # Copies of this repository have no use for it
     if: github.event_name != 'pull_request' && github.repository == 'xanthan-web/xanthan-web.github.io'
     runs-on: ubuntu-latest

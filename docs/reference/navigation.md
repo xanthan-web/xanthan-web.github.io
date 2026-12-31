@@ -93,17 +93,17 @@ Horizontal lines inside a dropdown help organize long menus:
 A heading labels a group of links inside a dropdown. It appears as a small line of capitals, and the links under it step in slightly so they read as its group. A heading is a label, not a link. The group ends at the next divider or the next heading.
 
 ```yaml
-- title: "ScrollStories"
+- title: "Visual Storytelling"
   items:
-    - title: "What ScrollStories Are"
-      url: "/docs/scrollstories/"
+    - title: "Overview"
+      url: "/docs/visual-storytelling/"
 
     - divider: true
 
     - heading: "Demos"
     - title: "Seedling: A Simple Essay"
       url: "/scrollstories/seedling"
-    - title: "Trail: A Story Map"
+    - title: "Trail: A MapTour"
       url: "/scrollstories/trail"
 ```
 

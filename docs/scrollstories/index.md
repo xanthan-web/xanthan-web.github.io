@@ -1,8 +1,8 @@
 ---
-title: Visual Storytelling with ScrollStories
+title: ScrollStory
 layout: default
 date: 2026-10-14
-summary: Scrolling stories modeled on ArcGIS StoryMaps and made of text files you keep. Images, simple maps, and words make an argument together.
+summary: An essay in which the pictures take part. One holds still while its passage goes by, then gives way to the next.
 examples:
   - title: "Where the Name Comes From: Amaranth"
     link: "https://amaranth.unm.edu/about/name-origins/"
@@ -16,20 +16,18 @@ examples:
     alt-text: "Forest's opening, with a large title and subtitle over a photograph of misty woodland."
     summary: "Images hold still, change, and give way to other views. Text moves beside images, and a comparison slider lets the reader inspect differences. Forest brings the toolkit together in one essay; borrow a moment that suits your argument. There is no obligation to use the whole forest."
     position: 2
-  - title: "Trail: a story map"
-    link: "/scrollstories/trail/"
-    thumbnail: "/assets/images/site/scrollstory-trail.jpg"
-    alt-text: "Trail's historic map with a highlighted route beside the passage Armijo’s crossing, 1829."
-    summary: "Follow a mule route from Santa Fe to Los Angeles across an 1854 survey map. Places and paths come into focus as the argument develops. The route and the historic map tell different stories about the same country; their relationship becomes part of the interpretation."
+  - title: "Seedling: a simple essay"
+    link: "/scrollstories/seedling/"
+    thumbnail: "/scrollstories/seedling/images/seedling-card.jpg"
+    alt-text: "A seedling growing out of mossy ground."
+    summary: "Section headings, a few images, pull quotes, and footnotes. Nothing moves behind the text. Read this one if you are new to Markdown, or if the writing should get more attention than the design."
     position: 3
 ---
 
-# Visual Storytelling with ScrollStories
+# ScrollStory
 
 {: .lede}
-ScrollStories are modeled on Esri's ArcGIS StoryMaps: words, images, and maps unfold together as the reader moves down the page. The aim is the same kind of story, made in an open and sustainable way. A ScrollStory is plain text files in a website you own, with no subscription behind it.
-
-They are not a replacement for a mapping platform. There are no layers of spatial data to switch on and off, and nothing here will analyze a dataset. Most stories get along fine without them. A ScrollStory can show a simple map (a route, a few places, a historic map laid over a modern one) and move it as the narrative goes along. Mostly, though, the work went into visual storytelling: holding a photograph while its passage goes by, and changing the view at the moment the argument turns.
+A ScrollStory is an essay in which the pictures take part. A photograph holds still while its passage goes by, a second one fades in where the argument turns, and a caption sits beside the detail it explains. It suits an argument with several sources, each of which deserves a look.
 
 You decide what stays in view, what changes, and when. The reader sets the pace.
 {% assign forest = site.pages | where: 'path', 'scrollstories/forest/index.md' | first %}
@@ -52,53 +50,6 @@ You decide what stays in view, what changes, and when. The reader sets the pace.
   show-source=true
 %}
 
-{% include maps/story-map.html
-  map-id="trail-intro"
-  heading="Follow a journey"
-  intro="Let the map follow the narrative. These two stops use the map from the Old Spanish Trail essay."
-  overlay-image="/assets/images/maps/whipple-1854.webp"
-  overlay-bounds="32.45416, -119.73999, 37.10777, -106.34216"
-  overlay-alt="Whipple's 1854 survey map, with the routes of the Old Spanish Trail drawn across it"
-  overlay-opacity="0.92"
-  geojson="/assets/data/old-spanish-trail.geojson"
-  basemap="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-  basemap-attribution="&copy; OpenStreetMap contributors"
-  attribution="Trail data: National Park Service. Historic map: Whipple survey, 1854."
-  center="35.9, -111.5"
-  zoom=7
-  interactive=false
-%}
-
-{% include maps/story-map-panel.html map-id="trail-intro" center="35.9, -111.5" zoom=7 highlight="Armijo Route" panel-align="left" %}
-### Let the map carry the journey
-
-A journey has distance as well as events. As you scroll, the map moves from one stretch of the trail to another, keeping the words near the place they describe. The route gives the narrative a shape a paragraph alone cannot show.
-{% include maps/story-map-panel-end.html %}
-
-{% capture mojave_passage %}
-### Bring the next place into view
-
-The view shifts across the Mojave while the passage continues. A change of scale lets you move from the whole journey to one crossing or settlement. Choose the view that makes your point clearer, and give your reader time to look before moving on.
-{% endcapture %}
-{% include maps/story-map-panel.html map-id="trail-intro" center="35.3, -116.0" zoom=8 highlight="Mojave Road" panel-align="left" %}
-{{ mojave_passage }}
-{% include maps/story-map-panel-end.html %}
-{% include maps/story-map-end.html %}
-
-{% capture map_passage_source %}{% raw %}{% include maps/story-map-panel.html
-  map-id="trail-intro"
-  center="35.3, -116.0"
-  zoom=8
-  highlight="Mojave Road"
-  panel-align="left"
-%}{% endraw %}
-{{ mojave_passage }}
-{% raw %}{% include maps/story-map-panel-end.html %}{% endraw %}{% endcapture %}
-{% include layout/source-example.html
-  source=map_passage_source
-  intro="This is one passage from the map above. Its place and scale tell the map where to move. The map image and route are set once, before the passages."
-%}
-
 Open **See how this is made** beneath an example to inspect the words and instructions behind it. Borrow an arrangement, then replace its images and passages with your own.
 
 ---
@@ -107,21 +58,20 @@ Open **See how this is made** beneath an example to inspect the words and instru
 
 Use the form where looking closely matters: a painting, an archive, a field report, or a changing landscape. Ask what the reader should see while reading each passage. Keep movement that helps the argument, and let a still image linger when it needs time.
 
-To take a reader around a single picture, use [Pan and Zoom]({{ site.baseurl }}/docs/scrollstories/pan-zoom). The [Area Finder]({{ site.baseurl }}/docs/scrollstories/area-finder) lets you plan the tour by drawing on the picture.
+When one picture has several things worth pointing to, put an [ImageTour]({{ site.baseurl }}/docs/scrollstories/pan-zoom) in the story. For a journey or a set of places, use a [MapTour]({{ site.baseurl }}/docs/scrollstories/map-tour).
 
 A ScrollStory can also stay simple, with generous images, captions, and footnotes.
 
 ---
 
-## Keep the work in your hands
+## Make one
 
-A ScrollStory is part of a website whose files you control. Keep your writing, images, and design together; download the project, revise it, or move it to another host. Nothing about the framework needs a subscription.
+[Start Your Own Story]({{ site.baseurl }}/docs/scrollstories/start-your-story) begins with a title over a photograph, a few paragraphs, and one picture with its caption. Once that is published, borrow one of these:
 
-You can publish on GitHub Pages, a university server, or another host. A future collaborator can open the same materials, understand how the story was assembled, and reuse a section in another project.
-
-That independence matters after a course, grant, or institutional account ends. An AI assistant can help arrange the materials; you remain the author and editor. Embedded maps and media still depend on their outside services.
-
-The file names and reusable pieces give you and an assistant a shared vocabulary. Ask it to hold a photograph beside a passage or give a section more breathing room, then judge the result as an editor.
+- [Background Scroll Boxes]({{ site.baseurl }}/docs/scrollstories/bg-scrollbox): text passing over a full-width picture
+- [Background Switching]({{ site.baseurl }}/docs/scrollstories/bg-switch): one picture changing to another behind the text
+- [Side-Scrolling Text]({{ site.baseurl }}/docs/scrollstories/side-scroll): words that move beside a picture held in place
+- [Peekaboo Images]({{ site.baseurl }}/docs/scrollstories/peekaboo): a picture seen through a window in the page
 
 ---
 
@@ -130,7 +80,9 @@ The file names and reusable pieces give you and an assistant a shared vocabulary
 Read these first as a visitor, then borrow an arrangement that serves your story.
 
 {% include cards/card-stack.html cards=page.examples show-tags=false card-class="h-card--inset" %}
-
+{% assign snow_page = site.pages | where: "path", "scrollstories/milton-snow/index.md" | first %}{% if snow_page %}
+[Milton Snow]({{ snow_page.url | relative_url }}) is a museum exhibit made into a ScrollStory, with an ImageTour inside it.
+{% endif %}
 ---
 
 ## Follow an argument
@@ -146,5 +98,3 @@ Hadas Segal puts Batman comics, personal memory, and the history of psychiatric 
 A visual essay can sit beside research and teaching in a **Portfolio**, join a class **Essay Collection**, or connect objects in an **Object Collection**. The **ScrollStory** starter puts one narrative at the site's center. Every starter supports the same storytelling tools.
 
 The story shares your site's navigation and design. Connect it to sources, related essays, a collection, or an account of how the research was done. Readers can follow the argument and then explore the work around it.
-
-[Start your own story]({{ site.baseurl }}/docs/scrollstories/start-your-story) with a few images and one passage of writing. You can build the rest from there.

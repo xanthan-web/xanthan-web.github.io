@@ -420,7 +420,7 @@ captions = captions
 
 ScrollStories do more with images. An image can stay fixed while text scrolls over it, a background can switch as the reader advances, and panels can slide sideways beside a fixed picture.
 
-The [ScrollStories overview](../scrollstories/) shows what's available, and [Peekaboo images](../scrollstories/peekaboo) covers a parallax-style reveal that works on any page.
+The [ScrollStory page](../scrollstories/) shows what's available, and [Peekaboo images](../scrollstories/peekaboo) covers a parallax-style reveal that works on any page.
 
 ---
 

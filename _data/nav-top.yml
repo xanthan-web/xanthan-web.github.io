@@ -20,24 +20,16 @@
     - title: "Add Your Work to a Class Site"
       url: "/docs/teaching/students"
 
-- title: "ScrollStories"
+- title: "Visual Storytelling"
   items:
-    - title: "What ScrollStories Are"
+    - title: "Overview"
+      url: "/docs/visual-storytelling/"
+    - title: "ScrollStory"
       url: "/docs/scrollstories/"
-    - title: "Start Your Own Story"
-      url: "/docs/scrollstories/start-your-story"
-
-    - divider: true
-
-    - heading: "Demos"
-    - title: "Seedling: A Simple Essay"
-      url: "/scrollstories/seedling"
-    - title: "Forest: Explore the Possibilities"
-      url: "/scrollstories/forest"
-    - title: "Trail: A Story Map"
-      url: "/scrollstories/trail"
-    - title: "Milton Snow: A Museum Exhibit"
-      url: "/scrollstories/milton-snow"
+    - title: "ImageTour"
+      url: "/docs/scrollstories/pan-zoom"
+    - title: "MapTour"
+      url: "/docs/scrollstories/map-tour"
 
 - title: "Reference"
   items:

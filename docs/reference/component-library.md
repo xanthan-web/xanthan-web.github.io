@@ -788,7 +788,8 @@ Expect the fit to be approximate. `overlay-bounds` stretches the image to a rect
 
 ---
 
-## Story Map
+## MapTour
+{: #story-map}
 
 **Files:** `maps/story-map.html`, `maps/story-map-panel.html`, `maps/story-map-panel-end.html`, `maps/story-map-end.html`
 
@@ -845,7 +846,7 @@ For a beat with no words --- a wide view between two passages --- use `maps/stor
 
 See [The Old Spanish Trail](../../scrollstories/trail/) for all of it working together.
 
-The [ScrollStories introduction](../scrollstories/) uses `heading="Follow a journey"`, an `intro`, and `interactive=false` for a short, passive example. Its two panels move the view as the reader scrolls; the map has no controls or route popups to interrupt the reading.
+The [MapTour guide](../scrollstories/map-tour) uses `interactive=false` for a short, passive example. Its two panels move the view as the reader scrolls; the map has no controls or route popups to interrupt the reading.
 
 ---
 
@@ -1425,7 +1426,7 @@ A fixed background image that is revealed as page content scrolls over it, creat
 
 Put a short visual story directly into a page. Each photograph stays in view
 while its passage moves through ordinary page scrolling, then gives way to the
-next scene. The [ScrollStories overview]({{ site.baseurl }}/docs/scrollstories/)
+next scene. The [ScrollStory page]({{ site.baseurl }}/docs/scrollstories/)
 uses it to distinguish a photograph scrolling away from one view fading into
 another. Readers continue through the introduction without entering or leaving
 a separate scrolling area.
@@ -1527,15 +1528,16 @@ Then place them:
 | `id` | no | `slides` | Unique ID; slide 4 can be linked to as `#slides-4` |
 | `heading-level` | no | `1` | Level of the title, 1–6; slides use the next level down |
 
-`area` and `highlight` take the same four numbers as a [Pan and Zoom](../scrollstories/pan-zoom) stop.
+`area` and `highlight` take the same four numbers as an [ImageTour](../scrollstories/pan-zoom) stop.
 
 ---
 
-## Pan and Zoom
+## ImageTour
+{: #pan-and-zoom}
 
 **File:** `scrollybox/pan-zoom.html`
 
-Hold one picture in place and move the view around it, going in close as each text box scrolls past. Use it for a map, a painting, or a manuscript page that has several places worth stopping. [Pan and Zoom](../scrollstories/pan-zoom) shows one and explains the list of stops. The [Area Finder](../scrollstories/area-finder) writes that list from boxes you draw on the picture.
+Hold one picture in place and move the view around it, going in close as each text box scrolls past. Use it for a map, a painting, or a manuscript page that has several places worth stopping. [ImageTour](../scrollstories/pan-zoom) shows one and explains the list of stops. The [Area Finder](../scrollstories/area-finder) writes that list from boxes you draw on the picture.
 
 ```liquid
 {% raw %}{% include scrollybox/pan-zoom.html
@@ -1572,9 +1574,9 @@ The `scrollybox/` directory contains additional includes for building ScrollStor
 | `scrollybox/auto-scroll.html` | Optional, pausable automatic scrolling for demos |
 | `maps/story-map.html` | A historic map pinned in place while text scrolls over it |
 
-Technique guides: [Background Scroll Boxes](../scrollstories/bg-scrollbox), [Background Switching](../scrollstories/bg-switch), [Side-Scrolling Text](../scrollstories/side-scroll), [Pan and Zoom](../scrollstories/pan-zoom), and [Peekaboo Images](../scrollstories/peekaboo). For map settings, see [Story Map](#story-map).
+Technique guides: [Background Scroll Boxes](../scrollstories/bg-scrollbox), [Background Switching](../scrollstories/bg-switch), [Side-Scrolling Text](../scrollstories/side-scroll), [ImageTour](../scrollstories/pan-zoom), and [Peekaboo Images](../scrollstories/peekaboo). For maps, see [MapTour](../scrollstories/map-tour).
 
-See [Forest]({{ site.baseurl }}/scrollstories/forest/) for the components in an essay and [Trail]({{ site.baseurl }}/scrollstories/trail/) for a story map. [Start Your Own Story](../scrollstories/start-your-story) walks through adapting an example.
+See [Forest]({{ site.baseurl }}/scrollstories/forest/) for the components in an essay and [Trail]({{ site.baseurl }}/scrollstories/trail/) for a MapTour. [Start Your Own Story](../scrollstories/start-your-story) walks through adapting an example.
 
 
 ## Museum exhibits
@@ -1739,7 +1741,7 @@ The Xanthan homepage works this way: the opening comes first, the reasons for th
 **File:** `layout/source-example.html`
 
 Keep a visual example readable first, with its copyable source available in a
-keyboard-operable disclosure. The ScrollStories overview uses it beneath the
+keyboard-operable disclosure. The ScrollStory page uses it beneath the
 photographs and for a short map passage. The source wraps and grows with the
 page, rather than introducing another scrollable panel.
 

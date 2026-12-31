@@ -1,5 +1,5 @@
 ---
-title: Pan and Zoom
+title: ImageTour
 layout: default
 date: 2026-12-29
 summary: One picture holds still while the view moves around it, going in close on whatever the text is describing.
@@ -21,10 +21,10 @@ tour:
     text: "Now look at how much of the paper is bare. What did the survey leave out?"
 ---
 
-# Pan and Zoom
+# ImageTour
 
 {: .lede}
-Some pictures are too full to take in at once. A map, a painting, or a page of a manuscript has a dozen places worth stopping, and a reader who sees it whole may not know which one you mean. A tour holds the picture in place and moves the view, so the reader is always looking at what you are describing.
+Some pictures are too full to take in at once. A map, a painting, or a page of a manuscript has a dozen places worth stopping, and a reader who sees it whole may not know which one you mean. A tour holds the picture in place and moves the view, so the reader is always looking at what you are describing. It can sit on any page, or inside a [ScrollStory]({{ site.baseurl }}/docs/scrollstories/).
 
 ## See it work
 
@@ -36,7 +36,7 @@ Keep scrolling. The map stays where it is, and the view moves to each part as it
   steps=page.tour
 %}
 
-The map comes from [The Old Spanish Trail]({{ site.baseurl }}/scrollstories/trail/), where it does a different job.
+The map comes from [The Old Spanish Trail]({{ site.baseurl }}/scrollstories/trail/), where it does a different job, in a [MapTour]({{ site.baseurl }}/docs/scrollstories/map-tour).
 
 ## How to make one
 

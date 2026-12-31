@@ -39,15 +39,21 @@ One site, many contributors. What an instructor decides and sets up, and the ste
 ---
 {% endif %}
 
-## ScrollStories
+## Visual Storytelling
 
-Give images, maps, and words room to make an argument together. Explore the form, then try a passage of your own.
+Pictures, maps, and words on the screen together. Start with what you have, then try a passage of your own.
 
-- [What ScrollStories Are]({{ site.baseurl }}/docs/scrollstories/)
+- [Overview]({{ site.baseurl }}/docs/visual-storytelling/)
+- [ScrollStory]({{ site.baseurl }}/docs/scrollstories/): an essay in which the pictures take part
+- [ImageTour]({{ site.baseurl }}/docs/scrollstories/pan-zoom): one picture, with stops
+- [MapTour]({{ site.baseurl }}/docs/scrollstories/map-tour): one map, with stops
 - [Start Your Own Story]({{ site.baseurl }}/docs/scrollstories/start-your-story)
+
+Examples to read:
+
 - [Seedling: A Simple Essay]({{ site.baseurl }}/scrollstories/seedling/)
 - [Forest: Explore the Possibilities]({{ site.baseurl }}/scrollstories/forest/)
-- [Trail: A Story Map]({{ site.baseurl }}/scrollstories/trail/)
+- [Trail: A MapTour]({{ site.baseurl }}/scrollstories/trail/)
 {% assign snow_page = site.pages | where: "path", "scrollstories/milton-snow/index.md" | first %}{% if snow_page %}- [Milton Snow: A Museum Exhibit]({{ snow_page.url | prepend: site.baseurl }})
 {% endif %}
 ---

@@ -3,7 +3,7 @@ title: The Old Spanish Trail
 author: Fred Gibbs
 layout: scrollstory
 date: 2026-08-20
-summary: "A story map demo: a pack-mule route from Santa Fe to Los Angeles, drawn over the government survey that helped replace it."
+summary: "A MapTour demo: a pack-mule route from Santa Fe to Los Angeles, drawn over the government survey that helped replace it."
 header-image: /assets/images/maps/whipple-1854.webp
 header-opacity: 0.3
 header-title: The Old Spanish Trail

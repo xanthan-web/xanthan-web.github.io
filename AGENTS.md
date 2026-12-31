@@ -216,11 +216,16 @@ Two smaller ones: creating a site takes "about fifteen minutes", and `baseurl` i
 - These hold the GitHub steps every class shares, once. A class's own `instructions.md` says only what differs: the assignment, the folder to copy, the fields, the due date. Do not restate the steps there.
 - They live in `docs/teaching/`, which two starters do not receive. **No page outside that folder may link into it**, apart from `docs/index.md`, which lists the pages only where they exist. The sync refuses to run for those starters if another page does.
 
+### Visual Storytelling (stories and tours)
+- A *story* is a whole page and a *tour* is a part of one. ScrollStory is the first kind; ImageTour and MapTour are the second. SlideStory is a story, and joins the menu and the overview when it is ready for the public.
+- The names are for readers. In the code an ImageTour is still `scrollybox/pan-zoom.html` and a MapTour is still `maps/story-map*.html`, and the guides keep their old addresses. Do not rename the files: published sites call them.
+- "MapStory" was considered and dropped, because a mapping platform for scholars and students already has the name.
+
 ### The sample essays (2 tiers, not 3)
 
 `scrollstories/` ships **Seedling** — plain typography, images, footnotes, pull
 quotes — and **Forest**, which uses every scrollybox and background component
-there is. `trail/` sits alongside them as the story-map demo rather than as a
+there is. `trail/` sits alongside them as the MapTour demo rather than as a
 step in the sequence. `milton-snow/` is a museum exhibit made into a
 scrollstory. It is on the Xanthan site only and never goes to the starters, so
 a synced page may link to it only after checking that it exists, as
@@ -266,7 +271,8 @@ guess the file, the answer is in the header block at the top of each one.
 | `page-header.css` | the front-matter header studio |
 | `backgrounds.css`, `scrollstory.css` | scrollybox backgrounds and scrollstory type |
 | `slides.css` | picture stories read a slide at a time (`scrollstory/slides.html`) |
-| `pan-zoom.css`, `area-finder.css` | pan-and-zoom tours (`scrollybox/pan-zoom.html`), and the page that plans them |
+| `pan-zoom.css`, `area-finder.css` | ImageTours (`scrollybox/pan-zoom.html`), and the page that plans them |
+| `visual-storytelling.css` | the moving previews on the Visual Storytelling overview |
 | `story-map.css` | historic map overlays, pinned or as a figure (`maps/`) |
 | `map.css` | the collection map and its popups (`nav/map.html`) |
 | `search.css`, `docs.css`, `workshop.css` | conditionally loaded, page-type scoped |

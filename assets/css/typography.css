@@ -138,6 +138,15 @@ p:has(+ ol) {
   hyphens: auto;
 }
 
+/* A phone's line is too short to justify: the gaps between words open up. */
+@media (max-width: 600px) {
+  .lede,
+  .lead {
+    text-align: left;
+    hyphens: manual;
+  }
+}
+
 /* A section's claim in one sentence, set large in the serif. Put a .kicker
    on the heading above it, so the heading becomes a small label and the two
    do not compete; the working-out goes in the paragraph after. */

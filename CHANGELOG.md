@@ -20,6 +20,8 @@ of 2026, and are dated by the last change in each.
   for ScrollStory and ImageStory. ImageStory was called Pan and Zoom. Only the
   name changed: the includes, their settings, and every web address are what
   they were.
+- A page's lead paragraph is no longer justified on phones, where the short lines
+  left wide gaps between words. Wider screens are unchanged.
 
 ## [2.0.0] - 2026-12-31
 

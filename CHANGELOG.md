@@ -474,6 +474,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and a map now looks the same on any layout.
 
 ### Removed
+- `nav/nav-footer.html`, a grid of footer links that no page or starter used, and
+  its styles. To change the line at the foot of a site, set `footer_text` in
+  `_config.yml`.
 - The committed `Gemfile.lock`, and the `Dockerfile` the old Docker setup was
   built from. The lock is now gitignored and written by Bundler on each
   computer. A shared copy went stale against the gems people had installed,

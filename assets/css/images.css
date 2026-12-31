@@ -1,15 +1,17 @@
 /*****************************************************
 IMAGES
 
-Figures and the image carousel: a single captioned image, an image set beside
-a passage of text, and the multi-slide carousel.
+Figures, the image grid and the image carousel: a single captioned image, an
+image set beside a passage of text, several images as one group, and the
+multi-slide carousel.
 
 Loads:    every page
 Used by:  images/figure.html, images/figure-wrap.html, images/carousel.html,
-          images/juxtapose.html
+          images/juxtapose.html, images/image-grid.html
 Needs:    base.css tokens; Splide's own stylesheet for the carousel
-Not here: background images behind scrolling text (backgrounds.css), and the
-          thumbnails inside cards (cards.css)
+Not here: background images behind scrolling text (backgrounds.css), the
+          thumbnails inside cards (cards.css), and picture tiles that lead to
+          other pages (gallery.css)
 *****************************************************/
 
 @media screen {
@@ -70,9 +72,6 @@ figcaption {
 figcaption a {
   /* Typography */
   font-weight: normal;
-
-  /* Visual */
-  opacity: 0.5;
 }
 
 /*****************************************************
@@ -250,6 +249,53 @@ Uses Splide.js — see _includes/images/carousel.html
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-muted);
+}
+
+/*****************************************************
+IMAGE GRID (images/image-grid.html)
+*****************************************************/
+
+.image-grid-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+  align-items: start;
+}
+
+.image-grid--3 .image-grid-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.image-grid--4 .image-grid-items { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.image-grid-item { margin: 0; }
+
+.image-grid-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* One shape for every picture, so the captions under a row line up */
+.image-grid--crop .image-grid-item img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.image-grid-item figcaption { margin-bottom: 0; }
+.image-grid figcaption p { margin-bottom: 0; }
+
+.image-grid-caption {
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-xs);
+  border-top: 1px solid var(--border-light);
+}
+
+@media (max-width: 768px) {
+  .image-grid--3 .image-grid-items,
+  .image-grid--4 .image-grid-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Under a small picture there is no room for the padding base.css adds */
+  .image-grid figcaption p { padding-inline: 0; }
 }
 
 } /* end media screen */

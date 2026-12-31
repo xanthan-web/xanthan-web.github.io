@@ -26,7 +26,7 @@
                    (optional; default thumbnail, falling back to header-image)
 
   How it looks:
-    - id:           unique id, needed only if one page holds two maps (default: map)
+    - id:           unique id, needed only if one page holds two maps (default: site-map)
     - height:       CSS height (default: 700px)
     - width:        CSS width (default: 100%)
     - class:        extra classes on the map's wrapper. Pass
@@ -44,7 +44,7 @@
   parameter was renamed to match the framework's hyphenated convention.
 {% endcomment %}
 
-{% assign map_id = include.id | default: "map" %}
+{% assign map_id = include.id | default: "site-map" %}
 {% assign map_height = include.height | default: "700px" %}
 {% assign map_width = include.width | default: "100%" %}
 {% assign map_class = include.class | default: "" %}

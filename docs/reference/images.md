@@ -2,6 +2,13 @@
 title: Images & Media
 layout: default
 date: 2026-02-14
+trails:
+  - image-path: /assets/images/backgrounds/hike-1.jpg
+    alt-text: Hiking trails winding through a canyon
+    caption: The canyon trail.
+  - image-path: /assets/images/backgrounds/hike-3.jpg
+    alt-text: Trails crossing a dry valley, with Albuquerque beyond
+    caption: Looking back toward the city.
 ---
 
 {% include nav/scrollspy-toc.html %}
@@ -58,6 +65,7 @@ When you want an image *beside* text rather than above or below it, use `figure-
 |-----------|---------|--------------|
 | `image-path` | File path | Path to the image file |
 | `image-width` | Any CSS value (`40%`, `300px`) | Width of the image (default: 40%) |
+| `link` | A page or a web address | Where a click on the picture goes (default: the picture at full size) |
 | `caption` | Text | Caption displayed below the image |
 | `alt-text` | Text | Accessibility description (falls back to caption) |
 
@@ -305,6 +313,34 @@ caption="A clearing at dusk on one side, a valley in mist on the other. Drag the
 | `starting-position` | Where the slider starts (default: 50%) |
 
 The effect is most striking when the two images are taken from the same vantage point.
+
+---
+
+## Image grid
+
+Some pictures make their point together: a street before and after the highway, or every page of one letter. An image grid sets them side by side as a single group, and each opens at full size.
+
+{% include images/image-grid.html images=page.trails caption="The same foothills, from two places on the trail." %}
+
+List the pictures at the top of the page, between the `---` lines:
+
+```yaml
+trails:
+  - image-path: /assets/images/backgrounds/hike-1.jpg
+    alt-text: Hiking trails winding through a canyon
+    caption: The canyon trail.
+  - image-path: /assets/images/backgrounds/hike-3.jpg
+    alt-text: Trails crossing a dry valley, with Albuquerque beyond
+    caption: Looking back toward the city.
+```
+
+Then place the grid:
+
+```
+{% raw %}{% include images/image-grid.html images=page.trails caption="The same foothills, from two places on the trail." %}{% endraw %}
+```
+
+Add `columns=3` or `columns=4` for more across, and `crop=true` when the pictures have different shapes and you want the rows to line up. Leave `crop` off for documents and maps, where the edges matter.
 
 ---
 

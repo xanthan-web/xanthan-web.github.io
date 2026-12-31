@@ -336,6 +336,27 @@ tr:last-child td {
   border-bottom: none;
 }
 
+/* A table too wide for its column scrolls inside a box of its own, so the page
+   never scrolls sideways. assets/js/tables.js adds the box and the hint. */
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: var(--spacing-lg);
+}
+
+.table-scroll > table { margin-bottom: 0; }
+
+.table-scroll-hint {
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* With four columns or more, a phone squeezes each to a word or two. Keep them
+   readable and let the table scroll. */
+@media (max-width: 768px) {
+  .table-scroll > table:has(tr > :nth-child(4)) { min-width: 36rem; }
+}
+
 
 /*****************************************************
 CODE BLOCKS

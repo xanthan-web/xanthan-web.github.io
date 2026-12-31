@@ -1,0 +1,82 @@
+{% comment %}
+  Previous and Next — links to the pages on either side of this one in its
+  folder, with a link to the page that lists them all between
+
+  Parameters:
+    - sort:   the front matter field that puts the pages in order (default:
+              title). Use position for an order you choose, or date. A page
+              without the field comes last
+    - layout: which pages count, by their layout (default: this page's own),
+              so that a list or a note in the same folder stays out of the way
+
+  Usage, at the end of a page:
+    {% raw %}{% include nav/previous-next.html sort="position" %}{% endraw %}
+
+  The record layout includes this, so an object in a collection has it already.
+
+  The pages may be files in one folder (essays/water.md) or folders of their own
+  (essays/water/index.md). In the second case this page's address without its
+  last part is the folder they share.
+
+  A collection of a thousand runs this a thousand times over a thousand pages.
+  The loop therefore does one comparison per page and stops as soon as it has
+  found this one; the neighbours are then read straight out of the list by
+  position.
+{% endcomment %}
+{% assign siblings_sort = include.sort | default: "title" %}
+{% assign siblings_layout = include.layout | default: page.layout %}
+{% assign record_parent = page.dir %}
+{% assign url_end = page.url | slice: -1, 1 %}
+{% if url_end == "/" and page.dir != "/" %}
+  {% assign record_slug = page.dir | split: "/" | last | append: "/" %}
+  {% assign parent_size = page.dir.size | minus: record_slug.size %}
+  {% assign record_parent = page.dir | slice: 0, parent_size %}
+{% endif %}
+{% assign record_siblings = site.pages | where: "layout", siblings_layout | where_exp: "p", "p.dir contains record_parent" | where_exp: "p", "p.url != record_parent" | sort: "title" %}
+{% if siblings_sort != "title" %}{% assign record_siblings = record_siblings | sort: siblings_sort, "last" %}{% endif %}
+{% assign record_previous = nil %}
+{% assign record_next = nil %}
+{% for sibling in record_siblings %}
+  {% if sibling.url == page.url %}
+    {% unless forloop.first %}
+      {% assign previous_index = forloop.index0 | minus: 1 %}
+      {% assign record_previous = record_siblings[previous_index] %}
+    {% endunless %}
+    {% unless forloop.last %}
+      {% assign record_next = record_siblings[forloop.index] %}
+    {% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% comment %} The page that lists the folder: /objects.html or /objects/, whichever the site has. {% endcomment %}
+{% assign listing_size = record_parent.size | minus: 1 %}
+{% assign listing_stem = record_parent | slice: 0, listing_size %}
+{% assign listing_file = listing_stem | append: ".html" %}
+{% assign record_listing = site.pages | where: "url", listing_file | first %}
+{% unless record_listing %}{% assign record_listing = site.pages | where: "url", record_parent | first %}{% endunless %}
+
+{% if record_parent == "/" and include.layout == nil %}
+<div class="xanthan-warning">previous-next include works on a page inside a folder, such as essays/water.md.</div>
+{% elsif record_previous or record_next or record_listing %}
+<nav class="record-nav" aria-label="More in this collection">
+  <div class="record-nav-previous">
+    {% if record_previous %}
+    {% capture previous_url %}{% include helpers/link-path.html link=record_previous.url %}{% endcapture %}
+    <a href="{{ previous_url | strip }}"><span>Previous</span> {{ record_previous.title | escape }}</a>
+    {% endif %}
+  </div>
+  <div class="record-nav-all">
+    {% if record_listing %}
+    {% capture listing_url %}{% include helpers/link-path.html link=listing_stem %}{% endcapture %}
+    <a href="{{ listing_url | strip }}">{{ record_listing.title | default: "All" | escape }}</a>
+    {% endif %}
+  </div>
+  <div class="record-nav-next">
+    {% if record_next %}
+    {% capture next_url %}{% include helpers/link-path.html link=record_next.url %}{% endcapture %}
+    <a href="{{ next_url | strip }}"><span>Next</span> {{ record_next.title | escape }}</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}

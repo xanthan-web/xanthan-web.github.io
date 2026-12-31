@@ -1,0 +1,66 @@
+{% comment %}
+  Image Grid — two or more pictures set side by side as one captioned group
+
+  For pictures that belong together: a building over time, the pages of a
+  letter, two versions of one print. Each opens at full size when clicked. For
+  pictures that lead to other pages, use nav/gallery-grid.html; to show them one
+  at a time, use images/carousel.html.
+
+  Parameters:
+    - images:  list of pictures (required), usually written at the top of the
+               page and passed as page.<name>. Each takes:
+                 image-path  the picture (required)
+                 alt-text    what it shows (optional; falls back to the caption)
+                 caption     words under it (optional; markdown supported)
+                 link        where a click goes, in place of the full-size
+                             picture (optional)
+    - caption: a caption for the whole group (optional; markdown supported)
+    - columns: 2, 3 or 4 (default: 2). On a phone, 2 stay side by side and
+               3 or 4 become 2
+    - crop:    true | false (default: false). True trims every picture to one
+               shape, so that the rows line up
+
+  Front matter:
+    kitchens:
+      - image-path: images/stove-1931.jpg
+        alt-text: A wood stove beside a dry sink
+        caption: The kitchen in 1931.
+      - image-path: images/stove-1948.jpg
+        alt-text: A white electric range in the same corner
+        caption: The same corner in 1948.
+
+  Page body:
+    {% raw %}{% include images/image-grid.html images=page.kitchens %}{% endraw %}
+{% endcomment %}
+
+{% assign grid_columns = include.columns | default: 2 | plus: 0 %}
+{% if grid_columns < 2 or grid_columns > 4 %}{% assign grid_columns = 2 %}{% endif %}
+
+{::nomarkdown}
+{% if include.images and include.images.first.image-path %}
+<figure class="image-grid image-grid--{{ grid_columns }}{% if include.crop == true or include.crop == "true" %} image-grid--crop{% endif %}">
+  <div class="image-grid-items">
+    {% for item in include.images %}
+      {% capture grid_url %}{% include helpers/image-path.html image-path=item.image-path %}{% endcapture %}
+      {% assign grid_url = grid_url | strip %}
+      {% assign grid_href = grid_url %}
+      {% if item.link %}{% capture grid_href %}{% include helpers/link-path.html link=item.link %}{% endcapture %}{% endif %}
+      {% assign grid_words = item.caption | markdownify | strip_html | strip %}
+      <figure class="image-grid-item">
+        {% if grid_url != '' %}
+          <a class="image" href="{{ grid_href | strip }}"><img src="{{ grid_url }}" alt="{{ item.alt-text | default: grid_words | escape_once }}" loading="lazy"></a>
+        {% else %}
+          <div class="xanthan-warning">image-grid: picture {{ forloop.index }} has no image-path.</div>
+        {% endif %}
+        {% if item.caption %}<figcaption>{{ item.caption | markdownify }}</figcaption>{% endif %}
+      </figure>
+    {% endfor %}
+  </div>
+  {% if include.caption %}<figcaption class="image-grid-caption">{{ include.caption | markdownify }}</figcaption>{% endif %}
+</figure>
+{% else %}
+<div class="xanthan-warning">
+  image-grid include needs an images list, with an image-path for each picture.
+</div>
+{% endif %}
+{:/nomarkdown}

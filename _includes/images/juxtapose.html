@@ -27,7 +27,7 @@
 
 {% if img1_url != '' and img2_url != '' %}
   <figure>
-    <div id="juxtapose-wrapper" class="juxtapose" data-startingposition="{{ include.starting-position | default: '50%' }}"
+    <div class="juxtapose" data-startingposition="{{ include.starting-position | default: '50%' }}"
       data-label="{{ include.data-label }}" data-credit="{{ include.data-credit }}" data-showlabels="false"
       data-showcredits="false" data-animate="false">
       <img src="{{ img1_url }}" alt="{{ include.alt-text-left | default: caption_words | escape_once }}" />

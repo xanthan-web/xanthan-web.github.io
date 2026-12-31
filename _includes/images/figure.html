@@ -5,6 +5,8 @@
     - image-width: CSS width of the image (default: 40%)
     - caption:     caption below the image (optional; markdown supported)
     - alt-text:    accessibility description (optional; falls back to caption)
+    - link:        where a click on the picture goes, a page of the site or a
+                   web address (default: the picture at full size)
   For an image beside text, use images/figure-wrap.html instead.
 {% endcomment %}
 
@@ -16,10 +18,13 @@
 {%- comment -%}With no alt-text the caption stands in, as plain words: no links, no quotation marks that would end the attribute early{%- endcomment -%}
 {% assign caption_words = include.caption | markdownify | strip_html | strip %}
 
+{% assign img_href = img_url %}
+{% if include.link and include.link != '' %}{% capture img_href %}{% include helpers/link-path.html link=include.link %}{% endcapture %}{% endif %}
+
 {% if img_url != '' %}
   <figure class="center" style="width: {{ include.image-width | default: '40%' }}">
 
-    <a class="image" href="{{ img_url }}"><img src="{{ img_url }}" alt="{{ include.alt-text | default: caption_words | escape_once }}" width="100%"></a>
+    <a class="image" href="{{ img_href | strip }}"><img src="{{ img_url }}" alt="{{ include.alt-text | default: caption_words | escape_once }}" width="100%"></a>
 
     {% if include.caption %}
       <figcaption>

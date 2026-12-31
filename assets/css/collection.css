@@ -1,12 +1,13 @@
 /*****************************************************
 COLLECTION
 
-Two things a collection of objects needs beyond pictures: the page for one
+Things a collection of objects needs beyond pictures: the page for one
 object (the record layout: picture, title, list of facts, then the writing),
-and the table that lists every object in rows that sort and filter.
+and the table that lists every object in rows that sort and filter. Also the previous and next links under any page in a folder.
 
 Loads:    every page
-Used by:  _layouts/record.html, nav/collection-table.html
+Used by:  _layouts/record.html, nav/collection-table.html,
+          nav/previous-next.html
 Needs:    base.css tokens and the container grid; tags.css for the tag pills;
           typography.css for the table's own type
 Not here: the picture tiles that browse a collection (gallery.css), the
@@ -136,7 +137,20 @@ RECORD — the top of an object's page
 
 /* Previous, the list, next. Three columns even when one is empty, so "Next"
    stays on the right for the first object in the collection. */
-.container > .record-nav {
+/* nav/previous-next.html puts these links on any page in a folder, as wide as
+   its text. On an object's page they are as wide as the picture and facts. */
+.record-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  padding-block: var(--spacing-md);
+  border-top: 1px solid var(--border-medium);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.container > .record-head ~ .record-nav {
   grid-column: full;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -179,9 +193,13 @@ RECORD — the top of an object's page
     margin-inline: var(--spacing-md);
   }
 
-  .container > .record-nav {
+  .container > .record-head ~ .record-nav {
     width: min(100% - 2 * var(--spacing-sm), 48rem);
   }
+
+  /* In line with the paragraphs above them, which base.css pads */
+  .record-nav { padding-inline: var(--spacing-md); }
+  .record-head ~ .record-nav { padding-inline: 0; }
 }
 
 @media (max-width: 600px) {
@@ -194,7 +212,8 @@ RECORD — the top of an object's page
   }
 
   /* Three links do not fit across a phone; the list link drops below. */
-  .container > .record-nav {
+  .record-nav,
+  .container > .record-head ~ .record-nav {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 

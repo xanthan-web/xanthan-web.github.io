@@ -633,6 +633,18 @@ This renders a trail like: Home > Research > Current Projects
 
 ---
 
+## Previous and next
+
+A reader who finishes one essay may like the next. Put this at the end of each page in a folder:
+
+```
+{% raw %}{% include nav/previous-next.html %}{% endraw %}
+```
+
+It links to the pages on either side, by title, and to the page that lists them all. To choose the order yourself, give each page a `position:` number and add `sort="position"`. The [Component Library](component-library#previous-and-next) has the settings.
+
+---
+
 ## Footer
 
 Every page ends with a line or two of small print. Out of the box it credits Xanthan, which is generous of you but probably not what your site is about. To say something of your own, add a line to `_config.yml`:

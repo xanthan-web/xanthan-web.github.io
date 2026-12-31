@@ -43,7 +43,7 @@ layout: base
       {% capture stop_img %}{% include helpers/image-path.html image-path=xanthan_item.thumbnail page-dir=xanthan_item.dir %}{% endcapture %}
       <article class="room-stop">
         <a class="room-stop-media" href="{{ stop_url | strip }}">
-          <img src="{{ stop_img | strip }}" alt="{{ xanthan_item.image-alt | default: xanthan_item.title | escape }}" loading="lazy">
+          <img src="{{ stop_img | strip }}" alt="{{ xanthan_item.alt-text | default: xanthan_item.image-alt | default: xanthan_item.title | escape }}" loading="lazy">
         </a>
         <div class="room-stop-text">
           <span class="room-stop-number">{{ forloop.index }} / {{ stops.size }}</span>

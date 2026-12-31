@@ -82,7 +82,7 @@
     "title": {{ p.title | default: "" | jsonify }},
     "url": {{ p_url | strip | jsonify }},
     "image": {{ p_image_url | strip | jsonify }},
-    "alt": {{ p["alt-text"] | default: p.title | default: "" | jsonify }},
+    "alt": {{ p["alt-text"] | default: p["image-alt"] | default: p.title | default: "" | jsonify }},
     "placename": {{ p.placename | default: "" | jsonify }},
     "summary": {{ p.summary | default: "" | jsonify }},
     "meta": [{% assign meta_first = true %}{% for field in meta_fields %}{% assign field_name = field | strip %}{% assign field_value = p[field_name] %}{% if field_value and field_value != "" %}{% unless meta_first %},{% endunless %}{{ field_value | jsonify }}{% assign meta_first = false %}{% endif %}{% endfor %}],

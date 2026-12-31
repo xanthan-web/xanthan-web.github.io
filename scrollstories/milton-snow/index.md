@@ -245,3 +245,5 @@ Livestock organized life. Extended kin networks followed sheep to grazing pastur
 ## About this story
 
 This page adapts [“Nothing Left for Me”: Federal Policy and the Photography of Milton Snow in Diné Bikéyah](https://maxwellmuseum.unm.edu/news-events/press-kits/nothing-left-me), an exhibit at the Maxwell Museum of Anthropology that opened in May 2024. Its curators were Jennifer Denetdale (Diné) and Lillia McEnaney.
+
+The exhibit hung on a wall, where a visitor could step closer to a photograph or look from one to the next. Here the scrolling does some of that. The portraits, the wash and the closing landscape use [Pan and Zoom]({{ site.baseurl }}/docs/scrollstories/pan-zoom), the two hogans fade in a [ScrollStory Sequence]({{ site.baseurl }}/docs/reference/component-library#scrollstory-sequence), and the mountains and the drying rack are [Peekaboo Images]({{ site.baseurl }}/docs/scrollstories/peekaboo). All of it is one [text file](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/scrollstories/milton-snow/index.md?plain=1).

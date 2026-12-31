@@ -3,8 +3,9 @@
 
   Parameters:
     - image-path:          path to the picture (required)
-    - height:              how tall the opening is, as a CSS length such as 80vh.
-                           Set it whenever there is no box-content
+    - height:              how tall the opening is, as a CSS length such as 80vh
+                           (default: 100vh, or with box-content, as tall as the
+                           text and its spacing)
     - background-position: which part of the picture to keep in view
                            (default: center)
     - box-content:         text that scrolls past the picture (optional; markdown
@@ -22,13 +23,14 @@
 {% endcapture %}
 
 {% assign image-path = image-path | strip %}
+{% if image-path == '' %}<div class="xanthan-warning">bg include needs an image-path.</div>{% endif %}
 
 
 {::nomarkdown}
 </div>
 {:/nomarkdown}
 
-<div class="bg-image" style="background-image: url('{{ image-path }}'); height: {{ include.height }}{% if include.background-position %}; background-position: {{ include.background-position }}{% endif %}">
+<div class="bg-image" style="background-image: url('{{ image-path }}'); {% if include.height %}height: {{ include.height }}{% elsif include.box-content %}height: auto{% else %}height: 100vh{% endif %}{% if include.background-position %}; background-position: {{ include.background-position }}{% endif %}">
   {% if include.title %}<h1 id="page-title">{{ include.title }}</h1>{% endif %}
   {% if include.text %}<h2 id="page-subtitle">{{ include.text }}</h2>{% endif %}
 

@@ -48,7 +48,8 @@ Give images, maps, and words room to make an argument together. Explore the form
 - [Seedling: A Simple Essay]({{ site.baseurl }}/scrollstories/seedling/)
 - [Forest: Explore the Possibilities]({{ site.baseurl }}/scrollstories/forest/)
 - [Trail: A Story Map]({{ site.baseurl }}/scrollstories/trail/)
-
+{% assign snow_page = site.pages | where: "path", "scrollstories/milton-snow/index.md" | first %}{% if snow_page %}- [Milton Snow: A Museum Exhibit]({{ snow_page.url | prepend: site.baseurl }})
+{% endif %}
 ---
 
 ## Reference

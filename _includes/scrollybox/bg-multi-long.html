@@ -3,7 +3,7 @@
   change partway through with scrollybox/bg-switch.html
 
   Leaves a div open, so the text stays ordinary Markdown in the page. Close it
-  with scrollybox/bg-multi-long-close.html.
+  with scrollybox/bg-multi-long-end.html.
 
   Parameters:
     - image-path:      path to the first picture (required)
@@ -17,6 +17,7 @@
 {% endcapture %}
 
 {% assign image-path = image-path | strip %}
+{% if image-path == '' or include.bg-id == nil %}<div class="xanthan-warning">bg-multi-long include needs an image-path and a bg-id.</div>{% endif %}
 
 {::nomarkdown}
 </div> <!-- close container for bg work-->
@@ -37,7 +38,7 @@
     Leave the below div open!
     This allows a large textbox to be in the markdown file rather than in the include,
     which is much easier to edit and manage.
-    Close this div on your page by including the bg-multi-long-close.html file
+    Close this div on your page by including the bg-multi-long-end.html file
     after your text box content.
   -->
   {% assign box_align = include.box-align | default: 'center' %}

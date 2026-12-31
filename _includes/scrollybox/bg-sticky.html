@@ -17,6 +17,7 @@
 {% endcapture %}
 
 {% assign image-path = image-path | strip %}
+{% if image-path == '' %}<div class="xanthan-warning">bg-sticky include needs an image-path.</div>{% endif %}
 
 {::nomarkdown}
 </div>

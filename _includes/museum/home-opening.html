@@ -32,7 +32,7 @@ The object must exist in objects/. Follow with Markdown sections.
 </div>
 <a class="home-spotlight" href="{{ spot_url | strip }}">
 <span class="home-spotlight-label">Object of the week</span>
-<img src="{{ spot_img | strip }}" alt="{{ spot.image-alt | default: spot.title | escape }}">
+<img src="{{ spot_img | strip }}" alt="{{ spot.alt-text | default: spot.image-alt | default: spot.title | escape }}">
 <span class="home-spotlight-caption">
 <strong>{{ spot.title }}</strong>
 <span>{{ spot.object-date }}{% if spot.placename %} · {{ spot.placename }}{% endif %}</span>

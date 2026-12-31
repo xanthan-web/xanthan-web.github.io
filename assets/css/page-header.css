@@ -126,6 +126,12 @@ color just for headers.
   padding-bottom: 15vh; /* shifts optical center upward from true middle */
 }
 
+/* On a phone the title shrinks with the screen, so that one long word
+   ("Photographic") does not run into the edge. */
+@media (max-width: 480px) {
+  .page-header--hero h1 { font-size: clamp(2rem, 11vw, 3rem); }
+}
+
 /* Top scrim: protects nav links on bright or busy images.
    Invisible on dark images; adds just enough shadow on light ones. */
 .page-header--hero::before {

@@ -65,7 +65,7 @@ You can add a text box that scrolls up over the image after it's revealed. Use `
 | Parameter | Default | What it does |
 |-----------|---------|--------------|
 | `image-path` | (required) | Path to the background image |
-| `height` | `100vh` | How tall the reveal area is; controls how long the pause lasts |
+| `height` | `100vh` | How tall the reveal area is; controls how long the pause lasts. With a text box and no height, it is as tall as the text and its spacing |
 | `above-box-space` | (none) | Space above the text box; delays when it appears |
 | `below-box-space` | (none) | Space below the text box; extends the pause after text has scrolled away |
 | `box-content` | (none) | Markdown content for the text overlay |

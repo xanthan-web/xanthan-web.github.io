@@ -221,7 +221,10 @@ Two smaller ones: creating a site takes "about fifteen minutes", and `baseurl` i
 `scrollstories/` ships **Seedling** — plain typography, images, footnotes, pull
 quotes — and **Forest**, which uses every scrollybox and background component
 there is. `trail/` sits alongside them as the story-map demo rather than as a
-step in the sequence.
+step in the sequence. `milton-snow/` is a museum exhibit made into a
+scrollstory. It is on the Xanthan site only and never goes to the starters, so
+a synced page may link to it only after checking that it exists, as
+`docs/index.md` does.
 
 There used to be a middle essay, Sapling, and it was cut. A ladder of three
 asks the reader to decide where on it they belong before they know what any of
@@ -556,6 +559,7 @@ why gets a comment saying why — see the `overflow` note on `.home-pick img` in
 
 ### Includes / components
 - **Parameter names are hyphenated**: `image-path`, `box-align`, `alt-text`. Never camelCase or underscore.
+- **The same thing has the same name everywhere.** A picture is `image-path`, its description `alt-text`, the space over a text box `above-box-space` with a CSS length, and a closing include ends in `-end`. When a name changes, keep reading the old one, because sites made earlier use it, and say so in the comment block.
 - **Every include has a `{% raw %}{% comment %}{% endraw %}` block** at the top listing all parameters with types, defaults, and a one-line description.
 - **Every include is documented in the Component Library** before it ships.
 - Components must fail visibly, not silently. If a required parameter is missing, emit a visible warning (e.g., a placeholder div with a descriptive message).

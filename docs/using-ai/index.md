@@ -107,7 +107,7 @@ For more substantial work, an assistant inside a code editor is the most capable
 
 ### Tell the assistant about Xanthan
 
-The Portfolio starter comes with two files written for assistants. `AGENTS.md` explains how the site is put together and has a place for your own preferences; many assistants that work on your files read it without being asked. `ai.md` is a shorter version to paste into a chat that cannot see your files. With the other starters, point the assistant to the `docs` folder in your site, which describes every component and setting.
+Every starter comes with `AGENTS.md`, a file written for assistants. It explains how the site is put together and has a place for your own preferences; many assistants that work on your files read it without being asked. If your site is older and has no such file, point the assistant to the `docs` folder, which describes every component and setting. For a chat that cannot see your files, the Portfolio starter also has `ai.md`, a shorter version to paste in.
 
 ---
 

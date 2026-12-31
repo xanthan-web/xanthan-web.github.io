@@ -18,6 +18,7 @@
 {% endcapture %}
 
 {% assign image-path = image-path | strip %}
+{% if image-path == '' or include.bg-id == nil or include.switch-id == nil %}<div class="xanthan-warning">bg-switch include needs an image-path, a bg-id and a switch-id.</div>{% endif %}
 
 {%- comment -%}
   A one-pixel marker gives the image change a stable position in the text

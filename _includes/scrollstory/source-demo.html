@@ -44,7 +44,7 @@
 
 {{ scene.text }}
 {% endfor %}
-{% raw %}{% include scrollybox/bg-multi-long-close.html %}{% endraw %}{% endcapture %}
+{% raw %}{% include scrollybox/bg-multi-long-end.html %}{% endraw %}{% endcapture %}
 {::nomarkdown}
 {% if include.scenes.size >= 2 and include.scenes.size <= 4 and scenes_valid %}
 <section class="story-demo" id="{{ demo_id | escape }}" data-story-demo data-baseurl="{{ site.baseurl | escape }}" aria-labelledby="{{ demo_id | escape }}-heading">

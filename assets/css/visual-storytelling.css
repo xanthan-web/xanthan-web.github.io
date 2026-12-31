@@ -19,7 +19,14 @@ Not here: the real components (story-sequence.css, pan-zoom.css, story-map.css)
   padding-block: 1.75rem;
   border-top: 1px solid var(--border-light, #0002);
 }
-.vs-words h2 { margin: 0 0 .35rem; }
+/* A part of the format above it, so smaller and joined to it */
+.vs-item--part {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  margin-left: var(--spacing-lg);
+  padding-top: 0;
+  border-top: 0;
+}
+.vs-words :is(h2, h3) { margin: 0 0 .35rem; }
 .vs-words p { margin: 0 0 .6rem; }
 .vs-words p:last-child { margin-bottom: 0; }
 .vs-words .vs-have { font-style: italic; color: var(--text-muted); }
@@ -71,10 +78,11 @@ Not here: the real components (story-sequence.css, pan-zoom.css, story-map.css)
   /* The site indents text on small screens. Indent the whole row instead, so the
      words line up with their picture. */
   .vs-item { margin-inline: var(--spacing-md); }
-  .container .vs-words :is(h2, p) { padding-inline: 0; }
+  .vs-item--part { margin-left: calc(var(--spacing-md) + var(--spacing-lg)); }
+  .container .vs-words :is(h2, h3, p) { padding-inline: 0; }
 }
 @media (max-width: 700px) {
-  .vs-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .vs-item, .vs-item--part { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {

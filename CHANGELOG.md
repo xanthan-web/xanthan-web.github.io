@@ -13,14 +13,13 @@ of 2026, and are dated by the last change in each.
 
 ### Added
 - Visual Storytelling, an overview of the ways to put pictures, maps and words
-  together, and a guide to MapTours.
+  together, and Maps in a Story, a guide to maps that move as the reader scrolls.
 
 ### Changed
 - The menu's ScrollStories heading is now Visual Storytelling, with a page each
-  for ScrollStory, ImageTour and MapTour. A story is a whole page; a tour is a
-  part of one. ImageTour was called Pan and Zoom, and MapTour was called Story
-  Map. Only the names changed: the includes, their settings, and every web
-  address are what they were.
+  for ScrollStory and ImageStory. ImageStory was called Pan and Zoom. Only the
+  name changed: the includes, their settings, and every web address are what
+  they were.
 
 ## [2.0.0] - 2026-12-31
 

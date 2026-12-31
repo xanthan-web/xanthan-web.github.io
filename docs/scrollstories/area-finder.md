@@ -3,13 +3,13 @@ title: Area Finder
 layout: default
 css: area-finder.css
 date: 2026-12-29
-summary: Draw boxes on a picture to plan an ImageTour, preview it, and copy the lines for your page.
+summary: Draw boxes on a picture to plan an ImageStory, preview it, and copy the lines for your page.
 ---
 
 # Area Finder
 
 {: .lede}
-If we were standing in front of a picture together, you would point. This page lets you point: draw a box around each thing you want a reader to see, say what it is, and take away the lines that make an [ImageTour]({{ site.baseurl }}/docs/scrollstories/pan-zoom).
+If we were standing in front of a picture together, you would point. This page lets you point: draw a box around each thing you want a reader to see, say what it is, and take away the lines that make an [ImageStory]({{ site.baseurl }}/docs/scrollstories/pan-zoom).
 
 Your picture stays on your computer. Nothing is uploaded, and nothing is saved here either, so copy your lines before you leave. Your page will not depend on this one: what you take away is ordinary text that you can change by hand.
 
@@ -23,7 +23,7 @@ Your picture stays on your computer. Nothing is uploaded, and nothing is saved h
 <button type="button" class="btn-secondary btn-sm" id="finder-sample" data-page="{{ '/docs/scrollstories/pan-zoom' | relative_url }}">Or try it with the map</button>
 </div>
 <form class="finder__open" id="finder-page-form">
-<label for="finder-page"><strong>Or revise a published tour</strong></label>
+<label for="finder-page"><strong>Or revise a published ImageStory</strong></label>
 <input class="form-control finder__address" type="text" id="finder-page" inputmode="url" placeholder="The page’s web address" autocomplete="off" spellcheck="false">
 <button type="submit" class="btn-secondary btn-sm">Open</button>
 </form>
@@ -94,7 +94,7 @@ Start with the whole picture, so that readers know where they are before you tak
 
 A highlight grays out everything around it. Use one when there is a lot going on. A view that already shows one thing seldom needs it.
 
-The finder works on one picture at a time. To fade to a second picture partway through, add an `image` line to that stop in your text file, as [ImageTour]({{ site.baseurl }}/docs/scrollstories/pan-zoom#fade-to-a-second-picture) explains. If a stop already has one, the finder keeps it.
+The finder works on one picture at a time. To fade to a second picture partway through, add an `image` line to that stop in your text file, as [ImageStory]({{ site.baseurl }}/docs/scrollstories/pan-zoom#fade-to-a-second-picture) explains. If a stop already has one, the finder keeps it.
 
 <script src="{{ '/assets/js/pan-zoom.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/area-finder.js' | relative_url }}" defer></script>

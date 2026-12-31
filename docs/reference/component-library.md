@@ -788,8 +788,7 @@ Expect the fit to be approximate. `overlay-bounds` stretches the image to a rect
 
 ---
 
-## MapTour
-{: #story-map}
+## Story Map
 
 **Files:** `maps/story-map.html`, `maps/story-map-panel.html`, `maps/story-map-panel-end.html`, `maps/story-map-end.html`
 
@@ -846,7 +845,7 @@ For a beat with no words --- a wide view between two passages --- use `maps/stor
 
 See [The Old Spanish Trail](../../scrollstories/trail/) for all of it working together.
 
-The [MapTour guide](../scrollstories/map-tour) uses `interactive=false` for a short, passive example. Its two panels move the view as the reader scrolls; the map has no controls or route popups to interrupt the reading.
+[Maps in a Story](../scrollstories/maps) uses `interactive=false` for a short, passive example. Its two panels move the view as the reader scrolls; the map has no controls or route popups to interrupt the reading.
 
 ---
 
@@ -1528,16 +1527,16 @@ Then place them:
 | `id` | no | `slides` | Unique ID; slide 4 can be linked to as `#slides-4` |
 | `heading-level` | no | `1` | Level of the title, 1–6; slides use the next level down |
 
-`area` and `highlight` take the same four numbers as an [ImageTour](../scrollstories/pan-zoom) stop.
+`area` and `highlight` take the same four numbers as an [ImageStory](../scrollstories/pan-zoom) stop.
 
 ---
 
-## ImageTour
+## ImageStory
 {: #pan-and-zoom}
 
 **File:** `scrollybox/pan-zoom.html`
 
-Hold one picture in place and move the view around it, going in close as each text box scrolls past. Use it for a map, a painting, or a manuscript page that has several places worth stopping. [ImageTour](../scrollstories/pan-zoom) shows one and explains the list of stops. The [Area Finder](../scrollstories/area-finder) writes that list from boxes you draw on the picture.
+Hold one picture in place and move the view around it, going in close as each text box scrolls past. Use it for a map, a painting, or a manuscript page that has several places worth stopping. [ImageStory](../scrollstories/pan-zoom) shows one and explains the list of stops. The [Area Finder](../scrollstories/area-finder) writes that list from boxes you draw on the picture.
 
 ```liquid
 {% raw %}{% include scrollybox/pan-zoom.html
@@ -1574,9 +1573,9 @@ The `scrollybox/` directory contains additional includes for building ScrollStor
 | `scrollybox/auto-scroll.html` | Optional, pausable automatic scrolling for demos |
 | `maps/story-map.html` | A historic map pinned in place while text scrolls over it |
 
-Technique guides: [Background Scroll Boxes](../scrollstories/bg-scrollbox), [Background Switching](../scrollstories/bg-switch), [Side-Scrolling Text](../scrollstories/side-scroll), [ImageTour](../scrollstories/pan-zoom), and [Peekaboo Images](../scrollstories/peekaboo). For maps, see [MapTour](../scrollstories/map-tour).
+Technique guides: [Background Scroll Boxes](../scrollstories/bg-scrollbox), [Background Switching](../scrollstories/bg-switch), [Side-Scrolling Text](../scrollstories/side-scroll), [ImageStory](../scrollstories/pan-zoom), and [Peekaboo Images](../scrollstories/peekaboo). For maps, see [Maps in a Story](../scrollstories/maps).
 
-See [Forest]({{ site.baseurl }}/scrollstories/forest/) for the components in an essay and [Trail]({{ site.baseurl }}/scrollstories/trail/) for a MapTour. [Start Your Own Story](../scrollstories/start-your-story) walks through adapting an example.
+See [Forest]({{ site.baseurl }}/scrollstories/forest/) for the components in an essay and [Trail]({{ site.baseurl }}/scrollstories/trail/) for a story map. [Start Your Own Story](../scrollstories/start-your-story) walks through adapting an example.
 
 
 ## Museum exhibits

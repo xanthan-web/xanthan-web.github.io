@@ -103,7 +103,7 @@ A heading labels a group of links inside a dropdown. It appears as a small line 
     - heading: "Demos"
     - title: "Seedling: A Simple Essay"
       url: "/scrollstories/seedling"
-    - title: "Trail: A MapTour"
+    - title: "Trail: A Story Map"
       url: "/scrollstories/trail"
 ```
 

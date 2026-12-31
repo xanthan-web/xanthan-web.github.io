@@ -1,14 +1,14 @@
 ---
-title: MapTour
+title: Maps in a Story
 layout: default
 date: 2026-12-31
 summary: A map stays in view and travels from place to place as the reader scrolls, with a route or a historic map drawn on it.
 ---
 
-# MapTour
+# Maps in a Story
 
 {: .lede}
-A journey has distance as well as events, and a paragraph can only tell you so. In a MapTour the map stays on the screen and moves as the reader scrolls, so each passage arrives with its place.
+A journey has distance as well as events, and a paragraph can only tell you so. Put a map in your [ScrollStory]({{ site.baseurl }}/docs/scrollstories/), and it stays on the screen and moves as the reader scrolls, so each passage arrives with its place.
 
 ## See it work
 
@@ -61,7 +61,7 @@ The view shifts across the Mojave while the passage continues. A change of scale
 
 ## How to make one
 
-A MapTour has three parts: the map, its stops, and a line that closes it. This one needs no files of your own, so you can paste it in and see it work.
+A moving map has three parts: the map, its stops, and a line that closes it. This one needs no files of your own, so you can paste it in and see it work.
 
 ```liquid
 {% raw %}{% include maps/story-map.html
@@ -88,7 +88,7 @@ Then move to the next place.
 
 1. **Name the map.** `map-id` can be any short name. Every stop repeats it, so the stop knows which map to move.
 2. **Give each stop a place.** `center` is a latitude and a longitude. In Google Maps, right-click a spot and click the two numbers at the top of the menu to copy them. A bigger `zoom` is closer: 6 shows a region, 11 a city, 15 a neighborhood.
-3. **Close what you open.** Each stop ends with `story-map-panel-end.html`, and the whole tour ends with `story-map-end.html`. If the rest of your page turns up inside the map, one of these is missing.
+3. **Close what you open.** Each stop ends with `story-map-panel-end.html`, and the whole map ends with `story-map-end.html`. If the rest of your page turns up inside the map, one of these is missing.
 
 ## Draw a route
 
@@ -104,7 +104,7 @@ If a line or a place in the file has a `name`, a stop can pick it out with `high
 
 `overlay-image` puts a scanned map on top of the modern one. It needs `overlay-bounds`, the south, west, north, and east edges of the scan, so that it lands in the right place. [Historic Map]({{ site.baseurl }}/docs/reference/component-library#historic-map) explains where to get them. A scan drawn to no particular projection will never line up perfectly, and that may be worth a sentence in your story.
 
-If the old map is what you want to talk about, and not the places on it, try an [ImageTour]({{ site.baseurl }}/docs/scrollstories/pan-zoom). It needs no coordinates at all.
+If the old map is what you want to talk about, and not the places on it, try an [ImageStory]({{ site.baseurl }}/docs/scrollstories/pan-zoom). It needs no coordinates at all.
 
 ## See a whole one
 

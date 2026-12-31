@@ -26,10 +26,8 @@
       url: "/docs/visual-storytelling/"
     - title: "ScrollStory"
       url: "/docs/scrollstories/"
-    - title: "ImageTour"
+    - title: "ImageStory"
       url: "/docs/scrollstories/pan-zoom"
-    - title: "MapTour"
-      url: "/docs/scrollstories/map-tour"
 
 - title: "Reference"
   items:

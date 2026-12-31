@@ -139,7 +139,7 @@
 
     const page = new DOMParser().parseFromString(words, 'text/html'); // its scripts don't run
     const tours = [...page.querySelectorAll('.pan-zoom')].filter(tour => tour.querySelector('.pan-zoom__stage img') && tour.querySelector('.pan-zoom__step'));
-    if (!tours.length) return say('That page doesn’t have a pan-and-zoom tour on it.');
+    if (!tours.length) return say('That page doesn’t have an ImageStory on it.');
 
     const pick = tour => {
       const whole = tour.querySelector('.pan-zoom__stage img');

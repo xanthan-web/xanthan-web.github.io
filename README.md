@@ -56,7 +56,7 @@ Full documentation lives on the Xanthan site and is also bundled in each templat
 - **[Getting Started](https://xanthan-web.github.io/docs/getting-started/)** — A live site in about fifteen minutes
 - **[Reference](https://xanthan-web.github.io/docs/#reference)** — Colors, fonts, images, navigation, typography, the component library, front matter, troubleshooting
 - **[Using AI](https://xanthan-web.github.io/docs/using-ai/)** — Working with AI assistants to build your site
-- **[Visual Storytelling](https://xanthan-web.github.io/docs/visual-storytelling/)** — ScrollStories, ImageTours, and MapTours
+- **[Visual Storytelling](https://xanthan-web.github.io/docs/visual-storytelling/)** — ScrollStories, ImageStories, and maps
 
 ## Philosophy
 

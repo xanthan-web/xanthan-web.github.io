@@ -16,12 +16,18 @@ examples:
     alt-text: "Forest's opening, with a large title and subtitle over a photograph of misty woodland."
     summary: "Images hold still, change, and give way to other views. Text moves beside images, and a comparison slider lets the reader inspect differences. Forest brings the toolkit together in one essay; borrow a moment that suits your argument. There is no obligation to use the whole forest."
     position: 2
+  - title: "Trail: a story map"
+    link: "/scrollstories/trail/"
+    thumbnail: "/assets/images/site/scrollstory-trail.jpg"
+    alt-text: "Trail's historic map with a highlighted route beside the passage Armijo’s crossing, 1829."
+    summary: "Follow a mule route from Santa Fe to Los Angeles across an 1854 survey map. Places and paths come into focus as the argument develops. The route and the historic map tell different stories about the same country; their relationship becomes part of the interpretation."
+    position: 3
   - title: "Seedling: a simple essay"
     link: "/scrollstories/seedling/"
     thumbnail: "/scrollstories/seedling/images/seedling-card.jpg"
     alt-text: "A seedling growing out of mossy ground."
     summary: "Section headings, a few images, pull quotes, and footnotes. Nothing moves behind the text. Read this one if you are new to Markdown, or if the writing should get more attention than the design."
-    position: 3
+    position: 4
 ---
 
 # ScrollStory
@@ -58,7 +64,7 @@ Open **See how this is made** beneath an example to inspect the words and instru
 
 Use the form where looking closely matters: a painting, an archive, a field report, or a changing landscape. Ask what the reader should see while reading each passage. Keep movement that helps the argument, and let a still image linger when it needs time.
 
-When one picture has several things worth pointing to, put an [ImageTour]({{ site.baseurl }}/docs/scrollstories/pan-zoom) in the story. For a journey or a set of places, use a [MapTour]({{ site.baseurl }}/docs/scrollstories/map-tour).
+When one picture has several things worth pointing to, put an [ImageStory]({{ site.baseurl }}/docs/scrollstories/pan-zoom) inside this one. For a journey or a set of places, [use a map]({{ site.baseurl }}/docs/scrollstories/maps).
 
 A ScrollStory can also stay simple, with generous images, captions, and footnotes.
 
@@ -72,16 +78,17 @@ A ScrollStory can also stay simple, with generous images, captions, and footnote
 - [Background Switching]({{ site.baseurl }}/docs/scrollstories/bg-switch): one picture changing to another behind the text
 - [Side-Scrolling Text]({{ site.baseurl }}/docs/scrollstories/side-scroll): words that move beside a picture held in place
 - [Peekaboo Images]({{ site.baseurl }}/docs/scrollstories/peekaboo): a picture seen through a window in the page
+- [Maps in a Story]({{ site.baseurl }}/docs/scrollstories/maps): a map that travels as the reader scrolls
 
 ---
 
-## Explore three examples
+## Explore four examples
 
 Read these first as a visitor, then borrow an arrangement that serves your story.
 
 {% include cards/card-stack.html cards=page.examples show-tags=false card-class="h-card--inset" %}
 {% assign snow_page = site.pages | where: "path", "scrollstories/milton-snow/index.md" | first %}{% if snow_page %}
-[Milton Snow]({{ snow_page.url | relative_url }}) is a museum exhibit made into a ScrollStory, with an ImageTour inside it.
+[Milton Snow]({{ snow_page.url | relative_url }}) is a museum exhibit made into a ScrollStory, with an ImageStory inside it.
 {% endif %}
 ---
 

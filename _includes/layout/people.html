@@ -1,0 +1,66 @@
+{% comment %}
+  People — a list of the people behind a site: a picture, a role, how to reach
+  them
+
+  Parameters:
+    - people:        list of people (required), from a file such as
+                     _data/people.yml, passed as site.data.people, or from the
+                     top of the page, passed as page.<name>
+    - group:         show only the people whose `group` is this (optional)
+    - columns:       1, 2 or 3 (default: 1). With 1 the picture sits beside the
+                     words; with 2 or 3 it sits above them
+    - heading-level: 2 to 6, the level of each name (default: 3)
+
+  Each person takes a name, and whatever else you have:
+    - name:       (required)
+    - role:       a title, or what they did on the project
+    - text:       a short biography (markdown supported)
+    - image-path: a photograph
+    - alt-text:   what it shows (default: "Portrait of" and the name)
+    - email, phone, office
+    - link:       their own page, or a web address. The name links to it
+    - group:      a word to sort people by, such as staff or students
+
+  Example:
+    {% raw %}{% include layout/people.html people=site.data.people group="staff" %}{% endraw %}
+{% endcomment %}
+
+{% assign people_level = include.heading-level | default: 3 | plus: 0 %}
+{% if people_level < 2 or people_level > 6 %}{% assign people_level = 3 %}{% endif %}
+{% assign people_columns = include.columns | default: 1 | plus: 0 %}
+{% if people_columns < 1 or people_columns > 3 %}{% assign people_columns = 1 %}{% endif %}
+{% assign people_list = include.people %}
+{% if include.group and people_list %}{% assign people_list = people_list | where: "group", include.group %}{% endif %}
+
+{::nomarkdown}
+{% if people_list and people_list.first.name %}
+<div class="people people--{{ people_columns }}">
+  {% for person in people_list %}
+    {% capture person_image %}{% if person.image-path %}{% include helpers/image-path.html image-path=person.image-path %}{% endif %}{% endcapture %}
+    {% assign person_image = person_image | strip %}
+    {% capture person_link %}{% if person.link %}{% include helpers/link-path.html link=person.link %}{% endif %}{% endcapture %}
+    {% assign person_link = person_link | strip %}
+    {% assign person_alt = "Portrait of " | append: person.name %}
+    <div class="person">
+      {% if person_image != '' %}<img class="person-image" src="{{ person_image }}" alt="{{ person.alt-text | default: person_alt | escape_once }}" loading="lazy">{% endif %}
+      <div class="person-words">
+        <h{{ people_level }} class="person-name">{% if person_link != '' %}<a href="{{ person_link }}">{{ person.name | escape_once }}</a>{% else %}{{ person.name | escape_once }}{% endif %}</h{{ people_level }}>
+        {% if person.role %}<p class="person-role">{{ person.role | escape_once }}</p>{% endif %}
+        {% if person.text %}<div class="person-text">{{ person.text | markdownify }}</div>{% endif %}
+        {% if person.email or person.phone or person.office %}
+        <ul class="person-contact">
+          {% if person.email %}<li><a href="mailto:{{ person.email }}">{{ person.email }}</a></li>{% endif %}
+          {% if person.phone %}<li>{{ person.phone }}</li>{% endif %}
+          {% if person.office %}<li>{{ person.office }}</li>{% endif %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="xanthan-warning">
+  people include found nobody to list{% if include.group %} in the group "{{ include.group | escape }}"{% endif %}. It needs a people list, with a name for each person.
+</div>
+{% endif %}
+{:/nomarkdown}

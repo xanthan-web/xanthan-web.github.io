@@ -1,0 +1,75 @@
+/*****************************************************
+EXPANDABLE
+
+A titled panel that the reader opens: sources, a transcript, a note on method.
+
+Loads:    every page
+Used by:  layout/expandable.html
+Needs:    base.css tokens
+Not here: the museum's "look closer" panel (.m-closer in themes/museum.css), and
+          the page source that opens under an example (source-example.css)
+*****************************************************/
+
+.expandable {
+  margin-block: var(--spacing-md);
+  border-block: 1px solid var(--border-medium);
+}
+
+/* Two in a row share the line between them */
+.expandable + .expandable {
+  margin-top: calc(-1 * var(--spacing-md) - 1px);
+}
+
+.expandable > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+
+.expandable > summary::-webkit-details-marker { display: none; }
+
+.expandable > summary:hover { background: var(--bg-card); }
+
+.expandable > summary:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+/* An arrow that turns over when the panel is open */
+.expandable > summary::after {
+  content: "";
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.2em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.expandable[open] > summary::after { transform: translateY(25%) rotate(225deg); }
+
+.expandable-body { padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-sm); }
+
+.expandable-body > :first-child { margin-top: 0; }
+.expandable-body > :last-child { margin-bottom: 0; }
+
+/* base.css pads each paragraph on a small screen, so the panel does not */
+@media (max-width: 768px) {
+  .expandable > summary { padding-inline: var(--spacing-md); }
+  .expandable-body { padding-inline: 0; }
+}
+
+/* On paper there is nothing to click */
+@media print {
+  .expandable::details-content { content-visibility: visible; height: auto; }
+  .expandable > summary::after { display: none; }
+}

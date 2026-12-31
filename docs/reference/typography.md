@@ -187,6 +187,32 @@ blockquote {
 ---
 
 
+## Panels That Open
+
+A long list of sources, a transcript, or a note on method can sit in a panel that the reader opens. The page stays short, and the material is there for anyone who wants it.
+
+{% include layout/expandable.html title="Sources for this page" %}
+
+- *Albuquerque Journal*, 3 May 1912.
+- Census of the United States, 1910, Bernalillo County.
+- Interview with the owner's granddaughter, 14 June 2025.
+
+{% include layout/expandable-end.html %}
+
+```markdown
+{% raw %}{% include layout/expandable.html title="Sources for this page" %}
+
+- *Albuquerque Journal*, 3 May 1912.
+- Census of the United States, 1910, Bernalillo County.
+- Interview with the owner's granddaughter, 14 June 2025.
+
+{% include layout/expandable-end.html %}{% endraw %}
+```
+
+Write whatever Markdown you like between the two lines, and don't forget the second one. A footnote suits a single source; a panel suits a whole list.
+
+---
+
 ## Footnotes
 
 You know what footnotes are for. In Xanthan one appears as a numbered button[^example] that opens the note in a popup, so nobody has to scroll to the bottom of the page and find their way back.

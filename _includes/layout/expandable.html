@@ -1,0 +1,27 @@
+{% comment %}
+  Expandable — a titled panel the reader opens, for anything long that not
+  everyone needs: sources, a transcript, a note on method.
+
+  ALWAYS pair with layout/expandable-end.html. An unclosed panel will swallow
+  the rest of the page. What goes between them is ordinary Markdown.
+
+  Parameters:
+    - title: the words on the closed panel (required), e.g. "Sources"
+    - open:  true | false — whether it starts open (default: false)
+
+  Usage:
+    {% raw %}{% include layout/expandable.html title="Sources" %}
+
+    - Census of the United States, 1910.
+    - *Albuquerque Journal*, 3 May 1912.
+
+    {% include layout/expandable-end.html %}{% endraw %}
+
+  It opens from the keyboard and without JavaScript, and prints open.
+{% endcomment %}
+{::nomarkdown}
+{% unless include.title and include.title != '' %}<div class="xanthan-warning">expandable include needs a title.</div>{% endunless %}
+<details class="expandable"{% if include.open == true or include.open == "true" %} open{% endif %}>
+  <summary>{{ include.title | default: "More" }}</summary>
+  <div class="expandable-body">
+{:/nomarkdown}

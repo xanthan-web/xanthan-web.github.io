@@ -8,19 +8,19 @@
 
 - version: "2.0"
   date: 2026-12-31
-  title: "A closer look, and a site built from a spreadsheet"
-  summary: "Pictures you can move around in, collections made from a sheet you already keep, and the same names for the same settings everywhere."
+  title: "A handful of new things, and a cleanup"
+  summary: "Pictures you can move around in, collections made from a sheet you already keep, and parts borrowed from sites people have built. Along the way, everything already here was checked and put in order."
   highlights:
     - title: "Move around a picture"
       text: "One picture stays in place while the view goes in close on whatever the text is describing. [Pan and Zoom](docs/scrollstories/pan-zoom) explains it, and the [Area Finder](docs/scrollstories/area-finder) writes the settings for you: draw boxes on your picture and copy the lines. [Milton Snow](scrollstories/milton-snow/), a museum exhibit made into a ScrollStory, shows it at work."
     - title: "Build a collection from a spreadsheet"
       text: "Give the site a Google Sheet and it makes a page for every row, with the pictures, recordings and PDFs saved in the site. The sheet can disappear afterward and the collection stays. [How it works](docs/reference/collection-from-a-spreadsheet)."
-    - title: "Teach with it"
-      text: "Two new guides, [one for the instructor](docs/teaching/) and [one for students](docs/teaching/students), cover a class site from the first decision to handing in a page. The Getting Started steps now have a picture of each place to click."
-    - title: "Give your AI assistant directions"
-      text: "Every starter comes with `AGENTS.md`, a file that tells an assistant how the site is put together, with room at the top for your own preferences."
-    - title: "One name for each setting"
-      text: "Components that place a picture take `image-path` for the file and `alt-text` for its description. The old names still work, so nothing you have written needs to change."
+    - title: "Borrowed from working sites"
+      text: "Four parts that people kept building for themselves: a [grid of pictures](docs/reference/images#image-grid) that belong together, a [panel that opens](docs/reference/typography#panels-that-open) for sources or a transcript, [previous and next](docs/reference/navigation#previous-and-next) links, and a [list of the people](docs/reference/component-library#people) behind a site."
+    - title: "Guides for a class, and for an assistant"
+      text: "Two new guides, [one for the instructor](docs/teaching/) and [one for students](docs/teaching/students), cover a class site from the first decision to handing in a page. Every starter also comes with `AGENTS.md`, which tells an AI assistant how the site is put together."
+    - title: "A thorough cleanup"
+      text: "Settings that do the same job now have the same name, and the old names still work. The guides were checked against the code and corrected, wide tables can be read on a phone, and each site says which version it came from."
 
 - version: "1.5"
   date: 2026-11-06

@@ -13,9 +13,20 @@ of 2026, and are dated by the last change in each.
 
 ## [2.0.0] - 2026-12-31
 
-Pan and zoom, collections from a spreadsheet, and one name for each setting.
+A handful of new things, among them pan and zoom and collections from a
+spreadsheet, and a thorough cleanup.
 
 ### Added
+- `images/image-grid.html`: two or more pictures set side by side as one captioned
+  group. The list is written at the top of the page.
+- `layout/expandable.html` and `layout/expandable-end.html`: a titled panel the
+  reader opens, for sources, a transcript, or a note on method.
+- `nav/previous-next.html`: links to the pages on either side in a folder. It is
+  the record layout's own code, moved where any page can use it.
+- `layout/people.html`: the people behind a site, from a data file.
+- `images/figure.html` takes `link`, for a picture that leads somewhere.
+- A table wider than its column scrolls in a box of its own, with a line saying
+  so, and the page no longer scrolls sideways (`assets/js/tables.js`).
 - What's New, a page with a few highlights from each version. The Documentation
   page of every site says which version it came from.
 - Milton Snow, a museum exhibit made into a ScrollStory, is among the demos on the
@@ -391,6 +402,11 @@ Pan and zoom, collections from a spreadsheet, and one name for each setting.
   the starter sites.
 
 ### Fixed
+- A page with the heading "Map" no longer has its map drawn inside the heading.
+  `nav/map.html` calls its map `site-map` unless it is given an `id`.
+- Two before/after sliders on a page no longer share an id.
+- A link in a caption is shown at full strength. At half strength it was too pale
+  to read easily.
 - Links in `layout/feature-row.html` and files in `media/audio.html` work on a site
   with a `baseurl`, which is any site at an address like
   `username.github.io/my-site`.

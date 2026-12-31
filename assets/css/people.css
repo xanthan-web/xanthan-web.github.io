@@ -1,0 +1,71 @@
+/*****************************************************
+PEOPLE
+
+The people behind a site: a picture, a name, a role, how to reach them.
+
+Loads:    every page
+Used by:  layout/people.html
+Needs:    base.css tokens
+Not here: the site owner's own profile (home.css for the block on the homepage,
+          nav-profile.css for the sidebar)
+*****************************************************/
+
+.people {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-block: var(--spacing-md) var(--spacing-lg);
+}
+
+.people--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.people--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.people--1 .person {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+}
+
+.person-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.people--1 .person-image { flex: 0 0 9rem; width: 9rem; }
+
+.people--2 .person-image,
+.people--3 .person-image { margin-bottom: var(--spacing-sm); }
+
+.person-words { min-width: 0; }
+
+.person-name { margin: 0; font-size: 1.25rem; }
+
+.person-role { margin: 0.2rem 0 0; color: var(--text-muted); }
+
+.person-text { margin-top: var(--spacing-xs); }
+.person-text > :last-child { margin-bottom: 0; }
+
+.person-contact {
+  margin: var(--spacing-xs) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+/* An address has no spaces to break at */
+.person-contact li { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+  .people--2,
+  .people--3 { grid-template-columns: minmax(0, 1fr); }
+
+  .people .person { display: flex; gap: var(--spacing-sm); align-items: flex-start; }
+
+  .people .person-image { flex: 0 0 6rem; width: 6rem; margin-bottom: 0; }
+
+  /* base.css pads text in from the screen's edge; beside a picture it need not */
+  .person-image + .person-words > *,
+  .person-image + .person-words .person-text > * { padding-inline: 0; }
+}

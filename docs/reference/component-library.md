@@ -35,6 +35,7 @@ Places a single centered image in your content, with caption and alt-text. The i
 | `image-width` | no | `40%` | Any CSS width value |
 | `caption` | no | --- | Supports Markdown |
 | `alt-text` | no | uses caption | Accessibility text for screen readers |
+| `link` | no | the picture at full size | Where a click on the picture goes: a page of the site or a web address |
 
 ---
 
@@ -206,6 +207,41 @@ Draggable slider for comparing two images. Uses the [Juxtapose](https://juxtapos
 
 ---
 
+## Image Grid
+
+**File:** `images/image-grid.html`
+
+Two or more pictures set side by side as one captioned group. Each opens at full size when clicked. For pictures that lead to other pages, use the [Gallery Grid](#gallery-grid).
+
+List the pictures at the top of the page:
+
+```yaml
+kitchens:
+  - image-path: images/stove-1931.jpg
+    alt-text: A wood stove beside a dry sink
+    caption: The kitchen in 1931.
+  - image-path: images/stove-1948.jpg
+    alt-text: A white electric range in the same corner
+    caption: The same corner in 1948.
+```
+
+Then place the grid where you want it:
+
+```
+{% raw %}{% include images/image-grid.html images=page.kitchens %}{% endraw %}
+```
+
+| Parameter | Required | Default | Notes |
+|-----------|----------|---------|-------|
+| `images` | yes | --- | The list. Each picture takes `image-path`, and optionally `alt-text`, `caption`, and `link` |
+| `caption` | no | --- | A caption for the whole group; supports Markdown |
+| `columns` | no | `2` | `2`, `3`, or `4`. On a phone, three or four become two |
+| `crop` | no | `false` | `true` trims every picture to one shape, so the rows line up |
+
+[Images & Media](images#image-grid) has one you can look at.
+
+---
+
 ## Image Carousel
 
 **File:** `images/carousel.html`
@@ -299,6 +335,30 @@ A centered callout that highlights a key passage from your text. Good for drawin
 | `width` | no | `70%` | CSS width override |
 
 For quoted source material, use Markdown blockquotes with `>`. To change how they look, put a `blockquote` rule in your own [theme file](themes).
+
+---
+
+## Expandable
+
+**File:** `layout/expandable.html`, closed by `layout/expandable-end.html`
+
+A titled panel the reader opens. Use it for something long that not everyone needs: a list of sources, a transcript, a note on method.
+
+```
+{% raw %}{% include layout/expandable.html title="Sources" %}
+
+- Census of the United States, 1910.
+- *Albuquerque Journal*, 3 May 1912.
+
+{% include layout/expandable-end.html %}{% endraw %}
+```
+
+| Parameter | Required | Default | Notes |
+|-----------|----------|---------|-------|
+| `title` | yes | --- | The words on the closed panel |
+| `open` | no | `false` | `true` starts with the panel open |
+
+What goes between the two lines is ordinary Markdown. Always include the second line, or the panel swallows the rest of the page. Site search still finds words inside a closed panel, and the panel prints open.
 
 ---
 
@@ -661,7 +721,7 @@ Leaflet-based map that auto-generates markers from pages with `geo` front matter
 | `class` | no | --- | Extra classes on the wrapper; `map-wrap--wide` breaks out of the text column |
 | `start-coords` | no | fits the markers | Opening center `"[lat, lng]"` |
 | `zoom` | no | `4` with `start-coords`, `8` without | Opening zoom with `start-coords`; otherwise the closest the fit may go |
-| `id` | no | `map` | Unique ID for multiple maps |
+| `id` | no | `site-map` | Unique ID for multiple maps |
 
 Pages appear as markers when they have `geo: [lat, lng]` in their front matter. Optional fields: `placename`, `summary`, `thumbnail` or `header-image`, `alt-text`, and anything named in `fields`. With nothing to draw, the component prints a note saying so rather than an empty box.
 
@@ -800,6 +860,59 @@ Auto-generated navigation trail based on the page's URL path.
 ```
 
 No parameters. Renders a trail like: Home > Section > Page.
+
+---
+
+## Previous and Next
+
+**File:** `nav/previous-next.html`
+
+Links to the pages on either side of this one in its folder, with a link to the page that lists them all in between. Put it at the end of a page:
+
+```
+{% raw %}{% include nav/previous-next.html sort="position" %}{% endraw %}
+```
+
+| Parameter | Required | Default | Notes |
+|-----------|----------|---------|-------|
+| `sort` | no | `title` | The front matter field that puts the pages in order, such as `position` or `date`. A page without the field comes last |
+| `layout` | no | this page's own | Which pages count, by their layout |
+
+Nothing is listed by hand, so a new page joins the chain by being in the folder. Pages that use the [record layout](collection-from-a-spreadsheet#the-record-layout) have these links already.
+
+---
+
+## People
+
+**File:** `layout/people.html`
+
+The people behind a site, with a picture, a role, and a way to reach them. Keep the list in a file such as `_data/people.yml`:
+
+```yaml
+- name: Ana Ruiz
+  role: Project director
+  image-path: /assets/images/people/ana-ruiz.jpg
+  text: Ana studies water and property in the Rio Grande valley.
+  email: ana@example.edu
+  group: staff
+
+- name: Ben Whitehorse
+  role: Student editor, Spring 2026
+  group: students
+```
+
+```
+{% raw %}{% include layout/people.html people=site.data.people group="staff" %}{% endraw %}
+```
+
+| Parameter | Required | Default | Notes |
+|-----------|----------|---------|-------|
+| `people` | yes | --- | The list. Each person needs a `name`, and can have `role`, `text`, `image-path`, `alt-text`, `email`, `phone`, `office`, `link`, and `group` |
+| `group` | no | everyone | Show only the people whose `group` is this |
+| `columns` | no | `1` | With `1` the picture sits beside the words; with `2` or `3` it sits above them. On a phone it is always one column |
+| `heading-level` | no | `3` | Heading level of each name |
+
+A public site is easy to find by name. Ask people, and students above all, before you publish a photograph or an address.
 
 ---
 

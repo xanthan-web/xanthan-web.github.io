@@ -250,12 +250,14 @@ guess the file, the answer is in the header block at the top of each one.
 | `buttons.css` | buttons and the feature row |
 | `feature-grid.css` | short titled points side by side |
 | `jumbotron.css` | full-bleed image band with text over it |
-| `images.css` | figures, image-plus-text, carousel |
+| `images.css` | figures, image-plus-text, image grid, carousel |
 | `media.css` | the media player: sound, video, YouTube and Vimeo frames, the PDF button |
 | `footer.css` | site footer |
 | `cards.css` | image-and-text cards, vertical and horizontal |
 | `gallery.css` | image-first tiles, caption over the picture |
-| `collection.css` | the record layout's picture and facts, and the collection table |
+| `collection.css` | the record layout's picture and facts, previous and next links, and the collection table |
+| `people.css` | the list of people behind a site (`layout/people.html`) |
+| `expandable.css` | panels the reader opens (`layout/expandable.html`) |
 | `toc.css` | table-of-contents rows |
 | `tags.css` | tag pills and the tag filter UI |
 | `home.css` | landing page bands: hero, profile intro, split intro, feature block, picks, link index |

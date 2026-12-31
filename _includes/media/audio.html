@@ -2,11 +2,13 @@
   Audio Player — HTML5 audio controls
 
   Parameters:
-    - src: audio file path or URL (required)
+    - src: audio file (required). A path from the root of the site, such as
+           /assets/audio/interview.mp3, a file beside the page, or a full address
 {% endcomment %}
 
 {% if include.src %}
-  <audio controls src="{{ include.src }}">
+  {% capture audio_url %}{% include helpers/image-path.html image-path=include.src %}{% endcapture %}
+  <audio controls src="{{ audio_url | strip }}">
     Your browser does not support the audio element.
   </audio>
 {% else %}

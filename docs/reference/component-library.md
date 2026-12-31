@@ -316,7 +316,7 @@ HTML5 audio player. See [Images & Media](images#embedding-media) for details on 
 
 | Parameter | Required | Default | Notes |
 |-----------|----------|---------|-------|
-| `src` | yes | --- | Path to audio file (MP3, WAV, OGG) |
+| `src` | yes | --- | The audio file (MP3, WAV, OGG): a path from the root of the site, a file beside the page, or a full address |
 
 For a caption under the player, or for video and PDFs, use the [Media Player](#media-player).
 
@@ -824,7 +824,8 @@ A horizontal row with text and a button link. Useful for landing pages or featur
 | `text` | yes | --- | Description text |
 | `link` | yes | --- | Button destination URL |
 | `button` | no | uses `title` | Button label |
-| `text-width` | no | `50` | Percentage width of text area |
+| `text-width` | no | `50` | Percentage width of text area. On a phone the text takes the full width, with the button under it |
+| `heading-level` | no | `3` | The title's heading level. Choose the one that follows the heading above it |
 
 ---
 

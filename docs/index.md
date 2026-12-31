@@ -39,12 +39,18 @@ One site, many contributors. What an instructor decides and sets up, and the ste
 ---
 {% endif %}
 
-## ScrollStories
+## Visual Storytelling
 
-Give images, maps, and words room to make an argument together. Explore the form, then try a passage of your own.
+Pictures, maps, and words on the screen together. Start with what you have, then try a passage of your own.
 
-- [What ScrollStories Are]({{ site.baseurl }}/docs/scrollstories/)
+- [Overview]({{ site.baseurl }}/docs/visual-storytelling/)
+- [ScrollStory]({{ site.baseurl }}/docs/scrollstories/): an essay in which the pictures take part
+- [ImageStory]({{ site.baseurl }}/docs/scrollstories/pan-zoom): one picture, looked at closely
+- [Maps in a Story]({{ site.baseurl }}/docs/scrollstories/maps): a map that travels as the reader scrolls
 - [Start Your Own Story]({{ site.baseurl }}/docs/scrollstories/start-your-story)
+
+Examples to read:
+
 - [Seedling: A Simple Essay]({{ site.baseurl }}/scrollstories/seedling/)
 - [Forest: Explore the Possibilities]({{ site.baseurl }}/scrollstories/forest/)
 - [Trail: A Story Map]({{ site.baseurl }}/scrollstories/trail/)

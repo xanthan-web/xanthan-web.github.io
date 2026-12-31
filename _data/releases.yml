@@ -12,7 +12,7 @@
   summary: "Pictures you can move around in, collections made from a sheet you already keep, and parts borrowed from sites people have built. Along the way, everything already here was checked and put in order."
   highlights:
     - title: "Move around a picture"
-      text: "One picture stays in place while the view goes in close on whatever the text is describing. [Pan and Zoom](docs/scrollstories/pan-zoom) explains it, and the [Area Finder](docs/scrollstories/area-finder) writes the settings for you: draw boxes on your picture and copy the lines. [Milton Snow](scrollstories/milton-snow/), a museum exhibit made into a ScrollStory, shows it at work."
+      text: "One picture stays in place while the view goes in close on whatever the text is describing. [ImageStory](docs/scrollstories/pan-zoom) explains it, and the [Area Finder](docs/scrollstories/area-finder) writes the settings for you: draw boxes on your picture and copy the lines. [Milton Snow](scrollstories/milton-snow/), a museum exhibit made into a ScrollStory, shows it at work."
     - title: "Build a collection from a spreadsheet"
       text: "Give the site a Google Sheet and it makes a page for every row, with the pictures, recordings and PDFs saved in the site. The sheet can disappear afterward and the collection stays. [How it works](docs/reference/collection-from-a-spreadsheet)."
     - title: "Borrowed from working sites"
@@ -30,7 +30,7 @@
     - title: "The Museum Exhibit starter"
       text: "Objects gathered into rooms, with essays, a timeline, a map, and guided routes through them. [Choose a starter site](docs/getting-started/templates)."
     - title: "Photographs in sequence"
-      text: "Full-width pictures that hold still while a passage goes by, then leave or fade into the next. [What ScrollStories Are](docs/scrollstories/) opens with one."
+      text: "Full-width pictures that hold still while a passage goes by, then leave or fade into the next. [ScrollStory](docs/scrollstories/) opens with one."
     - title: "See how it is made"
       text: "The homepage sets a page beside the text behind it. Change a few words and watch the page follow."
 

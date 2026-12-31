@@ -11,6 +11,18 @@ of 2026, and are dated by the last change in each.
 
 ## [Unreleased]
 
+### Added
+- Visual Storytelling, an overview of the ways to put pictures, maps and words
+  together, and Maps in a Story, a guide to maps that move as the reader scrolls.
+
+### Changed
+- The menu's ScrollStories heading is now Visual Storytelling, with a page each
+  for ScrollStory and ImageStory. ImageStory was called Pan and Zoom. Only the
+  name changed: the includes, their settings, and every web address are what
+  they were.
+- A page's lead paragraph is no longer justified on phones, where the short lines
+  left wide gaps between words. Wider screens are unchanged.
+
 ## [2.0.0] - 2026-12-31
 
 A handful of new things, among them pan and zoom and collections from a

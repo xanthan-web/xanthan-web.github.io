@@ -1,5 +1,5 @@
 ---
-title: Pan and Zoom
+title: ImageStory
 layout: default
 date: 2026-12-29
 summary: One picture holds still while the view moves around it, going in close on whatever the text is describing.
@@ -21,10 +21,10 @@ tour:
     text: "Now look at how much of the paper is bare. What did the survey leave out?"
 ---
 
-# Pan and Zoom
+# ImageStory
 
 {: .lede}
-Some pictures are too full to take in at once. A map, a painting, or a page of a manuscript has a dozen places worth stopping, and a reader who sees it whole may not know which one you mean. A tour holds the picture in place and moves the view, so the reader is always looking at what you are describing.
+Some pictures are too full to take in at once. A map, a painting, or a page of a manuscript has a dozen places worth stopping, and a reader who sees it whole may not know which one you mean. An ImageStory holds the picture in place and moves the view, so the reader is always looking at what you are describing. It can fill a page, or be one passage in a [ScrollStory]({{ site.baseurl }}/docs/scrollstories/).
 
 ## See it work
 
@@ -36,13 +36,13 @@ Keep scrolling. The map stays where it is, and the view moves to each part as it
   steps=page.tour
 %}
 
-The map comes from [The Old Spanish Trail]({{ site.baseurl }}/scrollstories/trail/), where it does a different job.
+The map comes from [The Old Spanish Trail]({{ site.baseurl }}/scrollstories/trail/), where it lies over a modern map and [travels with the reader]({{ site.baseurl }}/docs/scrollstories/maps).
 
 ## How to make one
 
 Open the [Area Finder]({{ site.baseurl }}/docs/scrollstories/area-finder), choose your picture, and draw boxes on it. It gives you two things to copy.
 
-The first is the list of stops. It goes at the top of your page, with the other settings:
+The first is the list of stops, called the `tour`. It goes at the top of your page, with the other settings:
 
 ```yaml
 tour:

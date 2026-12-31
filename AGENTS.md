@@ -216,6 +216,11 @@ Two smaller ones: creating a site takes "about fifteen minutes", and `baseurl` i
 - These hold the GitHub steps every class shares, once. A class's own `instructions.md` says only what differs: the assignment, the folder to copy, the fields, the due date. Do not restate the steps there.
 - They live in `docs/teaching/`, which two starters do not receive. **No page outside that folder may link into it**, apart from `docs/index.md`, which lists the pages only where they exist. The sync refuses to run for those starters if another page does.
 
+### Visual Storytelling (the kinds of story)
+- The formats are ScrollStory (an argument with several sources) and ImageStory (one picture, looked at closely). SlideStory joins the menu and the overview when it is ready for the public.
+- A map is something a story uses, not a format, so it has a guide (`docs/scrollstories/maps.md`) among the ScrollStory techniques and no menu entry. The overview shows it under ScrollStory, so that someone who arrives with a route or a set of places still finds it.
+- The names are for readers. In the code an ImageStory is still `scrollybox/pan-zoom.html`, its list of stops is still `tour`, and its guide keeps its old address. Do not rename them: published sites use them.
+
 ### The sample essays (2 tiers, not 3)
 
 `scrollstories/` ships **Seedling** — plain typography, images, footnotes, pull
@@ -266,7 +271,8 @@ guess the file, the answer is in the header block at the top of each one.
 | `page-header.css` | the front-matter header studio |
 | `backgrounds.css`, `scrollstory.css` | scrollybox backgrounds and scrollstory type |
 | `slides.css` | picture stories read a slide at a time (`scrollstory/slides.html`) |
-| `pan-zoom.css`, `area-finder.css` | pan-and-zoom tours (`scrollybox/pan-zoom.html`), and the page that plans them |
+| `pan-zoom.css`, `area-finder.css` | ImageStories (`scrollybox/pan-zoom.html`), and the page that plans them |
+| `visual-storytelling.css` | the moving previews on the Visual Storytelling overview |
 | `story-map.css` | historic map overlays, pinned or as a figure (`maps/`) |
 | `map.css` | the collection map and its popups (`nav/map.html`) |
 | `search.css`, `docs.css`, `workshop.css` | conditionally loaded, page-type scoped |

@@ -121,7 +121,7 @@ JEKYLL_ENV=production bundle exec jekyll serve --config _config.yml,_config.loca
 - a picture description that a quotation mark could cut short
 - a "missing picture" warning that can never appear
 
-`.github/workflows/check-includes.yml` runs it on every pull request, where a problem fails the check. On the 3rd of each month it also looks at the five starters: whether their own pages use the components correctly, and whether their shared files still match these. If anything needs attention it opens an issue. It changes nothing.
+`.github/workflows/check-includes.yml` runs it on every pull request, where a problem fails the check. From the **Run workflow** button in the Actions tab, it also looks at the five starters: whether their own pages use the components correctly, and whether their shared files still match these. If anything needs attention it opens an issue. It changes nothing.
 
 It needs only Ruby, so run it before you push:
 
@@ -129,7 +129,7 @@ It needs only Ruby, so run it before you push:
 ruby scripts/check-includes.rb
 ```
 
-It cannot tell whether two components overlap, or whether an explanation is clear. Those need a person.
+It cannot tell whether two components overlap, or whether an explanation is clear. Those are for the monthly review: on the 1st of each month an AI assistant runs this script on Xanthan and the starters, reads the guides against the code, and posts what it finds as an issue called "Monthly review". It changes nothing, and whether to act on it is up to you.
 
 ### Releasing a version
 

@@ -62,7 +62,7 @@ spreadsheet, and a thorough cleanup.
 - `images/jumbotron.html` takes `alt-text`, and `scrollybox/bg.html` takes
   `background-position`, which its guide already described.
 - A check on the components, for maintainers. It runs on every pull request and
-  once a month, and finds settings that do nothing, settings with no
+  in the monthly review, and finds settings that do nothing, settings with no
   explanation, and starters that no longer match. See CONTRIBUTING.
 - A monthly check on the pictures of GitHub in the guides. It watches the
   wording on GitHub's help pages, asks for a look by eye before each semester,

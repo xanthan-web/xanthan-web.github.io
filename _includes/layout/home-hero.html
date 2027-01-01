@@ -11,8 +11,9 @@
 
   Parameters:
     - hero: an object from front matter (required). Keys:
-        image:   background image, site-root (/assets/...) or relative (required)
-        alt:     description of the image for screen readers (defaults to title)
+        image-path: background image, site-root (/assets/...) or relative (required)
+        alt-text:   description of the image for screen readers (defaults to title)
+                 The old names, image and alt, still work.
         kicker:  small caps line above the headline (optional)
         title:   the headline (optional)
         text:    one paragraph under the headline (optional)
@@ -21,8 +22,8 @@
 
   Front matter:
     hero:
-      image: /assets/images/gate.jpg
-      alt: A tiled gateway
+      image-path: /assets/images/gate.jpg
+      alt-text: A tiled gateway
       kicker: A digital exhibition
       title: The Silk Road Was Stranger Than Silk
       text: Games, cosmetics, glass, and religion moved along the same routes.
@@ -37,13 +38,14 @@
 {% endcomment %}
 
 {% assign hero = include.hero %}
+{% assign hero_path = hero.image-path | default: hero.image %}
 {% assign align = include.align | default: 'left' %}
 
 {::nomarkdown}
-{% if hero and hero.image %}
-  {% capture hero_image %}{% include helpers/image-path.html image-path=hero.image %}{% endcapture %}
+{% if hero_path %}
+  {% capture hero_image %}{% include helpers/image-path.html image-path=hero_path %}{% endcapture %}
   <section class="home-hero home-hero--{{ align }}">
-    <div class="home-hero-image" role="img" aria-label="{{ hero.alt | default: hero.title | escape }}" style="background-image: url('{{ hero_image | strip }}');"></div>
+    <div class="home-hero-image" role="img" aria-label="{{ hero.alt-text | default: hero.alt | default: hero.title | escape }}" style="background-image: url('{{ hero_image | strip }}');"></div>
     <div class="home-hero-content">
       {% if hero.kicker %}<p class="home-kicker">{{ hero.kicker }}</p>{% endif %}
       {% if hero.title %}<h1>{{ hero.title }}</h1>{% endif %}
@@ -60,7 +62,7 @@
   </section>
 {% else %}
   <div class="xanthan-warning">
-    home-hero include needs a hero object with at least an image.
+    home-hero include needs a hero object with at least an image-path.
   </div>
 {% endif %}
 {:/nomarkdown}

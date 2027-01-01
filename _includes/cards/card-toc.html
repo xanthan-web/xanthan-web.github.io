@@ -2,23 +2,30 @@
   Card TOC — compact linked rows from a collection of pages or card objects
 
   Parameters:
+    - rows:          collection of page/card objects (required)
     - heading-level: 2–6, level for each item title (default: 3)
-    - rows: collection of page/card objects (required)
+    - compact:       true for smaller, closer rows that also list each item's
+                     topics (default: false)
 
   Recommended row fields:
     - title:   card title
     - summary: short description
     - link:    optional URL; falls back to page url
     - position: sort order
+    - topics:  optional list of subtopics, shown when compact=true
 {% endcomment %}
 
 {% assign rows = include.rows | sort: "position" %}
 {% assign heading_level = include.heading-level | default: 3 %}
+{% assign compact = false %}
+{% if include.compact == true or include.compact == "true" %}
+  {% assign compact = true %}
+{% endif %}
 
 {::nomarkdown}
 {% if include.rows and rows.size > 0 %}
   {% for row in rows %}
-    <div class="toc-row">
+    <div class="toc-row{% if compact %}-compact{% endif %}">
       {% assign link = row.link | default: row.url %}
       {% capture link_resolved %}{% include helpers/link-path.html link=link %}{% endcapture %}
       <a href="{{ link_resolved | strip }}">
@@ -27,6 +34,13 @@
             <h{{ heading_level }}>{{ row.title | default: 'Untitled' }}</h{{ heading_level }}>
             {% if row.summary %}
               <p>{{ row.summary }}</p>
+            {% endif %}
+            {% if compact and row.topics %}
+              <ul>
+                {% for topic in row.topics %}
+                  <li>{{ topic }}</li>
+                {% endfor %}
+              </ul>
             {% endif %}
           </div>
           <span class="toc-arrow">

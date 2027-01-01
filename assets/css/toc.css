@@ -11,7 +11,7 @@ in cards.css, so the base rules below still win at equal specificity — and the
 either changes what renders.
 
 Loads:    every page
-Used by:  cards/card-toc.html, cards/card-toc-compact.html
+Used by:  cards/card-toc.html
 Needs:    base.css tokens (--bg-card, --accent-border, --interactive-hover)
 Not here: cards (cards.css) and gallery tiles (gallery.css)
 *****************************************************/
@@ -20,7 +20,7 @@ Not here: cards (cards.css) and gallery tiles (gallery.css)
 @media (max-width: 768px) {
   /* Remove text padding inside cards on mobile */
   .toc-row p,
-  .toc-row h3 {
+  .toc-row :is(h2, h3, h4, h5, h6) {
       /* Box Model */
       padding-left: 0;
       padding-right: 0;
@@ -48,7 +48,7 @@ Not here: cards (cards.css) and gallery tiles (gallery.css)
     
   }
 
-  .toc-row h3 {
+  .toc-row :is(h2, h3, h4, h5, h6) {
       /* Box Model */
       margin: var(--spacing-xs) 0;
   
@@ -121,7 +121,7 @@ ToC ROWS
   color: inherit;
 }
 
-.toc-row h3 {
+.toc-row :is(h2, h3, h4, h5, h6) {
   /* Box Model */
   margin-top: 0;
 
@@ -223,7 +223,7 @@ COMPACT ToC ROWS (for documentation indexes)
   color: inherit;
 }
 
-.toc-row-compact h3 {
+.toc-row-compact :is(h2, h3, h4, h5, h6) {
   /* Box Model */
   margin-top: 0;
   margin-bottom: 0.25rem;

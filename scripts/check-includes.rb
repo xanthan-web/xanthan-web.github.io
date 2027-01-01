@@ -15,6 +15,7 @@
 #      the comment lists and the component never reads.
 #   3. Components that no guide mentions.
 #   4. Settings tables in the guides that list something the component ignores.
+#      And settings of a component that its Component Library entry leaves out.
 #   5. Picture descriptions a quotation mark could cut short, and "missing
 #      picture" warnings that can never appear.
 #   6. With --starters: the same first check on each starter's own pages, and
@@ -40,6 +41,15 @@ STARTERS = %w[portfolio scrollstory class-project object-collection museum-exhib
 # needs to mention them. Pages may still not pass them settings they ignore.
 INTERNAL = %r{\A(helpers/|html/|google_analytics|maps/map-(assets|config)|museum/footer|
   layout/(footer|profile-rail)|nav/(nav-|skip-link))}x.freeze
+
+# Settings the Component Library leaves out on purpose
+UNLISTED = {
+  "layout/page-header.html" => :all, # set in the page's front matter, as its entry explains
+  "images/juxtapose.html" => %w[data-label data-credit], # they show nothing at present
+  "nav/map.html" => %w[start_coords] # an old name for start-coords
+}.freeze
+# An entry that sends the reader to another entry for the rest of its settings
+SEE_ALSO = { "maps/story-map.html" => "maps/figure-map.html" }.freeze
 
 COMMENT = /\{%-?\s*comment\s*-?%\}(.*?)\{%-?\s*endcomment\s*-?%\}/m.freeze
 CALL = %r{\{%-?\s*include\s+([\w./-]+\.html)((?:"[^"]*"|'[^']*'|[^"'%]|%(?!\}))*)%\}}m.freeze
@@ -133,6 +143,21 @@ def check_tables
   end
 end
 
+# Every setting of a component with an entry of its own in the Component Library
+# should be named there, in backticks. Components without an entry are skipped.
+def check_library
+  text = plain_quotes(guides.fetch("docs/reference/component-library.md"))
+  entries = text.gsub(/^```.*?^```/m, "").split(/^(?=## )/)
+  entry = ->(name) { entries.find { |e| e[/^\*\*Files?:\*\* .*/].to_s.include?("`#{name}`") } }
+  COMPONENTS.flat_map do |name, c|
+    next [] if UNLISTED[name] == :all || entry.call(name).nil?
+
+    words = [name, SEE_ALSO[name]].compact.map { |n| entry.call(n).to_s }.join
+    (c[:reads].to_a - UNLISTED.fetch(name, [])).reject { |s| words.include?("`#{s}`") }
+                                               .map { |s| "`#{name}` takes `#{s}`, and its Component Library entry leaves it out" }
+  end
+end
+
 def check_code
   COMPONENTS.flat_map do |name, c|
     alts = c[:body].scan(/\balt="(\{\{.*?\}\})"/m).flatten.reject { |v| v =~ /\|\s*escape(_once)?\s*\}\}\z/ }
@@ -175,6 +200,7 @@ starters = at && File.expand_path(ARGV[at + 1] || abort("--starters needs a fold
 report = {
   "Settings that do nothing, and missing components" => check_calls(ROOT, pages(ROOT)),
   "Settings tables in the guides" => check_tables,
+  "Settings missing from the Component Library" => check_library,
   "Comment blocks" => check_comments,
   "Components no guide mentions" => check_mentions,
   "Descriptions and warnings" => check_code

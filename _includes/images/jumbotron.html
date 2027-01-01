@@ -32,6 +32,7 @@
                            (default: var(--text-body) in panel mode,
                             var(--text-on-photo) in image mode)
     - title:               heading text (optional)
+    - heading-level:       2–6, level of the title (default: 2)
     - text:                body text; markdown supported (optional)
     - caption:             caption below image; markdown supported (optional)
     - text-shadow:         set to false to disable the text shadow (default: true).
@@ -43,6 +44,7 @@
 {% assign img_url = img_url | strip %}
 
 {% assign box_align = include.box-align | default: 'left' %}
+{% assign jumbo_level = include.heading-level | default: 2 %}
 {%- comment -%}
   fade-start is where the solid colour ends and the fade begins. At 0% there is
   no solid region at all — the colour starts dissolving from the very edge, so
@@ -106,7 +108,7 @@
     {% if include.alt-text %}<span class="visually-hidden" role="img" aria-label="{{ include.alt-text | escape_once }}"></span>{% endif %}
     {% if has_content %}
       <div class="jumbotron-content">
-        {% if jumbo_title %}<h2>{{ include.title }}</h2>{% endif %}
+        {% if jumbo_title %}<h{{ jumbo_level }}>{{ include.title }}</h{{ jumbo_level }}>{% endif %}
         {% if jumbo_text %}
           <div class="jumbotron-text">{{ include.text | markdownify }}</div>
         {% endif %}

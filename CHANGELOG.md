@@ -14,6 +14,9 @@ of 2026, and are dated by the last change in each.
 ### Added
 - Visual Storytelling, an overview of the ways to put pictures, maps and words
   together, and Maps in a Story, a guide to maps that move as the reader scrolls.
+- `images/jumbotron.html` takes `heading-level` for its title, and
+  `nav/gallery-grid.html` takes `section-level` for the heading above the tiles.
+- The component check reports settings that the Component Library leaves out.
 
 ### Changed
 - The menu's ScrollStories heading is now Visual Storytelling, with a page each
@@ -22,6 +25,21 @@ of 2026, and are dated by the last change in each.
   they were.
 - A page's lead paragraph is no longer justified on phones, where the short lines
   left wide gaps between words. Wider screens are unchanged.
+- The compact card list is now `cards/card-toc.html` with `compact=true`.
+  `cards/card-toc-compact.html` still works.
+- A picture is `image-path` and its description `alt-text` in Picks, Home Hero
+  and Feature Block too, and a story map's panels and steps take
+  `overlay-image` and `overlay-opacity`, as the map does. The old names
+  (`image`, `alt`, `overlay`, `opacity`) still work.
+
+### Fixed
+- Links in the `nav-profile` sidebar work on a site whose address includes the
+  repository name, and only links to other sites open in a new tab.
+- Titles in `cards/card-toc.html` keep their size and color at any `heading-level`.
+- The Component Library lists settings it had left out of Card: Grid, Card: Table
+  of Contents, Card: Stacked, Peekaboo and the Before/After Slider.
+- Start Your Own Story says where to look, and where the picture goes, when the
+  story is the site's front page.
 
 ## [2.0.0] - 2026-12-31
 

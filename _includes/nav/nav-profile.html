@@ -24,8 +24,9 @@
 
 <ul>
   {% for link in site.data.nav-profile.links %}
+    {% capture link_url %}{% include helpers/link-path.html link=link.url %}{% endcapture %}
     <li>
-      <a class="sidebar-link {{ link_fw_class }}" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+      <a class="sidebar-link {{ link_fw_class }}" href="{{ link_url | strip }}"{% if link.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
         {% if link.icon %}
           <i class="{{ link.icon }}" aria-hidden="true"></i>
         {% endif %}

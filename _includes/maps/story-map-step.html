@@ -10,13 +10,16 @@
     - center:    "lat, lng" to move to (optional)
     - zoom:      zoom level to settle at (optional)
     - highlight: name of a GeoJSON feature to pick out; everything else dims (optional)
-    - overlay:   swap in a different scanned map by path (optional)
-    - opacity:   set the overlay's opacity, 0–1 (optional)
+    - overlay-image:   swap in a different scanned map by path (optional)
+    - overlay-opacity: set the overlay's opacity, 0–1 (optional)
+                       The old names, overlay and opacity, still work.
 
   The marker is invisible; it only marks a place in the text.
 {% endcomment %}
 
-{% capture step_overlay %}{% if include.overlay %}{% include helpers/image-path.html image-path=include.overlay %}{% endif %}{% endcapture %}
+{% assign step_scan = include.overlay-image | default: include.overlay %}
+{% assign step_opacity = include.overlay-opacity | default: include.opacity %}
+{% capture step_overlay %}{% if step_scan %}{% include helpers/image-path.html image-path=step_scan %}{% endif %}{% endcapture %}
 {% assign step_overlay = step_overlay | strip %}
 {% assign step_center = include.center | default: '' | split: ',' %}
 
@@ -24,7 +27,7 @@
 {% if step_center.size == 2 %}"center": {{ step_center | jsonify }},{% endif %}
 {% if include.zoom %}"zoom": {{ include.zoom }},{% endif %}
 {% if step_overlay != '' %}"overlay": {{ step_overlay | jsonify }},{% endif %}
-{% if include.opacity %}"opacity": {{ include.opacity }},{% endif %}
+{% if step_opacity %}"opacity": {{ step_opacity }},{% endif %}
 "highlight": {{ include.highlight | default: '' | jsonify }}
 }{% endcapture %}
 

@@ -85,7 +85,7 @@ Not here: the page header drawn from front matter (page-header.css) and the
     0 0 50px rgba(0, 0, 0, 0.4);
 }
 
-.jumbotron-content h2 {
+.jumbotron-content :is(h2, h3, h4, h5, h6) {
   /* Box Model */
   margin-top: 0;
   margin-bottom: var(--spacing-md);
@@ -95,7 +95,7 @@ Not here: the page header drawn from front matter (page-header.css) and the
   color: var(--jumbotron-text, var(--text-h2));
 }
 
-.jumbotron--center .jumbotron-content h2 {
+.jumbotron--center .jumbotron-content :is(h2, h3, h4, h5, h6) {
   color: var(--jumbotron-text, var(--text-on-photo));
 }
 

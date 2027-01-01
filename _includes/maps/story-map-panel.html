@@ -12,8 +12,9 @@
     - center:      "lat, lng" the map should move to (optional)
     - zoom:        zoom level to settle at (optional)
     - highlight:   name of a GeoJSON feature to pick out; everything else dims (optional)
-    - overlay:     swap in a different scanned map by path (optional)
-    - opacity:     set the overlay's opacity, 0–1 (optional)
+    - overlay-image:   swap in a different scanned map by path (optional)
+    - overlay-opacity: set the overlay's opacity, 0–1 (optional)
+                       The old names, overlay and opacity, still work.
     - panel-align: left | center | right (default: center)
 {% endcomment %}
 
@@ -22,6 +23,8 @@
    center=include.center
    zoom=include.zoom
    highlight=include.highlight
+   overlay-image=include.overlay-image
+   overlay-opacity=include.overlay-opacity
    overlay=include.overlay
    opacity=include.opacity %}
 

@@ -69,7 +69,10 @@ You can add a text box that scrolls up over the image after it's revealed. Use `
 | `above-box-space` | (none) | Space above the text box; delays when it appears |
 | `below-box-space` | (none) | Space below the text box; extends the pause after text has scrolled away |
 | `box-content` | (none) | Markdown content for the text overlay |
+| `box-align` | `center` | `left`, `center`, or `right`; where the text box sits across the image |
 | `background-position` | `center` | CSS `background-position`; aim the subject |
+| `title` | (none) | A page title printed on the image. It is a level 1 heading, so use it once, at the top of a page |
+| `text` | (none) | A subtitle under the title |
 
 ## Peekaboo vs. jumbotron
 

@@ -120,6 +120,7 @@ Full-browser-width image that breaks out of the page content margins. Use it as 
 | `box-align` | no | `left` | `left`, `right`, or `center` — positions text and sets gradient direction |
 | `width` | no | `callout` | `wide` lines the text up with a wide [Section Band](#section-band) above or below it. By default it sits further out toward the edge than the page's text |
 | `title` | no | --- | Heading above the text |
+| `heading-level` | no | `2` | Level of that heading, 2--6 |
 | `text` | no | --- | Body text; supports Markdown. Gradient applied automatically when present |
 | `fade-start` | no | `35%` | How far the solid color extends before it starts fading. At `0%` there is no solid region and the text sits on a wash |
 | `fade-end` | no | `85%` | Where the fade becomes transparent. Lower it to show more photograph, but keep it past the text or the words end up on bare image |
@@ -204,6 +205,7 @@ Draggable slider for comparing two images. Uses the [Juxtapose](https://juxtapos
 | `starting-position` | no | `50%` | Initial slider position |
 | `alt-text-left` | no | uses caption | Accessibility description for left image |
 | `alt-text-right` | no | uses caption | Accessibility description for right image |
+| `class` | no | --- | CSS class for the caption |
 
 ---
 
@@ -462,7 +464,7 @@ Place near the top of your page content (after front matter). On screens under 9
 
 **File:** `cards/card-toc.html`
 
-Renders a list of compact, text-focused cards from a set of pages.
+Renders a list of text-focused rows from a set of pages.
 
 ```
 {% raw %}{% assign card_pages = site.pages | where_exp: "page", "page.path contains 'essays/'" %}
@@ -473,28 +475,22 @@ Renders a list of compact, text-focused cards from a set of pages.
 | Parameter | Required | Notes |
 |-----------|----------|-------|
 | `rows` | yes | A Liquid-assigned collection of pages |
+| `heading-level` | no | Heading level of the row titles, 2--6 (default: 3) |
+| `compact` | no | `true` gives smaller, closer rows; see below |
 
 Pages should have `title` and `summary` in their front matter for best results. Add `position: 1`, `position: 2`, etc. to control sort order.
 
----
+### Compact rows
 
-## Card: Compact List
-
-**File:** `cards/card-toc-compact.html`
-
-Smaller, text-only cards stacked vertically---more compact than `card-toc.html` and better suited for long lists or documentation indexes. Shows title, summary, and an optional `topics` list as sub-bullets.
+Add `compact=true` for smaller rows set closer together. They suit long lists and documentation indexes, and they also show each page's `topics`, an optional list in its front matter, as bullets under the summary.
 
 ```
 {% raw %}{% assign card_pages = site.pages | where_exp: "page", "page.path contains 'docs/'" %}
 
-{% include cards/card-toc-compact.html rows = card_pages %}{% endraw %}
+{% include cards/card-toc.html rows = card_pages compact = true %}{% endraw %}
 ```
 
-| Parameter | Required | Notes |
-|-----------|----------|-------|
-| `rows` | yes | A Liquid-assigned collection of pages |
-
-Pages should have `title` and `summary` in their front matter. Add `position: 1`, `position: 2`, etc. to control sort order. Optional `topics:` list in front matter renders as sub-bullets under the summary.
+Older pages may use `cards/card-toc-compact.html` for this. It still works and gives the same rows.
 
 ---
 
@@ -515,6 +511,7 @@ Wide horizontal cards with larger images, stacked vertically.
 | `cards` | yes | A Liquid-assigned collection of pages, or a list written in front matter |
 | `show-tags` | no | Set to `false` to leave out tag pills |
 | `heading-level` | no | Heading level of the card titles (default: 3) |
+| `tag-data` | no | `true` writes each card's tags into its HTML, for a script that filters the cards |
 | `card-class` | no | Additional CSS class added to each card. `h-card--inset` shows the whole image instead of cropping it |
 
 
@@ -559,6 +556,10 @@ Traditional card grid layout with balanced text and images.
 | Parameter | Required | Notes |
 |-----------|----------|-------|
 | `cards` | yes | A Liquid-assigned collection of pages |
+| `show-tags` | no | Set to `false` to leave out tag pills |
+| `heading-level` | no | Heading level of the card titles, 2--6 (default: 3) |
+| `grid-class` | no | Additional CSS class on the grid |
+| `tag-data` | no | `true` writes each card's tags into its HTML, for a script that filters the cards |
 
 Cards sort by `position` front matter if present. Pages without `position` appear last.
 
@@ -603,6 +604,7 @@ would sit on a different left edge and the two would read as unrelated.
 |-----------|-------|
 | `heading` | Section heading, aligned to the grid's left edge |
 | `intro` | Paragraph under the heading; Markdown supported |
+| `section-level` | 2--6, level of that heading (default 2) |
 | `heading-level` | 2--6, level for each tile title (default 3) |
 
 ### The masonry variant
@@ -833,8 +835,8 @@ The named route stays bold; everything else dims.
 | `center` | no | --- | `"lat, lng"` the map moves to |
 | `zoom` | no | holds | Zoom level to settle at |
 | `highlight` | no | --- | A feature's `name`; everything else dims |
-| `overlay` | no | --- | Swap in a different scan |
-| `opacity` | no | --- | Set the overlay's opacity, 0--1 |
+| `overlay-image` | no | --- | Swap in a different scan. The old name, `overlay`, still works |
+| `overlay-opacity` | no | --- | Set the overlay's opacity, 0--1. The old name, `opacity`, still works |
 | `panel-align` | no | `center` | `left`, `right`, or `center` |
 
 The map moves when a panel reaches the middle of the screen. Between panels it holds its last position, and scrolling back up retraces the steps.
@@ -1125,8 +1127,8 @@ carry buttons.
 {% raw %}---
 title: The Silk Road
 hero:
-  image: /assets/images/gate.jpg
-  alt: The tiled Ata Darvaza gate in Khiva, Uzbekistan
+  image-path: /assets/images/gate.jpg
+  alt-text: The tiled Ata Darvaza gate in Khiva, Uzbekistan
   kicker: A digital exhibition of movement, material, and myth
   title: The Silk Road Was Stranger Than Silk
   text: Games, cosmetics, glass, and religion moved along the same routes.
@@ -1147,8 +1149,9 @@ hero:
 | `hero` | yes | --- | The front matter block, usually `page.hero` |
 | `align` | no | `left` | `left` or `center` |
 
-Inside `hero`: `image` (required), `alt`, `kicker`, `title`, `text`, and
-`buttons` (a list of `label` / `url` pairs).
+Inside `hero`: `image-path` (required), `alt-text`, `kicker`, `title`, `text`,
+and `buttons` (a list of `label` / `url` pairs). The old names, `image` and
+`alt`, still work.
 
 The dark scrim that keeps the headline readable is drawn by the stylesheet, not
 baked into your image, so you can drop in any photo without editing it first.
@@ -1275,7 +1278,7 @@ edited.
 | `slug` | yes | --- | The item's folder or file name |
 | `label` | no | `Featured` | Small caps kicker above the title |
 | `cta` | no | `Read more` | Text on the link at the bottom |
-| `image` | no | the page's `thumbnail` | Override the image |
+| `image-path` | no | the page's `thumbnail` | Override the image. The old name, `image`, still works |
 | `flip` | no | `false` | `true` puts the image on the right |
 
 Read from the item's own front matter: `title`, `summary`, `thumbnail`, and
@@ -1334,10 +1337,11 @@ The three variants:
 - **`feature`** --- like tiles, but the first item gets double height, for an
   editor's-picks block with a clear lead. Two across.
 
-Each item takes `slug` plus any of `label`, `title`, `text`, `image`, and `alt`.
-Anything you leave out comes from the item's own page: `title` from its title,
-`text` from its summary, `image` from its thumbnail, `label` from its
-`category` if it has one.
+Each item takes `slug` plus any of `label`, `title`, `text`, `image-path`, and
+`alt-text`. Most of what you leave out comes from the item's own page: `title`
+from its title, `text` from its summary, `image-path` from its thumbnail,
+`label` from its `category` if it has one. The old names, `image` and `alt`,
+still work.
 
 One deliberate exception: in the `strip` variant, `text` appears only if you
 write one. A row of small upright thumbnails has no room for a paragraph under
@@ -1416,6 +1420,8 @@ A fixed background image that is revealed as page content scrolls over it, creat
 | `below-box-space` | no | --- | Space below the text box |
 | `box-align` | no | `center` | `left`, `right`, or `center` — horizontal position of text box |
 | `background-position` | no | `center` | Which part of the picture to keep in view |
+| `title` | no | --- | A page title printed on the picture. It is a level 1 heading, so use it once, at the top of a page |
+| `text` | no | --- | A subtitle under the title |
 
 ---
 

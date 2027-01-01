@@ -17,8 +17,9 @@
                variants this falls back to the page's summary; in strip it
                appears only if you write one, because a row of small upright
                thumbnails has no room for a paragraph under each.
-        image: override the page's thumbnail (optional)
-        alt:   description of the image for screen readers (optional)
+        image-path: override the page's thumbnail (optional)
+        alt-text:   description of the image for screen readers (optional)
+               The old names, image and alt, still work.
     - collection: folder or Jekyll collection the items live in (required)
     - variant:    strip | tiles | feature (default: tiles)
         strip   — a row of upright thumbnails, caption underneath. For objects,
@@ -79,12 +80,12 @@
           {% else %}
             {% assign pick_text = item.text | default: xanthan_item.summary %}
           {% endif %}
-          {% assign pick_image = item.image | default: xanthan_item.thumbnail %}
+          {% assign pick_image = item.image-path | default: item.image | default: xanthan_item.thumbnail %}
           {% capture pick_url %}{% include helpers/link-path.html link=xanthan_item.url %}{% endcapture %}
           <a class="home-pick{% if variant == 'feature' and forloop.first %} home-pick--lead{% endif %}" href="{{ pick_url | strip }}">
             {% if pick_image %}
               {% capture pick_image_url %}{% include helpers/image-path.html image-path=pick_image page-dir=xanthan_item.dir %}{% endcapture %}
-              <img src="{{ pick_image_url | strip }}" alt="{{ item.alt | default: '' | escape }}">
+              <img src="{{ pick_image_url | strip }}" alt="{{ item.alt-text | default: item.alt | default: '' | escape }}">
             {% endif %}
             <div class="home-pick-text">
               {% if pick_label %}<span class="home-pick-label">{{ pick_label }}</span>{% endif %}

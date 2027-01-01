@@ -10,7 +10,8 @@
     - slug:       the item's folder or file name (required), e.g. "chess"
     - label:      small caps kicker above the title (default: "Featured")
     - cta:        link text under the summary (default: "Read more")
-    - image:      override the item's own thumbnail (optional)
+    - image-path: override the item's own thumbnail (optional). The old name,
+                  image, still works
     - flip:       true to put the image on the right (default: false)
 
   Read from the target page's front matter: title, summary, thumbnail, author.
@@ -24,7 +25,7 @@
 {% include helpers/find-item.html collection=include.collection slug=include.slug %}
 {% assign label = include.label | default: "Featured" %}
 {% assign cta = include.cta | default: "Read more" %}
-{% assign block_image = include.image | default: xanthan_item.thumbnail %}
+{% assign block_image = include.image-path | default: include.image | default: xanthan_item.thumbnail %}
 
 {::nomarkdown}
 {% if xanthan_item %}

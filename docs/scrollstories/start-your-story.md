@@ -74,9 +74,9 @@ Replace the title, the subtitle, and the paragraphs with your own.
 2. Type a short message, such as "Start my story"
 3. Click **Commit & Push**
 
-Give GitHub a minute or two, then go to your site's address followed by `/scrollstories/my-story/`. You should see a photograph filling the window with your title across it, and your paragraphs below. The photograph is a stand-in: an aerial view of a campus that comes with every starter.
+Give GitHub a minute or two, then go to your site's address followed by `/scrollstories/my-story/`. If you made your story the front page, go to your site's address with nothing after it. You should see a photograph filling the window with your title across it, and your paragraphs below. The photograph is a stand-in: an aerial view of a campus that comes with every starter.
 
-Nothing on your site links to the story yet. [Navigation]({{ site.baseurl }}/docs/reference/navigation#top-navigation-bar) shows how to add it to the menu. [Make Your First Edit]({{ site.baseurl }}/docs/getting-started/first-edit) has more on saving and publishing, and [Troubleshooting]({{ site.baseurl }}/docs/reference/troubleshooting) can help if the page fails to appear.
+Unless it is the front page, nothing on your site links to the story yet. [Navigation]({{ site.baseurl }}/docs/reference/navigation#top-navigation-bar) shows how to add it to the menu. [Make Your First Edit]({{ site.baseurl }}/docs/getting-started/first-edit) has more on saving and publishing, and [Troubleshooting]({{ site.baseurl }}/docs/reference/troubleshooting) can help if the page fails to appear.
 
 ## Step 4: Put in your own picture
 
@@ -84,6 +84,8 @@ Nothing on your site links to the story yet. [Navigation]({{ site.baseurl }}/doc
 2. Drag it from your computer onto the `my-story` folder in the file list, or right-click the folder and choose **Upload...**
 3. In `index.md`, replace `/assets/images/site/default.jpg` with the file's name. It appears twice: once for the photograph at the top, once for the picture in the text.
 4. Rewrite the caption and the description, then commit and push as before
+
+If your story is the front page, drag the file onto the `images` folder at the top level of the list instead. In step 3, put `images/` in front of its name: `images/station-1962.jpg`.
 
 A photograph straight from a camera or phone is usually far larger than a web page needs. [Making your images smaller]({{ site.baseurl }}/docs/reference/images#making-your-images-smaller) shows how to shrink it. [Pages & Front Matter]({{ site.baseurl }}/docs/reference/pages-and-front-matter#header-image-fields) lists the other settings for the photograph at the top.
 

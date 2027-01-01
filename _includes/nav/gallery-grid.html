@@ -7,6 +7,7 @@
   Parameters:
     - heading:       optional section heading, aligned to the grid's left edge
     - intro:         optional paragraph under the heading (markdown supported)
+    - section-level: 2–6, level of that section heading (default: 2)
     - heading-level: 2–6, level for each item title (default: 3)
     - items: collection of page/card objects to display (required)
     - variant: layout style, "mosaic", "uniform" or "masonry" (optional, default "mosaic")
@@ -39,6 +40,7 @@
 
 {% assign items = include.items | sort: "position" %}
 {% assign heading_level = include.heading-level | default: 3 %}
+{% assign section_level = include.section-level | default: 2 %}
 {% assign variant = include.variant | default: "mosaic" %}
 {% assign min_width = include.min-width | default: "180px" %}
 {% assign gap = include.gap | default: "var(--spacing-xs)" %}
@@ -73,7 +75,7 @@
     narrower text column and the two would read as unrelated blocks.
   {% endcomment %}
   <div class="wide-header">
-    {% if include.heading %}<h2>{{ include.heading }}</h2>{% endif %}
+    {% if include.heading %}<h{{ section_level }}>{{ include.heading }}</h{{ section_level }}>{% endif %}
     {% if include.intro %}{{ include.intro | markdownify }}{% endif %}
   </div>
 {% endif %}

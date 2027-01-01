@@ -64,7 +64,7 @@ The worst of it came last. Between the Virgin River and the Mojave River lay a s
 This is also the stretch where the trail's other traffic is hardest to leave out. Caravans raided Ute and Paiute communities along the corridor and carried captured women and children to California to sell. That trade ran alongside the wool and the horses for as long as the route did.
 {% include maps/story-map-panel-end.html %}
 
-{% include maps/story-map-panel.html map-id="trail" center="34.06, -118.24" zoom="9" opacity="0.55" panel-align="left" %}
+{% include maps/story-map-panel.html map-id="trail" center="34.06, -118.24" zoom="9" overlay-opacity="0.55" panel-align="left" %}
 ## Los Angeles
 
 The far end was the pueblo of Los Angeles and the missions around it. A caravan that left Santa Fe in November arrived some time in February, traded through the spring, and started back with horses before the desert became impassable.
